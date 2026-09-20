@@ -34,6 +34,7 @@ src/
     semilla.js       datos demo (UUIDs legibles: prefijo por tabla)
     consultas.js     lecturas derivadas puras: calcAlertas, compraActiva, datosPyL, estadoInstructor, conflictosDe…
     api.js           mutaciones de negocio (crearClases, preRegistrar, marcar, liberarLugar…) → { ok, mensaje | error }
+    archivos.js      fotos y permisos médicos: sandbox = data URL en *_path; Etapa 7 = Storage privado
     acceso-local.json  usuarios de desarrollo
   services/supabase.js   cliente Supabase (se usará en el adaptador de la Etapa 5)
   ui/                Modal, Toast, Avatar, useAccion (ejecuta api + toast)
@@ -41,6 +42,7 @@ src/
     Login.jsx · PortalAlumno.jsx · PortalProfesor.jsx · Kiosko.jsx (portales aún placeholder)
     admin/Layout.jsx (sidebar con grupos plegables) · Inicio.jsx · Agenda.jsx (día/semana/mes/año/ocupación)
     admin/ModalClase.jsx (pase de lista, espera, invitados) · ModalClaseForm.jsx (alta/edición) · MapaSala.jsx · Pendiente.jsx
+    admin/Clientes.jsx · ModalPerfil.jsx (ficha, clínico, paquetes, historial) · ModalCliente.jsx (alta/edición, 3 tablas) · ModalVenta.jsx (cupones) · ModalesCompra.jsx (cobro, editar compra/pagos, datos de alta)
 supabase/
   01-schema.sql      esquema normalizado Fase 3: 23 tablas, UUIDs, FKs
   02-rls.sql         políticas RLS por rol (44), helpers security definer, grants por columna
@@ -74,7 +76,7 @@ La app captura CURP, RFC, tipo de sangre, alergias, lesiones, operaciones y perm
 3. RLS (`02-rls.sql`) **validada con pruebas** por rol, no a ojo
 4. Supabase Auth (admin/instructores por invitación; alumnos con verificación por correo)
 5. Capa de datos: una función por entidad, muere `db`/`guardar()`/`fusionar()`
-6. Vistas por rol; UI se conserva. **Pendientes de portar** desde `referencia/nexo-pilates.html`: vClientes/vCliente (ficha, clínico, venta de paquete), vInvitados, vProfesores, vCatalogoClases, vPaquetes, vSalas (editor de posiciones), vAvisos, vPOS, vProductos, vCupones, vPagos, vEgresos, vReportes, vAjustes (respaldo), vPortal (alumno), vPortalProfe, vCliente (kiosko)
+6. Vistas por rol; UI se conserva. Portadas: Inicio, Agenda, **Alumnos** (lista, perfil, alta/edición con clínico y bandera de salud, venta con cupón, cobros, edición de compra). **Pendientes de portar** desde `referencia/nexo-pilates.html`: vInvitados, vProfesores, vCatalogoClases, vPaquetes, vSalas (editor de posiciones), vAvisos, vPOS, vProductos, vCupones, vPagos, vEgresos, vReportes, vAjustes (respaldo), vPortal (alumno), vPortalProfe, vCliente (kiosko)
 7. Fotos y permisos médicos a Storage privado con URL firmada
 8. Notificaciones: Edge Function + pg_cron; correo por SMTP de Google Workspace (regla Artica, no Resend)
 

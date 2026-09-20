@@ -138,3 +138,38 @@ export function notificacionesMes(t) {
   const porDia = (a, b) => a.dia - b.dia;
   return { cumpleVig: cumpleVig.sort(porDia), cumpleNoVig: cumpleNoVig.sort(porDia), aniversarios: aniversarios.sort(porDia) };
 }
+
+/* ---- Alumnos: ficha, clínico, historial ---- */
+export const clinicoDe = (t, clienteId) => t.clientes_clinico.find(x => x.cliente_id === clienteId) || null;
+export const alertaSaludDe = (t, clienteId) => t.clientes_alerta_salud.find(x => x.cliente_id === clienteId) || null;
+export const invitadosDe = (t, clienteId) => t.invitados.filter(i => i.alumno_id === clienteId);
+export function historialDe(t, clienteId) {
+  const porClase = new Map(t.clases.map(c => [c.id, c]));
+  return t.reservas.filter(r => r.cliente_id === clienteId).map(r => ({ cl: porClase.get(r.clase_id), r })).filter(x => x.cl)
+    .sort((x, y) => (y.cl.fecha + y.cl.hora).localeCompare(x.cl.fecha + x.cl.hora));
+}
+export const diasCongelados = co => (co.congelados || []).reduce((s, x) => s + Number(x.dias || 0), 0);
+export const esVigenteCompra = co => esPendiente(co) || (co.fecha_vence >= hoyStr() && co.clases_usadas < co.clases_total);
+
+/* ---- Cupones ---- */
+export function cuponPorCodigo(t, codigo, clienteId) {
+  const cu = t.cupones.find(c => c.codigo === String(codigo || "").trim().toUpperCase());
+  if (!cu) return { err: "Cupón no encontrado" };
+  if (!cu.activo) return { err: "Cupón inactivo" };
+  const hoy = hoyStr();
+  if (cu.desde && hoy < cu.desde) return { err: "Aún no inicia su vigencia" };
+  if (cu.hasta && hoy > cu.hasta) return { err: "Cupón vencido" };
+  if (cu.limite > 0 && (cu.usados || 0) >= cu.limite) return { err: "Cupón agotado" };
+  if (cu.una_vez_por_alumno) {
+    if (!clienteId) return { err: "Este cupón es una vez por alumno: selecciona primero al alumno" };
+    if (t.cupon_usos.some(u => u.cupon_id === cu.id && u.cliente_id === clienteId)) { const c = cliente(t, clienteId); return { err: (c ? c.nombre.split(" ")[0] : "Este alumno") + " ya usó el cupón " + cu.codigo + " (una vez por alumno)" }; }
+  }
+  if (cu.solo_cumple) {
+    if (!clienteId) return { err: "Cupón de cumpleaños: selecciona primero al alumno" };
+    const c = cliente(t, clienteId);
+    if (!c || !c.fecha_nac) return { err: "El alumno no tiene fecha de nacimiento registrada" };
+    if (c.fecha_nac.slice(5, 7) !== hoy.slice(5, 7)) return { err: "Solo válido en el mes de cumpleaños del alumno" };
+  }
+  return { cu };
+}
+export const descuentoDe = (cu, subtotal) => (cu.tipo === "pct" ? Math.round(subtotal * Number(cu.valor)) / 100 : Math.min(Number(cu.valor), subtotal));

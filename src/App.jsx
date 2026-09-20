@@ -8,6 +8,7 @@ import Login from "./vistas/Login.jsx";
 import Layout from "./vistas/admin/Layout.jsx";
 import Inicio from "./vistas/admin/Inicio.jsx";
 import Agenda from "./vistas/admin/Agenda.jsx";
+import Clientes from "./vistas/admin/Clientes.jsx";
 import Pendiente from "./vistas/admin/Pendiente.jsx";
 import PortalAlumno from "./vistas/PortalAlumno.jsx";
 import PortalProfesor from "./vistas/PortalProfesor.jsx";
@@ -26,7 +27,8 @@ function Admin() {
     <Layout vista={vista} irA={irA} totalAlertas={alertas.total} onVistaAlumnos={() => setModoCliente(true)}>
       {vista === "inicio" && <Inicio alertas={alertas} irA={irA} />}
       {vista === "agenda" && <Agenda />}
-      {vista !== "inicio" && vista !== "agenda" && <Pendiente vista={vista} params={params} />}
+      {vista === "clientes" && <Clientes params={params} irA={irA} />}
+      {!["inicio", "agenda", "clientes"].includes(vista) && <Pendiente vista={vista} params={params} />}
     </Layout>
   );
 }

@@ -159,3 +159,114 @@ export function elegirLugar(reservaId, lugar) {
 export const exportarRespaldo = () => almacen.exportar();
 export const importarRespaldo = json => { almacen.importar(json); return ok("Respaldo restaurado"); };
 export const reiniciarDemo = () => { almacen.reiniciar(); return ok("Datos de demostración restablecidos"); };
+
+/* ---- Alumnos ---- */
+function nuevoCodigo() {
+  const tb = t(); let cod;
+  do { cod = String(Math.floor(1000 + Math.random() * 9000)); }
+  while (tb.clientes.some(c => c.codigo === cod) || tb.profesores.some(p => p.codigo === cod));
+  return cod;
+}
+const limpio = v => { const s = (v ?? "").toString().trim(); return s === "" ? null : s; };
+
+/** Alta o edición. `datos` = columnas de clientes; `clinico` = columnas de clientes_clinico; `alerta` = {tiene_restriccion, nota_breve}. */
+export function guardarCliente(id, datos, clinico, alerta) {
+  if (!limpio(datos.nombre)) return err("El nombre es obligatorio");
+  const fila = {
+    nombre: datos.nombre.trim(), telefono: limpio(datos.telefono), email: limpio(datos.email), fecha_nac: limpio(datos.fecha_nac), lugar_nac: limpio(datos.lugar_nac),
+    curp: limpio(datos.curp) && datos.curp.trim().toUpperCase(), rfc: limpio(datos.rfc) && datos.rfc.trim().toUpperCase(), cp: limpio(datos.cp),
+    requiere_factura: !!datos.requiere_factura, emer_nombre: limpio(datos.emer_nombre), emer_tel: limpio(datos.emer_tel), notas: limpio(datos.notas),
+    foto_path: datos.foto_path || null, actualizado_en: ahora(),
+  };
+  let cid = id, mensaje;
+  if (id) { almacen.actualizar("clientes", id, fila); mensaje = "Alumno guardado"; }
+  else { cid = uuid(); const codigo = nuevoCodigo(); almacen.insertar("clientes", { id: cid, codigo, activo: true, creado_en: ahora(), ...fila }); mensaje = "Alumno dado de alta — código " + codigo; }
+  if (clinico) {
+    const cl = { tipo_sangre: limpio(clinico.tipo_sangre), alergias: limpio(clinico.alergias), lesiones: limpio(clinico.lesiones), operaciones: limpio(clinico.operaciones),
+      permiso_path: clinico.permiso_path || null, permiso_nombre: clinico.permiso_nombre || null, permiso_fecha: clinico.permiso_fecha || null, actualizado_en: ahora() };
+    const hayDatos = Object.values(cl).some(v => v && v !== cl.actualizado_en);
+    if (hayDatos || q.clinicoDe(t(), cid)) almacen.upsertPor("clientes_clinico", "cliente_id", cid, cl);
+  }
+  if (alerta) {
+    if (alerta.tiene_restriccion || q.alertaSaludDe(t(), cid)) almacen.upsertPor("clientes_alerta_salud", "cliente_id", cid, { tiene_restriccion: !!alerta.tiene_restriccion, nota_breve: alerta.tiene_restriccion ? limpio(alerta.nota_breve) : null });
+  }
+  return ok(mensaje, { id: cid });
+}
+export function crearInvitado({ nombre, telefono, email, fecha_nac, alumno_id, notas }) {
+  if (!limpio(nombre)) return err("El nombre es obligatorio");
+  const fila = { id: uuid(), nombre: nombre.trim(), telefono: limpio(telefono), email: limpio(email), fecha_nac: limpio(fecha_nac), alumno_id: alumno_id || null, notas: limpio(notas), creado_en: ahora() };
+  almacen.insertar("invitados", fila);
+  return ok("🤝 Registrado como INVITADO (no alumno)", { id: fila.id });
+}
+export function borrarCliente(id) {
+  const c = almacen.buscar("clientes", id); if (!c) return err("Alumno no encontrado");
+  const compras = q.comprasDe(t(), id).map(x => x.id);
+  almacen.eliminarDonde("pagos", p => compras.includes(p.compra_id));
+  almacen.eliminarDonde("compras", x => x.cliente_id === id);
+  almacen.eliminarDonde("reservas", r => r.cliente_id === id);
+  almacen.eliminarDonde("lista_espera", e => e.cliente_id === id);
+  almacen.eliminarDonde("clientes_clinico", x => x.cliente_id === id);
+  almacen.eliminarDonde("clientes_alerta_salud", x => x.cliente_id === id);
+  t().invitados.filter(i => i.alumno_id === id).forEach(i => almacen.actualizar("invitados", i.id, { alumno_id: null }));
+  almacen.eliminar("clientes", id);
+  return ok("Alumno eliminado");
+}
+
+/* ---- Venta de paquetes, pagos, compras ---- */
+function registrarUsoCupon(cu, clienteId, descuento, origen) {
+  almacen.actualizar("cupones", cu.id, { usados: (cu.usados || 0) + 1 });
+  almacen.insertar("cupon_usos", { id: uuid(), cupon_id: cu.id, codigo: cu.codigo, cliente_id: clienteId || null, descuento, origen, fecha: hoyStr(), creado_en: ahora() });
+}
+export function venderPaquete({ cliente_id, paquete_id, tipoInicio = "hoy", fechaInicio, cupon, pagoInicial = 0, metodo = "Efectivo" }) {
+  const tb = t(); const p = tb.paquetes.find(x => x.id === paquete_id); if (!p) return err("Elige un paquete");
+  let cu = null, desc = 0;
+  if (limpio(cupon)) { const r = q.cuponPorCodigo(tb, cupon, cliente_id); if (r.err) return err("Cupón no aplicado: " + r.err); cu = r.cu; desc = q.descuentoDe(cu, Number(p.precio)); }
+  const precio = Math.round((Number(p.precio) - desc) * 100) / 100;
+  const pendiente = tipoInicio === "alUso";
+  const inicio = tipoInicio === "fecha" ? (fechaInicio || hoyStr()) : hoyStr();
+  const compra = { id: uuid(), cliente_id, paquete_id: p.id, nombre_paquete: p.nombre, clases_total: p.clases, clases_usadas: 0, fecha_compra: hoyStr(),
+    fecha_inicio: pendiente ? null : inicio, fecha_vence: pendiente ? null : sumarDias(inicio, p.vigencia_dias), vigencia_dias: p.vigencia_dias,
+    congelamiento_dias: p.congelamiento_dias || 0, congelados: [], precio, cupon_codigo: cu ? cu.codigo : null, creado_en: ahora() };
+  almacen.insertar("compras", compra);
+  const pago = parseFloat(pagoInicial) || 0;
+  if (pago > 0) almacen.insertar("pagos", { id: uuid(), compra_id: compra.id, fecha: hoyStr(), monto: Math.min(pago, precio), metodo, creado_en: ahora() });
+  if (cu) registrarUsoCupon(cu, cliente_id, desc, "Venta paquete");
+  return ok("Paquete vendido ✓ " + p.nombre + (pendiente ? " · 🕓 se activará al primer uso" : "") + (desc > 0 ? " · cupón −$" + desc.toLocaleString("es-MX") : ""), { id: compra.id });
+}
+export function registrarPago(compraId, monto, metodo) {
+  const m = parseFloat(monto); if (!m || m <= 0) return err("Monto inválido");
+  if (!almacen.buscar("compras", compraId)) return err("Paquete no encontrado");
+  almacen.insertar("pagos", { id: uuid(), compra_id: compraId, fecha: hoyStr(), monto: m, metodo: metodo || "Efectivo", creado_en: ahora() });
+  return ok("Pago registrado");
+}
+export function editarPago(pagoId, { fecha, monto, metodo }) {
+  const m = parseFloat(monto); if (!m || m <= 0) return err("Monto inválido");
+  const p = almacen.buscar("pagos", pagoId); if (!p) return err("Pago no encontrado");
+  almacen.actualizar("pagos", pagoId, { fecha: fecha || p.fecha, monto: m, metodo: metodo || p.metodo });
+  return ok("Pago corregido ✓");
+}
+export function borrarPago(pagoId) { almacen.eliminar("pagos", pagoId); return ok("Pago eliminado — saldo actualizado"); }
+export function editarCompra(compraId, { fecha_inicio, fecha_vence, clases_total, clases_usadas, precio }) {
+  const co = almacen.buscar("compras", compraId); if (!co) return err("Paquete no encontrado");
+  const tot = parseInt(clases_total) || co.clases_total, usadas = parseInt(clases_usadas) || 0;
+  if (usadas > tot && tot < 999) return err("Las clases usadas no pueden exceder el total");
+  const nIni = fecha_inicio || co.fecha_inicio, nVen = fecha_vence || co.fecha_vence;
+  almacen.actualizar("compras", compraId, { fecha_inicio: nIni, fecha_vence: nVen, clases_total: tot, clases_usadas: usadas, precio: parseFloat(precio) || 0 });
+  return ok("Paquete actualizado ✓");
+}
+export function borrarCompra(compraId) {
+  t().reservas.filter(r => r.compra_id === compraId).forEach(r => almacen.actualizar("reservas", r.id, { compra_id: null }));
+  almacen.eliminarDonde("pagos", p => p.compra_id === compraId);
+  almacen.eliminar("compras", compraId);
+  return ok("Paquete eliminado");
+}
+export function congelarCompra(compraId, dias) {
+  const co = almacen.buscar("compras", compraId); if (!co) return err("Paquete no encontrado");
+  const d = parseInt(dias); if (!d || d < 1) return err("Indica los días a congelar");
+  const disp = (co.congelamiento_dias || 0) - q.diasCongelados(co);
+  if (d > disp) return err("Solo tiene " + disp + " día(s) de congelamiento disponibles");
+  if (!co.fecha_vence) return err("El paquete aún no está activo");
+  const nueva = sumarDias(co.fecha_vence, d);
+  almacen.actualizar("compras", compraId, { congelados: [...(co.congelados || []), { fecha: hoyStr(), dias: d }], fecha_vence: nueva });
+  return ok("❄️ Paquete congelado " + d + " día(s) — nueva vigencia " + fmtFecha(nueva));
+}
