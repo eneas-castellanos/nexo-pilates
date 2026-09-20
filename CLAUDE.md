@@ -37,9 +37,9 @@ src/
     archivos.js      fotos y permisos médicos: sandbox = data URL en *_path; Etapa 7 = Storage privado
     acceso-local.json  usuarios de desarrollo
   services/supabase.js   cliente Supabase (se usará en el adaptador de la Etapa 5)
-  ui/                Modal, Toast, Avatar, useAccion (ejecuta api + toast)
+  ui/                Modal, Toast, Avatar, CampoFoto, CardsEstudio (avisos, políticas, hero), useAccion (ejecuta api + toast)
   vistas/
-    Login.jsx · PortalAlumno.jsx · PortalProfesor.jsx · Kiosko.jsx (portales aún placeholder)
+    Login.jsx · PortalAlumno.jsx (créditos, reservar con lugar, confirmar, cancelar, historial) · PortalProfesor.jsx (check-in, pase de lista con bandera de salud) · Kiosko.jsx (horario, equipo, productos)
     admin/Layout.jsx (sidebar con grupos plegables) · Inicio.jsx · Agenda.jsx (día/semana/mes/año/ocupación)
     admin/ModalClase.jsx (pase de lista, espera, invitados) · ModalClaseForm.jsx (alta/edición) · MapaSala.jsx · Pendiente.jsx
     admin/POS.jsx (ticket, cupón prorrateado, stock) · Pagos.jsx (pendientes, historial con corrección/eliminación)
@@ -77,7 +77,7 @@ La app captura CURP, RFC, tipo de sangre, alergias, lesiones, operaciones y perm
 3. RLS (`02-rls.sql`) **validada con pruebas** por rol, no a ojo
 4. Supabase Auth (admin/instructores por invitación; alumnos con verificación por correo)
 5. Capa de datos: una función por entidad, muere `db`/`guardar()`/`fusionar()`
-6. Vistas por rol; UI se conserva. Portadas: Inicio, Agenda, **Alumnos** (lista, perfil, alta/edición con clínico y bandera de salud, venta con cupón, cobros, edición de compra), **Punto de venta**, **Pagos**. **Pendientes de portar** desde `referencia/nexo-pilates.html`: vInvitados, vProfesores, vCatalogoClases, vPaquetes, vSalas (editor de posiciones), vAvisos, vProductos, vCupones, vEgresos, vReportes, vAjustes (respaldo), vPortal (alumno), vPortalProfe, vCliente (kiosko)
+6. Vistas por rol; UI se conserva. Portadas: Inicio, Agenda, **Alumnos** (lista, perfil, alta/edición con clínico y bandera de salud, venta con cupón, cobros, edición de compra), **Punto de venta**, **Pagos**, **Portal del alumno**, **Portal del instructor**, **Kiosko**. Los portales solo consultan lo que el RLS permitirá a su rol (alumno: lo propio + catálogo público; instructor: sus clases, nombre/teléfono/lugar/bandera de salud de sus alumnos). Ya no existe el flujo "código como contraseña" ni el cambio de contraseña en el portal: eso lo hará Supabase Auth (Etapa 4). **Pendientes de portar** desde `referencia/nexo-pilates.html`: vInvitados, vProfesores, vCatalogoClases, vPaquetes, vSalas (editor de posiciones), vAvisos, vProductos, vCupones, vEgresos, vReportes, vAjustes (respaldo), vPortal (alumno), vPortalProfe, vCliente (kiosko)
 7. Fotos y permisos médicos a Storage privado con URL firmada
 8. Notificaciones: Edge Function + pg_cron; correo por SMTP de Google Workspace (regla Artica, no Resend)
 

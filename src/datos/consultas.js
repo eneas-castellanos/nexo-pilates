@@ -173,3 +173,21 @@ export function cuponPorCodigo(t, codigo, clienteId) {
   return { cu };
 }
 export const descuentoDe = (cu, subtotal) => (cu.tipo === "pct" ? Math.round(subtotal * Number(cu.valor)) / 100 : Math.min(Number(cu.valor), subtotal));
+
+/* ---- Portal del alumno ---- */
+export function creditosDe(t, cid) {
+  const hoy = hoyStr();
+  const todas = comprasDe(t, cid);
+  const vigentes = todas.filter(x => x.clases_usadas < x.clases_total && (esPendiente(x) || x.fecha_vence >= hoy));
+  const ilimitado = vigentes.some(x => x.clases_total >= 999);
+  const restantes = ilimitado ? Infinity : vigentes.reduce((s, x) => s + (x.clases_total - x.clases_usadas), 0);
+  const pendientes = vigentes.filter(esPendiente).length;
+  const pagadas = todas.reduce((s, x) => s + (x.clases_total >= 999 ? 0 : x.clases_total), 0);
+  const usadas = todas.reduce((s, x) => s + Math.min(x.clases_usadas, x.clases_total >= 999 ? x.clases_usadas : x.clases_total), 0);
+  const saldo = todas.reduce((s, x) => s + Math.max(0, saldoDe(t, x)), 0);
+  const conVence = vigentes.filter(x => !esPendiente(x) && x.fecha_vence);
+  const vence = conVence.length ? conVence.map(x => x.fecha_vence).sort()[0] : null;
+  return { vigentes, ilimitado, restantes, pagadas, usadas, saldo, vence, pendientes };
+}
+export const avisosActivos = t => t.avisos.filter(a => a.activo !== false).sort((a, b) => (b.fecha || "").localeCompare(a.fecha || ""));
+export const clasesDeProfesor = (t, profesorId) => t.clases.filter(c => c.profesor_id === profesorId);

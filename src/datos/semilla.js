@@ -93,7 +93,7 @@ export function semilla() {
     { id: ID.pago(8), compra_id: ID.compra(8), fecha: sumarDias(hoy, -1), monto: 250, metodo: "Efectivo", creado_en: hoy },
   ];
 
-  // Clases de la semana actual y la anterior. Horario: L-V 07:00, 09:00, 18:00 · S 09:00 · D 10:00
+  // Clases de la semana anterior, la actual y la siguiente. Horario: L-V 07:00, 09:00, 18:00 · S 09:00 · D 10:00
   const clases = []; const reservas = []; const lista_espera = [];
   let nc = 0, nr = 0, ne = 0;
   const plantilla = [
@@ -102,7 +102,7 @@ export function semilla() {
     { hora: "18:00", tipo: 4, prof: 3, cat: 1 },
   ];
   const pasada = f => f < hoy;
-  for (let semana = -1; semana <= 0; semana++) {
+  for (let semana = -1; semana <= 1; semana++) {
     for (let d = 0; d < 7; d++) {
       const fecha = dia(d + semana * 7);
       const bloques = d === 5 ? [plantilla[1]] : d === 6 ? [{ ...plantilla[0], hora: "10:00" }] : plantilla;

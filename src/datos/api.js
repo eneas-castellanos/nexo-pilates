@@ -3,7 +3,7 @@
 // Cada función devuelve { ok, mensaje } o { ok:false, error }.
 import { almacen } from "./almacen.js";
 import * as q from "./consultas.js";
-import { uuid, hoyStr, sumarDias, fmtFecha, claseDT } from "../utiles.js";
+import { uuid, hoyStr, sumarDias, fmtFecha, claseDT, minsPara } from "../utiles.js";
 const ff = fmtFecha;
 
 const t = () => almacen.get();
@@ -141,7 +141,7 @@ export function liberarLugar(reservaId) {
   return ok("Lugar liberado");
 }
 export function cancelarReserva(reservaId, por = "recepción") {
-  almacen.actualizar("reservas", reservaId, { estado: "cancelada", cancelada_ts: ahora(), cancelada_por: por });
+  almacen.actualizar("reservas", reservaId, { estado: "cancelada", cancelada_ts: ahora(), cancelada_por: por, lugar: null });
   return ok("Reserva cancelada — la clase se descontó del paquete");
 }
 export function marcar(reservaId, estado) {
@@ -318,4 +318,36 @@ export function borrarVenta(ventaId) {
   if (p) almacen.actualizar("productos", p.id, { stock: p.stock + v.cantidad });
   almacen.eliminar("ventas", ventaId);
   return ok("Venta eliminada — stock restaurado" + (p ? " (" + p.nombre + ": " + (p.stock + v.cantidad) + ")" : ""));
+}
+
+/* ---- Portal del alumno ---- */
+export function reservarComoAlumno(claseId, clienteId, lugar = null) {
+  const tb = t(); const c = almacen.buscar("clases", claseId); if (!c) return err("La clase no existe");
+  if (q.creditosDe(tb, clienteId).restantes <= 0) return err("⚠️ Sin créditos: realiza tu pago en recepción");
+  if (minsPara(c) <= 0) return err("Esta clase ya comenzó");
+  if (q.activos(tb, claseId).some(r => r.cliente_id === clienteId)) return err("Ya estás en esta clase");
+  if (q.esperaDe(tb, claseId).some(e => e.cliente_id === clienteId)) return err("Ya estás en la lista de espera");
+  if (q.activos(tb, claseId).length >= c.capacidad) { const r = anotarEspera(claseId, clienteId); return r.ok ? ok("Estás en lista de espera (" + q.esperaDe(t(), claseId).length + "º). Te avisaremos si se libera un lugar.") : r; }
+  return preRegistrar(claseId, clienteId, lugar);
+}
+export function confirmarComoAlumno(reservaId) {
+  const r = almacen.buscar("reservas", reservaId); if (!r || r.estado !== "prereg") return err("La reserva ya no está en pre-registro");
+  const c = almacen.buscar("clases", r.clase_id);
+  if (q.preregVencida(t(), c, r)) return err("El límite de confirmación (" + q.config(t()).min_confirma + " min antes) ya pasó");
+  almacen.actualizar("reservas", reservaId, { estado: "reservada", confirmada_ts: ahora() });
+  return ok("¡Asistencia confirmada! Te esperamos 🧘");
+}
+/** Cancela y, si hay lista de espera, pasa al siguiente a pre-registro. */
+export function cancelarComoAlumno(reservaId) {
+  const r = almacen.buscar("reservas", reservaId); if (!r || r.estado === "cancelada") return err("Reserva no encontrada");
+  const c = almacen.buscar("clases", r.clase_id);
+  if (minsPara(c) <= 0) return err("La clase ya comenzó, ya no es posible cancelar");
+  almacen.actualizar("reservas", reservaId, { estado: "cancelada", cancelada_ts: ahora(), cancelada_por: "alumno", lugar: null });
+  const sig = q.esperaDe(t(), c.id)[0];
+  if (sig) {
+    almacen.eliminarDonde("lista_espera", e => e.id === sig.id);
+    const cons = consumirClase(sig.cliente_id);
+    almacen.insertar("reservas", { id: uuid(), clase_id: c.id, cliente_id: sig.cliente_id, invitado_id: null, compra_id: cons ? cons.compra.id : null, estado: "prereg", lugar: q.primerLugarLibre(t(), c), confirmada_ts: null, cancelada_ts: null, cancelada_por: null, creado_en: ahora() });
+  }
+  return ok("Clase cancelada — se descontó de tu paquete");
 }
