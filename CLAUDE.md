@@ -1,0 +1,76 @@
+# Nexo Pilates v2.0
+
+App de gestión para un estudio de pilates: agenda de clases, asistencias, paquetes, punto de venta y alertas de inasistencia. Propietario: Eneas (eneas@artica.digital).
+
+Repo: `github.com/eneas-castellanos/nexo-pilates` · Producción: `https://nexo-pilates-react.netlify.app` (Netlify, build automático en cada push a `main`).
+
+Este repo es la **continuación en React + Vite** del proyecto que vivía en `Claude/Proyectos/Nexo Pilates` (Fase 2, monolito HTML). El plan original recomendaba JS vanilla modularizado; la decisión del 19-sep-2026 fue arrancar en React. Aquí se ejecuta la **Fase 3**.
+
+---
+
+## Política de trabajo (leer primero)
+
+Todo se desarrolla y se prueba en local. **No se publica salvo que Eneas lo pida**: cada push a `main` dispara un build en Netlify y consume créditos. Los pushes los hace Eneas con GitHub Desktop; esta terminal no tiene credenciales.
+
+- **Sandbox** = `npm run dev` → `http://localhost:5175`. Modo local sin Supabase (datos en el navegador, usuarios de desarrollo). Recarga automática. Aquí se verifica cada cambio antes de darlo por hecho. *Pendiente de construir en la Etapa 1: hoy el andamio solo tiene el cliente Supabase; el modo local (`VITE_MODO=local`) hay que implementarlo junto con la capa de datos.*
+- **Producción local** = `npm run prod:local` → `http://localhost:5185`. El mismo código compilado como en producción (`vite build --mode produccion`) contra el Supabase real, con variables en `.env.produccion.local` (ignorado; plantilla en `.env.produccion.local.example`). **Se recompila tras cada cambio de código, por iniciativa de Claude**, y al terminar un cambio se confirma que 5175 y 5185 están al día.
+- **Paridad**: el sandbox debe poder hacer todo lo que hace producción. Si una función depende del backend (Auth, RLS, Storage, correo), se le da equivalente local.
+- **Commits** en local conforme se avanza, mensaje en español; nunca `amend` sobre un commit existente.
+- **Secretos**: nunca en el chat ni en archivos versionados. La `service_role` key vive solo en las variables de la Edge Function y jamás llega al navegador. `.env` y `.env.*.local` están ignorados.
+
+---
+
+## Estructura del repo
+
+```
+src/                 app React (andamio de Vite; aún sin vistas propias)
+  services/supabase.js   cliente único (VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY)
+supabase/
+  01-schema.sql      esquema normalizado Fase 3: 23 tablas, UUIDs, FKs
+  02-rls.sql         políticas RLS por rol (44), helpers security definer, grants por columna
+docs/
+  PLAN-FASE3.md      plan por etapas, arquitectura destino, decisiones abiertas
+  SETUP.md           infraestructura (GitHub, Netlify, variables)
+referencia/
+  nexo-pilates.html  app Fase 2 completa (3,344 líneas): fuente de verdad de UI y lógica a portar
+  schema-fase2.sql   la tabla `estado` jsonb que se reemplaza
+public/logo.jpeg     logo (antes iba en base64 dentro del HTML)
+```
+
+---
+
+## Dominio (heredado de Fase 2, ver `referencia/nexo-pilates.html`)
+
+Colecciones del estado global `db`: `clientes`, `profesores`, `clases` (con `reservas[]` y `listaEspera[]`), `compras` (con `pagos[]`), `catalogo` (paquetes), `productos`, `ventas`, `egresos`, `cupones`, `cuponUsos`, `salas`, `invitados`, `noticias`, `categorias`, `tiposClase`, `config`, `seq`. Ids correlativos en cliente; `clases.instructor` referencia al profesor por nombre. En Fase 3 todo esto pasa a las 23 tablas de `supabase/01-schema.sql` con UUIDs y FKs.
+
+Roles Fase 2: `admin` (PIN), `alumno` (`vPortal`), `profesor` (`vPortalProfe`), `modoCliente` (kiosko). Roles Fase 3: `admin`, `instructor`, `alumno` (enum `rol_usuario`, tabla `perfiles` uid → rol).
+
+`calcAlertas()` calcula no-shows, reincidentes, asistencias por marcar, paquetes por vencer, pagos pendientes y clases sin check-in de instructor; en Fase 2 solo se pintan en pantalla. Fase 3 las manda por correo (Etapa 8).
+
+La app captura CURP, RFC, tipo de sangre, alergias, lesiones, operaciones y permisos médicos: **datos personales sensibles bajo la LFPDPPP**. El bloque clínico va en `clientes_clinico` con política propia; el instructor solo ve `clientes_alerta_salud`.
+
+---
+
+## Fase 3 — etapas (detalle en `docs/PLAN-FASE3.md`)
+
+1. Andamio Vite + variables de entorno + modo sandbox — *en curso*
+2. Esquema (`01-schema.sql`) en Supabase + datos semilla
+3. RLS (`02-rls.sql`) **validada con pruebas** por rol, no a ojo
+4. Supabase Auth (admin/instructores por invitación; alumnos con verificación por correo)
+5. Capa de datos: una función por entidad, muere `db`/`guardar()`/`fusionar()`
+6. Vistas por rol (login y portales primero, admin al final); UI se conserva
+7. Fotos y permisos médicos a Storage privado con URL firmada
+8. Notificaciones: Edge Function + pg_cron; correo por SMTP de Google Workspace (regla Artica, no Resend)
+
+Decisiones abiertas: WhatsApp manual asistido vs API; edición de perfil por instructores; plazo de retención del permiso médico; aviso de privacidad.
+
+---
+
+## Convenciones
+
+- **Todo en español**: tablas, columnas, funciones, comentarios, UI (español de México).
+- Nombres de archivo sin guiones bajos (los SQL heredados `01-schema.sql` conservan su nombre).
+- **Toda función `security definer` lleva `set search_path = public`.**
+- **RLS se valida con pruebas.** Un `or` de más en una política abre todo sin dar señal.
+- No editar datos directamente en Supabase; siempre desde la app.
+- Diseño minimalista; la paleta de la app se decide en la Etapa 6 (mockups de color en la carpeta original de Proyectos).

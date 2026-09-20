@@ -1,0 +1,294 @@
+-- ============================================================
+-- NEXO PILATES — FASE 3 · Paso 2: seguridad por fila (RLS)
+-- Ejecutar DESPUÉS de 01-schema.sql
+--
+-- Principio: el navegador ya no es de confianza. Todo permiso se
+-- decide en Postgres. Si una política no existe, el acceso se niega.
+--
+-- Regla de oro que corrige el hueco de Fase 2:
+--   · el alumno solo ve SUS datos
+--   · el instructor ve sus clases y la lista de asistencia, pero
+--     NUNCA CURP, RFC, historial clínico ni nómina
+--   · la nómina y las finanzas son exclusivas de admin
+-- ============================================================
+
+-- ------------------------------------------------------------
+-- Helpers. SECURITY DEFINER + search_path fijo para evitar
+-- recursión infinita al consultar `perfiles` dentro de una política.
+-- ------------------------------------------------------------
+create or replace function auth_rol() returns rol_usuario
+language sql stable security definer set search_path = public as $$
+  select rol from perfiles where id = auth.uid()
+$$;
+
+create or replace function es_admin() returns boolean
+language sql stable security definer set search_path = public as $$
+  select coalesce((select rol = 'admin' from perfiles where id = auth.uid()), false)
+$$;
+
+create or replace function mi_cliente_id() returns uuid
+language sql stable security definer set search_path = public as $$
+  select cliente_id from perfiles where id = auth.uid()
+$$;
+
+create or replace function mi_profesor_id() returns uuid
+language sql stable security definer set search_path = public as $$
+  select profesor_id from perfiles where id = auth.uid()
+$$;
+
+-- ¿La clase pertenece al instructor conectado?
+create or replace function es_mi_clase(c uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists (
+    select 1 from clases
+    where id = c and profesor_id = mi_profesor_id()
+  )
+$$;
+
+-- ¿Este alumno está inscrito en alguna clase que yo imparto?
+-- Habilita el pase de lista sin abrir el padrón completo.
+create or replace function es_mi_alumno(cl uuid) returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists (
+    select 1 from reservas r
+    join clases c on c.id = r.clase_id
+    where r.cliente_id = cl and c.profesor_id = mi_profesor_id()
+  )
+$$;
+
+revoke execute on function auth_rol, es_admin, mi_cliente_id,
+  mi_profesor_id, es_mi_clase, es_mi_alumno from public;
+grant execute on function auth_rol, es_admin, mi_cliente_id,
+  mi_profesor_id, es_mi_clase, es_mi_alumno to authenticated;
+
+-- ------------------------------------------------------------
+-- Activar RLS en absolutamente todo
+-- ------------------------------------------------------------
+do $$
+declare t text;
+begin
+  foreach t in array array[
+    'clientes','clientes_clinico','clientes_alerta_salud','profesores','perfiles',
+    'salas','categorias','tipos_clase','clases','reservas','lista_espera',
+    'paquetes','compras','pagos','productos','ventas','egresos',
+    'cupones','cupon_usos','invitados','avisos','config','notificaciones_log'
+  ] loop
+    execute format('alter table public.%I enable row level security', t);
+    execute format('alter table public.%I force row level security', t);
+  end loop;
+end $$;
+
+-- ------------------------------------------------------------
+-- perfiles — cada quien lee el suyo; solo admin reparte roles.
+-- Crítico: si un alumno pudiera escribir aquí, se haría admin.
+-- ------------------------------------------------------------
+create policy perfiles_leer_propio on perfiles
+  for select to authenticated using (id = auth.uid() or es_admin());
+create policy perfiles_admin_escribe on perfiles
+  for all to authenticated using (es_admin()) with check (es_admin());
+
+-- ------------------------------------------------------------
+-- clientes
+-- ------------------------------------------------------------
+create policy clientes_admin on clientes
+  for all to authenticated using (es_admin()) with check (es_admin());
+
+-- El alumno lee y edita su propia ficha.
+create policy clientes_alumno_lee on clientes
+  for select to authenticated using (id = mi_cliente_id());
+create policy clientes_alumno_edita on clientes
+  for update to authenticated
+  using (id = mi_cliente_id()) with check (id = mi_cliente_id());
+
+-- El instructor ve solo a quien tiene en sus clases, y solo
+-- columnas no sensibles (ver GRANT de columnas más abajo).
+create policy clientes_instructor_lee on clientes
+  for select to authenticated
+  using (auth_rol() = 'instructor' and es_mi_alumno(id));
+
+-- Restricción a nivel de COLUMNA: aunque la fila sea visible, el
+-- instructor no puede seleccionar CURP, RFC ni datos fiscales.
+revoke select on clientes from authenticated;
+grant select (id, codigo, nombre, telefono, email, fecha_nac,
+              emer_nombre, emer_tel, foto_path, activo)
+  on clientes to authenticated;
+grant select on clientes to service_role;
+
+-- ------------------------------------------------------------
+-- clientes_clinico — el bloque más sensible. Admin y el propio
+-- alumno. El instructor NO entra aquí bajo ninguna circunstancia.
+-- ------------------------------------------------------------
+create policy clinico_admin on clientes_clinico
+  for all to authenticated using (es_admin()) with check (es_admin());
+create policy clinico_alumno on clientes_clinico
+  for select to authenticated using (cliente_id = mi_cliente_id());
+create policy clinico_alumno_edita on clientes_clinico
+  for update to authenticated
+  using (cliente_id = mi_cliente_id()) with check (cliente_id = mi_cliente_id());
+
+-- Bandera sin diagnóstico: esto SÍ lo ve el instructor de la clase.
+create policy alerta_admin on clientes_alerta_salud
+  for all to authenticated using (es_admin()) with check (es_admin());
+create policy alerta_lectura on clientes_alerta_salud
+  for select to authenticated
+  using (cliente_id = mi_cliente_id() or es_mi_alumno(cliente_id));
+
+-- ------------------------------------------------------------
+-- profesores — la nómina (pago_tipo, pago_monto) es solo de admin.
+-- ------------------------------------------------------------
+create policy profesores_admin on profesores
+  for all to authenticated using (es_admin()) with check (es_admin());
+create policy profesores_lectura on profesores
+  for select to authenticated using (activo or es_admin());
+create policy profesores_edita_propio on profesores
+  for update to authenticated
+  using (id = mi_profesor_id()) with check (id = mi_profesor_id());
+
+revoke select on profesores from authenticated;
+grant select (id, codigo, nombre, especialidades, telefono, fecha_nac,
+              color, bio, foto_path, activo)
+  on profesores to authenticated;
+grant select on profesores to service_role;
+
+-- ------------------------------------------------------------
+-- Catálogo del estudio — lectura para todos, escritura admin.
+-- ------------------------------------------------------------
+do $$
+declare t text;
+begin
+  foreach t in array array['salas','categorias','tipos_clase','paquetes','productos','avisos'] loop
+    execute format(
+      'create policy %I on public.%I for select to authenticated using (true)',
+      t||'_lectura', t);
+    execute format(
+      'create policy %I on public.%I for all to authenticated using (es_admin()) with check (es_admin())',
+      t||'_admin', t);
+  end loop;
+end $$;
+
+create policy config_lectura on config for select to authenticated using (true);
+create policy config_admin on config
+  for all to authenticated using (es_admin()) with check (es_admin());
+
+-- ------------------------------------------------------------
+-- clases — todos ven la agenda (para poder reservar).
+-- El instructor actualiza solo las suyas (check-in).
+-- ------------------------------------------------------------
+create policy clases_lectura on clases for select to authenticated using (true);
+create policy clases_admin on clases
+  for all to authenticated using (es_admin()) with check (es_admin());
+create policy clases_instructor_checkin on clases
+  for update to authenticated
+  using (profesor_id = mi_profesor_id())
+  with check (profesor_id = mi_profesor_id());
+
+-- ------------------------------------------------------------
+-- reservas — el alumno solo las suyas; el instructor las de sus
+-- clases (para pasar lista); admin todo.
+-- ------------------------------------------------------------
+create policy reservas_admin on reservas
+  for all to authenticated using (es_admin()) with check (es_admin());
+
+create policy reservas_alumno_lee on reservas
+  for select to authenticated using (cliente_id = mi_cliente_id());
+create policy reservas_alumno_crea on reservas
+  for insert to authenticated with check (cliente_id = mi_cliente_id());
+create policy reservas_alumno_cancela on reservas
+  for update to authenticated
+  using (cliente_id = mi_cliente_id()) with check (cliente_id = mi_cliente_id());
+
+create policy reservas_instructor on reservas
+  for select to authenticated using (es_mi_clase(clase_id));
+create policy reservas_instructor_lista on reservas
+  for update to authenticated
+  using (es_mi_clase(clase_id)) with check (es_mi_clase(clase_id));
+
+create policy espera_admin on lista_espera
+  for all to authenticated using (es_admin()) with check (es_admin());
+create policy espera_alumno on lista_espera
+  for all to authenticated
+  using (cliente_id = mi_cliente_id()) with check (cliente_id = mi_cliente_id());
+
+-- ------------------------------------------------------------
+-- Dinero — compras y pagos: el alumno ve los suyos y NO los edita.
+-- ------------------------------------------------------------
+create policy compras_admin on compras
+  for all to authenticated using (es_admin()) with check (es_admin());
+create policy compras_alumno_lee on compras
+  for select to authenticated using (cliente_id = mi_cliente_id());
+
+create policy pagos_admin on pagos
+  for all to authenticated using (es_admin()) with check (es_admin());
+create policy pagos_alumno_lee on pagos
+  for select to authenticated
+  using (exists (select 1 from compras c
+                 where c.id = pagos.compra_id and c.cliente_id = mi_cliente_id()));
+
+-- Ventas, egresos y cupones: finanzas del negocio, solo admin.
+create policy ventas_admin on ventas
+  for all to authenticated using (es_admin()) with check (es_admin());
+create policy egresos_admin on egresos
+  for all to authenticated using (es_admin()) with check (es_admin());
+create policy cupon_usos_admin on cupon_usos
+  for all to authenticated using (es_admin()) with check (es_admin());
+create policy cupon_usos_alumno_lee on cupon_usos
+  for select to authenticated using (cliente_id = mi_cliente_id());
+
+-- Cupones: el alumno necesita validar un código al canjearlo,
+-- pero no debe poder listar el catálogo completo de promociones.
+create policy cupones_admin on cupones
+  for all to authenticated using (es_admin()) with check (es_admin());
+create policy cupones_alumno_vigentes on cupones
+  for select to authenticated
+  using (activo
+         and (desde is null or desde <= current_date)
+         and (hasta is null or hasta >= current_date));
+
+-- ------------------------------------------------------------
+-- Invitados — el alumno gestiona los que él invitó.
+-- ------------------------------------------------------------
+create policy invitados_admin on invitados
+  for all to authenticated using (es_admin()) with check (es_admin());
+create policy invitados_alumno on invitados
+  for all to authenticated
+  using (alumno_id = mi_cliente_id()) with check (alumno_id = mi_cliente_id());
+
+-- ------------------------------------------------------------
+-- Log de notificaciones — lo escribe la Edge Function con la
+-- service_role key (que salta RLS). Nadie más lo toca.
+-- ------------------------------------------------------------
+create policy notif_admin on notificaciones_log
+  for select to authenticated using (es_admin());
+
+-- ------------------------------------------------------------
+-- Storage — fotos y permisos médicos
+-- ------------------------------------------------------------
+-- Convención de ruta: '<cliente_id>/<archivo>'
+create policy fotos_admin on storage.objects
+  for all to authenticated
+  using (bucket_id = 'fotos' and es_admin())
+  with check (bucket_id = 'fotos' and es_admin());
+
+create policy fotos_propias on storage.objects
+  for select to authenticated
+  using (bucket_id = 'fotos'
+         and (storage.foldername(name))[1] = mi_cliente_id()::text);
+
+-- El permiso médico es el archivo más sensible del sistema:
+-- solo admin y su dueño. Servir siempre por URL firmada.
+create policy permisos_admin on storage.objects
+  for all to authenticated
+  using (bucket_id = 'permisos-medicos' and es_admin())
+  with check (bucket_id = 'permisos-medicos' and es_admin());
+
+create policy permisos_propios on storage.objects
+  for select to authenticated
+  using (bucket_id = 'permisos-medicos'
+         and (storage.foldername(name))[1] = mi_cliente_id()::text);
+
+-- ------------------------------------------------------------
+-- Cierre: el rol anónimo no toca NADA. Se acabó el modelo de
+-- Fase 2 donde la anon key leía y escribía el estudio completo.
+-- ------------------------------------------------------------
+revoke all on all tables in schema public from anon;
+revoke all on all functions in schema public from anon;

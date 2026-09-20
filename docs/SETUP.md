@@ -1,16 +1,23 @@
-# Nexo Pilates v2.0 - Setup & Context
+# Nexo Pilates v2.0 — Infraestructura
 
-## Estado actual (20-SEP-2026)
-- GitHub: github.com/eneas-castellanos/nexo-pilates (rama main)
-- Netlify: https://nexo-pilates-react.netlify.app (automático)
-- Stack: React + Vite + Supabase
-- Env vars: VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY (en Netlify)
+## Estado (20-sep-2026)
+- GitHub: `github.com/eneas-castellanos/nexo-pilates` (rama `main`)
+- Netlify: `https://nexo-pilates-react.netlify.app`, build automático en cada push a `main`
+- Stack: React 19 + Vite 8 + Supabase (`@supabase/supabase-js`)
+- Variables en Netlify: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`
+- Sitio anterior (Fase 2, monolito HTML): `https://nexo-pilates.netlify.app`
+
+## Ambientes locales
+| Ambiente | Comando | URL | Backend |
+|---|---|---|---|
+| Sandbox | `npm run dev` | `http://localhost:5175` | ninguno (modo local) |
+| Producción local | `npm run prod:local` | `http://localhost:5185` | Supabase real, `.env.produccion.local` |
 
 ## Flujo de trabajo
-1. Editar código en /src
-2. `git push origin main`
-3. Netlify redeploy automático
-4. Verificar en URL pública
+1. Desarrollar y verificar en el sandbox.
+2. Recompilar producción local y verificar contra Supabase.
+3. Commit en local.
+4. **Publicar solo cuando Eneas lo pida**, en lote: push a `main` → Netlify → verificar en la URL pública.
 
-## Próximo: Fase 3 (normalizar BD, RLS, Auth)
-[ver FASE3-PLAN.md]
+## Fase 3
+Ver `../CLAUDE.md` y `PLAN-FASE3.md`. SQL en `../supabase/`.

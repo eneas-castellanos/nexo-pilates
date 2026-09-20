@@ -1,0 +1,365 @@
+-- ============================================================
+-- NEXO PILATES — FASE 3 · Paso 1: esquema normalizado
+-- Ejecutar en: Supabase → SQL Editor → New query → Run
+--
+-- Reemplaza la tabla monolítica `estado` (jsonb único) de Fase 2
+-- por tablas reales, para que RLS pueda aplicar permisos por fila.
+--
+-- Requiere: proyecto de Supabase LIMPIO o dispuesto a perder la
+-- fila `estado` (la base actual es demo, según definición de
+-- alcance del 2026-09-01).
+-- ============================================================
+
+create extension if not exists "pgcrypto";
+
+-- ------------------------------------------------------------
+-- Tipos
+-- ------------------------------------------------------------
+do $$ begin
+  create type rol_usuario as enum ('admin','instructor','alumno');
+exception when duplicate_object then null; end $$;
+
+do $$ begin
+  create type estado_reserva as enum ('prereg','reservada','asistio','falta','cancelada');
+exception when duplicate_object then null; end $$;
+
+do $$ begin
+  create type tipo_cupon as enum ('pct','monto');
+exception when duplicate_object then null; end $$;
+
+-- ------------------------------------------------------------
+-- Personas
+-- ------------------------------------------------------------
+
+-- Datos generales del alumno. NO incluye el bloque clínico:
+-- ese vive aparte para poder darle una política RLS más estricta.
+create table if not exists clientes (
+  id            uuid primary key default gen_random_uuid(),
+  codigo        text unique not null,
+  nombre        text not null,
+  telefono      text,
+  email         text,
+  fecha_nac     date,
+  lugar_nac     text,
+  curp          text,
+  rfc           text,
+  cp            text,
+  requiere_factura boolean not null default false,
+  emer_nombre   text,
+  emer_tel      text,
+  notas         text,
+  foto_path     text,            -- Storage: bucket 'fotos'
+  activo        boolean not null default true,
+  creado_en     timestamptz not null default now(),
+  actualizado_en timestamptz not null default now()
+);
+
+-- Bloque clínico separado (LFPDPPP: datos personales sensibles).
+-- Solo admin y el propio alumno pueden leerlo. El instructor NO.
+create table if not exists clientes_clinico (
+  cliente_id     uuid primary key references clientes(id) on delete cascade,
+  tipo_sangre    text,
+  alergias       text,
+  lesiones       text,
+  operaciones    text,
+  permiso_path   text,           -- Storage: bucket 'permisos-medicos' (privado)
+  permiso_nombre text,
+  permiso_fecha  date,
+  actualizado_en timestamptz not null default now()
+);
+
+-- Bandera no sensible derivada del bloque clínico, para que el
+-- instructor sepa que debe consultar sin ver el diagnóstico.
+create table if not exists clientes_alerta_salud (
+  cliente_id uuid primary key references clientes(id) on delete cascade,
+  tiene_restriccion boolean not null default false,
+  nota_breve text                -- ej. "consultar antes de carga en columna"
+);
+
+create table if not exists profesores (
+  id             uuid primary key default gen_random_uuid(),
+  codigo         text unique not null,
+  nombre         text not null,
+  especialidades text[] not null default '{}',
+  telefono       text,
+  fecha_nac      date,
+  color          text,
+  bio            text,
+  pago_tipo      text,           -- nómina: solo admin
+  pago_monto     numeric(10,2),  -- nómina: solo admin
+  foto_path      text,
+  activo         boolean not null default true,
+  creado_en      timestamptz not null default now()
+);
+
+-- Vista sin nómina, para lo que el alumno o el kiosko pueden ver.
+create or replace view profesores_publico as
+  select id, nombre, especialidades, color, bio, foto_path, activo
+  from profesores where activo;
+
+-- Puente auth.users → rol → persona. Es el corazón de toda la RLS.
+create table if not exists perfiles (
+  id          uuid primary key references auth.users(id) on delete cascade,
+  rol         rol_usuario not null default 'alumno',
+  cliente_id  uuid unique references clientes(id) on delete set null,
+  profesor_id uuid unique references profesores(id) on delete set null,
+  creado_en   timestamptz not null default now(),
+  constraint perfil_coherente check (
+    (rol = 'alumno'     and cliente_id  is not null and profesor_id is null) or
+    (rol = 'instructor' and profesor_id is not null and cliente_id  is null) or
+    (rol = 'admin')
+  )
+);
+
+-- ------------------------------------------------------------
+-- Estudio
+-- ------------------------------------------------------------
+create table if not exists salas (
+  id       uuid primary key default gen_random_uuid(),
+  nombre   text not null,
+  filas    int not null default 3,
+  columnas int not null default 4,
+  posiciones jsonb not null default '[]'::jsonb   -- layout, no es dato personal
+);
+
+create table if not exists categorias (
+  id     uuid primary key default gen_random_uuid(),
+  nombre text not null,
+  cupo   int not null default 10
+);
+
+create table if not exists tipos_clase (
+  id           uuid primary key default gen_random_uuid(),
+  categoria_id uuid references categorias(id) on delete set null,
+  nombre       text not null
+);
+
+create table if not exists clases (
+  id            uuid primary key default gen_random_uuid(),
+  fecha         date not null,
+  hora          time not null,
+  tipo_id       uuid references tipos_clase(id) on delete set null,
+  categoria_id  uuid references categorias(id) on delete set null,
+  profesor_id   uuid references profesores(id) on delete set null,  -- antes: nombre en texto
+  sala_id       uuid references salas(id) on delete set null,
+  capacidad     int not null default 10,
+  instructor_checkin timestamptz,
+  cancelada     boolean not null default false,
+  creado_en     timestamptz not null default now()
+);
+create index if not exists clases_fecha_idx on clases(fecha, hora);
+create index if not exists clases_profesor_idx on clases(profesor_id);
+
+create table if not exists reservas (
+  id            uuid primary key default gen_random_uuid(),
+  clase_id      uuid not null references clases(id) on delete cascade,
+  cliente_id    uuid references clientes(id) on delete cascade,
+  invitado_id   uuid,                                  -- FK abajo
+  compra_id     uuid,                                  -- FK abajo
+  estado        estado_reserva not null default 'prereg',
+  lugar         text,
+  confirmada_ts timestamptz,
+  cancelada_ts  timestamptz,
+  cancelada_por text,
+  creado_en     timestamptz not null default now(),
+  constraint reserva_tiene_persona check (cliente_id is not null or invitado_id is not null),
+  unique (clase_id, cliente_id)
+);
+create index if not exists reservas_clase_idx on reservas(clase_id);
+create index if not exists reservas_cliente_idx on reservas(cliente_id);
+
+create table if not exists lista_espera (
+  id         uuid primary key default gen_random_uuid(),
+  clase_id   uuid not null references clases(id) on delete cascade,
+  cliente_id uuid not null references clientes(id) on delete cascade,
+  creado_en  timestamptz not null default now(),
+  unique (clase_id, cliente_id)
+);
+
+-- ------------------------------------------------------------
+-- Comercial
+-- ------------------------------------------------------------
+create table if not exists paquetes (
+  id                 uuid primary key default gen_random_uuid(),
+  nombre             text not null,
+  clases             int not null,
+  precio             numeric(10,2) not null,
+  vigencia_dias      int not null default 30,
+  congelamiento_dias int not null default 0,
+  activo             boolean not null default true
+);
+
+create table if not exists compras (
+  id                 uuid primary key default gen_random_uuid(),
+  cliente_id         uuid not null references clientes(id) on delete cascade,
+  paquete_id         uuid references paquetes(id) on delete set null,
+  nombre_paquete     text not null,
+  clases_total       int not null,
+  clases_usadas      int not null default 0,
+  fecha_compra       date not null default current_date,
+  fecha_inicio       date,
+  fecha_vence        date,
+  vigencia_dias      int,
+  congelamiento_dias int not null default 0,
+  congelados         jsonb not null default '[]'::jsonb,
+  precio             numeric(10,2) not null default 0,
+  cupon_codigo       text,
+  creado_en          timestamptz not null default now()
+);
+create index if not exists compras_cliente_idx on compras(cliente_id);
+
+create table if not exists pagos (
+  id        uuid primary key default gen_random_uuid(),
+  compra_id uuid not null references compras(id) on delete cascade,
+  fecha     date not null default current_date,
+  monto     numeric(10,2) not null,
+  metodo    text not null,
+  creado_en timestamptz not null default now()
+);
+create index if not exists pagos_compra_idx on pagos(compra_id);
+
+alter table reservas drop constraint if exists reservas_compra_fk;
+alter table reservas add constraint reservas_compra_fk
+  foreign key (compra_id) references compras(id) on delete set null;
+
+create table if not exists productos (
+  id          uuid primary key default gen_random_uuid(),
+  nombre      text not null,
+  categoria   text,
+  costo       numeric(10,2) not null default 0,
+  precio      numeric(10,2) not null default 0,
+  stock       int not null default 0,
+  descripcion text,
+  foto_path   text,
+  activo      boolean not null default true
+);
+
+create table if not exists ventas (
+  id              uuid primary key default gen_random_uuid(),
+  fecha           date not null default current_date,
+  producto_id     uuid references productos(id) on delete set null,
+  nombre_producto text not null,
+  cantidad        int not null default 1,
+  monto           numeric(10,2) not null,
+  costo_total     numeric(10,2) not null default 0,
+  metodo          text,
+  cliente_id      uuid references clientes(id) on delete set null,
+  cupon_codigo    text,
+  creado_en       timestamptz not null default now()
+);
+
+create table if not exists egresos (
+  id        uuid primary key default gen_random_uuid(),
+  fecha     date not null default current_date,
+  categoria text,
+  monto     numeric(10,2) not null,
+  metodo    text,
+  concepto  text,
+  creado_en timestamptz not null default now()
+);
+
+create table if not exists cupones (
+  id                 uuid primary key default gen_random_uuid(),
+  nombre             text not null,
+  codigo             text unique not null,
+  tipo               tipo_cupon not null default 'pct',
+  valor              numeric(10,2) not null,
+  desde              date,
+  hasta              date,
+  limite             int,
+  usados             int not null default 0,
+  activo             boolean not null default true,
+  una_vez_por_alumno boolean not null default false,
+  solo_cumple        boolean not null default false
+);
+
+create table if not exists cupon_usos (
+  id         uuid primary key default gen_random_uuid(),
+  cupon_id   uuid references cupones(id) on delete cascade,
+  codigo     text,
+  cliente_id uuid references clientes(id) on delete set null,
+  descuento  numeric(10,2) not null default 0,
+  origen     text,
+  fecha      date not null default current_date,
+  creado_en  timestamptz not null default now()
+);
+
+-- ------------------------------------------------------------
+-- Invitados y avisos
+-- ------------------------------------------------------------
+create table if not exists invitados (
+  id         uuid primary key default gen_random_uuid(),
+  nombre     text not null,
+  telefono   text,
+  email      text,
+  fecha_nac  date,
+  alumno_id  uuid references clientes(id) on delete set null,  -- quién lo invitó
+  notas      text,
+  creado_en  timestamptz not null default now()
+);
+
+alter table reservas drop constraint if exists reservas_invitado_fk;
+alter table reservas add constraint reservas_invitado_fk
+  foreign key (invitado_id) references invitados(id) on delete cascade;
+
+create table if not exists avisos (
+  id        uuid primary key default gen_random_uuid(),
+  fecha     date not null default current_date,
+  titulo    text not null,
+  texto     text,
+  activo    boolean not null default true,
+  creado_en timestamptz not null default now()
+);
+
+-- Configuración del estudio. Una sola fila. Ya NO guarda el PIN:
+-- la autenticación pasa a Supabase Auth.
+create table if not exists config (
+  id        int primary key default 1,
+  app_url   text,
+  politicas text,
+  min_confirma int not null default 5,
+  min_instructor int not null default 30,
+  max_clases_invitado int not null default 2,
+  actualizado_en timestamptz not null default now(),
+  constraint config_fila_unica check (id = 1)
+);
+insert into config (id) values (1) on conflict (id) do nothing;
+
+-- ------------------------------------------------------------
+-- Notificaciones (Paso 4)
+-- ------------------------------------------------------------
+create table if not exists notificaciones_log (
+  id         uuid primary key default gen_random_uuid(),
+  tipo       text not null,        -- 'falta','por_vencer','recordatorio','pago_pendiente'
+  canal      text not null,        -- 'email','whatsapp'
+  cliente_id uuid references clientes(id) on delete cascade,
+  referencia text,                 -- id de la reserva/compra que originó el aviso
+  enviado_en timestamptz not null default now(),
+  exito      boolean not null default true,
+  detalle    text,
+  unique (tipo, canal, cliente_id, referencia)   -- evita reenviar lo mismo
+);
+
+-- ------------------------------------------------------------
+-- Storage
+-- ------------------------------------------------------------
+insert into storage.buckets (id, name, public)
+values ('fotos','fotos', false) on conflict (id) do nothing;
+
+insert into storage.buckets (id, name, public)
+values ('permisos-medicos','permisos-medicos', false) on conflict (id) do nothing;
+
+-- ------------------------------------------------------------
+-- Timestamps automáticos
+-- ------------------------------------------------------------
+create or replace function tocar_actualizado_en() returns trigger
+language plpgsql as $$
+begin new.actualizado_en = now(); return new; end $$;
+
+drop trigger if exists clientes_touch on clientes;
+create trigger clientes_touch before update on clientes
+  for each row execute function tocar_actualizado_en();
+
+drop trigger if exists clinico_touch on clientes_clinico;
+create trigger clinico_touch before update on clientes_clinico
+  for each row execute function tocar_actualizado_en();

@@ -4,10 +4,12 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "vite --port 5175",
     "build": "vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:prod:local": "vite build --mode produccion",
+    "prod:local": "npm run build:prod:local && vite preview --mode produccion --port 5185 --strictPort"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.116.0",
