@@ -1,0 +1,540 @@
+{
+ "schemaVersion": 2,
+ "generatedAt": "2026-09-20T09:58:01.938542+00:00",
+ "title": "Design System: Nexo Pilates",
+ "extensions": {
+  "colorMeta": {
+   "negro": {
+    "role": "primary",
+    "displayName": "Negro",
+    "canonical": "#171717",
+    "tonalRamp": [
+     "#262626",
+     "#424242",
+     "#5e5e5e",
+     "#7a7a7a",
+     "#999999",
+     "#b8b8b8",
+     "#d6d6d6",
+     "#f2f2f2"
+    ]
+   },
+   "negro-profundo": {
+    "role": "primary",
+    "displayName": "Negro profundo",
+    "canonical": "#000000",
+    "tonalRamp": [
+     "#262626",
+     "#424242",
+     "#5e5e5e",
+     "#7a7a7a",
+     "#999999",
+     "#b8b8b8",
+     "#d6d6d6",
+     "#f2f2f2"
+    ]
+   },
+   "grafito": {
+    "role": "primary",
+    "displayName": "Grafito",
+    "canonical": "#3a3a3a",
+    "tonalRamp": [
+     "#262626",
+     "#424242",
+     "#5e5e5e",
+     "#7a7a7a",
+     "#999999",
+     "#b8b8b8",
+     "#d6d6d6",
+     "#f2f2f2"
+    ]
+   },
+   "hueso": {
+    "role": "neutral",
+    "displayName": "Hueso",
+    "canonical": "#f7f6f4",
+    "tonalRamp": [
+     "#2c2820",
+     "#4d4638",
+     "#6d634f",
+     "#8e8167",
+     "#a99e89",
+     "#c3bbac",
+     "#ddd8d0",
+     "#f4f3f0"
+    ]
+   },
+   "blanco": {
+    "role": "neutral",
+    "displayName": "Blanco",
+    "canonical": "#ffffff",
+    "tonalRamp": [
+     "#262626",
+     "#424242",
+     "#5e5e5e",
+     "#7a7a7a",
+     "#999999",
+     "#b8b8b8",
+     "#d6d6d6",
+     "#f2f2f2"
+    ]
+   },
+   "beige": {
+    "role": "neutral",
+    "displayName": "Beige",
+    "canonical": "#eae8e4",
+    "tonalRamp": [
+     "#2b2821",
+     "#4b453a",
+     "#6a6253",
+     "#8a7f6b",
+     "#a69d8c",
+     "#c1bbaf",
+     "#dbd8d1",
+     "#f4f3f1"
+    ]
+   },
+   "beige-claro": {
+    "role": "neutral",
+    "displayName": "Beige claro",
+    "canonical": "#f0efed",
+    "tonalRamp": [
+     "#2a2723",
+     "#48443c",
+     "#676156",
+     "#867e6f",
+     "#a29c90",
+     "#bebab1",
+     "#dad7d2",
+     "#f3f3f1"
+    ]
+   },
+   "linea": {
+    "role": "neutral",
+    "displayName": "Línea",
+    "canonical": "#e2e0db",
+    "tonalRamp": [
+     "#2a2822",
+     "#49453b",
+     "#696354",
+     "#88806d",
+     "#a49e8e",
+     "#bfbbb0",
+     "#dbd8d2",
+     "#f4f3f1"
+    ]
+   },
+   "gris": {
+    "role": "neutral",
+    "displayName": "Gris",
+    "canonical": "#8b8880",
+    "tonalRamp": [
+     "#282725",
+     "#45443f",
+     "#63605a",
+     "#807d75",
+     "#9e9b94",
+     "#bbb9b4",
+     "#d8d7d4",
+     "#f3f3f2"
+    ]
+   },
+   "gris-tierra": {
+    "role": "neutral",
+    "displayName": "Gris tierra",
+    "canonical": "#6d6a63",
+    "tonalRamp": [
+     "#282724",
+     "#45443f",
+     "#63605a",
+     "#807d75",
+     "#9e9b94",
+     "#bbb9b4",
+     "#d8d7d4",
+     "#f3f2f2"
+    ]
+   },
+   "rojo": {
+    "role": "semantic",
+    "displayName": "Rojo ladrillo",
+    "canonical": "#b6503f",
+    "tonalRamp": [
+     "#391914",
+     "#632b22",
+     "#8c3e31",
+     "#b6503f",
+     "#cb7667",
+     "#da9f95",
+     "#eac8c2",
+     "#f8eeec"
+    ]
+   },
+   "rojo-fondo": {
+    "role": "semantic",
+    "displayName": "Rojo fondo",
+    "canonical": "#f8e9e4",
+    "tonalRamp": [
+     "#3d1b10",
+     "#692f1b",
+     "#964327",
+     "#c25632",
+     "#d57b5d",
+     "#e2a38e",
+     "#eecabe",
+     "#faeeeb"
+    ]
+   },
+   "ambar": {
+    "role": "semantic",
+    "displayName": "Ámbar",
+    "canonical": "#b58530",
+    "tonalRamp": [
+     "#3c2c10",
+     "#694d1c",
+     "#956e28",
+     "#c18e33",
+     "#d4a95e",
+     "#e1c38e",
+     "#eeddbf",
+     "#faf4eb"
+    ]
+   },
+   "ambar-fondo": {
+    "role": "semantic",
+    "displayName": "Ámbar fondo",
+    "canonical": "#f8f0dc",
+    "tonalRamp": [
+     "#40310d",
+     "#6f5516",
+     "#9d791f",
+     "#cc9d29",
+     "#ddb655",
+     "#e7cc88",
+     "#f1e2bb",
+     "#fbf6ea"
+    ]
+   },
+   "ok": {
+    "role": "semantic",
+    "displayName": "Verde ok",
+    "canonical": "#5c8a5c",
+    "tonalRamp": [
+     "#1f2e1f",
+     "#355035",
+     "#4b714b",
+     "#629362",
+     "#85ad85",
+     "#a9c6a9",
+     "#cedece",
+     "#f0f5f0"
+    ]
+   },
+   "ok-fondo": {
+    "role": "semantic",
+    "displayName": "Ok fondo",
+    "canonical": "#e9f2e5",
+    "tonalRamp": [
+     "#21331a",
+     "#3a582c",
+     "#527e3f",
+     "#6ba352",
+     "#8cbb77",
+     "#aecfa0",
+     "#d1e4c9",
+     "#f1f6ee"
+    ]
+   },
+   "azul": {
+    "role": "semantic",
+    "displayName": "Azul",
+    "canonical": "#5b7d99",
+    "tonalRamp": [
+     "#1d2730",
+     "#314453",
+     "#466176",
+     "#5b7d9a",
+     "#7f9cb3",
+     "#a5b9ca",
+     "#ccd7e1",
+     "#eff3f5"
+    ]
+   },
+   "azul-fondo": {
+    "role": "semantic",
+    "displayName": "Azul fondo",
+    "canonical": "#e8eff5",
+    "tonalRamp": [
+     "#172735",
+     "#28445c",
+     "#396184",
+     "#4a7eab",
+     "#719cc1",
+     "#9bbad4",
+     "#c6d7e6",
+     "#edf3f7"
+    ]
+   },
+   "festejo": {
+    "role": "semantic",
+    "displayName": "Festejo",
+    "canonical": "#7c5cbf",
+    "tonalRamp": [
+     "#201637",
+     "#38255f",
+     "#503587",
+     "#6845b0",
+     "#896dc5",
+     "#ad98d7",
+     "#d0c4e8",
+     "#f0edf8"
+    ]
+   }
+  },
+  "typographyMeta": {
+   "display": {
+    "displayName": "Display",
+    "purpose": "Título de página; 24px en móvil."
+   },
+   "headline": {
+    "displayName": "Headline",
+    "purpose": "Encabezado de modal y nombre del alumno en su perfil."
+   },
+   "title": {
+    "displayName": "Title",
+    "purpose": "Título de sección con línea hasta el borde derecho."
+   },
+   "numeral": {
+    "displayName": "Numeral",
+    "purpose": "Cifra de tarjetas de estadística, total del ticket, precio."
+   },
+   "body": {
+    "displayName": "Body",
+    "purpose": "Texto operativo; 14px en tablas y campos."
+   },
+   "label": {
+    "displayName": "Label",
+    "purpose": "Etiquetas de campo, columnas y estadísticas: mayúscula pequeña gris con tracking."
+   }
+  },
+  "shadows": [
+   {
+    "name": "reposo",
+    "value": "0 1px 2px rgba(38,36,31,.05), 0 8px 24px -8px rgba(38,36,31,.09)",
+    "purpose": "Tarjetas y superficies en reposo."
+   },
+   {
+    "name": "hover",
+    "value": "0 2px 4px rgba(38,36,31,.06), 0 14px 34px -8px rgba(38,36,31,.14)",
+    "purpose": "Las mismas superficies al pasar el cursor."
+   },
+   {
+    "name": "boton",
+    "value": "0 2px 8px -2px rgba(66,80,58,.4)",
+    "purpose": "Halo mínimo bajo el botón primario."
+   },
+   {
+    "name": "modal",
+    "value": "0 24px 80px -12px rgba(0,0,0,.35)",
+    "purpose": "La única sombra estructural."
+   },
+   {
+    "name": "toast",
+    "value": "0 10px 30px -6px rgba(0,0,0,.4)",
+    "purpose": "Aviso flotante."
+   }
+  ],
+  "motion": [
+   {
+    "name": "estado",
+    "value": "all .18s",
+    "purpose": "Botones, ítems de menú."
+   },
+   {
+    "name": "superficie",
+    "value": "box-shadow .2s, transform .2s",
+    "purpose": "Tarjetas y estadísticas en hover."
+   },
+   {
+    "name": "campo",
+    "value": "border-color .15s, box-shadow .15s",
+    "purpose": "Campos de formulario."
+   },
+   {
+    "name": "modal-entrada",
+    "value": "subir .22s cubic-bezier(.2,.9,.3,1.1)",
+    "purpose": "Entrada del modal (heredada; no extender el sobreimpulso)."
+   },
+   {
+    "name": "toast",
+    "value": "all .3s cubic-bezier(.2,.9,.3,1.2)",
+    "purpose": "Aparición del toast (heredada)."
+   }
+  ],
+  "breakpoints": [
+   {
+    "name": "movil",
+    "value": "900px"
+   },
+   {
+    "name": "estrecho",
+    "value": "600px"
+   },
+   {
+    "name": "pos",
+    "value": "1000px"
+   }
+  ]
+ },
+ "components": [
+  {
+   "name": "Botón primario",
+   "kind": "button",
+   "refersTo": "button-primary",
+   "description": "La única voz fuerte de una tarjeta: tinta sobre hueso, píldora.",
+   "html": "<button class=\"ds-btn\">Registrar venta</button>",
+   "css": ".ds-btn{font-family:Outfit,system-ui,sans-serif;border:none;border-radius:24px;padding:10px 20px;font-size:14px;font-weight:600;letter-spacing:.2px;background:#171717;color:#fbf9f3;cursor:pointer;box-shadow:0 2px 8px -2px rgba(66,80,58,.4);transition:all .18s}.ds-btn:hover{background:#000;transform:translateY(-1px);box-shadow:0 4px 14px -2px rgba(66,80,58,.5)}.ds-btn:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(107,125,94,.35)}"
+  },
+  {
+   "name": "Botón secundario",
+   "kind": "button",
+   "refersTo": "button-secondary",
+   "description": "Acción alternativa: blanco con borde fino.",
+   "html": "<button class=\"ds-btn-sec\">Cancelar</button>",
+   "css": ".ds-btn-sec{font-family:Outfit,system-ui,sans-serif;border-radius:24px;padding:10px 20px;font-size:14px;font-weight:600;background:#fff;color:#171717;border:1.5px solid #d8d1c1;cursor:pointer;transition:all .18s}.ds-btn-sec:hover{background:#f0efed;border-color:#3a3a3a}.ds-btn-sec:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(107,125,94,.35)}"
+  },
+  {
+   "name": "Botón peligro mini",
+   "kind": "button",
+   "refersTo": "button-danger",
+   "description": "Destructivo o negativo, en versión de fila.",
+   "html": "<button class=\"ds-btn-pel\">Faltó</button>",
+   "css": ".ds-btn-pel{font-family:Outfit,system-ui,sans-serif;border:none;border-radius:16px;padding:5px 13px;font-size:12.5px;font-weight:600;background:#f8e9e4;color:#b6503f;cursor:pointer;transition:all .18s}.ds-btn-pel:hover{background:#f2dcd5}"
+  },
+  {
+   "name": "Chip de estado",
+   "kind": "chip",
+   "refersTo": "chip",
+   "description": "Par semántico tinta + fondo pálido con punto inicial.",
+   "html": "<span class=\"ds-chip ds-chip-ok\">Confirmada ✓</span> <span class=\"ds-chip ds-chip-rojo\">Faltó</span> <span class=\"ds-chip ds-chip-ambar\">Lista de espera</span> <span class=\"ds-chip ds-chip-azul\">Pre-registro</span> <span class=\"ds-chip ds-chip-gris\">Sin paquete</span>",
+   "css": ".ds-chip{display:inline-flex;align-items:center;gap:5px;font-family:Outfit,system-ui,sans-serif;font-size:11.5px;font-weight:600;padding:3.5px 11px;border-radius:20px;letter-spacing:.2px;margin:2px}.ds-chip::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.7}.ds-chip-ok{background:#e9f2e5;color:#5c8a5c}.ds-chip-rojo{background:#f8e9e4;color:#b6503f}.ds-chip-ambar{background:#f8f0dc;color:#b58530}.ds-chip-azul{background:#e8eff5;color:#5b7d99}.ds-chip-gris{background:#eae8e4;color:#8b8880}"
+  },
+  {
+   "name": "Campo con etiqueta",
+   "kind": "input",
+   "refersTo": "input",
+   "description": "Etiqueta en mayúscula pequeña gris; campo blanco con borde fino y anillo de foco.",
+   "html": "<label class=\"ds-label\">Teléfono (WhatsApp)</label><input class=\"ds-input\" placeholder=\"5215512345678\">",
+   "css": ".ds-label{display:block;font-family:Outfit,system-ui,sans-serif;font-size:11px;font-weight:600;color:#8b8880;text-transform:uppercase;letter-spacing:.9px;margin-bottom:5px}.ds-input{font-family:Outfit,system-ui,sans-serif;font-size:14px;padding:10px 12px;border:1.5px solid #e2e0db;border-radius:10px;background:#fff;color:#171717;width:100%;transition:border-color .15s,box-shadow .15s}.ds-input:hover{border-color:#cfc6b4}.ds-input:focus{outline:none;border-color:#3a3a3a;box-shadow:0 0 0 3px rgba(107,125,94,.18)}"
+  },
+  {
+   "name": "Tarjeta de estadística",
+   "kind": "card",
+   "refersTo": "stat",
+   "description": "Cifra en Fraunces con barra superior de 3px y etiqueta gris.",
+   "html": "<div class=\"ds-stat ds-stat-ok\"><div class=\"ds-num\">$7,935</div><div class=\"ds-lbl\">Ingresos del mes</div></div>",
+   "css": ".ds-stat{position:relative;overflow:hidden;background:#fff;border:1px solid #e2e0db;border-radius:16px;padding:18px 20px 16px;box-shadow:0 1px 2px rgba(38,36,31,.05),0 8px 24px -8px rgba(38,36,31,.09);width:200px;transition:box-shadow .2s,transform .2s}.ds-stat:hover{box-shadow:0 2px 4px rgba(38,36,31,.06),0 14px 34px -8px rgba(38,36,31,.14);transform:translateY(-2px)}.ds-stat::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:#3a3a3a;opacity:.85}.ds-stat-ok::before{background:#5c8a5c}.ds-num{font-family:Fraunces,Georgia,serif;font-size:30px;font-weight:600;letter-spacing:.3px;color:#171717}.ds-lbl{font-family:Outfit,system-ui,sans-serif;font-size:11px;color:#8b8880;text-transform:uppercase;letter-spacing:1.1px;margin-top:4px;font-weight:600}"
+  },
+  {
+   "name": "Fila de acción",
+   "kind": "custom",
+   "refersTo": "card",
+   "description": "Unidad de todo lo operativo: icono cuadrado pálido, dos líneas de texto y acciones.",
+   "html": "<div class=\"ds-fila\"><div class=\"ds-ico\">⏳</div><div class=\"ds-txt\"><b>Luis Pérez</b><span>Full Body · Jue 17 sep 07:00</span></div><button class=\"ds-mini\">Asistió</button></div>",
+   "css": ".ds-fila{display:flex;align-items:center;gap:13px;padding:12px 4px;border-bottom:1px solid #f0ebe1;font-family:Outfit,system-ui,sans-serif;width:360px;transition:background .15s}.ds-fila:hover{background:#faf7f0}.ds-ico{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:17px;background:#f8f0dc;flex-shrink:0}.ds-txt{flex:1;min-width:0}.ds-txt b{display:block;font-size:14px;font-weight:600;color:#171717}.ds-txt span{font-size:12.5px;color:#8b8880}.ds-mini{font-family:inherit;border:none;border-radius:16px;padding:5px 13px;font-size:12.5px;font-weight:600;background:#171717;color:#fbf9f3;cursor:pointer}.ds-mini:hover{background:#000}"
+  },
+  {
+   "name": "Tarjeta de clase",
+   "kind": "custom",
+   "refersTo": "card",
+   "description": "Bloque de agenda teñido con el color del instructor en degradado lavado.",
+   "html": "<div class=\"ds-clase\"><div class=\"ds-hora\">07:00 ✔</div>Full Body<div class=\"ds-cupo\"><b>4/10</b> · quedan 6</div><div class=\"ds-cupo\">Mariana López</div></div>",
+   "css": ".ds-clase{--c:#5b7d99;width:150px;font-family:Outfit,system-ui,sans-serif;border-left:5px solid var(--c);border-radius:9px;padding:7px 9px;font-size:12.5px;line-height:1.45;color:#171717;cursor:pointer;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 50%,transparent) 0%,color-mix(in srgb,var(--c) 20%,transparent) 55%,color-mix(in srgb,var(--c) 6%,transparent) 100%);transition:all .15s}.ds-clase:hover{transform:translateX(2px);box-shadow:0 3px 10px -3px rgba(38,36,31,.3)}.ds-hora{font-weight:800;letter-spacing:.3px}.ds-cupo{color:#3d3b36;font-size:11px;margin-top:1px;font-weight:500}"
+  },
+  {
+   "name": "Menú lateral",
+   "kind": "nav",
+   "refersTo": "nav-item-active",
+   "description": "Ítems sobre negro al 68 %; el activo lleva pestaña blanca izquierda.",
+   "html": "<nav class=\"ds-side\"><div class=\"ds-grp\">Personas</div><button class=\"ds-nav ds-nav-on\">👥 Alumnos</button><button class=\"ds-nav\">🤝 Invitados</button><button class=\"ds-nav\">🧘 Profesores</button></nav>",
+   "css": ".ds-side{width:220px;background:linear-gradient(170deg,#171717 0%,#000 100%);padding:14px 16px;border-radius:14px;font-family:Outfit,system-ui,sans-serif}.ds-grp{color:#e9e6dc;opacity:.45;font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;padding:6px 13px 4px}.ds-nav{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:none;color:#e9e6dc;opacity:.68;padding:8px 13px;border-radius:10px;font-size:15.5px;font-weight:500;cursor:pointer;position:relative;transition:all .18s;font-family:inherit}.ds-nav:hover{opacity:1;background:rgba(255,255,255,.07);transform:translateX(2px)}.ds-nav-on{opacity:1;background:rgba(244,241,232,.13);font-weight:600;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}.ds-nav-on::before{content:'';position:absolute;left:-16px;top:22%;height:56%;width:3.5px;background:#fff;border-radius:0 4px 4px 0}"
+  },
+  {
+   "name": "Mapa de sala",
+   "kind": "custom",
+   "refersTo": "card",
+   "description": "Cuadrados de 36px: libre verde, ocupado rojo pálido, instructor azul.",
+   "html": "<div class=\"ds-sala\"><span class=\"ds-l ds-l-oc\">1</span><span class=\"ds-l ds-l-in\">🧑‍🏫</span><span class=\"ds-l ds-l-oc\">2</span><span class=\"ds-l ds-l-li\">3</span><span class=\"ds-l ds-l-li\">4</span><span class=\"ds-l\"></span><span class=\"ds-l ds-l-li\">5</span><span class=\"ds-l ds-l-li\">6</span></div>",
+   "css": ".ds-sala{display:grid;grid-template-columns:repeat(4,36px);gap:4px;font-family:Outfit,system-ui,sans-serif}.ds-l{width:36px;height:36px;border:1.5px dashed #d8d2c6;border-radius:8px;font-size:14px;font-weight:800;color:#8b8880;display:flex;align-items:center;justify-content:center;box-sizing:border-box}.ds-l-li{background:#5c8a5c;border:1.5px solid #5c8a5c;color:#fff;cursor:pointer;transition:transform .15s}.ds-l-li:hover{transform:scale(1.12)}.ds-l-oc{background:#f8e9e4;border:1.5px solid #b6503f;color:#b6503f;cursor:not-allowed}.ds-l-in{background:#5b7d99;border:1.5px solid #5b7d99;color:#fff;font-size:16px}"
+  }
+ ],
+ "narrative": {
+  "northStar": "El salón en calma",
+  "overview": "La app se ve como el salón antes de la clase: superficies claras, aire entre las cosas, y un solo trazo de tinta que dice lo importante. El fondo es hueso, no blanco; las tarjetas son blancas y se despegan de él apenas medio milímetro. Los títulos y los números grandes hablan con una serif de carácter (Fraunces); todo lo demás —etiquetas, cuerpo, botones— es una sans limpia (Outfit) que no compite. El resultado es sereno y cálido, y al mismo tiempo preciso: cada estado se lee de un vistazo por su chip y su color semántico, sin que la pantalla grite.\n\nEl sistema nació monocromo porque el logo lo es. **La paleta es provisional**: la dueña aún no elige color de marca (hay diez exploraciones sin decidir). Por eso el negro hace de acento principal y los únicos colores son funcionales —rojo, ámbar, verde, azul— y siempre en versión tenue sobre su propio fondo pálido. Cuando llegue un color de marca, entrará donde hoy está el negro de botones y acentos; el resto del sistema no debe depender de él.\n\nNo es una app de gimnasio (nada de negro con neón ni gamificación), no es un ERP (nada de azul corporativo ni tablas grises) y no es un spa de Instagram (nada de rosas pastel, degradados ni cursivas). Es una herramienta de trabajo con modales, refinada y contenida.",
+  "keyCharacteristics": [
+   "Hueso como lienzo, blanco como superficie, negro como única voz fuerte.",
+   "Serif (Fraunces) solo para títulos de página, encabezados de modal, títulos de sección y numerales; sans (Outfit) para todo lo operativo.",
+   "Etiquetas en mayúsculas pequeñas con tracking amplio (11px / 0.9px): el ritmo visual del sistema.",
+   "Color semántico siempre en par tinta + fondo pálido; nunca saturado, nunca de relleno grande.",
+   "Botones píldora; tarjetas y campos con esquinas de 10–16px; modales de 20px.",
+   "Profundidad ambiental: borde de 1px + sombra difusa; el hover la eleva, no la inventa.",
+   "Emojis como iconografía funcional en menú, secciones y chips: parte del sistema heredado, no decoración."
+  ],
+  "rules": [
+   {
+    "name": "The Ink-Only Accent Rule",
+    "body": "Mientras la paleta esté abierta, el único acento saturado de la interfaz es el negro. Ningún color semántico rellena un botón primario ni una tarjeta completa.",
+    "section": "colors"
+   },
+   {
+    "name": "The Pale Pair Rule",
+    "body": "Todo color semántico aparece como par: tinta (texto/borde) sobre su fondo pálido. Nunca tinta sobre blanco a gran tamaño, nunca fondo saturado con texto blanco (excepción única: el badge de alertas del menú).",
+    "section": "colors"
+   },
+   {
+    "name": "The Instructor Color Rule",
+    "body": "Cada instructor tiene un color propio (elegido por admin) que tiñe sus tarjetas de clase con un degradado horizontal de 50 % → 20 % → 6 % de opacidad. Es el único color libre del sistema y siempre va lavado, nunca sólido.",
+    "section": "colors"
+   },
+   {
+    "name": "The Serif Once Rule",
+    "body": "En cualquier tarjeta hay a lo sumo un elemento en Fraunces: su título o su cifra. Nunca párrafos en serif.",
+    "section": "typography"
+   },
+   {
+    "name": "The Quiet Label Rule",
+    "body": "Toda etiqueta de campo o de columna es mayúscula pequeña, gris y con tracking; nunca negrita negra de 14px. La jerarquía la da el valor, no la etiqueta.",
+    "section": "typography"
+   },
+   {
+    "name": "The Border-Does-The-Work Rule",
+    "body": "Ninguna superficie depende de su sombra para leerse como superficie. Si se quitaran todas las sombras, la interfaz seguiría funcionando gracias al borde de 1px y al contraste blanco/hueso.",
+    "section": "elevation"
+   },
+   {
+    "name": "The Hover-Lifts Rule",
+    "body": "La elevación aumenta solo como respuesta (hover, apertura de modal). Nada está \"levantado\" en reposo salvo el modal y el toast.",
+    "section": "elevation"
+   }
+  ],
+  "dos": [
+   "Do usar hueso (#f7f6f4) como fondo de página y blanco solo para superficies; el contraste entre ambos es la profundidad base.",
+   "Do reservar Fraunces para título de página, encabezado de modal, título de sección y cifras; todo lo demás en Outfit.",
+   "Do escribir toda etiqueta de campo, columna y estadística en mayúscula pequeña gris con tracking (11px / 0.9px).",
+   "Do expresar cada estado con su par semántico (tinta + fondo pálido) en un chip; rojo = falta/deuda/destructivo, ámbar = pendiente, verde = confirmado, azul = informativo.",
+   "Do teñir las tarjetas de clase con el color del instructor en degradado lavado (50 → 20 → 6 %); es la única aparición de color libre.",
+   "Do mantener un solo botón primario negro por tarjeta o modal; las demás acciones son secundarias, mini o fantasma.",
+   "Do confirmar acciones destructivas o con consecuencia de negocio (cancelar descuenta la clase) antes de ejecutarlas, y avisar el resultado con toast.",
+   "Do conservar la iconografía por emoji en menú, títulos de sección e iconos de fila: es parte del sistema heredado y lo reconocen las usuarias."
+  ],
+  "donts": [
+   "Don't introducir un color de marca ni recolorear botones o barra lateral mientras la paleta siga registrada como abierta en PRODUCT.md; cuando se decida, entra por `--verde-osc`/`--bosque` y los tokens de acento, no pintado a mano.",
+   "Don't usar rojo, ámbar, verde o azul saturados como relleno de botón, fondo de tarjeta o texto sobre blanco a gran tamaño; siempre atenuados y en par.",
+   "Don't parecer app de gimnasio (negro con neón, fotos de stock, gamificación), ERP (azul corporativo, tablas grises densas) ni spa de Instagram (rosa pastel, degradados suaves, cursivas).",
+   "Don't poner párrafos ni texto de cuerpo en Fraunces, ni etiquetas en negrita negra grande.",
+   "Don't añadir sombras estructurales a tarjetas en reposo ni quitar el borde de 1px confiando en la sombra.",
+   "Don't usar bordes laterales gruesos de color fuera de la tarjeta de clase y la fila de día (donde llevan el color del instructor y su degradado); en cualquier otra tarjeta el acento es la barra superior de 3px de las estadísticas o nada.",
+   "Don't usar easing elástico o con rebote en interacciones nuevas; la única curva con sobreimpulso es la entrada del modal heredada (`cubic-bezier(.2,.9,.3,1.1)`), y no se extiende.",
+   "Don't usar íconos vectoriales de una librería mezclados con los emojis heredados en la misma superficie; una migración de iconografía es una decisión de sistema, no de pantalla."
+  ]
+ }
+}
