@@ -270,3 +270,52 @@ export function congelarCompra(compraId, dias) {
   almacen.actualizar("compras", compraId, { congelados: [...(co.congelados || []), { fecha: hoyStr(), dias: d }], fecha_vence: nueva });
   return ok("❄️ Paquete congelado " + d + " día(s) — nueva vigencia " + fmtFecha(nueva));
 }
+
+/* ---- Punto de venta ---- */
+/** carrito: [{ tipo: 'producto'|'paquete', id, cantidad }]. Cobra todo en una operación: stock, ventas, compras+pagos, uso de cupón. */
+export function cobrarPOS({ carrito, cliente_id, metodo, cupon }) {
+  const tb = t();
+  if (!carrito || !carrito.length) return err("El ticket está vacío");
+  const hayPaquete = carrito.some(i => i.tipo === "paquete");
+  if (hayPaquete && !cliente_id) return err("Selecciona el alumno para la venta de paquetes");
+  const info = i => (i.tipo === "producto" ? tb.productos.find(x => x.id === i.id) : tb.paquetes.find(x => x.id === i.id));
+  for (const i of carrito) {
+    const p = info(i); if (!p) return err("Artículo no encontrado");
+    if (i.tipo === "producto" && i.cantidad > p.stock) return err("Stock insuficiente de " + p.nombre);
+  }
+  const subtotal = carrito.reduce((s, i) => s + Number(info(i).precio) * i.cantidad, 0);
+  let cu = null, desc = 0;
+  if (limpio(cupon)) { const r = q.cuponPorCodigo(tb, cupon, cliente_id || null); if (r.err) return err("⛔ Cupón " + cupon.toUpperCase() + ": " + r.err); cu = r.cu; desc = q.descuentoDe(cu, subtotal); }
+  const factor = subtotal > 0 ? (subtotal - desc) / subtotal : 1;
+  // El redondeo por línea puede dejar centavos de diferencia: se ajustan en la última línea
+  const netos = carrito.map(i => Math.round(Number(info(i).precio) * i.cantidad * factor * 100) / 100);
+  const ajuste = Math.round((subtotal - desc - netos.reduce((s, n) => s + n, 0)) * 100) / 100;
+  if (ajuste && netos.length) netos[netos.length - 1] = Math.round((netos[netos.length - 1] + ajuste) * 100) / 100;
+  let total = 0;
+  carrito.forEach((i, idx) => {
+    const p = info(i);
+    if (i.tipo === "producto") {
+      const neto = netos[idx]; total += neto;
+      almacen.actualizar("productos", p.id, { stock: p.stock - i.cantidad });
+      almacen.insertar("ventas", { id: uuid(), fecha: hoyStr(), producto_id: p.id, nombre_producto: p.nombre, cantidad: i.cantidad, monto: neto, costo_total: i.cantidad * Number(p.costo || 0), metodo, cliente_id: cliente_id || null, cupon_codigo: cu ? cu.codigo : null, creado_en: ahora() });
+    } else {
+      const netoU = Math.round(netos[idx] / i.cantidad * 100) / 100;
+      for (let n = 0; n < i.cantidad; n++) {
+        const precioU = n === i.cantidad - 1 ? Math.round((netos[idx] - netoU * (i.cantidad - 1)) * 100) / 100 : netoU;
+        total += precioU;
+        const id = uuid();
+        almacen.insertar("compras", { id, cliente_id, paquete_id: p.id, nombre_paquete: p.nombre, clases_total: p.clases, clases_usadas: 0, fecha_compra: hoyStr(), fecha_inicio: hoyStr(), fecha_vence: sumarDias(hoyStr(), p.vigencia_dias), vigencia_dias: p.vigencia_dias, congelamiento_dias: p.congelamiento_dias || 0, congelados: [], precio: precioU, cupon_codigo: cu ? cu.codigo : null, creado_en: ahora() });
+        almacen.insertar("pagos", { id: uuid(), compra_id: id, fecha: hoyStr(), monto: precioU, metodo, creado_en: ahora() });
+      }
+    }
+  });
+  if (cu && desc > 0) registrarUsoCupon(cu, cliente_id || null, desc, "POS");
+  return ok("Venta cobrada: $" + total.toLocaleString("es-MX") + (desc > 0 ? " (cupón −$" + desc.toLocaleString("es-MX") + ")" : "") + " · " + metodo, { total });
+}
+export function borrarVenta(ventaId) {
+  const v = almacen.buscar("ventas", ventaId); if (!v) return err("Venta no encontrada");
+  const p = v.producto_id ? almacen.buscar("productos", v.producto_id) : null;
+  if (p) almacen.actualizar("productos", p.id, { stock: p.stock + v.cantidad });
+  almacen.eliminar("ventas", ventaId);
+  return ok("Venta eliminada — stock restaurado" + (p ? " (" + p.nombre + ": " + (p.stock + v.cantidad) + ")" : ""));
+}
