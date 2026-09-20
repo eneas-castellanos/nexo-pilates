@@ -11,12 +11,12 @@ Lista viva. Se actualiza al cerrar cada punto (fecha entre paréntesis = cuándo
 - [ ] **Etapa 8 · Notificaciones.** Edge Function + pg_cron; correo por SMTP de Google Workspace (no Resend). Disparadores: recordatorio 24 h, falta registrada, paquete por vencer, resumen diario a admin. `notificaciones_log` evita duplicados. WhatsApp: manual asistido (cola del día). (20-sep-2026)
 
 ## Diseño (Impeccable) — después de `init` y `document`
-- [ ] **`/impeccable critique agenda`** evaluada en móvil: la dueña opera desde el celular, es la revisión de mayor valor. Alternativa: `critique portal-alumno`. (20-sep-2026)
+- [ ] **`/impeccable critique agenda`** evaluada en móvil: el dueño opera desde el celular, es la revisión de mayor valor. Alternativa: `critique portal-alumno`. (20-sep-2026)
 - [ ] **`/impeccable polish`** para cerrar los 5 hallazgos del detector (bordes laterales gruesos en tarjeta de clase y filas de día; easing con rebote en modal/toast) y afinar antes de publicar. (20-sep-2026)
 - [ ] **`/impeccable adapt`**: revisar el CSS responsive heredado del monolito en celular y tablet. (20-sep-2026)
-- [ ] **Paleta de marca**: la dueña debe elegir color (10 mockups en `Claude/Proyectos/Nexo Pilates/mockups-color/`). Hasta entonces, DESIGN.md la mantiene provisional; cuando se decida, entra por tokens (`--verde-osc`/`--bosque`), no pintada a mano. (20-sep-2026)
+- [ ] **Paleta de marca**: el dueño, Juan Antonio González Plata, debe elegir color (10 mockups en `Claude/Proyectos/Nexo Pilates/mockups-color/`). Hasta entonces, DESIGN.md la mantiene provisional; cuando se decida, entra por tokens (`--verde-osc`/`--bosque`), no pintada a mano. (20-sep-2026)
 
-## Decisiones abiertas del negocio (requieren a la dueña)
+## Decisiones abiertas del negocio (requieren al dueño, Juan Antonio González Plata)
 - [ ] Plazo de retención del permiso médico (LFPDPPP exige plazo definido). (01-sep-2026)
 - [ ] Aviso de privacidad publicado en la app (obligatorio al capturar CURP y datos clínicos). (01-sep-2026)
 - [ ] ¿Los instructores editan su propio perfil y bio, o solo admin? (01-sep-2026)

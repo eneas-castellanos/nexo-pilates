@@ -1,6 +1,6 @@
 # Nexo Pilates v2.0
 
-App de gestión para un estudio de pilates: agenda de clases, asistencias, paquetes, punto de venta y alertas de inasistencia. Propietario: Eneas (eneas@artica.digital).
+App de gestión para un estudio de pilates: agenda de clases, asistencias, paquetes, punto de venta y alertas de inasistencia. Dueño del estudio: Juan Antonio González Plata. Desarrollo: Artica Digital (Eneas, eneas@artica.digital).
 
 Repo: `github.com/eneas-castellanos/nexo-pilates` · Producción: `https://nexo-pilates-react.netlify.app` (Netlify, build automático en cada push a `main`).
 

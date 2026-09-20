@@ -8,14 +8,14 @@ web
 
 ## Users
 
-- **La dueña del estudio** (usuario principal del panel de administración). No hay recepcionista dedicada: ella administra todo, muchas veces **desde el celular** entre clases y desde la laptop al cierre. Su trabajo: agendar clases, pasar lista, cobrar paquetes, ver quién falta, quién debe y cómo va el mes.
+- **El dueño del estudio, Juan Antonio González Plata** (usuario principal del panel de administración). No hay recepcionista dedicada: él administra todo, muchas veces **desde el celular** entre clases y desde la laptop al cierre. Su trabajo: agendar clases, pasar lista, cobrar paquetes, ver quién falta, quién debe y cómo va el mes.
 - **Alumnas y alumnos** (portal del alumno, en su celular). Reservan clase, eligen su lugar en el salón, confirman asistencia, ven sus créditos, saldo e historial.
 - **Instructores** (portal del instructor, en su celular dentro del salón). Registran su llegada y pasan lista; ven nombre, lugar, teléfono y la bandera breve de salud de cada alumna, nunca el expediente clínico.
 - **Kiosko de recepción** (modo "vista alumnos" en tablet o laptop): horario público, equipo y productos, sin datos personales.
 
 ## Product Purpose
 
-Sistema de gestión de un estudio boutique de pilates y entrenamiento funcional en México: agenda con reservas y lista de espera, control de asistencias y no-shows, paquetes de clases con vigencia y congelamiento, punto de venta, cobranza, egresos y estado de resultados. Reemplaza cuadernos, WhatsApp y hojas de cálculo. Éxito: la dueña sabe en cualquier momento quién viene, quién falta, quién debe y cuánto ganó; la alumna reserva y confirma sola sin escribirle al estudio.
+Sistema de gestión de un estudio boutique de pilates y entrenamiento funcional en México: agenda con reservas y lista de espera, control de asistencias y no-shows, paquetes de clases con vigencia y congelamiento, punto de venta, cobranza, egresos y estado de resultados. Reemplaza cuadernos, WhatsApp y hojas de cálculo. Éxito: el dueño sabe en cualquier momento quién viene, quién falta, quién debe y cuánto ganó; la alumna reserva y confirma sola sin escribirle al estudio.
 
 ## Positioning
 
@@ -44,7 +44,7 @@ Sistema de gestión de un estudio boutique de pilates y entrenamiento funcional 
 
 - Nombre: **Nexo Pilates & Functional Hub**. Lema: **"Donde la tensión se convierte en placer"**.
 - Logo en `public/logo.jpeg` (figura humana en tinta negra sobre blanco; llega como JPEG, sin versión vectorial).
-- **Paleta abierta, por decidir** con la dueña. El monocromo negro/crema de la app actual es provisional, no un compromiso. En `Claude/Proyectos/Nexo Pilates/mockups-color/` hay 10 exploraciones de paleta (fondo + texto) que la dueña aún no ha elegido. Cualquier trabajo visual debe tratar el color como decisión pendiente, no como identidad.
+- **Paleta abierta, por decidir** con el dueño. El monocromo negro/crema de la app actual es provisional, no un compromiso. En `Claude/Proyectos/Nexo Pilates/mockups-color/` hay 10 exploraciones de paleta (fondo + texto) que el dueño aún no ha elegido. Cualquier trabajo visual debe tratar el color como decisión pendiente, no como identidad.
 - Voz: cercana y directa, en segunda persona ("Confirma tu asistencia"), con emojis funcionales como iconografía en la interfaz heredada.
 
 ## Evidence on Hand
@@ -56,10 +56,10 @@ Sistema de gestión de un estudio boutique de pilates y entrenamiento funcional 
 
 ## Product Principles
 
-1. **El celular de la dueña es el escritorio.** Todo lo que administra debe poder hacerse con una mano, entre clases; la laptop es el cierre del día, no el caso base.
+1. **El celular del dueño es el escritorio.** Todo lo que administra debe poder hacerse con una mano, entre clases; la laptop es el cierre del día, no el caso base.
 2. **Cada rol ve exactamente lo suyo.** La separación clínico/operativo no es UI, es política: el instructor recibe la bandera, nunca el diagnóstico.
 3. **Las reglas del estudio son visibles en el momento de la acción.** Confirmar, cancelar, congelar y liberar lugar muestran su consecuencia antes de ejecutarse.
-4. **Menos escritura, más confirmación.** La alumna reserva, confirma y cancela sola; la dueña solo interviene en excepciones (no-shows, saldos, lista de espera).
+4. **Menos escritura, más confirmación.** La alumna reserva, confirma y cancela sola; el dueño solo interviene en excepciones (no-shows, saldos, lista de espera).
 5. **Conservar antes que rediseñar.** Los flujos probados en producción se mantienen; los cambios visuales se justifican con la escena de uso, no con novedad.
 
 ## Accessibility & Inclusion

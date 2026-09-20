@@ -137,7 +137,7 @@ components:
 
 La app se ve como el salón antes de la clase: superficies claras, aire entre las cosas, y un solo trazo de tinta que dice lo importante. El fondo es hueso, no blanco; las tarjetas son blancas y se despegan de él apenas medio milímetro. Los títulos y los números grandes hablan con una serif de carácter (Fraunces); todo lo demás —etiquetas, cuerpo, botones— es una sans limpia (Outfit) que no compite. El resultado es sereno y cálido, y al mismo tiempo preciso: cada estado se lee de un vistazo por su chip y su color semántico, sin que la pantalla grite.
 
-El sistema nació monocromo porque el logo lo es. **La paleta es provisional**: la dueña aún no elige color de marca (hay diez exploraciones sin decidir). Por eso el negro hace de acento principal y los únicos colores son funcionales —rojo, ámbar, verde, azul— y siempre en versión tenue sobre su propio fondo pálido. Cuando llegue un color de marca, entrará donde hoy está el negro de botones y acentos; el resto del sistema no debe depender de él.
+El sistema nació monocromo porque el logo lo es. **La paleta es provisional**: el dueño aún no elige color de marca (hay diez exploraciones sin decidir). Por eso el negro hace de acento principal y los únicos colores son funcionales —rojo, ámbar, verde, azul— y siempre en versión tenue sobre su propio fondo pálido. Cuando llegue un color de marca, entrará donde hoy está el negro de botones y acentos; el resto del sistema no debe depender de él.
 
 No es una app de gimnasio (nada de negro con neón ni gamificación), no es un ERP (nada de azul corporativo ni tablas grises) y no es un spa de Instagram (nada de rosas pastel, degradados ni cursivas). Es una herramienta de trabajo con modales, refinada y contenida.
 
