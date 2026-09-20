@@ -1,0 +1,27 @@
+# Pendientes — Nexo Pilates v2.0
+
+Lista viva. Se actualiza al cerrar cada punto (fecha entre paréntesis = cuándo se anotó).
+
+## Fase 3 — backend real (en orden)
+- [ ] **Etapa 2 · Esquema.** Decidir si el proyecto Supabase actual (el de `.env`) se reinicia o se crea uno nuevo (la base es demo). Correr `supabase/01-schema.sql`. (20-sep-2026)
+- [ ] **Etapa 3 · RLS con pruebas.** Correr `supabase/02-rls.sql`. Crear tres usuarios de prueba (admin, instructor, alumno) y una suite que confirme, tabla por tabla, que cada rol puede exactamente lo que debe. Prueba clave: como alumno, `select * from clientes` devuelve una fila y `clientes_clinico` de otro alumno devuelve cero. (20-sep-2026)
+- [ ] **Etapa 4 · Supabase Auth.** Login por correo/contraseña; admin e instructores por invitación; alumnos con verificación; trigger que crea `perfiles`; recuperación de contraseña por correo. Reemplaza `src/auth/sesion.jsx` en modo `supabase`. (20-sep-2026)
+- [ ] **Etapa 5 · Adaptador Supabase.** Implementar el contrato de `src/datos/api.js` y `almacen.js` contra Supabase (consultas, RPC para operaciones compuestas como `cobrarPOS`, realtime por tabla). Las vistas no se tocan. Activar con `VITE_MODO=supabase` en `.env.produccion.local`. (20-sep-2026)
+- [ ] **Etapa 7 · Storage.** Fotos y permisos médicos a buckets privados (`fotos`, `permisos-medicos`) con URL firmada; `src/datos/archivos.js` cambia de data URL a ruta. (20-sep-2026)
+- [ ] **Etapa 8 · Notificaciones.** Edge Function + pg_cron; correo por SMTP de Google Workspace (no Resend). Disparadores: recordatorio 24 h, falta registrada, paquete por vencer, resumen diario a admin. `notificaciones_log` evita duplicados. WhatsApp: manual asistido (cola del día). (20-sep-2026)
+
+## Diseño (Impeccable) — después de `init` y `document`
+- [ ] **`/impeccable critique agenda`** evaluada en móvil: la dueña opera desde el celular, es la revisión de mayor valor. Alternativa: `critique portal-alumno`. (20-sep-2026)
+- [ ] **`/impeccable polish`** para cerrar los 5 hallazgos del detector (bordes laterales gruesos en tarjeta de clase y filas de día; easing con rebote en modal/toast) y afinar antes de publicar. (20-sep-2026)
+- [ ] **`/impeccable adapt`**: revisar el CSS responsive heredado del monolito en celular y tablet. (20-sep-2026)
+- [ ] **Paleta de marca**: la dueña debe elegir color (10 mockups en `Claude/Proyectos/Nexo Pilates/mockups-color/`). Hasta entonces, DESIGN.md la mantiene provisional; cuando se decida, entra por tokens (`--verde-osc`/`--bosque`), no pintada a mano. (20-sep-2026)
+
+## Decisiones abiertas del negocio (requieren a la dueña)
+- [ ] Plazo de retención del permiso médico (LFPDPPP exige plazo definido). (01-sep-2026)
+- [ ] Aviso de privacidad publicado en la app (obligatorio al capturar CURP y datos clínicos). (01-sep-2026)
+- [ ] ¿Los instructores editan su propio perfil y bio, o solo admin? (01-sep-2026)
+- [ ] WhatsApp: manual asistido ahora; evaluar API de negocio cuando crezca el volumen. (01-sep-2026)
+
+## Higiene del repo
+- [ ] Mover `Dos varios /` (contiene el .docx del token de GitHub) fuera del repo; ya está en `.gitignore`. (20-sep-2026)
+- [ ] Publicar en lote cuando Eneas lo decida: push a `main` → Netlify `nexo-pilates-react`. Antes: `/code-review` y `/security-review`. (20-sep-2026)

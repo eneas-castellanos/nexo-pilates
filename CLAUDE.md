@@ -50,7 +50,9 @@ supabase/
   02-rls.sql         políticas RLS por rol (44), helpers security definer, grants por columna
 docs/
   PLAN-FASE3.md      plan por etapas, arquitectura destino, decisiones abiertas
+  PENDIENTES.md      lista viva de pendientes (backend, diseño, decisiones de negocio, higiene) — revisar al iniciar sesión
   SETUP.md           infraestructura (GitHub, Netlify, variables)
+PRODUCT.md / DESIGN.md   contexto de producto y sistema visual para Impeccable (paleta registrada como provisional)
 referencia/
   nexo-pilates.html  app Fase 2 completa (3,344 líneas): fuente de verdad de UI y lógica a portar
   schema-fase2.sql   la tabla `estado` jsonb que se reemplaza
