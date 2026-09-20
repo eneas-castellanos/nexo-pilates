@@ -45,9 +45,9 @@ export function semilla() {
   const salas = [{ id: ID.sala(1), nombre: "Salón Reformer", filas: 3, columnas: 4, posiciones }];
 
   const profesores = [
-    { id: ID.prof(1), codigo: "2001", nombre: "Mariana López", especialidades: [ID.tipo(1), ID.tipo(2), ID.tipo(3)], telefono: "5215511110001", fecha_nac: "1990-04-12", color: "#5b7d99", bio: "Certificada en Pilates Reformer y Mat.", pago_tipo: "por clase", pago_monto: 250, foto_path: null, activo: true, creado_en: hoy },
-    { id: ID.prof(2), codigo: "2002", nombre: "Diego Ramírez", especialidades: [ID.tipo(5), ID.tipo(6)], telefono: "5215511110002", fecha_nac: "1988-09-03", color: "#b58530", bio: "Entrenador funcional y TRX.", pago_tipo: "por clase", pago_monto: 220, foto_path: null, activo: true, creado_en: hoy },
-    { id: ID.prof(3), codigo: "2003", nombre: "Sofía Herrera", especialidades: [ID.tipo(1), ID.tipo(4)], telefono: "5215511110003", fecha_nac: "1993-12-21", color: "#5c8a5c", bio: "Pilates clínico y postural.", pago_tipo: "fijo", pago_monto: 9000, foto_path: null, activo: true, creado_en: hoy },
+    { id: ID.prof(1), codigo: "2001", nombre: "Mariana López", especialidades: [ID.tipo(1), ID.tipo(2), ID.tipo(3)], telefono: "5215511110001", fecha_nac: "1990-04-12", color: "#5b7d99", bio: "Certificada en Pilates Reformer y Mat.", pago_tipo: "clase", pago_monto: 250, foto_path: null, activo: true, creado_en: hoy },
+    { id: ID.prof(2), codigo: "2002", nombre: "Diego Ramírez", especialidades: [ID.tipo(5), ID.tipo(6)], telefono: "5215511110002", fecha_nac: "1988-09-03", color: "#b58530", bio: "Entrenador funcional y TRX.", pago_tipo: "clase", pago_monto: 220, foto_path: null, activo: true, creado_en: hoy },
+    { id: ID.prof(3), codigo: "2003", nombre: "Sofía Herrera", especialidades: [ID.tipo(1), ID.tipo(4)], telefono: "5215511110003", fecha_nac: "1993-12-21", color: "#5c8a5c", bio: "Pilates clínico y postural.", pago_tipo: "mensual", pago_monto: 9000, foto_path: null, activo: true, creado_en: hoy },
   ];
 
   const nombres = ["Ana Torres", "Luis Pérez", "Carla Méndez", "Jorge Salinas", "Paola Rivas", "Renata Ocampo", "Miguel Ángel Cruz", "Valeria Núñez", "Daniela Fuentes", "Andrés Ibarra"];

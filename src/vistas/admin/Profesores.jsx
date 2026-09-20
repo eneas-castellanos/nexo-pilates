@@ -1,0 +1,51 @@
+import { useState } from "react";
+import { useAlmacen } from "../../datos/almacen.js";
+import * as q from "../../datos/consultas.js";
+import * as api from "../../datos/api.js";
+import { useAccion } from "../../ui/useAccion.js";
+import { useModal } from "../../ui/Modal.jsx";
+import Avatar from "../../ui/Avatar.jsx";
+import CampoFoto from "../../ui/CampoFoto.jsx";
+import { hoyStr, esCumple } from "../../utiles.js";
+
+export default function Profesores() {
+  const t = useAlmacen(); const ejecutar = useAccion(); const { abrir } = useModal();
+  const mes = hoyStr().slice(0, 7);
+  return (<>
+    <div className="page-title">Profesores</div><div className="page-sub">El equipo del estudio — sus especialidades salen del 📚 Catálogo de clases</div>
+    <div className="toolbar"><div className="esp" /><button className="btn" onClick={() => abrir(<ModalProfesor />)}>+ Nuevo profesor</button></div>
+    <div className="grid grid-2">
+      {!t.profesores.length && <div className="card"><div className="vacio">Aún no registras profesores</div></div>}
+      {t.profesores.map(p => { const n = t.clases.filter(c => c.profesor_id === p.id && c.fecha.slice(0, 7) === mes).length; const esp = q.especialidadesDe(t, p); return (
+        <div className="card" key={p.id}><div style={{ display: "flex", gap: 14, alignItems: "flex-start" }}><Avatar persona={p} px={52} />
+          <div style={{ flex: 1 }}><b style={{ fontSize: 16 }}>{p.nombre}</b>
+            <div style={{ margin: "4px 0" }}>{esp.length ? esp.map(n2 => <span key={n2} className="chip gris" style={{ marginRight: 4 }}>{n2}</span>) : <span className="chip ambar">Sin especialidades</span>}</div>
+            <div style={{ color: "var(--gris)", fontSize: 13 }}>{p.bio || ""}</div>
+            <div style={{ color: "var(--gris)", fontSize: 12.5, marginTop: 6 }}>{p.telefono || ""} · {n} clase(s) este mes · Código: <b>{p.codigo || "—"}</b>{esCumple(p.fecha_nac) ? " · 🎂 ¡Hoy cumple!" : ""}</div></div>
+          <div className="acciones"><button className="btn mini ghost" onClick={() => abrir(<ModalProfesor profesorId={p.id} />)}>✏️</button><button className="btn mini ghost" onClick={() => { if (confirm("¿Eliminar profesor? Sus clases pasadas no se modifican.")) ejecutar(api.borrarProfesor, p.id); }}>🗑️</button></div></div></div>); })}
+    </div>
+  </>);
+}
+
+function ModalProfesor({ profesorId }) {
+  const t = useAlmacen(); const ejecutar = useAccion(); const { cerrar } = useModal();
+  const p = profesorId ? q.profesor(t, profesorId) : null;
+  const [d, setD] = useState({ nombre: p?.nombre || "", especialidades: p?.especialidades || [], telefono: p?.telefono || "", fecha_nac: p?.fecha_nac || "", color: p?.color || "#6b7d5e", bio: p?.bio || "", pago_tipo: p?.pago_tipo || "", pago_monto: p?.pago_monto || 0, foto_path: p?.foto_path || null });
+  const s = (k, v) => setD(x => ({ ...x, [k]: v }));
+  const toggleEsp = id => s("especialidades", d.especialidades.includes(id) ? d.especialidades.filter(x => x !== id) : [...d.especialidades, id]);
+  return (<>
+    <h3>{p ? "Editar profesor" : "Nuevo profesor"}</h3>
+    <div className="fila uno"><div><label>Nombre</label><input value={d.nombre} onChange={e => s("nombre", e.target.value)} /></div></div>
+    <div className="fila uno"><div><label>Especialidades — clases que puede impartir (del catálogo)</label>
+      <div className="chk-grid">{t.categorias.map(cg => <div key={cg.id}><b style={{ fontSize: 12, color: "var(--gris)" }}>{cg.nombre}</b>
+        {q.tiposDe(t, cg.id).map(x => <label key={x.id} className="chk-item"><input type="checkbox" checked={d.especialidades.includes(x.id)} onChange={() => toggleEsp(x.id)} /> {x.nombre}</label>)}
+        {!q.tiposDe(t, cg.id).length && <div style={{ fontSize: 12, color: "var(--gris)", marginTop: 4 }}>Sin subcategorías</div>}</div>)}</div></div></div>
+    <div className="fila uno"><CampoFoto valor={d.foto_path} onChange={v => s("foto_path", v)} /></div>
+    <div className="fila"><div><label>Teléfono</label><input value={d.telefono} onChange={e => s("telefono", e.target.value)} /></div><div><label>Color</label><input type="color" value={d.color} style={{ height: 42, padding: 4 }} onChange={e => s("color", e.target.value)} /></div></div>
+    <div className="fila"><div><label>Fecha de nacimiento</label><input type="date" value={d.fecha_nac} onChange={e => s("fecha_nac", e.target.value)} /></div><div><label>Código de acceso</label><input value={p ? p.codigo : "Se genera al guardar"} disabled style={{ background: "var(--arena)" }} /></div></div>
+    <div className="fila"><div><label>Esquema de pago (solo administración)</label><select value={d.pago_tipo} onChange={e => s("pago_tipo", e.target.value)}><option value="">Sin definir</option><option value="clase">Por clase impartida</option><option value="mensual">Salario fijo mensual</option></select></div>
+      <div><label>Monto ($ por clase o mensual)</label><input type="number" min={0} value={d.pago_monto} onChange={e => s("pago_monto", e.target.value)} /></div></div>
+    <div className="fila uno"><div><label>Bio corta (visible para alumnos)</label><textarea rows={2} value={d.bio} onChange={e => s("bio", e.target.value)} /></div></div>
+    <div className="pie"><button className="btn sec" onClick={cerrar}>Cancelar</button><button className="btn" onClick={async () => { const r = await ejecutar(api.guardarProfesor, profesorId || null, d); if (r.ok) cerrar(); }}>Guardar</button></div>
+  </>);
+}

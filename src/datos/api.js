@@ -351,3 +351,140 @@ export function cancelarComoAlumno(reservaId) {
   }
   return ok("Clase cancelada — se descontó de tu paquete");
 }
+
+/* ---- Profesores ---- */
+export function guardarProfesor(id, d) {
+  if (!limpio(d.nombre)) return err("Nombre obligatorio");
+  const fila = { nombre: d.nombre.trim(), especialidades: d.especialidades || [], telefono: limpio(d.telefono), fecha_nac: limpio(d.fecha_nac), color: d.color || "#6b7d5e", bio: limpio(d.bio),
+    pago_tipo: limpio(d.pago_tipo), pago_monto: parseFloat(d.pago_monto) || 0, foto_path: d.foto_path || null };
+  if (id) almacen.actualizar("profesores", id, fila);
+  else almacen.insertar("profesores", { id: uuid(), codigo: nuevoCodigo(), activo: true, creado_en: ahora(), ...fila });
+  return ok("Profesor guardado");
+}
+export function borrarProfesor(id) {
+  t().clases.filter(c => c.profesor_id === id).forEach(c => almacen.actualizar("clases", c.id, { profesor_id: null }));
+  almacen.eliminar("profesores", id); return ok("Profesor eliminado");
+}
+
+/* ---- Invitados ---- */
+export function guardarInvitado(id, d) {
+  if (!limpio(d.nombre)) return err("El nombre es obligatorio");
+  const fila = { nombre: d.nombre.trim(), telefono: limpio(d.telefono), email: limpio(d.email), fecha_nac: limpio(d.fecha_nac), alumno_id: d.alumno_id || null, notas: limpio(d.notas) };
+  if (id) almacen.actualizar("invitados", id, fila); else almacen.insertar("invitados", { id: uuid(), creado_en: ahora(), ...fila });
+  return ok("Invitado guardado");
+}
+export function borrarInvitado(id) { almacen.eliminarDonde("reservas", r => r.invitado_id === id); almacen.eliminar("invitados", id); return ok("Invitado eliminado"); }
+export function convertirInvitado(id) {
+  const tb = t(); const i = q.invitado(tb, id); if (!i) return err("Invitado no encontrado");
+  const anf = q.cliente(tb, i.alumno_id);
+  const r = guardarCliente(null, { nombre: i.nombre, telefono: i.telefono, email: i.email, fecha_nac: i.fecha_nac, notas: "Ex-invitado de " + (anf ? anf.nombre : "—") + " · " + q.clasesDeInvitado(tb, id) + " clase(s) previas" });
+  if (!r.ok) return r;
+  almacen.eliminar("invitados", id);
+  const c = q.cliente(t(), r.id);
+  return ok("¡" + c.nombre + " ya es alumno! Código " + c.codigo, { id: r.id });
+}
+
+/* ---- Catálogo de clases ---- */
+export function agregarCategoria(nombre, cupo) {
+  if (!limpio(nombre)) return err("Escribe el nombre de la categoría");
+  if (t().categorias.some(c => c.nombre.toLowerCase() === nombre.trim().toLowerCase())) return err("Ya existe esa categoría");
+  almacen.insertar("categorias", { id: uuid(), nombre: nombre.trim(), cupo: parseInt(cupo) || 10 });
+  return ok("Categoría creada: " + nombre.trim() + " (cupo " + (parseInt(cupo) || 10) + ")");
+}
+export function editarCategoria(id, nombre, cupo) {
+  const cambios = {}; if (limpio(nombre)) cambios.nombre = nombre.trim(); if (parseInt(cupo) > 0) cambios.cupo = parseInt(cupo);
+  almacen.actualizar("categorias", id, cambios); return ok("Categoría actualizada");
+}
+export function borrarCategoria(id) {
+  const tb = t(); if (tb.categorias.length <= 1) return err("Debe existir al menos una categoría");
+  const ids = tb.tipos_clase.filter(x => x.categoria_id === id).map(x => x.id);
+  tb.profesores.forEach(p => { if ((p.especialidades || []).some(e => ids.includes(e))) almacen.actualizar("profesores", p.id, { especialidades: p.especialidades.filter(e => !ids.includes(e)) }); });
+  almacen.eliminarDonde("tipos_clase", x => x.categoria_id === id);
+  almacen.eliminar("categorias", id); return ok("Categoría eliminada");
+}
+export function agregarTipoClase(categoriaId, nombre) {
+  if (!limpio(nombre)) return err("Escribe el nombre");
+  if (t().tipos_clase.some(x => x.categoria_id === categoriaId && x.nombre.toLowerCase() === nombre.trim().toLowerCase())) return err("Ya existe esa subcategoría");
+  almacen.insertar("tipos_clase", { id: uuid(), categoria_id: categoriaId, nombre: nombre.trim() }); return ok("Agregada: " + nombre.trim());
+}
+export function renombrarTipoClase(id, nombre) {
+  const x = almacen.buscar("tipos_clase", id); if (!x || !limpio(nombre)) return err("Nombre inválido");
+  if (t().tipos_clase.some(y => y.categoria_id === x.categoria_id && y.id !== id && y.nombre.toLowerCase() === nombre.trim().toLowerCase())) return err("Ya existe esa subcategoría");
+  almacen.actualizar("tipos_clase", id, { nombre: nombre.trim() }); return ok("Renombrada: " + x.nombre + " → " + nombre.trim());
+}
+export function borrarTipoClase(id) {
+  t().profesores.forEach(p => { if ((p.especialidades || []).includes(id)) almacen.actualizar("profesores", p.id, { especialidades: p.especialidades.filter(e => e !== id) }); });
+  almacen.eliminar("tipos_clase", id); return ok("Subcategoría eliminada");
+}
+
+/* ---- Paquetes (catálogo) ---- */
+export function guardarPaquete(id, d) {
+  if (!limpio(d.nombre)) return err("Nombre obligatorio");
+  const fila = { nombre: d.nombre.trim(), clases: parseInt(d.clases) || 1, precio: parseFloat(d.precio) || 0, vigencia_dias: parseInt(d.vigencia_dias) || 30, congelamiento_dias: parseInt(d.congelamiento_dias) || 0 };
+  if (id) almacen.actualizar("paquetes", id, fila); else almacen.insertar("paquetes", { id: uuid(), activo: true, ...fila });
+  return ok("Paquete guardado");
+}
+export function borrarPaquete(id) { almacen.eliminar("paquetes", id); return ok("Paquete eliminado"); }
+
+/* ---- Salas ---- */
+export function guardarSala(id, d) {
+  if (!limpio(d.nombre)) return err("Ponle nombre a la sala");
+  const alum = (d.posiciones || []).filter(p => !p.inst).length;
+  if (!alum) return err("Coloca al menos un lugar de alumno");
+  const fila = { nombre: d.nombre.trim(), filas: parseInt(d.filas) || 1, columnas: parseInt(d.columnas) || 1, posiciones: d.posiciones };
+  if (id) almacen.actualizar("salas", id, fila); else almacen.insertar("salas", { id: uuid(), ...fila });
+  return ok("Sala guardada — aforo " + alum + " lugares");
+}
+export function borrarSala(id) {
+  t().clases.filter(c => c.sala_id === id).forEach(c => almacen.actualizar("clases", c.id, { sala_id: null }));
+  almacen.eliminar("salas", id); return ok("Sala eliminada");
+}
+
+/* ---- Avisos y configuración ---- */
+export function guardarAviso(id, d) {
+  if (!limpio(d.titulo)) return err("Título obligatorio");
+  const fila = { titulo: d.titulo.trim(), texto: limpio(d.texto) };
+  if (id) almacen.actualizar("avisos", id, fila); else almacen.insertar("avisos", { id: uuid(), fecha: hoyStr(), activo: true, creado_en: ahora(), ...fila });
+  return ok("Aviso publicado 📣");
+}
+export function alternarAviso(id) { const a = almacen.buscar("avisos", id); almacen.actualizar("avisos", id, { activo: !a.activo }); return ok(a.activo ? "Aviso oculto" : "Aviso publicado"); }
+export function borrarAviso(id) { almacen.eliminar("avisos", id); return ok("Aviso eliminado"); }
+export function guardarConfig(cambios) { almacen.upsertPor("config", "id", 1, { ...cambios, actualizado_en: ahora() }); return ok("Configuración guardada"); }
+
+/* ---- Productos ---- */
+export function guardarProducto(id, d) {
+  if (!limpio(d.nombre)) return err("Nombre obligatorio");
+  const fila = { nombre: d.nombre.trim(), categoria: limpio(d.categoria), costo: parseFloat(d.costo) || 0, precio: parseFloat(d.precio) || 0, stock: parseInt(d.stock) || 0, descripcion: limpio(d.descripcion), foto_path: d.foto_path || null };
+  if (id) almacen.actualizar("productos", id, fila); else almacen.insertar("productos", { id: uuid(), activo: true, ...fila });
+  return ok("Producto guardado");
+}
+export function borrarProducto(id) { almacen.eliminar("productos", id); return ok("Producto eliminado"); }
+
+/* ---- Cupones ---- */
+export function guardarCupon(id, d) {
+  const codigo = (d.codigo || "").trim().toUpperCase();
+  if (!limpio(d.nombre) || !codigo) return err("Nombre y código obligatorios");
+  if (t().cupones.some(c => c.codigo === codigo && c.id !== id)) return err("Ese código ya existe");
+  const fila = { nombre: d.nombre.trim(), codigo, tipo: d.tipo === "monto" ? "monto" : "pct", valor: parseFloat(d.valor) || 0, desde: limpio(d.desde), hasta: limpio(d.hasta), limite: parseInt(d.limite) || null, una_vez_por_alumno: !!d.una_vez_por_alumno, solo_cumple: !!d.solo_cumple };
+  if (id) almacen.actualizar("cupones", id, fila); else almacen.insertar("cupones", { id: uuid(), usados: 0, activo: true, ...fila });
+  return ok("Cupón guardado");
+}
+export function alternarCupon(id) { const c = almacen.buscar("cupones", id); almacen.actualizar("cupones", id, { activo: !c.activo }); return ok(c.activo ? "Cupón desactivado" : "Cupón activado"); }
+export function borrarCupon(id) { almacen.eliminar("cupones", id); return ok("Cupón eliminado"); }
+
+/* ---- Egresos ---- */
+export function guardarEgreso(id, d) {
+  const monto = parseFloat(String(d.monto).replace(/[^0-9.-]/g, ""));
+  if (!monto || monto <= 0) return err("Monto inválido — escribe solo números, ej. 350");
+  const fila = { fecha: d.fecha || hoyStr(), categoria: d.categoria || "Otro", monto, metodo: d.metodo || null, concepto: limpio(d.concepto) };
+  if (id) almacen.actualizar("egresos", id, fila); else almacen.insertar("egresos", { id: uuid(), creado_en: ahora(), ...fila });
+  return ok("Gasto registrado ✓ $" + monto.toLocaleString("es-MX") + " · " + fila.categoria + " · " + fmtFecha(fila.fecha), { mes: fila.fecha.slice(0, 7) });
+}
+export function borrarEgreso(id) { almacen.eliminar("egresos", id); return ok("Gasto eliminado"); }
+export function registrarNomina(profesorId, mes, monto) {
+  const p = almacen.buscar("profesores", profesorId); if (!p) return err("Profesor no encontrado");
+  const concepto = "Pago " + p.nombre + " " + mes;
+  if (t().egresos.some(e => e.categoria === "Nómina" && e.concepto === concepto)) return err("Ya está registrado en egresos");
+  almacen.insertar("egresos", { id: uuid(), fecha: hoyStr(), categoria: "Nómina", monto, metodo: "Transferencia", concepto, creado_en: ahora() });
+  return ok("Registrado en egresos");
+}

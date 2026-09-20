@@ -11,7 +11,17 @@ import Agenda from "./vistas/admin/Agenda.jsx";
 import Clientes from "./vistas/admin/Clientes.jsx";
 import POS from "./vistas/admin/POS.jsx";
 import Pagos from "./vistas/admin/Pagos.jsx";
-import Pendiente from "./vistas/admin/Pendiente.jsx";
+import Invitados from "./vistas/admin/Invitados.jsx";
+import Profesores from "./vistas/admin/Profesores.jsx";
+import CatalogoClases from "./vistas/admin/CatalogoClases.jsx";
+import Paquetes from "./vistas/admin/Paquetes.jsx";
+import Salas from "./vistas/admin/Salas.jsx";
+import Avisos from "./vistas/admin/Avisos.jsx";
+import Productos from "./vistas/admin/Productos.jsx";
+import Cupones from "./vistas/admin/Cupones.jsx";
+import Egresos from "./vistas/admin/Egresos.jsx";
+import Reportes from "./vistas/admin/Reportes.jsx";
+import Respaldo from "./vistas/admin/Respaldo.jsx";
 import PortalAlumno from "./vistas/PortalAlumno.jsx";
 import PortalProfesor from "./vistas/PortalProfesor.jsx";
 import Kiosko from "./vistas/Kiosko.jsx";
@@ -32,7 +42,17 @@ function Admin() {
       {vista === "clientes" && <Clientes params={params} irA={irA} />}
       {vista === "pos" && <POS />}
       {vista === "pagos" && <Pagos alertas={alertas} />}
-      {!["inicio", "agenda", "clientes", "pos", "pagos"].includes(vista) && <Pendiente vista={vista} params={params} />}
+      {vista === "invitados" && <Invitados irA={irA} />}
+      {vista === "profesores" && <Profesores />}
+      {vista === "catalogoClases" && <CatalogoClases />}
+      {vista === "paquetes" && <Paquetes />}
+      {vista === "salas" && <Salas />}
+      {vista === "avisos" && <Avisos />}
+      {vista === "productos" && <Productos />}
+      {vista === "cupones" && <Cupones />}
+      {vista === "egresos" && <Egresos />}
+      {vista === "reportes" && <Reportes />}
+      {vista === "ajustes" && <Respaldo />}
     </Layout>
   );
 }

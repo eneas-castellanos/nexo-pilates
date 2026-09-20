@@ -191,3 +191,26 @@ export function creditosDe(t, cid) {
 }
 export const avisosActivos = t => t.avisos.filter(a => a.activo !== false).sort((a, b) => (b.fecha || "").localeCompare(a.fecha || ""));
 export const clasesDeProfesor = (t, profesorId) => t.clases.filter(c => c.profesor_id === profesorId);
+
+/* ---- Reportes ---- */
+export function mesesConActividad(t) {
+  const s = new Set();
+  t.pagos.forEach(p => p.fecha && s.add(p.fecha.slice(0, 7)));
+  t.ventas.forEach(v => v.fecha && s.add(v.fecha.slice(0, 7)));
+  t.egresos.forEach(e => e.fecha && s.add(e.fecha.slice(0, 7)));
+  s.add(hoyStr().slice(0, 7));
+  return [...s].sort();
+}
+export function movimientosMes(t, mes) {
+  const movs = [];
+  t.pagos.forEach(p => { if ((p.fecha || "").slice(0, 7) === mes) { const co = t.compras.find(c => c.id === p.compra_id); const cl = co && cliente(t, co.cliente_id); movs.push({ fecha: p.fecha, tipo: "Clases/Paquetes", concepto: co ? co.nombre_paquete : "Paquete", cliente: cl ? cl.nombre : "?", metodo: p.metodo, cantidad: 1, monto: Number(p.monto) }); } });
+  t.ventas.forEach(v => { if ((v.fecha || "").slice(0, 7) === mes) { const cl = v.cliente_id ? cliente(t, v.cliente_id) : null; movs.push({ fecha: v.fecha, tipo: "Productos", concepto: v.nombre_producto, cliente: cl ? cl.nombre : "Público", metodo: v.metodo, cantidad: v.cantidad, monto: Number(v.monto) }); } });
+  return movs;
+}
+export function cancelacionesMes(t, mes) {
+  const porClase = new Map(t.clases.map(c => [c.id, c]));
+  return t.reservas.filter(r => r.estado === "cancelada" && r.cliente_id).map(r => ({ cl: porClase.get(r.clase_id), r })).filter(x => x.cl)
+    .filter(({ cl, r }) => (r.cancelada_ts ? fechaStr(new Date(r.cancelada_ts)).slice(0, 7) : cl.fecha.slice(0, 7)) === mes)
+    .sort((a, b) => (b.r.cancelada_ts || "").localeCompare(a.r.cancelada_ts || ""));
+}
+export function clasesImpartidasMes(t, profesorId, mes) { return t.clases.filter(c => c.profesor_id === profesorId && c.fecha.slice(0, 7) === mes && claseYaPaso(c)).length; }

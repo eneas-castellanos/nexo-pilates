@@ -1,0 +1,46 @@
+import { useState } from "react";
+import { useAlmacen } from "../../datos/almacen.js";
+import * as q from "../../datos/consultas.js";
+import * as api from "../../datos/api.js";
+import { useAccion } from "../../ui/useAccion.js";
+import { useModal } from "../../ui/Modal.jsx";
+import NavMeses from "../../ui/NavMeses.jsx";
+import { hoyStr, fmtFecha, fmtDinero, METODOS, MESES } from "../../utiles.js";
+
+export const CAT_EGRESOS = ["Renta", "Luz", "Agua", "Artículos de limpieza", "Papelería", "Nómina", "Mantenimiento", "Servicios", "Otro"];
+
+export default function Egresos() {
+  const t = useAlmacen(); const ejecutar = useAccion(); const { abrir } = useModal();
+  const [mes, setMes] = useState(hoyStr().slice(0, 7));
+  const lista = t.egresos.filter(e => e.fecha.slice(0, 7) === mes).sort((a, b) => b.fecha.localeCompare(a.fecha));
+  const total = lista.reduce((s, e) => s + Number(e.monto), 0);
+  const porCat = {}; lista.forEach(e => { porCat[e.categoria] = (porCat[e.categoria] || 0) + Number(e.monto); });
+  const abrirEgreso = id => abrir(<ModalEgreso egresoId={id} alGuardar={m => setMes(m)} />);
+  return (<>
+    <div className="page-title">Egresos</div><div className="page-sub">Gastos del estudio — renta, servicios, limpieza, papelería…</div>
+    <NavMeses mes={mes} setMes={setMes} meses={q.mesesConActividad(t)} extra={<button className="btn" onClick={() => abrirEgreso(null)}>+ Registrar gasto</button>} />
+    <div className="grid grid-4" style={{ marginBottom: 18 }}>
+      <div className="stat warn"><div className="num">{fmtDinero(total)}</div><div className="lbl">Egresos de {MESES[Number(mes.slice(5, 7)) - 1]}</div></div>
+      <div className="stat"><div className="num">{lista.length}</div><div className="lbl">Gastos registrados</div></div></div>
+    {Object.keys(porCat).length > 0 && <div className="leyenda" style={{ marginBottom: 14 }}>{Object.entries(porCat).sort((a, b) => b[1] - a[1]).map(([c, m]) => <span key={c} className="chip gris">{c}: {fmtDinero(m)}</span>)}</div>}
+    <div className="card"><table><thead><tr><th>Fecha</th><th>Categoría</th><th>Concepto</th><th>Método</th><th>Monto</th><th></th></tr></thead><tbody>
+      {!lista.length && <tr><td colSpan={6} className="vacio">Sin gastos este mes</td></tr>}
+      {lista.map(e => <tr key={e.id}><td>{fmtFecha(e.fecha)}</td><td><b>{e.categoria}</b></td><td>{e.concepto || "—"}</td><td>{e.metodo || "—"}</td><td><b style={{ color: "var(--rojo)" }}>{fmtDinero(e.monto)}</b></td>
+        <td><div className="acciones"><button className="btn mini ghost" onClick={() => abrirEgreso(e.id)}>✏️</button><button className="btn mini ghost" onClick={() => { if (confirm("¿Eliminar este gasto?")) ejecutar(api.borrarEgreso, e.id); }}>🗑️</button></div></td></tr>)}
+    </tbody></table></div>
+  </>);
+}
+
+function ModalEgreso({ egresoId, alGuardar }) {
+  const t = useAlmacen(); const ejecutar = useAccion(); const { cerrar } = useModal();
+  const e = egresoId ? t.egresos.find(x => x.id === egresoId) : null;
+  const [d, setD] = useState({ fecha: e?.fecha || hoyStr(), categoria: e?.categoria || CAT_EGRESOS[0], monto: e?.monto ?? "", metodo: e?.metodo || METODOS[0], concepto: e?.concepto || "" });
+  const s = (k, v) => setD(x => ({ ...x, [k]: v }));
+  return (<>
+    <h3>{e ? "Editar gasto" : "Registrar gasto"}</h3>
+    <div className="fila"><div><label>Fecha</label><input type="date" value={d.fecha} onChange={ev => s("fecha", ev.target.value)} /></div><div><label>Categoría</label><select value={d.categoria} onChange={ev => s("categoria", ev.target.value)}>{CAT_EGRESOS.map(c => <option key={c}>{c}</option>)}</select></div></div>
+    <div className="fila"><div><label>Monto</label><input type="number" min={0} placeholder="0.00" value={d.monto} onChange={ev => s("monto", ev.target.value)} /></div><div><label>Método de pago</label><select value={d.metodo} onChange={ev => s("metodo", ev.target.value)}>{METODOS.map(m => <option key={m}>{m}</option>)}</select></div></div>
+    <div className="fila uno"><div><label>Concepto / nota</label><input value={d.concepto} placeholder="Ej. Renta agosto, recibo CFE…" onChange={ev => s("concepto", ev.target.value)} /></div></div>
+    <div className="pie"><button className="btn sec" onClick={cerrar}>Cancelar</button><button className="btn" onClick={async () => { const r = await ejecutar(api.guardarEgreso, egresoId || null, d); if (r.ok) { alGuardar(r.mes); cerrar(); } }}>Guardar</button></div>
+  </>);
+}
