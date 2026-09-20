@@ -1,122 +1,48 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState, useEffect } from "react";
+import { ProveedorSesion, useSesion } from "./auth/sesion.jsx";
+import { ProveedorToast } from "./ui/Toast.jsx";
+import { ProveedorModal } from "./ui/Modal.jsx";
+import { useAlmacen } from "./datos/almacen.js";
+import { calcAlertas } from "./datos/consultas.js";
+import Login from "./vistas/Login.jsx";
+import Layout from "./vistas/admin/Layout.jsx";
+import Inicio from "./vistas/admin/Inicio.jsx";
+import Agenda from "./vistas/admin/Agenda.jsx";
+import Pendiente from "./vistas/admin/Pendiente.jsx";
+import PortalAlumno from "./vistas/PortalAlumno.jsx";
+import PortalProfesor from "./vistas/PortalProfesor.jsx";
+import Kiosko from "./vistas/Kiosko.jsx";
 
-function App() {
-  const [count, setCount] = useState(0)
-
+function Admin() {
+  const t = useAlmacen();
+  const [vista, setVista] = useState("inicio");
+  const [params, setParams] = useState({});
+  const [modoCliente, setModoCliente] = useState(false);
+  const irA = (v, p = {}) => { setVista(v); setParams(p); };
+  const alertas = calcAlertas(t);
+  useEffect(() => { document.body.classList.toggle("modo-cliente", modoCliente); return () => document.body.classList.remove("modo-cliente"); }, [modoCliente]);
+  if (modoCliente) return <main className="main"><Kiosko salir={() => setModoCliente(false)} /></main>;
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+    <Layout vista={vista} irA={irA} totalAlertas={alertas.total} onVistaAlumnos={() => setModoCliente(true)}>
+      {vista === "inicio" && <Inicio alertas={alertas} irA={irA} />}
+      {vista === "agenda" && <Agenda />}
+      {vista !== "inicio" && vista !== "agenda" && <Pendiente vista={vista} params={params} />}
+    </Layout>
+  );
 }
 
-export default App
+function Raiz() {
+  const { sesion } = useSesion();
+  const esAdmin = sesion && sesion.rol === "admin";
+  useEffect(() => { document.body.classList.toggle("modo-cliente", !esAdmin); }, [esAdmin]);
+  if (!sesion) return <main className="main"><Login /></main>;
+  if (sesion.rol === "alumno") return <main className="main"><PortalAlumno /></main>;
+  if (sesion.rol === "instructor") return <main className="main"><PortalProfesor /></main>;
+  return <Admin />;
+}
+
+export default function App() {
+  return (
+    <ProveedorToast><ProveedorSesion><ProveedorModal><Raiz /></ProveedorModal></ProveedorSesion></ProveedorToast>
+  );
+}

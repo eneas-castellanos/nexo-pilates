@@ -12,8 +12,9 @@ Este repo es la **continuación en React + Vite** del proyecto que vivía en `Cl
 
 Todo se desarrolla y se prueba en local. **No se publica salvo que Eneas lo pida**: cada push a `main` dispara un build en Netlify y consume créditos. Los pushes los hace Eneas con GitHub Desktop; esta terminal no tiene credenciales.
 
-- **Sandbox** = `npm run dev` → `http://localhost:5175`. Modo local sin Supabase (datos en el navegador, usuarios de desarrollo). Recarga automática. Aquí se verifica cada cambio antes de darlo por hecho. *Pendiente de construir en la Etapa 1: hoy el andamio solo tiene el cliente Supabase; el modo local (`VITE_MODO=local`) hay que implementarlo junto con la capa de datos.*
-- **Producción local** = `npm run prod:local` → `http://localhost:5185`. El mismo código compilado como en producción (`vite build --mode produccion`) contra el Supabase real, con variables en `.env.produccion.local` (ignorado; plantilla en `.env.produccion.local.example`). **Se recompila tras cada cambio de código, por iniciativa de Claude**, y al terminar un cambio se confirma que 5175 y 5185 están al día.
+- **Sandbox** = `npm run dev` → `http://localhost:5175`. Modo local sin Supabase: las 23 tablas viven en `localStorage` (`nexoPilatesSandboxV1`) con datos semilla relativos a hoy (`src/datos/semilla.js`). Usuarios de desarrollo en `src/datos/acceso-local.json`: admin@nexo.local / admin1234 · mariana@nexo.local / instructor1234 (instructor) · ana@nexo.local / alumna1234 (alumna); la pantalla de login los muestra con botón de entrada. Recarga automática. Aquí se verifica cada cambio antes de darlo por hecho.
+- **Producción local** = `npm run prod:local` → `http://localhost:5185`. El mismo código compilado como en producción (`vite build --mode produccion`) con variables de `.env.produccion.local` (ignorado; plantilla en `.env.produccion.local.example`). **Se recompila tras cada cambio de código, por iniciativa de Claude**, y al terminar un cambio se confirma que 5175 y 5185 están al día. *Hasta que existan Auth (Etapa 4) y el adaptador Supabase (Etapa 5), producción local corre también en modo local; `VITE_MODO=supabase` activará el backend real.*
+- Los dos servidores están definidos en `.claude/launch.json` (`sandbox`, `prod-local`) para abrirlos en el navegador integrado.
 - **Paridad**: el sandbox debe poder hacer todo lo que hace producción. Si una función depende del backend (Auth, RLS, Storage, correo), se le da equivalente local.
 - **Commits** en local conforme se avanza, mensaje en español; nunca `amend` sobre un commit existente.
 - **Secretos**: nunca en el chat ni en archivos versionados. La `service_role` key vive solo en las variables de la Edge Function y jamás llega al navegador. `.env` y `.env.*.local` están ignorados.
@@ -23,8 +24,23 @@ Todo se desarrolla y se prueba en local. **No se publica salvo que Eneas lo pida
 ## Estructura del repo
 
 ```
-src/                 app React (andamio de Vite; aún sin vistas propias)
-  services/supabase.js   cliente único (VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY)
+src/
+  App.jsx            enruta por rol de sesión: Login / Admin (Layout) / PortalAlumno / PortalProfesor / Kiosko
+  estilos.css        CSS del monolito de Fase 2, sin cambios (la UI se conserva)
+  utiles.js          fechas, dinero, helpers de clase (claseYaPaso, minsPara…)
+  auth/sesion.jsx    contexto de sesión; sandbox = usuarios de acceso-local.json; Etapa 4 = Supabase Auth
+  datos/
+    almacen.js       store reactivo (useSyncExternalStore) con las 23 tablas en snake_case, persistido en localStorage
+    semilla.js       datos demo (UUIDs legibles: prefijo por tabla)
+    consultas.js     lecturas derivadas puras: calcAlertas, compraActiva, datosPyL, estadoInstructor, conflictosDe…
+    api.js           mutaciones de negocio (crearClases, preRegistrar, marcar, liberarLugar…) → { ok, mensaje | error }
+    acceso-local.json  usuarios de desarrollo
+  services/supabase.js   cliente Supabase (se usará en el adaptador de la Etapa 5)
+  ui/                Modal, Toast, Avatar, useAccion (ejecuta api + toast)
+  vistas/
+    Login.jsx · PortalAlumno.jsx · PortalProfesor.jsx · Kiosko.jsx (portales aún placeholder)
+    admin/Layout.jsx (sidebar con grupos plegables) · Inicio.jsx · Agenda.jsx (día/semana/mes/año/ocupación)
+    admin/ModalClase.jsx (pase de lista, espera, invitados) · ModalClaseForm.jsx (alta/edición) · MapaSala.jsx · Pendiente.jsx
 supabase/
   01-schema.sql      esquema normalizado Fase 3: 23 tablas, UUIDs, FKs
   02-rls.sql         políticas RLS por rol (44), helpers security definer, grants por columna
@@ -53,18 +69,25 @@ La app captura CURP, RFC, tipo de sangre, alergias, lesiones, operaciones y perm
 
 ## Fase 3 — etapas (detalle en `docs/PLAN-FASE3.md`)
 
-1. Andamio Vite + variables de entorno + modo sandbox — *en curso*
+1. Andamio Vite + variables de entorno + modo sandbox — **hecha (20-sep-2026)**: capa de datos local, sesión, Inicio, Agenda y modal de clase portados
 2. Esquema (`01-schema.sql`) en Supabase + datos semilla
 3. RLS (`02-rls.sql`) **validada con pruebas** por rol, no a ojo
 4. Supabase Auth (admin/instructores por invitación; alumnos con verificación por correo)
 5. Capa de datos: una función por entidad, muere `db`/`guardar()`/`fusionar()`
-6. Vistas por rol (login y portales primero, admin al final); UI se conserva
+6. Vistas por rol; UI se conserva. **Pendientes de portar** desde `referencia/nexo-pilates.html`: vClientes/vCliente (ficha, clínico, venta de paquete), vInvitados, vProfesores, vCatalogoClases, vPaquetes, vSalas (editor de posiciones), vAvisos, vPOS, vProductos, vCupones, vPagos, vEgresos, vReportes, vAjustes (respaldo), vPortal (alumno), vPortalProfe, vCliente (kiosko)
 7. Fotos y permisos médicos a Storage privado con URL firmada
 8. Notificaciones: Edge Function + pg_cron; correo por SMTP de Google Workspace (regla Artica, no Resend)
 
 Decisiones abiertas: WhatsApp manual asistido vs API; edición de perfil por instructores; plazo de retención del permiso médico; aviso de privacidad.
 
 ---
+
+## Reglas de la capa de datos
+
+- Las vistas leen con `useAlmacen()` + funciones de `consultas.js`; escriben **solo** vía `api.js` (nunca tocan `almacen` directamente). Así el adaptador de Supabase reemplaza `api.js`/`almacen.js` sin tocar vistas.
+- Nombres de tabla y columna = los de `supabase/01-schema.sql` (snake_case). Relaciones por id (`profesor_id`, `tipo_id`), nunca por nombre.
+- Los invitados se reservan con `invitado_id`; los alumnos con `cliente_id`. Las horas se guardan `HH:MM` (Postgres devolverá `HH:MM:SS`; usar `hm()` al mostrar).
+- Estados de reserva: `prereg → reservada → asistio | falta | cancelada`. Cancelar descuenta la clase del paquete (política del estudio).
 
 ## Convenciones
 

@@ -1,0 +1,8 @@
+{
+  "_nota": "Usuarios de desarrollo del sandbox (sin backend). En producción los reemplaza Supabase Auth + tabla perfiles.",
+  "usuarios": [
+    { "email": "admin@nexo.local", "password": "admin1234", "rol": "admin", "nombre": "Administración" },
+    { "email": "mariana@nexo.local", "password": "instructor1234", "rol": "instructor", "nombre": "Mariana López", "profesor_id": "00000000-0000-4000-8000-0f0f00000001" },
+    { "email": "ana@nexo.local", "password": "alumna1234", "rol": "alumno", "nombre": "Ana Torres", "cliente_id": "00000000-0000-4000-8000-c11e00000001" }
+  ]
+}

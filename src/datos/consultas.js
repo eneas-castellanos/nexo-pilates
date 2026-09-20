@@ -1,0 +1,140 @@
+// Lecturas derivadas sobre el conjunto de tablas `t` (puras, sin efectos).
+import { hoyStr, fechaStr, deStr, claseYaPaso, minsPara, claseDT, sumarDias } from "../utiles.js";
+
+export const config = t => (t.config && t.config[0]) || { min_confirma: 5, min_instructor: 30, max_clases_invitado: 2, politicas: "" };
+export const cliente = (t, id) => t.clientes.find(c => c.id === id) || null;
+export const profesor = (t, id) => t.profesores.find(p => p.id === id) || null;
+export const invitado = (t, id) => t.invitados.find(i => i.id === id) || null;
+export const sala = (t, id) => t.salas.find(s => s.id === id) || null;
+export const tipoClase = (t, id) => t.tipos_clase.find(x => x.id === id) || null;
+export const categoria = (t, id) => t.categorias.find(x => x.id === id) || null;
+export const tiposDe = (t, categoriaId) => t.tipos_clase.filter(x => x.categoria_id === categoriaId);
+export const cupoDe = (t, categoriaId) => { const c = categoria(t, categoriaId); return c ? c.cupo : 12; };
+
+export const nombreTipo = (t, c) => { const x = tipoClase(t, c.tipo_id); return x ? x.nombre : "Clase"; };
+export const nombreCategoria = (t, c) => { const x = categoria(t, c.categoria_id); return x ? x.nombre : "Pilates"; };
+export const instructorDe = (t, c) => profesor(t, c.profesor_id);
+export const nombreInstructor = (t, c) => { const p = instructorDe(t, c); return p ? p.nombre : ""; };
+export const colorInst = (t, c) => { const p = c ? instructorDe(t, c) : null; return p && p.color ? p.color : "#8b8880"; };
+export const especialidadesDe = (t, p) => (p.especialidades || []).map(id => tipoClase(t, id)).filter(Boolean).map(x => x.nombre);
+
+export const reservasDe = (t, claseId) => t.reservas.filter(r => r.clase_id === claseId);
+export const activos = (t, claseId) => reservasDe(t, claseId).filter(r => r.estado !== "cancelada");
+export const esperaDe = (t, claseId) => t.lista_espera.filter(e => e.clase_id === claseId).sort((a, b) => (a.creado_en || "").localeCompare(b.creado_en || ""));
+export const personaDeReserva = (t, r) => (r.cliente_id ? cliente(t, r.cliente_id) : invitado(t, r.invitado_id));
+export function lugaresOcupados(t, claseId) { const m = {}; activos(t, claseId).forEach(r => { if (r.lugar) m[r.lugar] = r.cliente_id || r.invitado_id; }); return m; }
+export function primerLugarLibre(t, c) {
+  const s = sala(t, c.sala_id); if (!s) return null;
+  const occ = lugaresOcupados(t, c.id);
+  const libre = (s.posiciones || []).find(p => !p.inst && !occ[String(p.n)]);
+  return libre ? String(libre.n) : null;
+}
+export const lugaresDeSala = s => (s ? (s.posiciones || []).filter(p => !p.inst).length : 0);
+
+export function preregVencida(t, c, r) { return r.estado === "prereg" && minsPara(c) <= config(t).min_confirma; }
+export function estadoInstructor(t, c) {
+  const minI = config(t).min_instructor;
+  if (c.instructor_checkin) return new Date(c.instructor_checkin).getTime() <= claseDT(c).getTime() - minI * 60000 ? "ok" : "tarde";
+  const m = minsPara(c);
+  if (m <= minI && m > -60) return "alerta";
+  return m > minI ? "pendiente" : "nunca";
+}
+export function conflictosDe(t, fecha, hora, profesorId, salaId, excluirId) {
+  const ini = minutos(hora);
+  return t.clases.filter(c => {
+    if (c.id === excluirId || c.fecha !== fecha) return false;
+    if (Math.abs(minutos(c.hora) - ini) >= 60) return false; // clases de 60 min
+    return (profesorId && c.profesor_id === profesorId) || (salaId && c.sala_id === salaId);
+  });
+}
+const minutos = h => { const [a, b] = (h || "0:0").split(":").map(Number); return a * 60 + b; };
+
+/* ---- Paquetes y pagos ---- */
+export const pagosDe = (t, compraId) => t.pagos.filter(p => p.compra_id === compraId);
+export const pagadoDe = (t, compraId) => pagosDe(t, compraId).reduce((s, p) => s + Number(p.monto), 0);
+export const saldoDe = (t, compra) => Number(compra.precio) - pagadoDe(t, compra.id);
+export const comprasDe = (t, clienteId) => t.compras.filter(c => c.cliente_id === clienteId);
+export const esPendiente = c => !c.fecha_inicio; // se activa al primer uso
+export function compraActiva(t, clienteId) {
+  const hoy = hoyStr();
+  const activas = comprasDe(t, clienteId).filter(c => !esPendiente(c) && c.fecha_vence >= hoy && c.clases_usadas < c.clases_total)
+    .sort((a, b) => a.fecha_vence.localeCompare(b.fecha_vence));
+  if (activas.length) return activas[0];
+  return comprasDe(t, clienteId).filter(c => esPendiente(c) && c.clases_usadas < c.clases_total)
+    .sort((a, b) => (a.fecha_compra || "").localeCompare(b.fecha_compra || ""))[0] || null;
+}
+export function clasesDeInvitado(t, invId) { return t.reservas.filter(r => r.invitado_id === invId && r.estado !== "cancelada").length; }
+
+/* ---- Alertas (portado de calcAlertas) ---- */
+export function calcAlertas(t) {
+  const hoy = hoyStr();
+  const noShows = [], porMarcar = [], reincidentes = {}, porVencer = [], pagosPend = [], sinInstructor = [], porConfirmar = [];
+  t.clases.forEach(cl => {
+    const rs = reservasDe(t, cl.id);
+    if (!claseYaPaso(cl)) {
+      if (estadoInstructor(t, cl) === "alerta") sinInstructor.push(cl);
+      rs.forEach(r => { if (preregVencida(t, cl, r)) porConfirmar.push({ cl, r }); });
+      return;
+    }
+    rs.forEach(r => {
+      if (r.estado === "reservada" || r.estado === "prereg") porMarcar.push({ cl, r });
+      if (r.estado === "falta") { noShows.push({ cl, r }); if (r.cliente_id) reincidentes[r.cliente_id] = (reincidentes[r.cliente_id] || 0) + 1; }
+    });
+  });
+  const lim = sumarDias(hoy, 7);
+  t.compras.forEach(c => {
+    const restantes = c.clases_total - c.clases_usadas;
+    if (restantes > 0 && c.fecha_vence && c.fecha_vence >= hoy && (c.fecha_vence <= lim || restantes === 1)) porVencer.push({ c, restantes });
+    const saldo = saldoDe(t, c);
+    if (saldo > 0) pagosPend.push({ c, saldo });
+  });
+  const faltasRecientes = noShows.filter(n => (new Date(new Date().toDateString()) - deStr(n.cl.fecha)) / 864e5 <= 7);
+  return { porMarcar, faltasRecientes, reincidentes, porVencer, pagosPend, sinInstructor, porConfirmar,
+    total: porMarcar.length + faltasRecientes.length + pagosPend.length + sinInstructor.length + porConfirmar.length };
+}
+
+/* ---- Finanzas ---- */
+export function datosPyL(t, mes) {
+  let ingC = 0, ingP = 0, cogs = 0;
+  t.pagos.forEach(p => { if ((p.fecha || "").slice(0, 7) === mes) ingC += Number(p.monto); });
+  t.ventas.forEach(v => { if ((v.fecha || "").slice(0, 7) === mes) { ingP += Number(v.monto); cogs += Number(v.costo_total || 0); } });
+  const egresos = t.egresos.filter(e => (e.fecha || "").slice(0, 7) === mes);
+  const porCat = {}; egresos.forEach(e => { porCat[e.categoria] = (porCat[e.categoria] || 0) + Number(e.monto); });
+  const totE = egresos.reduce((s, e) => s + Number(e.monto), 0);
+  const ingresos = ingC + ingP, utilBruta = ingresos - cogs, utilidad = utilBruta - totE;
+  return { ingC, ingP, cogs, porCat, totE, ingresos, utilBruta, utilidad };
+}
+
+/* ---- Notificaciones del mes (cumpleaños, aniversarios) ---- */
+export function ultimaAsistencia(t, cid) {
+  let ult = null;
+  t.reservas.forEach(r => { if (r.cliente_id === cid && r.estado === "asistio") { const c = t.clases.find(x => x.id === r.clase_id); if (c && (!ult || c.fecha > ult)) ult = c.fecha; } });
+  return ult;
+}
+export function esVigente(t, cid) {
+  const lim = fechaStr(new Date(Date.now() - 60 * 864e5));
+  const ua = ultimaAsistencia(t, cid);
+  if (ua && ua >= lim) return true;
+  return comprasDe(t, cid).some(c => (c.fecha_compra || c.fecha_inicio || "") >= lim);
+}
+export function notificacionesMes(t) {
+  const hoy = hoyStr(), mes = hoy.slice(5, 7), anio = Number(hoy.slice(0, 4));
+  const cumpleVig = [], cumpleNoVig = [], aniversarios = [];
+  t.clientes.forEach(c => {
+    const vig = esVigente(t, c.id);
+    if (c.fecha_nac && c.fecha_nac.slice(5, 7) === mes) {
+      const item = { c, dia: Number(c.fecha_nac.slice(8, 10)), edad: anio - Number(c.fecha_nac.slice(0, 4)), ultima: ultimaAsistencia(t, c.id) };
+      (vig ? cumpleVig : cumpleNoVig).push(item);
+    }
+    if (vig) {
+      const compras = comprasDe(t, c.id).sort((a, b) => (a.fecha_compra || "").localeCompare(b.fecha_compra || ""));
+      if (compras.length) {
+        const primera = compras[0].fecha_compra || compras[0].fecha_inicio || "";
+        const anios = anio - Number(primera.slice(0, 4));
+        if (primera.slice(5, 7) === mes && anios >= 1) aniversarios.push({ c, anios, dia: Number(primera.slice(8, 10)) });
+      }
+    }
+  });
+  const porDia = (a, b) => a.dia - b.dia;
+  return { cumpleVig: cumpleVig.sort(porDia), cumpleNoVig: cumpleNoVig.sort(porDia), aniversarios: aniversarios.sort(porDia) };
+}
