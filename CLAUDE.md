@@ -52,6 +52,7 @@ docs/
   PLAN-FASE3.md      plan por etapas, arquitectura destino, decisiones abiertas
   PENDIENTES.md      lista viva de pendientes (backend, diseño, decisiones de negocio, higiene) — revisar al iniciar sesión
   SETUP.md           infraestructura (GitHub, Netlify, variables)
+  gobernanza/        método `Code/Blueprint a SO`: 00-blueprint (Lectura B: Claude Code operando la Fase 3), 01-auditoria (READY WITH CONDITIONS) y los siguientes entregables 02–08
 PRODUCT.md / DESIGN.md   contexto de producto y sistema visual para Impeccable (paleta registrada como provisional)
 referencia/
   nexo-pilates.html  app Fase 2 completa (3,344 líneas): fuente de verdad de UI y lógica a portar

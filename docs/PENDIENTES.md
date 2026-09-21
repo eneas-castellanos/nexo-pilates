@@ -10,6 +10,11 @@ Lista viva. Se actualiza al cerrar cada punto (fecha entre paréntesis = cuándo
 - [ ] **Etapa 7 · Storage.** Fotos y permisos médicos a buckets privados (`fotos`, `permisos-medicos`) con URL firmada; `src/datos/archivos.js` cambia de data URL a ruta. (20-sep-2026)
 - [ ] **Etapa 8 · Notificaciones.** Edge Function + pg_cron; correo por SMTP de Google Workspace (no Resend). Disparadores: recordatorio 24 h, falta registrada, paquete por vencer, resumen diario a admin. `notificaciones_log` evita duplicados. WhatsApp: manual asistido (cola del día). (20-sep-2026)
 
+## Gobernanza (método `Code/Blueprint a SO`, entregables en `docs/gobernanza/`)
+- [x] Prompt 01 · Auditoría: `01-auditoria.md` → **READY WITH CONDITIONS**; caso elegido para la prueba controlada: Etapa 2. (20-sep-2026)
+- [ ] **Eneas** levanta B1 (proyecto Supabase: reiniciar o nuevo) y confirma B2 (él ejecuta el SQL en el SQL Editor); decide B3 (rotar la anon key que quedó en el historial `9f3d271`→`5e2ed8a`) y crea `.env.produccion.local` (B4). (20-sep-2026)
+- [ ] Prompts 02 Test Pack → 03 Guardrails → 04 Runbook → 05 Registro → 06 Prueba controlada → 07 Incidentes → 08 Release Gate. (20-sep-2026)
+
 ## Diseño (Impeccable) — después de `init` y `document`
 - [ ] **`/impeccable critique agenda`** evaluada en móvil: el dueño opera desde el celular, es la revisión de mayor valor. Alternativa: `critique portal-alumno`. (20-sep-2026)
 - [ ] **`/impeccable polish`** para cerrar los 5 hallazgos del detector (bordes laterales gruesos en tarjeta de clase y filas de día; easing con rebote en modal/toast) y afinar antes de publicar. (20-sep-2026)
