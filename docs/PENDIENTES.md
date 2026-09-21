@@ -14,7 +14,8 @@ Lista viva. Se actualiza al cerrar cada punto (fecha entre paréntesis = cuándo
 - [x] Prompt 01 · Auditoría: `01-auditoria.md` → **READY WITH CONDITIONS**; caso elegido para la prueba controlada: Etapa 2. (20-sep-2026)
 - [x] B1: proyecto Supabase nuevo → B3 (rotar la anon key del historial) queda sin efecto. (20-sep-2026)
 - [ ] **Eneas** crea el proyecto nuevo, escribe URL y anon key en `.env` y `.env.produccion.local` (B4) y confirma B2 (él ejecuta el SQL en el SQL Editor). Con eso la Etapa 2 pasa a READY. (20-sep-2026)
-- [ ] Prompts 02 Test Pack → 03 Guardrails → 04 Runbook → 05 Registro → 06 Prueba controlada → 07 Incidentes → 08 Release Gate. (20-sep-2026)
+- [x] Prompt 02 · Test Pack: `02-test-pack.md`, cinco pruebas alrededor de la Etapa 2, sin ejecutar. (20-sep-2026)
+- [ ] Prompts 03 Guardrails → 04 Runbook → 05 Registro → 06 Prueba controlada → 07 Incidentes → 08 Release Gate. (20-sep-2026)
 
 ## Diseño (Impeccable) — después de `init` y `document`
 - [ ] **`/impeccable critique agenda`** evaluada en móvil: el dueño opera desde el celular, es la revisión de mayor valor. Alternativa: `critique portal-alumno`. (20-sep-2026)
