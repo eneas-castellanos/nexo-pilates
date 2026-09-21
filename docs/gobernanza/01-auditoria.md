@@ -97,3 +97,11 @@ Mínimo a corregir antes de la corrida elegida (no se abre proyecto nuevo):
 3. Eneas decide B3 y, si aplica, crea `.env.produccion.local` (B4) en el mismo momento.
 
 Siguientes prompts del método, en orden: 02 Test Pack → 03 Guardrails → 04 Runbook → 05 Registro de corrida → 06 Prueba controlada (con el caso elegido) → 07 Incidentes → 08 Release Gate.
+
+---
+
+## Adenda 2026-09-20 · decisiones posteriores a la auditoría
+
+- **B1 resuelto por Eneas: se crea un proyecto Supabase nuevo** para la Fase 3. El proyecto actual (el de `.env`, con la tabla `estado` jsonb de Fase 2) queda para el sitio anterior hasta que se apague.
+- **B3 queda sin efecto**: la anon key que estuvo en el historial (`9f3d271`→`5e2ed8a`) pertenece al proyecto viejo y no dará acceso al nuevo.
+- Pendiente para que la Etapa 2 pase a READY: Eneas crea el proyecto en el dashboard de Supabase y anota su URL y anon key en `.env` y `.env.produccion.local` (B4); confirma B2 (él ejecuta el SQL en el SQL Editor). Cuando se publique, las variables de Netlify (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`) deben apuntar al proyecto nuevo.

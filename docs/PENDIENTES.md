@@ -3,7 +3,7 @@
 Lista viva. Se actualiza al cerrar cada punto (fecha entre paréntesis = cuándo se anotó).
 
 ## Fase 3 — backend real (en orden)
-- [ ] **Etapa 2 · Esquema.** Decidir si el proyecto Supabase actual (el de `.env`) se reinicia o se crea uno nuevo (la base es demo). Correr `supabase/01-schema.sql`. (20-sep-2026)
+- [ ] **Etapa 2 · Esquema.** Decidido (20-sep-2026): **proyecto Supabase nuevo**; el actual queda para el sitio de Fase 2. Eneas lo crea y pone URL y anon key en `.env` y `.env.produccion.local`; después se corre `supabase/01-schema.sql` (Eneas en el SQL Editor, Claude prepara y lee de vuelta). Al publicar, cambiar las variables de Netlify al proyecto nuevo. (20-sep-2026)
 - [ ] **Etapa 3 · RLS con pruebas.** Correr `supabase/02-rls.sql`. Crear tres usuarios de prueba (admin, instructor, alumno) y una suite que confirme, tabla por tabla, que cada rol puede exactamente lo que debe. Prueba clave: como alumno, `select * from clientes` devuelve una fila y `clientes_clinico` de otro alumno devuelve cero. (20-sep-2026)
 - [ ] **Etapa 4 · Supabase Auth.** Login por correo/contraseña; admin e instructores por invitación; alumnos con verificación; trigger que crea `perfiles`; recuperación de contraseña por correo. Reemplaza `src/auth/sesion.jsx` en modo `supabase`. (20-sep-2026)
 - [ ] **Etapa 5 · Adaptador Supabase.** Implementar el contrato de `src/datos/api.js` y `almacen.js` contra Supabase (consultas, RPC para operaciones compuestas como `cobrarPOS`, realtime por tabla). Las vistas no se tocan. Activar con `VITE_MODO=supabase` en `.env.produccion.local`. (20-sep-2026)
@@ -12,7 +12,8 @@ Lista viva. Se actualiza al cerrar cada punto (fecha entre paréntesis = cuándo
 
 ## Gobernanza (método `Code/Blueprint a SO`, entregables en `docs/gobernanza/`)
 - [x] Prompt 01 · Auditoría: `01-auditoria.md` → **READY WITH CONDITIONS**; caso elegido para la prueba controlada: Etapa 2. (20-sep-2026)
-- [ ] **Eneas** levanta B1 (proyecto Supabase: reiniciar o nuevo) y confirma B2 (él ejecuta el SQL en el SQL Editor); decide B3 (rotar la anon key que quedó en el historial `9f3d271`→`5e2ed8a`) y crea `.env.produccion.local` (B4). (20-sep-2026)
+- [x] B1: proyecto Supabase nuevo → B3 (rotar la anon key del historial) queda sin efecto. (20-sep-2026)
+- [ ] **Eneas** crea el proyecto nuevo, escribe URL y anon key en `.env` y `.env.produccion.local` (B4) y confirma B2 (él ejecuta el SQL en el SQL Editor). Con eso la Etapa 2 pasa a READY. (20-sep-2026)
 - [ ] Prompts 02 Test Pack → 03 Guardrails → 04 Runbook → 05 Registro → 06 Prueba controlada → 07 Incidentes → 08 Release Gate. (20-sep-2026)
 
 ## Diseño (Impeccable) — después de `init` y `document`
