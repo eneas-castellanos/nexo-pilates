@@ -234,8 +234,70 @@ Regla cardinal: **no se afirma haber hecho nada que no se haya ejecutado y leíd
 ## 11. Visual operativo
 
 - Diagrama del sistema destino: `docs/PLAN-FASE3.md`, §2 "Arquitectura destino" (ASCII: navegador con anon key + JWT → Postgres con RLS y 23 tablas → Edge Function + `pg_cron` con `service_role`).
-- Diagrama del proceso operativo de este agente (los 13 pasos de §2): `docs/gobernanza/diagrama-proceso.mmd` (Mermaid, flowchart). Azul = pasos de Claude Code, naranja = pasos de Eneas, amarillo = compuertas y paros. Verificado renderizado con Mermaid 11 el 2026-09-26, sin errores.
-- Diagrama de estados de una corrida (READY, BLOCKED, RUNNING, REVIEW, APPROVED, CLOSED, §9): `docs/gobernanza/diagrama-estados.mmd` (Mermaid, stateDiagram-v2). Verificado igual.
+- Fuente de los dos diagramas de abajo: `docs/gobernanza/diagrama-proceso.mmd` y `docs/gobernanza/diagrama-estados.mmd`. Se copian aquí como bloques Mermaid para que se dibujen en GitHub y en cualquier visor de Markdown; si se edita uno, se edita también el `.mmd` (y al revés). Verificados renderizados con Mermaid 11 el 2026-09-26, sin errores.
+
+### Proceso operativo (los 13 pasos de §2)
+
+Azul = pasos de Claude Code · naranja = pasos de Eneas · amarillo = compuertas y paros.
+
+```mermaid
+flowchart TD
+    T(["Eneas define la tarea<br/>paso 2 · pendiente de PENDIENTES.md"]):::humano
+    T --> C1["1 · Leer contexto<br/>CLAUDE.md · PLAN-FASE3 · PENDIENTES · git status"]:::claude
+    C1 --> G0{"¿Árbol limpio y<br/>contexto vigente?"}:::paro
+    G0 -- no --> STOP["BLOCKED o REVIEW<br/>mensaje de paro del blueprint §9<br/>nada publicado, nada tocado en Supabase"]:::paro
+    G0 -- sí --> C3["3 · Acotar el cambio<br/>declarar supuestos y pendientes"]:::claude
+    C3 --> G1{"¿Falta un dato o<br/>una decisión de negocio?"}:::paro
+    G1 -- sí --> STOP
+    G1 -- no --> C4["4 · Implementar en local<br/>vistas → api.js · nombres = 01-schema.sql"]:::claude
+    C4 --> C5["5 · Verificar en sandbox<br/>localhost:5175 · consola y flujo"]:::claude
+    C5 --> C6["6 · Recompilar producción local<br/>localhost:5185 · paridad 5175 = 5185"]:::claude
+    C6 --> G2{"¿Toca el backend real?<br/>Etapas 2, 3, 4, 7, 8"}
+    G2 -- no --> C9
+    G2 -- sí --> C7["7a · Preparar SQL o configuración<br/>archivo · proyecto destino · efecto · consulta de verificación"]:::claude
+    C7 --> R1{{"REVIEW · esperar aprobación"}}:::paro
+    R1 --> E1["7b · Eneas aplica en el dashboard de Supabase<br/>y pega el resultado"]:::humano
+    E1 --> C8["8 · Leer de vuelta<br/>contar las 23 tablas · suite RLS por rol y tabla"]:::claude
+    C8 --> G3{"¿La evidencia cumple<br/>el criterio de éxito?"}:::paro
+    G3 -- no --> STOP
+    G3 -- sí --> C9["9 · Commit local, mensaje en español<br/>nunca amend"]:::claude
+    C9 --> C10["10 · Actualizar PENDIENTES<br/>bóveda: Fase A → aprobación → Fase B"]:::claude
+    C10 --> G4{"¿Eneas pide publicar?"}
+    G4 -- no --> FIN(["CLOSED · commits en main local<br/>sin publicar"]):::fin
+    G4 -- sí --> C11["11 · code-review y security-review"]:::claude
+    C11 --> G5{"¿Hallazgos bloqueantes?"}:::paro
+    G5 -- sí --> STOP
+    G5 -- no --> E2["12 · Eneas hace push con GitHub Desktop<br/>→ build automático en Netlify"]:::humano
+    E2 --> C12["13 · Verificar la URL pública<br/>leer de vuelta el cambio"]:::claude
+    C12 --> FIN2(["CLOSED · publicado y verificado"]):::fin
+    STOP --> T
+
+    classDef claude fill:#e6f7fa,stroke:#00AEC7,stroke-width:2px,color:#0b3d46
+    classDef humano fill:#ffe9e0,stroke:#FA4616,stroke-width:2px,color:#5a1c06
+    classDef paro fill:#fff8e1,stroke:#b58900,stroke-width:2px,color:#4a3800
+    classDef fin fill:#eef3ee,stroke:#4a6b52,stroke-width:2px,color:#20301f
+```
+
+### Estados de una corrida (§9)
+
+```mermaid
+stateDiagram-v2
+    [*] --> READY: contexto leído y precondiciones verificadas
+    READY --> RUNNING: Eneas da la tarea
+    READY --> BLOCKED: falta un dato o una decisión
+    RUNNING --> REVIEW: hay una acción de impacto preparada
+    RUNNING --> BLOCKED: señal de incertidumbre del blueprint §9
+    REVIEW --> APPROVED: Eneas aprueba y aplica
+    REVIEW --> BLOCKED: no hay autorización
+    APPROVED --> CLOSED: evidencia leída de vuelta y commit
+    BLOCKED --> READY: la persona responsable resuelve
+    CLOSED --> [*]
+    note right of REVIEW
+        El agente nunca pasa
+        de REVIEW a APPROVED
+        por su cuenta
+    end note
+```
 
 ## 12. KPI de éxito
 
