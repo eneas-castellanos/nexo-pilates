@@ -1,0 +1,19 @@
+---
+title: Nexo Pilates · estados operativos de una corrida
+---
+stateDiagram-v2
+    [*] --> READY: contexto leído y precondiciones verificadas
+    READY --> RUNNING: Eneas da la tarea
+    READY --> BLOCKED: falta un dato o una decisión
+    RUNNING --> REVIEW: hay una acción de impacto preparada
+    RUNNING --> BLOCKED: señal de incertidumbre del blueprint §9
+    REVIEW --> APPROVED: Eneas aprueba y aplica
+    REVIEW --> BLOCKED: no hay autorización
+    APPROVED --> CLOSED: evidencia leída de vuelta y commit
+    BLOCKED --> READY: la persona responsable resuelve
+    CLOSED --> [*]
+    note right of REVIEW
+        El agente nunca pasa
+        de REVIEW a APPROVED
+        por su cuenta
+    end note

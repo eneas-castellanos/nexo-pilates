@@ -234,7 +234,8 @@ Regla cardinal: **no se afirma haber hecho nada que no se haya ejecutado y leíd
 ## 11. Visual operativo
 
 - Diagrama del sistema destino: `docs/PLAN-FASE3.md`, §2 "Arquitectura destino" (ASCII: navegador con anon key + JWT → Postgres con RLS y 23 tablas → Edge Function + `pg_cron` con `service_role`).
-- Diagrama del proceso operativo de este agente (los 13 pasos de §2): `[PENDIENTE]`. No bloquea la auditoría.
+- Diagrama del proceso operativo de este agente (los 13 pasos de §2): `docs/gobernanza/diagrama-proceso.mmd` (Mermaid, flowchart). Azul = pasos de Claude Code, naranja = pasos de Eneas, amarillo = compuertas y paros. Verificado renderizado con Mermaid 11 el 2026-09-26, sin errores.
+- Diagrama de estados de una corrida (READY, BLOCKED, RUNNING, REVIEW, APPROVED, CLOSED, §9): `docs/gobernanza/diagrama-estados.mmd` (Mermaid, stateDiagram-v2). Verificado igual.
 
 ## 12. KPI de éxito
 
