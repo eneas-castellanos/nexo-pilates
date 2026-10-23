@@ -2,30 +2,30 @@
 name: Nexo Pilates
 description: Sistema visual del estudio — marino de marca sobre lienzo de arena, serif para lo importante, tarjetas que apenas flotan. Paleta oficial del manual de marca.
 colors:
-  negro-grafito: "#231F20"
-  cobalto-oscuro: "#2F4363"
-  cobalto-hover: "#1E2E46"
+  negro: "#221E1F"
+  cobalto: "#2E5373"
+  cobalto-hover: "#2B445B"
   chispa: "#507ABC"
-  uva: "#763087"
-  hematita-roja: "#C94930"
-  arena: "#EAD7BA"
-  lienzo: "#F8F1E7"
-  arena-ui: "#F2E7D6"
-  arena-sutil: "#FBF6EF"
-  linea: "#E8DCC6"
-  linea-fuerte: "#DBC9AC"
+  uva: "#7F4192"
+  hematita-roja: "#DE513C"
+  arena: "#E9D7B7"
+  lienzo: "#F7F1E6"
+  arena-ui: "#F2E7D4"
+  arena-sutil: "#FBF7F1"
+  linea: "#EEE0C7"
+  linea-fuerte: "#D1C1A5"
   gris: "#6B6862"
   gris-tierra: "#6d6a63"
   blanco: "#ffffff"
-  hematita-tinta: "#B9432C"
-  hematita-fondo: "#F8E7E4"
-  ambar: "#8F672B"
+  hematita-tinta: "#C53621"
+  hematita-fondo: "#FBE8E6"
+  ambar: "#89672A"
   ambar-fondo: "#F8EFDA"
   ok: "#4F764F"
   ok-fondo: "#EAF0EA"
   azul: "#436CAE"
   azul-fondo: "#E8EEF6"
-  uva-fondo: "#EDE4EF"
+  uva-fondo: "#EEE6F1"
 typography:
   display:
     fontFamily: "Zalando Sans Expanded, Zalando Sans, Montserrat, system-ui, sans-serif"
@@ -142,9 +142,9 @@ components:
 
 La app se ve como el salón antes de la clase: superficies claras, aire entre las cosas, y un solo trazo de color que dice lo importante. El fondo es arena diluida, no blanco; las tarjetas son blancas y se despegan de él apenas medio milímetro. Los títulos y los números grandes hablan con la expandida de la marca (Zalando Sans Expanded), de trazo ancho y seguro; todo lo demás —etiquetas, cuerpo, botones— es Montserrat, que no compite. El resultado es sereno y cálido, y al mismo tiempo preciso: cada estado se lee de un vistazo por su chip y su color semántico, sin que la pantalla grite.
 
-El sistema nació monocromo porque el logo lo era. **El 23-oct-2026 se adoptó la identidad de marca** de la `Guía rápida de uso de marca v03` y el manual del logotipo (`Empresas/Nexo Pilates/`). Los cinco colores oficiales se toman por su **RGB**, no por el hex impreso: la guía repite `#231F20` en los cinco, que es un error de la guía. De las tres direcciones que se probaron sobre la app real, Eneas eligió la **C**: Cobalto protagonista en botón primario y barra lateral, la chispa #507ABC del punto del isotipo en acentos y foco, y lienzo de Arena diluida en vez de hueso neutro.
+El sistema nació monocromo porque el logo lo era. **El 23-oct-2026 se adoptó la identidad de marca** de la `Guía rápida de uso de marca v03` y el manual del logotipo (`Empresas/Nexo Pilates/`). Los cinco colores oficiales son los **hex que entregó el estudio de diseño** el 23-oct-2026 —Negro #221E1F, Cobalto #2E5373, Uva #7F4192, Hematita Roja #DE513C, Arena #E9D7B7—, que son además los valores que el propio PDF rendea. Los RGB impresos en la guía son la conversión desde CMYK y quedan medio tono apagados; los hex que la guía imprime están equivocados (repite #231F20 en los cinco). De las tres direcciones que se probaron sobre la app real, Eneas eligió la **C**: Cobalto protagonista en botón primario y barra lateral, la chispa #507ABC del punto del isotipo en acentos y foco, y lienzo de Arena diluida en vez de hueso neutro.
 
-Las tintas semánticas no son los colores de marca en crudo: se oscurecen lo mínimo para dar **4.5:1 sobre su propio fondo pálido y sobre el lienzo**, porque el público incluye adultas mayores y la app se usa de pie, con prisa y a plena luz. La Hematita Roja #C94930 vive en los rellenos y barras; su tinta de texto es #B9432C.
+Las tintas semánticas no son los colores de marca en crudo: se oscurecen lo mínimo para dar **4.5:1 sobre su propio fondo pálido y sobre el lienzo**, porque el público incluye adultas mayores y la app se usa de pie, con prisa y a plena luz. La Hematita Roja #DE513C vive en los rellenos y barras; su tinta de texto es #C53621.
 
 No es una app de gimnasio (nada de negro con neón ni gamificación), no es un ERP (nada de azul corporativo ni tablas grises) y no es un spa de Instagram (nada de rosas pastel, degradados ni cursivas). Es una herramienta de trabajo con modales, refinada y contenida.
 
@@ -172,23 +172,23 @@ Los nombres `--verde*` son históricos (vienen de cuando el acento era verde). S
 ### Neutral
 Todos los neutros cálidos salen de la Arena de marca (#EAD7BA) mezclada con blanco; no hay grises fríos en el sistema.
 
-- **Lienzo** (#F8F1E7, Arena al 35%): fondo de página. Lleva dos halos radiales casi imperceptibles que evitan el plano.
+- **Lienzo** (#F7F1E6, Arena al 35%): fondo de página. Lleva dos halos radiales casi imperceptibles que evitan el plano.
 - **Blanco** (#ffffff): superficie de tarjetas, modales, campos y botón secundario.
-- **Arena UI** (#F2E7D6, al 60%): chip neutro, pestañas inactivas, campos deshabilitados, barras de progreso vacías.
-- **Arena sutil** (#FBF6EF, al 20%): hover de fila de tabla y de fila de acción.
-- **Línea** (#E8DCC6): borde de tarjetas, campos y separadores.
-- **Línea fuerte** (#DBC9AC): borde del botón secundario, hover de campo, celda de sala vacía, barra de desplazamiento.
+- **Arena UI** (#F2E7D4, al 60%): chip neutro, pestañas inactivas, campos deshabilitados, barras de progreso vacías.
+- **Arena sutil** (#FBF7F1, al 20%): hover de fila de tabla y de fila de acción.
+- **Línea** (#EEE0C7): borde de tarjetas, campos y separadores.
+- **Línea fuerte** (#D1C1A5): borde del botón secundario, hover de campo, celda de sala vacía, barra de desplazamiento.
 - **Gris** (#6B6862): texto secundario, etiquetas, subtítulos. Da 4.5:1 sobre lienzo, blanco y Arena UI; el #8b8880 anterior se quedaba en 3.1 y era el defecto de accesibilidad más extendido del sistema.
 - **Gris tierra** (#6d6a63): acentos discretos (fecha de cumpleaños en el perfil).
 
 ### Semantic
 Cada par da ≥4.5:1 de tinta sobre su fondo.
 
-- **Hematita** (#B9432C) sobre **#F8E7E4**: faltas, saldos por cobrar, clase llena, acciones destructivas, egresos. Es la Hematita Roja de marca un paso más oscura, para que el chip de 11.5px se lea.
-- **Ámbar** (#8F672B) sobre **#F8EFDA**: pendientes (asistencias por marcar, check-in tardío, lista de espera, stock bajo, bandera de salud). Es el extremo oscuro de la Arena.
+- **Hematita** (#C53621) sobre **#FBE8E6**: faltas, saldos por cobrar, clase llena, acciones destructivas, egresos. Es la Hematita Roja de marca dos pasos más oscura, para que el chip de 11.5px se lea.
+- **Ámbar** (#89672A) sobre **#F8EFDA**: pendientes (asistencias por marcar, check-in tardío, lista de espera, stock bajo, bandera de salud). Es el extremo oscuro de la Arena.
 - **Verde ok** (#4F764F) sobre **#EAF0EA**: confirmado, asistió, validado, ingresos, lugar libre. **Es el único color funcional fuera de la marca**: la paleta no tiene verde y el estado "confirmado" necesita distinguirse del rojo sin depender del texto.
 - **Azul** (#436CAE) sobre **#E8EEF6**: informativo (pre-registro, invitado, cupón, lugar del instructor, avisos). Es la chispa del isotipo oscurecida para texto.
-- **Uva** (#763087) sobre **#EDE4EF**: cumpleaños y aniversarios del mes, incluido el icono parpadeante del día.
+- **Uva** (#7F4192) sobre **#EEE6F1**: cumpleaños y aniversarios del mes, incluido el icono parpadeante del día.
 
 ### Named Rules
 **The Single Accent Rule.** El único acento saturado de la interfaz es el marino de marca, con la chispa #507ABC como secundario en bordes, barras finas y foco. Ningún color semántico —terracota, ámbar, verde, morado— rellena un botón primario ni una tarjeta completa.
@@ -260,7 +260,7 @@ Bordes: 1px línea en superficies; 1.5px en campos, botón secundario y chips de
 
 ### Buttons
 - **Shape:** píldora (24px); mini 16px.
-- **Primary:** Cobalto #2F4363 con texto hueso (#fbf9f3), 10px 20px, Montserrat 600 14px; hover a #1E2E46 con 1px de elevación.
+- **Primary:** Cobalto #2E5373 con texto hueso (#fbf9f3), 10px 20px, Montserrat 600 14px; hover a #2B445B con 1px de elevación.
 - **Secondary:** blanco con borde 1.5px #d8d1c1 y texto negro; hover a beige claro sin elevación.
 - **Danger:** rojo fondo con texto rojo, sin sombra; hover ligeramente más oscuro.
 - **Ghost:** transparente, texto gris, 5px 9px; hover a rojo sobre rojo fondo (se usa para ✕ y 🗑️).
@@ -292,7 +292,7 @@ Bordes: 1px línea en superficies; 1.5px en campos, botón secundario y chips de
 - **Disabled:** fondo beige. **Error:** no existe tratamiento propio; los errores se comunican por toast o `alert`.
 
 ### Navigation
-- Barra lateral en degradado 170° de Cobalto #2F4363 a Negro Grafito #231F20, con el **logotipo apilado en blanco a 128px** arriba (sin caja), lema en 9.5px mayúsculas al 50 %, e ítems Montserrat 15.5px al 68 % de opacidad. Hover: opacidad 1, fondo blanco al 7 %, desplazamiento de 2px. Activo: fondo hueso al 13 %, negrita, y una pestaña blanca de 3.5px en el borde izquierdo. Grupos plegables con título en mayúsculas 11px al 45 % y flecha que gira 90°. Badge rojo de alertas en el ítem Inicio.
+- Barra lateral en degradado 170° de Cobalto #2E5373 a Negro #221E1F, con el **logotipo apilado en blanco a 128px** arriba (sin caja), lema en 9.5px mayúsculas al 50 %, e ítems Montserrat 15.5px al 68 % de opacidad. Hover: opacidad 1, fondo blanco al 7 %, desplazamiento de 2px. Activo: fondo hueso al 13 %, negrita, y una pestaña blanca de 3.5px en el borde izquierdo. Grupos plegables con título en mayúsculas 11px al 45 % y flecha que gira 90°. Badge rojo de alertas en el ítem Inicio.
 - Móvil: barra superior pegajosa con el **isotipo en blanco a 34px** y hamburguesa; el menú desplegado ocupa el ancho. La guía de marca fija 70px como reducción mínima del isotipo; esa cifra es para reproducción impresa y una barra que la respetara se comería 70px de alto permanentes en el teléfono del dueño, así que aquí se baja a 34px, que en SVG se lee sin pérdida. Es la única desviación consciente de la guía.
 
 ### Lista de acciones (`.alerta-item`) — componente firma
@@ -324,7 +324,7 @@ Lo que **sí** se corrigió en la pasada de pulido del 23-oct-2026: el anillo de
 ## Do's and Don'ts
 
 ### Do:
-- **Do** usar el lienzo de Arena (#F8F1E7) como fondo de página y blanco solo para superficies; el contraste entre ambos es la profundidad base.
+- **Do** usar el lienzo de Arena (#F7F1E6) como fondo de página y blanco solo para superficies; el contraste entre ambos es la profundidad base.
 - **Do** reservar Zalando Sans Expanded para título de página, encabezado de modal, título de sección y cifras; todo lo demás en Montserrat.
 - **Do** escribir toda etiqueta de campo, columna y estadística en mayúscula pequeña gris con tracking (11px / 0.9px).
 - **Do** expresar cada estado con su par semántico (tinta + fondo pálido) en un chip; rojo = falta/deuda/destructivo, ámbar = pendiente, verde = confirmado, azul = informativo.
