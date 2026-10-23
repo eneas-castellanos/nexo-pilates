@@ -19,7 +19,7 @@ export default function Kiosko({ salir }) {
   }
   return (
     <>
-      <div className="hero-cliente"><img src="/logo.jpeg" alt="Nexo Pilates & Functional Hub" /><div className="lema-c">Donde la tensión se convierte en placer</div></div>
+      <div className="hero-cliente"><img src="/logo.svg" alt="Nexo Pilates & Functional Hub" /><div className="lema-c">Donde la tensión se convierte en placer</div></div>
       <div className="mini-tabs tabs-centro">{[["clases", "Clases"], ["profesores", "Profesores"], ["productos", "Productos"]].map(([v, tx]) => <button key={v} className={tab === v ? "activo" : ""} onClick={() => setTab(v)}>{tx}</button>)}</div>
       {tab === "clases" && <>
         <CardAvisos />

@@ -44,7 +44,7 @@ Sistema de gestión de un estudio boutique de pilates y entrenamiento funcional 
 
 - Nombre: **Nexo Pilates & Functional Hub**. Lema: **"Donde la tensión se convierte en placer"**.
 - Logo en `public/logo.jpeg` (figura humana en tinta negra sobre blanco; llega como JPEG, sin versión vectorial).
-- **Paleta abierta, por decidir** con el dueño. El monocromo negro/crema de la app actual es provisional, no un compromiso. En `Claude/Proyectos/Nexo Pilates/mockups-color/` hay 10 exploraciones de paleta (fondo + texto) que el dueño aún no ha elegido. Cualquier trabajo visual debe tratar el color como decisión pendiente, no como identidad.
+- **Paleta cerrada (23-oct-2026).** Rige el manual de marca `Empresas/Nexo Pilates/Nexo-Logo-Paleta-de-colores.pdf`: tinta #231F20, marino #2F4363, terracota #C84930, arena #EADAB9, blanco y morado #6E3483, con el azul #507ABC del punto del isotipo. En la app se aplicó la dirección **marino protagonista con lienzo de arena**. Los 10 mockups de color de `Claude/Proyectos/Nexo Pilates/mockups-color/` quedan sin efecto. El logotipo y el isotipo viven en `public/` como SVG recortados del propio manual.
 - Voz: cercana y directa, en segunda persona ("Confirma tu asistencia"), con emojis funcionales como iconografía en la interfaz heredada.
 
 ## Evidence on Hand

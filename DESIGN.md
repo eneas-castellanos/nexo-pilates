@@ -1,26 +1,27 @@
 ---
 name: Nexo Pilates
-description: Sistema visual heredado de la app del estudio — tinta sobre hueso, serif para lo importante, tarjetas que apenas flotan. Paleta provisional.
+description: Sistema visual del estudio — marino de marca sobre lienzo de arena, serif para lo importante, tarjetas que apenas flotan. Paleta oficial del manual de marca.
 colors:
-  negro: "#171717"
-  negro-profundo: "#000000"
-  grafito: "#3a3a3a"
-  hueso: "#f7f6f4"
-  beige: "#eae8e4"
-  beige-claro: "#f0efed"
-  linea: "#e2e0db"
+  tinta: "#231F20"
+  marino: "#2F4363"
+  marino-oscuro: "#1E2E46"
+  chispa: "#507ABC"
+  arena-lienzo: "#F7F1E6"
+  arena: "#EFE6D3"
+  linea: "#E6DCC8"
   gris: "#8b8880"
   gris-tierra: "#6d6a63"
   blanco: "#ffffff"
-  rojo: "#b6503f"
-  rojo-fondo: "#f8e9e4"
+  terracota: "#C84930"
+  terracota-fondo: "#FAE8E3"
   ambar: "#b58530"
   ambar-fondo: "#f8f0dc"
   ok: "#5c8a5c"
   ok-fondo: "#e9f2e5"
-  azul: "#5b7d99"
-  azul-fondo: "#e8eff5"
-  festejo: "#7c5cbf"
+  azul: "#507ABC"
+  azul-fondo: "#E9EFF8"
+  morado: "#6E3483"
+  morado-fondo: "#F1E7F5"
 typography:
   display:
     fontFamily: "Fraunces, Georgia, 'Times New Roman', serif"
@@ -135,9 +136,9 @@ components:
 
 **Creative North Star: "El salón en calma"**
 
-La app se ve como el salón antes de la clase: superficies claras, aire entre las cosas, y un solo trazo de tinta que dice lo importante. El fondo es hueso, no blanco; las tarjetas son blancas y se despegan de él apenas medio milímetro. Los títulos y los números grandes hablan con una serif de carácter (Fraunces); todo lo demás —etiquetas, cuerpo, botones— es una sans limpia (Outfit) que no compite. El resultado es sereno y cálido, y al mismo tiempo preciso: cada estado se lee de un vistazo por su chip y su color semántico, sin que la pantalla grite.
+La app se ve como el salón antes de la clase: superficies claras, aire entre las cosas, y un solo trazo de color que dice lo importante. El fondo es arena diluida, no blanco; las tarjetas son blancas y se despegan de él apenas medio milímetro. Los títulos y los números grandes hablan con una serif de carácter (Fraunces); todo lo demás —etiquetas, cuerpo, botones— es una sans limpia (Outfit) que no compite. El resultado es sereno y cálido, y al mismo tiempo preciso: cada estado se lee de un vistazo por su chip y su color semántico, sin que la pantalla grite.
 
-El sistema nació monocromo porque el logo lo es. **La paleta es provisional**: el dueño aún no elige color de marca (hay diez exploraciones sin decidir). Por eso el negro hace de acento principal y los únicos colores son funcionales —rojo, ámbar, verde, azul— y siempre en versión tenue sobre su propio fondo pálido. Cuando llegue un color de marca, entrará donde hoy está el negro de botones y acentos; el resto del sistema no debe depender de él.
+El sistema nació monocromo porque el logo lo era. **El 23-oct-2026 se adoptó la paleta oficial del manual de marca** (`Empresas/Nexo Pilates/Nexo-Logo-Paleta-de-colores.pdf`, del 2-sep-2026): tinta #231F20, marino #2F4363, terracota #C84930, arena #EADAB9, blanco y morado #6E3483, más el azul #507ABC del punto del isotipo, que es el único color del logo. De las tres direcciones que se probaron sobre la app real, Eneas eligió la **C**: marino protagonista en botón primario y barra lateral, chispa #507ABC en acentos y foco, y lienzo de arena diluida (#F7F1E6) en vez de hueso neutro. Los colores funcionales —terracota, ámbar, verde, azul— siguen apareciendo tenues sobre su propio fondo pálido.
 
 No es una app de gimnasio (nada de negro con neón ni gamificación), no es un ERP (nada de azul corporativo ni tablas grises) y no es un spa de Instagram (nada de rosas pastel, degradados ni cursivas). Es una herramienta de trabajo con modales, refinada y contenida.
 
@@ -155,9 +156,12 @@ No es una app de gimnasio (nada de negro con neón ni gamificación), no es un E
 Un neutro cálido de papel con una sola tinta, y cuatro colores funcionales que siempre aparecen atenuados.
 
 ### Primary
-- **Negro** (#171717): la tinta. Texto principal, botón primario, barra lateral (en degradado hacia #000), avatares de iniciales, número del día activo. Es el acento del sistema mientras la paleta siga abierta.
-- **Negro profundo** (#000000): fondo del hover del botón primario y del toast; cierre del degradado de la barra lateral.
-- **Grafito** (#3a3a3a): variable `--verde` heredada (nombre histórico de cuando el acento era verde); hoy es el color de la barra superior de las tarjetas de estadística, del borde del día activo y del anillo de foco. Tratar como "acento secundario de tinta".
+- **Marino** (#2F4363, `--verde-osc`): el acento del sistema. Botón primario, pestaña activa, arranque del degradado de la barra lateral, avatares de iniciales.
+- **Marino oscuro** (#1E2E46, `--bosque`): hover del botón primario y fondo del toast.
+- **Chispa** (#507ABC, `--verde`): el azul del punto del isotipo, único color del logo. Barra superior de las tarjetas de estadística, borde del día activo, anillo de foco y el par semántico `--azul`. Tratar como "acento secundario".
+- **Tinta** (#231F20, `--tinta`): el negro del logotipo. Texto principal y cierre del degradado de la barra lateral. Es tinta, no acento: no rellena botones.
+
+Los nombres `--verde*` son históricos (vienen de cuando el acento era verde). Son los tokens de acento; no se renombran para no tocar las 24 referencias del CSS.
 
 ### Neutral
 - **Hueso** (#f7f6f4): fondo de página. Lleva dos halos radiales casi imperceptibles (5% y 4% de negro) que evitan el blanco plano.
@@ -176,7 +180,7 @@ Un neutro cálido de papel con una sola tinta, y cuatro colores funcionales que 
 - **Festejo** (#7c5cbf): solo el icono parpadeante de cumpleaños/aniversario del día.
 
 ### Named Rules
-**The Ink-Only Accent Rule.** Mientras la paleta esté abierta, el único acento saturado de la interfaz es el negro. Ningún color semántico rellena un botón primario ni una tarjeta completa.
+**The Single Accent Rule.** El único acento saturado de la interfaz es el marino de marca, con la chispa #507ABC como secundario en bordes, barras finas y foco. Ningún color semántico —terracota, ámbar, verde, morado— rellena un botón primario ni una tarjeta completa.
 **The Pale Pair Rule.** Todo color semántico aparece como par: tinta (texto/borde) sobre su fondo pálido. Nunca tinta sobre blanco a gran tamaño, nunca fondo saturado con texto blanco (excepción única: el badge de alertas del menú).
 **The Instructor Color Rule.** Cada instructor tiene un color propio (elegido por admin) que tiñe sus tarjetas de clase con un degradado horizontal de 50 % → 20 % → 6 % de opacidad. Es el único color libre del sistema y siempre va lavado, nunca sólido.
 
@@ -307,7 +311,7 @@ Bordes: 1px línea en superficies; 1.5px en campos, botón secundario y chips de
 - **Do** conservar la iconografía por emoji en menú, títulos de sección e iconos de fila: es parte del sistema heredado y lo reconocen las usuarias.
 
 ### Don't:
-- **Don't** introducir un color de marca ni recolorear botones o barra lateral mientras la paleta siga registrada como abierta en PRODUCT.md; cuando se decida, entra por `--verde-osc`/`--bosque` y los tokens de acento, no pintado a mano.
+- **Don't** pintar color a mano: todo entra por los tokens (`--verde-osc`, `--bosque`, `--verde`, `--morado`…). Tampoco usar colores fuera del manual de marca: la paleta ya está cerrada.
 - **Don't** usar rojo, ámbar, verde o azul saturados como relleno de botón, fondo de tarjeta o texto sobre blanco a gran tamaño; siempre atenuados y en par.
 - **Don't** parecer app de gimnasio (negro con neón, fotos de stock, gamificación), ERP (azul corporativo, tablas grises densas) ni spa de Instagram (rosa pastel, degradados suaves, cursivas).
 - **Don't** poner párrafos ni texto de cuerpo en Fraunces, ni etiquetas en negrita negra grande.

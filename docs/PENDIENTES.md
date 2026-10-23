@@ -19,9 +19,10 @@ Lista viva. Se actualiza al cerrar cada punto (fecha entre paréntesis = cuándo
 
 ## Diseño (Impeccable) — después de `init` y `document`
 - [ ] **`/impeccable critique agenda`** evaluada en móvil: el dueño opera desde el celular, es la revisión de mayor valor. Alternativa: `critique portal-alumno`. (20-sep-2026)
+- [ ] **Regenerar `.impeccable/design.json`** con `/impeccable document`: el sidecar sigue teniendo los colores del sistema monocromo anterior (se deriva del artefacto construido, no se edita a mano). (23-oct-2026)
 - [ ] **`/impeccable polish`** para cerrar los 5 hallazgos del detector (bordes laterales gruesos en tarjeta de clase y filas de día; easing con rebote en modal/toast) y afinar antes de publicar. (20-sep-2026)
 - [ ] **`/impeccable adapt`**: revisar el CSS responsive heredado del monolito en celular y tablet. (20-sep-2026)
-- [ ] **Paleta de marca**: el dueño, Juan Antonio González Plata, debe elegir color (10 mockups en `Claude/Proyectos/Nexo Pilates/mockups-color/`). Hasta entonces, DESIGN.md la mantiene provisional; cuando se decida, entra por tokens (`--verde-osc`/`--bosque`), no pintada a mano. (20-sep-2026)
+- [x] **Paleta de marca**: cerrada con el manual de marca (`Empresas/Nexo Pilates/Nexo-Logo-Paleta-de-colores.pdf`). Aplicada por tokens la dirección C —marino #2F4363 protagonista, chispa #507ABC, lienzo de arena #F7F1E6, terracota #C84930, morado #6E3483—. Logotipo e isotipo nuevos en `public/*.svg`, recortados en vector del propio manual; `logo.jpeg` y el favicon genérico se retiraron. (23-oct-2026)
 
 ## Decisiones abiertas del negocio (requieren al dueño, Juan Antonio González Plata)
 - [ ] Plazo de retención del permiso médico (LFPDPPP exige plazo definido). (01-sep-2026)

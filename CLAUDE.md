@@ -57,7 +57,7 @@ PRODUCT.md / DESIGN.md   contexto de producto y sistema visual para Impeccable (
 referencia/
   nexo-pilates.html  app Fase 2 completa (3,344 líneas): fuente de verdad de UI y lógica a portar
   schema-fase2.sql   la tabla `estado` jsonb que se reemplaza
-public/logo.jpeg     logo (antes iba en base64 dentro del HTML)
+public/              logo.svg · logo-blanco.svg (barra lateral) · isotipo.svg (favicon) · isotipo-blanco.svg — SVG recortados del manual de marca
 ```
 
 ---

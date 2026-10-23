@@ -21,5 +21,5 @@ export function CardPoliticas() {
 
 /** Encabezado de los portales: logo pequeño. */
 export function HeroPortal() {
-  return <div className="hero-cliente" style={{ marginBottom: 4 }}><img src="/logo.jpeg" alt="Nexo" style={{ width: "min(240px,60%)" }} /></div>;
+  return <div className="hero-cliente" style={{ marginBottom: 4 }}><img src="/logo.svg" alt="Nexo" style={{ width: "min(240px,60%)" }} /></div>;
 }

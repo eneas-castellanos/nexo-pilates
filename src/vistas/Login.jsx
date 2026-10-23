@@ -22,7 +22,7 @@ export default function Login() {
 
   return (
     <div className="login-wrap">
-      <div className="hero-cliente"><img src="/logo.jpeg" alt="Nexo Pilates" /><div className="lema-c">Donde la tensión se convierte en placer</div></div>
+      <div className="hero-cliente"><img src="/logo.svg" alt="Nexo Pilates" /><div className="lema-c">Donde la tensión se convierte en placer</div></div>
       <div className="grid grid-2" style={{ maxWidth: 760, margin: "0 auto" }}>
         <form className="card" onSubmit={enviar}>
           <div className="seccion-titulo">🔐 Iniciar sesión</div>

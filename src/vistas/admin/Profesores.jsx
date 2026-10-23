@@ -30,7 +30,7 @@ export default function Profesores() {
 function ModalProfesor({ profesorId }) {
   const t = useAlmacen(); const ejecutar = useAccion(); const { cerrar } = useModal();
   const p = profesorId ? q.profesor(t, profesorId) : null;
-  const [d, setD] = useState({ nombre: p?.nombre || "", especialidades: p?.especialidades || [], telefono: p?.telefono || "", fecha_nac: p?.fecha_nac || "", color: p?.color || "#6b7d5e", bio: p?.bio || "", pago_tipo: p?.pago_tipo || "", pago_monto: p?.pago_monto || 0, foto_path: p?.foto_path || null });
+  const [d, setD] = useState({ nombre: p?.nombre || "", especialidades: p?.especialidades || [], telefono: p?.telefono || "", fecha_nac: p?.fecha_nac || "", color: p?.color || "#2F4363", bio: p?.bio || "", pago_tipo: p?.pago_tipo || "", pago_monto: p?.pago_monto || 0, foto_path: p?.foto_path || null });
   const s = (k, v) => setD(x => ({ ...x, [k]: v }));
   const toggleEsp = id => s("especialidades", d.especialidades.includes(id) ? d.especialidades.filter(x => x !== id) : [...d.especialidades, id]);
   return (<>

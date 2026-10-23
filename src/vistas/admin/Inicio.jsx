@@ -124,7 +124,7 @@ function CardNotificaciones({ t, verCliente, abrirVenta }) {
   const mesNombre = MESES[new Date().getMonth()];
   const cupCumple = t.cupones.find(cu => cu.solo_cumple && cu.activo);
   const diaHoy = new Date().getDate(), ahoraMs = Date.now();
-  const Hoy = () => <span className="chip" style={{ background: "#efe8fa", color: "#7c5cbf" }}>¡Hoy! 🎈</span>;
+  const Hoy = () => <span className="chip" style={{ background: "var(--morado-bg)", color: "var(--morado)" }}>¡Hoy! 🎈</span>;
   return (
     <div className="card"><div className="seccion-titulo">🔔 Notificaciones de {mesNombre}</div>
       <p style={{ fontSize: 12, color: "var(--gris)", marginBottom: 8 }}><b>🎂 Cumpleaños del mes</b> (alumnos vigentes){cupCumple && <> — recuérdales su cupón <span className="chip azul">{cupCumple.codigo}</span></>}</p>
