@@ -30,7 +30,10 @@ export default function Layout({ vista, irA, totalAlertas, onVistaAlumnos, child
   return (
     <div className="app">
       <nav className={"sidebar" + (abierto ? " abierto" : "")}>
-        <div className="logo-box"><img src="/logo-blanco.svg" alt="Nexo Pilates & Functional Hub" /></div>
+        <div className="logo-box">
+          <img className="logo-amplio" src="/logo-apilado-blanco.svg" alt="Nexo Pilates & Functional Hub" />
+          <img className="logo-compacto" src="/isotipo-blanco.svg" alt="Nexo Pilates & Functional Hub" />
+        </div>
         <button className="hamb" aria-label="Menú" onClick={() => setAbierto(a => !a)}>☰</button>
         <div className="lema">Donde la tensión se convierte en placer</div>
         {btn("inicio", <>🏠 Inicio {totalAlertas ? <span className="badge">{totalAlertas}</span> : null}</>)}

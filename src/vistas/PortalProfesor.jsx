@@ -31,7 +31,7 @@ export default function PortalProfesor() {
     <>
       <HeroPortal />
       <div className="card" style={{ display: "flex", alignItems: "center", gap: 14 }}><Avatar persona={p} px={56} />
-        <div style={{ flex: 1 }}><b style={{ fontSize: 18, fontFamily: "var(--serif)" }}>Hola, {p.nombre}{esCumple(p.fecha_nac) ? " 🎂" : ""}</b>
+        <div style={{ flex: 1 }}><b style={{ fontSize: 18, fontFamily: "var(--display)" }}>Hola, {p.nombre}{esCumple(p.fecha_nac) ? " 🎂" : ""}</b>
           <div style={{ color: "var(--gris)", fontSize: 13 }}>Instructor · {q.especialidadesDe(t, p).join(", ")} · Código: <b>{p.codigo || "—"}</b></div></div>
         <button className="btn sec mini" onClick={salir}>Salir</button></div>
       <div className="grid grid-4" style={{ marginBottom: 16 }}>

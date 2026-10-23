@@ -77,7 +77,7 @@ function PyL({ t, mes, p, toast }) {
         <tr key={id}><td style={{ color: "var(--gris)" }}><Desplegable id={id} abiertos={ab} setAbiertos={setAb} /> (−) {c}</td><td style={rojo}>−{fmtDinero(mo)}</td></tr>,
         ...(ab[id] ? egsMes.filter(e => e.categoria === c).sort((x, y) => y.monto - x.monto).map(e => <FilaDet key={e.id} texto={(e.concepto || "(sin concepto)") + " · " + fmtFecha(e.fecha) + (e.metodo ? " · " + e.metodo : "")} monto={e.monto} neg />) : [])]; })}
       <tr><td style={der}><b>Total egresos operativos</b></td><td style={rojo}><b>−{fmtDinero(p.totE)}</b></td></tr>
-      <tr><td style={{ ...der, fontSize: 15 }}><b>Utilidad neta</b></td><td style={der}><b style={{ color: p.utilidad >= 0 ? "var(--ok)" : "var(--rojo)", fontFamily: "var(--serif)", fontSize: 20 }}>{p.utilidad < 0 ? "−" : ""}{fmtDinero(Math.abs(p.utilidad))}</b></td></tr>
+      <tr><td style={{ ...der, fontSize: 15 }}><b>Utilidad neta</b></td><td style={der}><b style={{ color: p.utilidad >= 0 ? "var(--ok)" : "var(--rojo)", fontFamily: "var(--display)", fontSize: 20 }}>{p.utilidad < 0 ? "−" : ""}{fmtDinero(Math.abs(p.utilidad))}</b></td></tr>
     </tbody></table>
     <div style={{ marginTop: 14 }}><button className="btn sec" onClick={exportar}>⬇ Descargar P&L (CSV)</button></div></div>);
 }

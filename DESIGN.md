@@ -2,58 +2,62 @@
 name: Nexo Pilates
 description: Sistema visual del estudio — marino de marca sobre lienzo de arena, serif para lo importante, tarjetas que apenas flotan. Paleta oficial del manual de marca.
 colors:
-  tinta: "#231F20"
-  marino: "#2F4363"
-  marino-oscuro: "#1E2E46"
+  negro-grafito: "#231F20"
+  cobalto-oscuro: "#2F4363"
+  cobalto-hover: "#1E2E46"
   chispa: "#507ABC"
-  arena-lienzo: "#F7F1E6"
-  arena: "#EFE6D3"
-  linea: "#E6DCC8"
-  gris: "#8b8880"
+  uva: "#763087"
+  hematita-roja: "#C94930"
+  arena: "#EAD7BA"
+  lienzo: "#F8F1E7"
+  arena-ui: "#F2E7D6"
+  arena-sutil: "#FBF6EF"
+  linea: "#E8DCC6"
+  linea-fuerte: "#DBC9AC"
+  gris: "#6B6862"
   gris-tierra: "#6d6a63"
   blanco: "#ffffff"
-  terracota: "#C84930"
-  terracota-fondo: "#FAE8E3"
-  ambar: "#b58530"
-  ambar-fondo: "#f8f0dc"
-  ok: "#5c8a5c"
-  ok-fondo: "#e9f2e5"
-  azul: "#507ABC"
-  azul-fondo: "#E9EFF8"
-  morado: "#6E3483"
-  morado-fondo: "#F1E7F5"
+  hematita-tinta: "#B9432C"
+  hematita-fondo: "#F8E7E4"
+  ambar: "#8F672B"
+  ambar-fondo: "#F8EFDA"
+  ok: "#4F764F"
+  ok-fondo: "#EAF0EA"
+  azul: "#436CAE"
+  azul-fondo: "#E8EEF6"
+  uva-fondo: "#EDE4EF"
 typography:
   display:
-    fontFamily: "Fraunces, Georgia, 'Times New Roman', serif"
+    fontFamily: "Zalando Sans Expanded, Zalando Sans, Montserrat, system-ui, sans-serif"
     fontSize: "32px"
     fontWeight: 600
     lineHeight: 1.15
     letterSpacing: "0.3px"
   headline:
-    fontFamily: "Fraunces, Georgia, serif"
+    fontFamily: "Zalando Sans Expanded, Zalando Sans, Montserrat, system-ui, sans-serif"
     fontSize: "22px"
     fontWeight: 600
     lineHeight: 1.2
     letterSpacing: "0.2px"
   title:
-    fontFamily: "Fraunces, Georgia, serif"
+    fontFamily: "Zalando Sans Expanded, Zalando Sans, Montserrat, system-ui, sans-serif"
     fontSize: "17px"
     fontWeight: 600
     lineHeight: 1.3
     letterSpacing: "0.2px"
   numeral:
-    fontFamily: "Fraunces, Georgia, serif"
+    fontFamily: "Zalando Sans Expanded, Zalando Sans, Montserrat, system-ui, sans-serif"
     fontSize: "30px"
     fontWeight: 600
     lineHeight: 1.1
     letterSpacing: "0.3px"
   body:
-    fontFamily: "Outfit, 'Avenir Next', 'Segoe UI', system-ui, sans-serif"
+    fontFamily: "Montserrat, Avenir Next, Segoe UI, system-ui, sans-serif"
     fontSize: "15px"
     fontWeight: 400
     lineHeight: 1.5
   label:
-    fontFamily: "Outfit, system-ui, sans-serif"
+    fontFamily: "Montserrat, Avenir Next, Segoe UI, system-ui, sans-serif"
     fontSize: "11px"
     fontWeight: 600
     lineHeight: 1.2
@@ -74,21 +78,21 @@ spacing:
   xl: "34px"
 components:
   button-primary:
-    backgroundColor: "{colors.negro}"
-    textColor: "{colors.hueso}"
+    backgroundColor: "{colors.cobalto-oscuro}"
+    textColor: "{colors.lienzo}"
     rounded: "{rounded.pill}"
     padding: "10px 20px"
   button-primary-hover:
-    backgroundColor: "{colors.negro-profundo}"
-    textColor: "{colors.hueso}"
+    backgroundColor: "{colors.cobalto-hover}"
+    textColor: "{colors.lienzo}"
   button-secondary:
     backgroundColor: "{colors.blanco}"
-    textColor: "{colors.negro}"
+    textColor: "{colors.cobalto-oscuro}"
     rounded: "{rounded.pill}"
     padding: "10px 20px"
   button-danger:
-    backgroundColor: "{colors.rojo-fondo}"
-    textColor: "{colors.rojo}"
+    backgroundColor: "{colors.hematita-fondo}"
+    textColor: "{colors.hematita-tinta}"
     rounded: "{rounded.pill}"
     padding: "10px 20px"
   button-ghost:
@@ -112,7 +116,7 @@ components:
     typography: "{typography.label}"
   input:
     backgroundColor: "{colors.blanco}"
-    textColor: "{colors.negro}"
+    textColor: "{colors.cobalto-oscuro}"
     rounded: "{rounded.md}"
     padding: "10px 12px"
   modal:
@@ -120,7 +124,7 @@ components:
     rounded: "{rounded.modal}"
     padding: "26px 28px"
   sidebar:
-    backgroundColor: "{colors.negro}"
+    backgroundColor: "{colors.cobalto-oscuro}"
     textColor: "#e9e6dc"
     width: "236px"
   nav-item-active:
@@ -136,15 +140,17 @@ components:
 
 **Creative North Star: "El salón en calma"**
 
-La app se ve como el salón antes de la clase: superficies claras, aire entre las cosas, y un solo trazo de color que dice lo importante. El fondo es arena diluida, no blanco; las tarjetas son blancas y se despegan de él apenas medio milímetro. Los títulos y los números grandes hablan con una serif de carácter (Fraunces); todo lo demás —etiquetas, cuerpo, botones— es una sans limpia (Outfit) que no compite. El resultado es sereno y cálido, y al mismo tiempo preciso: cada estado se lee de un vistazo por su chip y su color semántico, sin que la pantalla grite.
+La app se ve como el salón antes de la clase: superficies claras, aire entre las cosas, y un solo trazo de color que dice lo importante. El fondo es arena diluida, no blanco; las tarjetas son blancas y se despegan de él apenas medio milímetro. Los títulos y los números grandes hablan con la expandida de la marca (Zalando Sans Expanded), de trazo ancho y seguro; todo lo demás —etiquetas, cuerpo, botones— es Montserrat, que no compite. El resultado es sereno y cálido, y al mismo tiempo preciso: cada estado se lee de un vistazo por su chip y su color semántico, sin que la pantalla grite.
 
-El sistema nació monocromo porque el logo lo era. **El 23-oct-2026 se adoptó la paleta oficial del manual de marca** (`Empresas/Nexo Pilates/Nexo-Logo-Paleta-de-colores.pdf`, del 2-sep-2026): tinta #231F20, marino #2F4363, terracota #C84930, arena #EADAB9, blanco y morado #6E3483, más el azul #507ABC del punto del isotipo, que es el único color del logo. De las tres direcciones que se probaron sobre la app real, Eneas eligió la **C**: marino protagonista en botón primario y barra lateral, chispa #507ABC en acentos y foco, y lienzo de arena diluida (#F7F1E6) en vez de hueso neutro. Los colores funcionales —terracota, ámbar, verde, azul— siguen apareciendo tenues sobre su propio fondo pálido.
+El sistema nació monocromo porque el logo lo era. **El 23-oct-2026 se adoptó la identidad de marca** de la `Guía rápida de uso de marca v03` y el manual del logotipo (`Empresas/Nexo Pilates/`). Los cinco colores oficiales se toman por su **RGB**, no por el hex impreso: la guía repite `#231F20` en los cinco, que es un error de la guía. De las tres direcciones que se probaron sobre la app real, Eneas eligió la **C**: Cobalto protagonista en botón primario y barra lateral, la chispa #507ABC del punto del isotipo en acentos y foco, y lienzo de Arena diluida en vez de hueso neutro.
+
+Las tintas semánticas no son los colores de marca en crudo: se oscurecen lo mínimo para dar **4.5:1 sobre su propio fondo pálido y sobre el lienzo**, porque el público incluye adultas mayores y la app se usa de pie, con prisa y a plena luz. La Hematita Roja #C94930 vive en los rellenos y barras; su tinta de texto es #B9432C.
 
 No es una app de gimnasio (nada de negro con neón ni gamificación), no es un ERP (nada de azul corporativo ni tablas grises) y no es un spa de Instagram (nada de rosas pastel, degradados ni cursivas). Es una herramienta de trabajo con modales, refinada y contenida.
 
 **Key Characteristics:**
-- Hueso como lienzo, blanco como superficie, negro como única voz fuerte.
-- Serif (Fraunces) solo para títulos de página, encabezados de modal, títulos de sección y numerales; sans (Outfit) para todo lo operativo.
+- Arena diluida como lienzo, blanco como superficie, Cobalto como única voz fuerte.
+- Zalando Sans Expanded (principal de marca) solo para títulos de página, encabezados de modal, títulos de sección y numerales; Montserrat (secundaria de marca) para todo lo operativo.
 - Etiquetas en mayúsculas pequeñas con tracking amplio (11px / 0.9px): el ritmo visual del sistema.
 - Color semántico siempre en par tinta + fondo pálido; nunca saturado, nunca de relleno grande.
 - Botones píldora; tarjetas y campos con esquinas de 10–16px; modales de 20px.
@@ -164,45 +170,51 @@ Un neutro cálido de papel con una sola tinta, y cuatro colores funcionales que 
 Los nombres `--verde*` son históricos (vienen de cuando el acento era verde). Son los tokens de acento; no se renombran para no tocar las 24 referencias del CSS.
 
 ### Neutral
-- **Hueso** (#f7f6f4): fondo de página. Lleva dos halos radiales casi imperceptibles (5% y 4% de negro) que evitan el blanco plano.
+Todos los neutros cálidos salen de la Arena de marca (#EAD7BA) mezclada con blanco; no hay grises fríos en el sistema.
+
+- **Lienzo** (#F8F1E7, Arena al 35%): fondo de página. Lleva dos halos radiales casi imperceptibles que evitan el plano.
 - **Blanco** (#ffffff): superficie de tarjetas, modales, campos y botón secundario.
-- **Beige** (#eae8e4): fondos de chip neutro, pestañas inactivas, campos deshabilitados, barras de progreso vacías.
-- **Beige claro** (#f0efed): tinte de la tarjeta de clase y hover del botón secundario.
-- **Línea** (#e2e0db): borde de tarjetas, campos y separadores.
-- **Gris** (#8b8880): texto secundario, etiquetas, subtítulos, iconos fantasma. Es el color con más presencia después del negro.
+- **Arena UI** (#F2E7D6, al 60%): chip neutro, pestañas inactivas, campos deshabilitados, barras de progreso vacías.
+- **Arena sutil** (#FBF6EF, al 20%): hover de fila de tabla y de fila de acción.
+- **Línea** (#E8DCC6): borde de tarjetas, campos y separadores.
+- **Línea fuerte** (#DBC9AC): borde del botón secundario, hover de campo, celda de sala vacía, barra de desplazamiento.
+- **Gris** (#6B6862): texto secundario, etiquetas, subtítulos. Da 4.5:1 sobre lienzo, blanco y Arena UI; el #8b8880 anterior se quedaba en 3.1 y era el defecto de accesibilidad más extendido del sistema.
 - **Gris tierra** (#6d6a63): acentos discretos (fecha de cumpleaños en el perfil).
 
 ### Semantic
-- **Rojo** (#b6503f) sobre **rojo fondo** (#f8e9e4): faltas, saldos por cobrar, clase llena, acciones destructivas, egresos. Un rojo ladrillo, nunca alarma.
-- **Ámbar** (#b58530) sobre **ámbar fondo** (#f8f0dc): pendientes (asistencias por marcar, check-in tardío, lista de espera, stock bajo, bandera de salud).
-- **Verde ok** (#5c8a5c) sobre **ok fondo** (#e9f2e5): confirmado, asistió, validado, ingresos, lugar libre.
-- **Azul** (#5b7d99) sobre **azul fondo** (#e8eff5): informativo (pre-registro, invitado, cupón, lugar del instructor, avisos).
-- **Festejo** (#7c5cbf): solo el icono parpadeante de cumpleaños/aniversario del día.
+Cada par da ≥4.5:1 de tinta sobre su fondo.
+
+- **Hematita** (#B9432C) sobre **#F8E7E4**: faltas, saldos por cobrar, clase llena, acciones destructivas, egresos. Es la Hematita Roja de marca un paso más oscura, para que el chip de 11.5px se lea.
+- **Ámbar** (#8F672B) sobre **#F8EFDA**: pendientes (asistencias por marcar, check-in tardío, lista de espera, stock bajo, bandera de salud). Es el extremo oscuro de la Arena.
+- **Verde ok** (#4F764F) sobre **#EAF0EA**: confirmado, asistió, validado, ingresos, lugar libre. **Es el único color funcional fuera de la marca**: la paleta no tiene verde y el estado "confirmado" necesita distinguirse del rojo sin depender del texto.
+- **Azul** (#436CAE) sobre **#E8EEF6**: informativo (pre-registro, invitado, cupón, lugar del instructor, avisos). Es la chispa del isotipo oscurecida para texto.
+- **Uva** (#763087) sobre **#EDE4EF**: cumpleaños y aniversarios del mes, incluido el icono parpadeante del día.
 
 ### Named Rules
 **The Single Accent Rule.** El único acento saturado de la interfaz es el marino de marca, con la chispa #507ABC como secundario en bordes, barras finas y foco. Ningún color semántico —terracota, ámbar, verde, morado— rellena un botón primario ni una tarjeta completa.
+**The Readable Ink Rule.** Un color de marca se usa tal cual en rellenos, barras y bordes; cuando se vuelve texto, se usa su tinta oscurecida. Ningún texto del sistema baja de 4.5:1 sobre su fondo.
 **The Pale Pair Rule.** Todo color semántico aparece como par: tinta (texto/borde) sobre su fondo pálido. Nunca tinta sobre blanco a gran tamaño, nunca fondo saturado con texto blanco (excepción única: el badge de alertas del menú).
 **The Instructor Color Rule.** Cada instructor tiene un color propio (elegido por admin) que tiñe sus tarjetas de clase con un degradado horizontal de 50 % → 20 % → 6 % de opacidad. Es el único color libre del sistema y siempre va lavado, nunca sólido.
 
 ## Typography
 
-**Display Font:** Fraunces (con Georgia, Times New Roman, serif), opsz 9–144, pesos 500–700
-**Body Font:** Outfit (con Avenir Next, Segoe UI, system-ui), pesos 300–700
-**Label/Mono Font:** ninguno distinto; las etiquetas son Outfit 600 en mayúsculas.
+**Display Font:** Zalando Sans Expanded — **principal de marca** (con Zalando Sans, Montserrat, system-ui), pesos 500–700
+**Body Font:** Montserrat — **secundaria de marca** (con Avenir Next, Segoe UI, system-ui), pesos 300–700
+**Label/Mono Font:** ninguno distinto; las etiquetas son Montserrat 600 en mayúsculas.
 
-**Character:** Una serif con personalidad para lo que se lee una vez y de lejos —el título de la página, el número grande, el nombre de la alumna en el modal— y una sans geométrica y amable para lo que se lee cien veces al día. El contraste entre ambas es lo que hace que una herramienta administrativa se sienta de un estudio boutique y no de una oficina.
+**Character:** Las dos caras las fija la guía de marca. La expandida se reserva para lo que se lee una vez y de lejos —el título de la página, el número grande, el nombre de la alumna en el modal—: su ancho es el mismo gesto de las letras del logotipo, de peso visual fuerte y bordes internos suaves. Montserrat sostiene lo que se lee cien veces al día. El contraste no es serif contra sans, sino ancho contra normal.
 
 ### Hierarchy
-- **Display** (Fraunces 600, 32px, tracking 0.3px): título de página. En móvil baja a 24px.
-- **Headline** (Fraunces 600, 22px): encabezado de modal. Nombre del alumno en su perfil.
-- **Title** (Fraunces 600, 17px): título de sección dentro de tarjetas, siempre con una línea de 1px que corre hasta el borde derecho (`.seccion-titulo::after`). Semana en la agenda (19px). Logo tipográfico de respaldo (26px, tracking 3px).
-- **Numeral** (Fraunces 600, 30px): cifra de las tarjetas de estadística; 26px en el total del ticket; 22px en el precio de producto; 20px en el día del calendario semanal y la utilidad neta.
-- **Body** (Outfit 400, 15px, 1.5): texto general; 14px en celdas de tabla y campos; 13–13.5px en descripciones secundarias en gris; 12–12.5px en notas al pie de tarjeta.
-- **Label** (Outfit 600, 11px, mayúsculas, tracking 0.9px, gris): etiquetas de campo, encabezados de tabla (10.5px, tracking 1.1px), etiqueta de estadística (tracking 1.1px), título de grupo del menú (tracking 1.4px), lema (9.5px, tracking 1.1px).
-- **Nav** (Outfit 500, 15.5px): ítems del menú lateral; 600 cuando activo.
+- **Display** (Zalando Sans Expanded 600, 32px, tracking 0.3px): título de página. En móvil baja a 24px.
+- **Headline** (Zalando Sans Expanded 600, 22px): encabezado de modal. Nombre del alumno en su perfil.
+- **Title** (Zalando Sans Expanded 600, 17px): título de sección dentro de tarjetas, siempre con una línea de 1px que corre hasta el borde derecho (`.seccion-titulo::after`). Semana en la agenda (19px). Logo tipográfico de respaldo (26px, tracking 3px).
+- **Numeral** (Zalando Sans Expanded 600, 30px): cifra de las tarjetas de estadística; 26px en el total del ticket; 22px en el precio de producto; 20px en el día del calendario semanal y la utilidad neta.
+- **Body** (Montserrat 400, 15px, 1.5): texto general; 14px en celdas de tabla y campos; 13–13.5px en descripciones secundarias en gris; 12–12.5px en notas al pie de tarjeta.
+- **Label** (Montserrat 600, 11px, mayúsculas, tracking 0.9px, gris): etiquetas de campo, encabezados de tabla (10.5px, tracking 1.1px), etiqueta de estadística (tracking 1.1px), título de grupo del menú (tracking 1.4px), lema (9.5px, tracking 1.1px).
+- **Nav** (Montserrat 500, 15.5px): ítems del menú lateral; 600 cuando activo.
 
 ### Named Rules
-**The Serif Once Rule.** En cualquier tarjeta hay a lo sumo un elemento en Fraunces: su título o su cifra. Nunca párrafos en serif.
+**The Display Once Rule.** En cualquier tarjeta hay a lo sumo un elemento en la expandida: su título o su cifra. Nunca párrafos.
 **The Quiet Label Rule.** Toda etiqueta de campo o de columna es mayúscula pequeña, gris y con tracking; nunca negrita negra de 14px. La jerarquía la da el valor, no la etiqueta.
 
 ## Layout
@@ -248,7 +260,7 @@ Bordes: 1px línea en superficies; 1.5px en campos, botón secundario y chips de
 
 ### Buttons
 - **Shape:** píldora (24px); mini 16px.
-- **Primary:** tinta negra sobre texto hueso (#fbf9f3), 10px 20px, Outfit 600 14px; hover a negro profundo con 1px de elevación.
+- **Primary:** Cobalto #2F4363 con texto hueso (#fbf9f3), 10px 20px, Montserrat 600 14px; hover a #1E2E46 con 1px de elevación.
 - **Secondary:** blanco con borde 1.5px #d8d1c1 y texto negro; hover a beige claro sin elevación.
 - **Danger:** rojo fondo con texto rojo, sin sombra; hover ligeramente más oscuro.
 - **Ghost:** transparente, texto gris, 5px 9px; hover a rojo sobre rojo fondo (se usa para ✕ y 🗑️).
@@ -257,12 +269,12 @@ Bordes: 1px línea en superficies; 1.5px en campos, botón secundario y chips de
 - El botón primario es el único elemento con color de relleno saturado en una pantalla; hay a lo sumo uno por tarjeta o modal.
 
 ### Chips
-- **Style:** píldora 20px, 3.5px 11px, Outfit 600 11.5px, con un punto de 5px del mismo color antes del texto (`::before`).
+- **Style:** píldora 20px, 3.5px 11px, Montserrat 600 11.5px, con un punto de 5px del mismo color antes del texto (`::before`).
 - **Variantes:** rojo, ámbar, ok, azul (par tinta + fondo pálido) y gris (gris sobre beige). Estado de reserva, vigencia de paquete, código de cupón, cupo de clase.
 - Nunca interactivos; para filtros se usan pestañas.
 
 ### Tabs (mini-tabs)
-- Píldoras de 22px, 7px 17px, Outfit 600 13px, gris sobre beige; activa: hueso sobre negro con la sombra del botón primario. Selector de vista (día/semana/mes), pestañas de modal, periodos de analítica.
+- Píldoras de 22px, 7px 17px, Montserrat 600 13px, gris sobre Arena UI; activa: hueso sobre Cobalto con la sombra del botón primario. Selector de vista (día/semana/mes), pestañas de modal, periodos de analítica.
 
 ### Cards / Containers
 - **Corner Style:** 16px.
@@ -270,18 +282,18 @@ Bordes: 1px línea en superficies; 1.5px en campos, botón secundario y chips de
 - **Shadow Strategy:** reposo → hover (ver Elevación).
 - **Border:** 1px línea.
 - **Internal Padding:** 22px 24px (16px 14px en móvil).
-- **Stat:** misma tarjeta con barra superior de 3px (grafito; rojo/ámbar/verde según estado), cifra en Fraunces 30px y etiqueta gris en mayúsculas.
-- **Título de sección:** Fraunces 17px seguido de una línea de 1px que llena el resto del ancho.
+- **Stat:** misma tarjeta con barra superior de 3px (chispa; hematita/ámbar/verde según estado), cifra en la expandida a 30px y etiqueta gris en mayúsculas.
+- **Título de sección:** expandida 17px seguida de una línea de 1px que llena el resto del ancho.
 
 ### Inputs / Fields
-- **Style:** blanco, borde 1.5px línea, 10px de radio, 10px 12px, Outfit 14px, ancho completo.
-- **Hover:** borde #cfc6b4. **Focus:** borde grafito + anillo de 3px rgba(107,125,94,.18) (verde histórico, casi neutro).
+- **Style:** blanco, borde 1.5px línea, 10px de radio, 10px 12px, Montserrat 14px, ancho completo.
+- **Hover:** borde línea fuerte (#DBC9AC). **Focus:** borde chispa + anillo de 3px rgba(80,122,188,.28).
 - **Label:** encima, mayúscula pequeña gris.
 - **Disabled:** fondo beige. **Error:** no existe tratamiento propio; los errores se comunican por toast o `alert`.
 
 ### Navigation
-- Barra lateral negra (degradado 170° de #171717 a #000) con la caja blanca del logo arriba, lema en 9.5px mayúsculas al 50 %, e ítems Outfit 15.5px al 68 % de opacidad. Hover: opacidad 1, fondo blanco al 7 %, desplazamiento de 2px. Activo: fondo hueso al 13 %, negrita, y una pestaña blanca de 3.5px en el borde izquierdo. Grupos plegables con título en mayúsculas 11px al 45 % y flecha que gira 90°. Badge rojo de alertas en el ítem Inicio.
-- Móvil: barra superior pegajosa de 38px con hamburguesa; el menú desplegado ocupa el ancho.
+- Barra lateral en degradado 170° de Cobalto #2F4363 a Negro Grafito #231F20, con el **logotipo apilado en blanco a 128px** arriba (sin caja), lema en 9.5px mayúsculas al 50 %, e ítems Montserrat 15.5px al 68 % de opacidad. Hover: opacidad 1, fondo blanco al 7 %, desplazamiento de 2px. Activo: fondo hueso al 13 %, negrita, y una pestaña blanca de 3.5px en el borde izquierdo. Grupos plegables con título en mayúsculas 11px al 45 % y flecha que gira 90°. Badge rojo de alertas en el ítem Inicio.
+- Móvil: barra superior pegajosa con el **isotipo en blanco a 34px** y hamburguesa; el menú desplegado ocupa el ancho. La guía de marca fija 70px como reducción mínima del isotipo; esa cifra es para reproducción impresa y una barra que la respetara se comería 70px de alto permanentes en el teléfono del dueño, así que aquí se baja a 34px, que en SVG se lee sin pérdida. Es la única desviación consciente de la guía.
 
 ### Lista de acciones (`.alerta-item`) — componente firma
 - Fila de 12px de alto con icono cuadrado de 38px (radio 12px, fondo pálido semántico), texto en dos líneas (negrita 14px + gris 12.5px) y acciones a la derecha. Es la unidad de todo lo operativo: alertas, historial, paquetes, lista de espera, alumnos de una clase. Hover a #faf7f0.
@@ -293,16 +305,27 @@ Bordes: 1px línea en superficies; 1.5px en campos, botón secundario y chips de
 - Rejilla de cuadrados de 36px (56px con nombre debajo). Vacío: borde punteado. Lugar: tinta sólida con número blanco; libre elegible: verde; ocupado: rojo fondo con nombre corto debajo; instructor: azul con 🧑‍🏫. Es el diferenciador del producto y debe leerse igual en cualquier pantalla.
 
 ### Modal
-- Blanco, 20px de radio, 26px 28px, máximo 580px, sobre velo oscuro con desenfoque. Entra con una subida de 14px y escala 0.98→1 en 220ms. Encabezado Fraunces 22px; filas de campos en dos columnas (una en móvil); pie con botones a la derecha.
+- Blanco, 20px de radio, 26px 28px, máximo 580px, sobre velo oscuro con desenfoque. Entra con una subida de 14px y escala 0.98→1 en 220ms. Encabezado en la expandida a 22px; filas de campos en dos columnas (una en móvil); pie con botones a la derecha.
 
 ### Toast
 - Píldora negra flotante al pie, texto hueso 14px, 2.5s, sube 8px al aparecer.
 
+## Excepciones declaradas
+
+El detector mecánico marca cuatro cosas que en este proyecto son intencionales, y así se quedan:
+
+- **Borde lateral de 5px en la tarjeta de clase y en la fila de día.** Lleva el color del instructor con su degradado lavado; es el componente firma de la agenda y el único lugar donde existe ese borde.
+- **Barra superior de 3px en la tarjeta de estadística.** Es el acento de estado del componente, no decoración.
+- **Montserrat como tipografía de cuerpo.** El detector la considera una cara sobreexpuesta; es la **secundaria oficial de la marca** y manda la guía, no la preferencia del sistema.
+- **Tamaños de tipografía fuera de la rampa documentada.** Es una app administrativa densa con escalas finas heredadas de Fase 2; la rampa de DESIGN.md describe los seis roles, no el inventario completo.
+
+Lo que **sí** se corrigió en la pasada de pulido del 23-oct-2026: el anillo de foco y el borde del día de hoy seguían en el verde del sistema anterior; el morado de cumpleaños era #7c5cbf; el mapa de sala tenía un celeste sin marca; el modal y el toast entraban con sobreimpulso (`cubic-bezier(.2,.9,.3,1.1/1.2)`) y ahora desaceleran con `cubic-bezier(.22,1,.36,1)`.
+
 ## Do's and Don'ts
 
 ### Do:
-- **Do** usar hueso (#f7f6f4) como fondo de página y blanco solo para superficies; el contraste entre ambos es la profundidad base.
-- **Do** reservar Fraunces para título de página, encabezado de modal, título de sección y cifras; todo lo demás en Outfit.
+- **Do** usar el lienzo de Arena (#F8F1E7) como fondo de página y blanco solo para superficies; el contraste entre ambos es la profundidad base.
+- **Do** reservar Zalando Sans Expanded para título de página, encabezado de modal, título de sección y cifras; todo lo demás en Montserrat.
 - **Do** escribir toda etiqueta de campo, columna y estadística en mayúscula pequeña gris con tracking (11px / 0.9px).
 - **Do** expresar cada estado con su par semántico (tinta + fondo pálido) en un chip; rojo = falta/deuda/destructivo, ámbar = pendiente, verde = confirmado, azul = informativo.
 - **Do** teñir las tarjetas de clase con el color del instructor en degradado lavado (50 → 20 → 6 %); es la única aparición de color libre.
@@ -314,7 +337,7 @@ Bordes: 1px línea en superficies; 1.5px en campos, botón secundario y chips de
 - **Don't** pintar color a mano: todo entra por los tokens (`--verde-osc`, `--bosque`, `--verde`, `--morado`…). Tampoco usar colores fuera del manual de marca: la paleta ya está cerrada.
 - **Don't** usar rojo, ámbar, verde o azul saturados como relleno de botón, fondo de tarjeta o texto sobre blanco a gran tamaño; siempre atenuados y en par.
 - **Don't** parecer app de gimnasio (negro con neón, fotos de stock, gamificación), ERP (azul corporativo, tablas grises densas) ni spa de Instagram (rosa pastel, degradados suaves, cursivas).
-- **Don't** poner párrafos ni texto de cuerpo en Fraunces, ni etiquetas en negrita negra grande.
+- **Don't** poner párrafos ni texto de cuerpo en Zalando Sans Expanded: es una expandida, solo aguanta títulos cortos y cifras. Tampoco etiquetas en negrita negra grande.
 - **Don't** añadir sombras estructurales a tarjetas en reposo ni quitar el borde de 1px confiando en la sombra.
 - **Don't** usar bordes laterales gruesos de color fuera de la tarjeta de clase y la fila de día (donde llevan el color del instructor y su degradado); en cualquier otra tarjeta el acento es la barra superior de 3px de las estadísticas o nada.
 - **Don't** usar easing elástico o con rebote en interacciones nuevas; la única curva con sobreimpulso es la entrada del modal heredada (`cubic-bezier(.2,.9,.3,1.1)`), y no se extiende.

@@ -67,7 +67,7 @@ function ModalVentaProducto({ productoId }) {
     <p style={{ color: "var(--gris)", fontSize: 13, marginBottom: 12 }}>{fmtDinero(p.precio)} c/u · {p.stock} en stock</p>
     <div className="fila"><div><label>Cantidad</label><input type="number" min={1} max={p.stock} value={cant} onChange={e => setCant(e.target.value)} /></div><div><label>Método de pago</label><select value={metodo} onChange={e => setMetodo(e.target.value)}>{METODOS.map(m => <option key={m}>{m}</option>)}</select></div></div>
     <div className="fila uno"><div><label>Alumno (opcional)</label><select value={cli} onChange={e => setCli(e.target.value)}><option value="">Venta al público</option>{[...t.clientes].sort((a, b) => a.nombre.localeCompare(b.nombre)).map(c => <option key={c.id} value={c.id}>{c.nombre}</option>)}</select></div></div>
-    <p style={{ fontSize: 15, marginTop: 4 }}>Total: <b style={{ fontFamily: "var(--serif)", fontSize: 20 }}>{fmtDinero((parseInt(cant) || 0) * Number(p.precio))}</b></p>
+    <p style={{ fontSize: 15, marginTop: 4 }}>Total: <b style={{ fontFamily: "var(--display)", fontSize: 20 }}>{fmtDinero((parseInt(cant) || 0) * Number(p.precio))}</b></p>
     <div className="pie"><button className="btn sec" onClick={cerrar}>Cancelar</button><button className="btn" onClick={async () => { const r = await ejecutar(api.cobrarPOS, { carrito: [{ tipo: "producto", id: p.id, cantidad: parseInt(cant) || 0 }], cliente_id: cli || null, metodo, cupon: null }); if (r.ok) cerrar(); }}>Registrar venta</button></div>
   </>);
 }

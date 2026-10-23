@@ -15,7 +15,7 @@ export function CardAvisos() {
 export function CardPoliticas() {
   const t = useAlmacen(); const tx = (q.config(t).politicas || "").trim();
   if (!tx) return null;
-  return (<div className="card"><details><summary style={{ cursor: "pointer", fontFamily: "var(--serif)", fontSize: 16, fontWeight: 600 }}>📜 Políticas del estudio</summary>
+  return (<div className="card"><details><summary style={{ cursor: "pointer", fontFamily: "var(--display)", fontSize: 16, fontWeight: 600 }}>📜 Políticas del estudio</summary>
     <div style={{ whiteSpace: "pre-line", fontSize: 13.5, color: "var(--tinta)", marginTop: 10, lineHeight: 1.7 }}>{tx}</div></details></div>);
 }
 

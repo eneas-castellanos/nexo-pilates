@@ -43,8 +43,8 @@ Sistema de gestión de un estudio boutique de pilates y entrenamiento funcional 
 ## Brand Commitments
 
 - Nombre: **Nexo Pilates & Functional Hub**. Lema: **"Donde la tensión se convierte en placer"**.
-- Logo en `public/logo.jpeg` (figura humana en tinta negra sobre blanco; llega como JPEG, sin versión vectorial).
-- **Paleta cerrada (23-oct-2026).** Rige el manual de marca `Empresas/Nexo Pilates/Nexo-Logo-Paleta-de-colores.pdf`: tinta #231F20, marino #2F4363, terracota #C84930, arena #EADAB9, blanco y morado #6E3483, con el azul #507ABC del punto del isotipo. En la app se aplicó la dirección **marino protagonista con lienzo de arena**. Los 10 mockups de color de `Claude/Proyectos/Nexo Pilates/mockups-color/` quedan sin efecto. El logotipo y el isotipo viven en `public/` como SVG recortados del propio manual.
+- **Identidad fijada por la `Guía rápida de uso de marca v03`** (`Empresas/Nexo Pilates/`). Logotipo, versión apilada e isotipo viven en `public/` como SVG vectoriales recortados del manual. Reducción mínima que fija la guía: logotipo horizontal con bajada 209.47 px de ancho, apilado 75 px, isotipo 70 px. Tipografías de marca: **Zalando Sans Expanded** (principal) y **Montserrat** (secundaria), ambas en Google Fonts.
+- **Paleta cerrada (23-oct-2026).** Cinco colores oficiales, tomados por su RGB porque los hex impresos en la guía están equivocados (repite #231F20 en los cinco): Negro Grafito 34,31,32 · Cobalto Oscuro 47,67,99 · Uva 118,48,135 · Hematita Roja 201,73,48 · Arena 234,215,186. Más el azul #507ABC del punto del isotipo, que la guía llama "La Mente". En la app se aplicó la dirección **marino protagonista con lienzo de arena**. Los 10 mockups de color de `Claude/Proyectos/Nexo Pilates/mockups-color/` quedan sin efecto. El logotipo y el isotipo viven en `public/` como SVG recortados del propio manual.
 - Voz: cercana y directa, en segunda persona ("Confirma tu asistencia"), con emojis funcionales como iconografía en la interfaz heredada.
 
 ## Evidence on Hand

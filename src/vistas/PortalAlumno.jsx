@@ -53,7 +53,7 @@ export default function PortalAlumno() {
     <>
       <HeroPortal />
       <div className="card" style={{ display: "flex", alignItems: "center", gap: 14 }}><Avatar persona={c} px={56} />
-        <div style={{ flex: 1 }}><b style={{ fontSize: 18, fontFamily: "var(--serif)" }}>Hola, {c.nombre}{esCumple(c.fecha_nac) ? " 🎂" : ""}</b>
+        <div style={{ flex: 1 }}><b style={{ fontSize: 18, fontFamily: "var(--display)" }}>Hola, {c.nombre}{esCumple(c.fecha_nac) ? " 🎂" : ""}</b>
           <div style={{ color: "var(--gris)", fontSize: 13 }}>Código de alumno: <b>{c.codigo || "—"}</b></div></div>
         <button className="btn sec mini" onClick={salir}>Salir</button></div>
       <div className="grid grid-4" style={{ marginBottom: 16 }}>
