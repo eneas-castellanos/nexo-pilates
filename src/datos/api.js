@@ -426,19 +426,9 @@ export function guardarPaquete(id, d) {
 }
 export function borrarPaquete(id) { almacen.eliminar("paquetes", id); return ok("Paquete eliminado"); }
 
-/* ---- Salas ---- */
-export function guardarSala(id, d) {
-  if (!limpio(d.nombre)) return err("Ponle nombre a la sala");
-  const alum = (d.posiciones || []).filter(p => !p.inst).length;
-  if (!alum) return err("Coloca al menos un lugar de alumno");
-  const fila = { nombre: d.nombre.trim(), filas: parseInt(d.filas) || 1, columnas: parseInt(d.columnas) || 1, posiciones: d.posiciones };
-  if (id) almacen.actualizar("salas", id, fila); else almacen.insertar("salas", { id: uuid(), ...fila });
-  return ok("Sala guardada — aforo " + alum + " lugares");
-}
-export function borrarSala(id) {
-  t().clases.filter(c => c.sala_id === id).forEach(c => almacen.actualizar("clases", c.id, { sala_id: null }));
-  almacen.eliminar("salas", id); return ok("Sala eliminada");
-}
+/* ---- Salas ----
+   Las dos áreas del estudio son instalaciones fijas: viven en datos/estudio.js y la app
+   solo las dibuja. Por eso aquí no hay alta, edición ni baja de salas. */
 
 /* ---- Avisos y configuración ---- */
 export function guardarAviso(id, d) {

@@ -9,7 +9,7 @@ export const sala = (t, id) => t.salas.find(s => s.id === id) || null;
 export const tipoClase = (t, id) => t.tipos_clase.find(x => x.id === id) || null;
 export const categoria = (t, id) => t.categorias.find(x => x.id === id) || null;
 export const tiposDe = (t, categoriaId) => t.tipos_clase.filter(x => x.categoria_id === categoriaId);
-export const cupoDe = (t, categoriaId) => { const c = categoria(t, categoriaId); return c ? c.cupo : 12; };
+export const cupoDe = (t, categoriaId) => { const c = categoria(t, categoriaId); return c ? c.cupo : 10; };
 
 export const nombreTipo = (t, c) => { const x = tipoClase(t, c.tipo_id); return x ? x.nombre : "Clase"; };
 export const nombreCategoria = (t, c) => { const x = categoria(t, c.categoria_id); return x ? x.nombre : "Pilates"; };
@@ -30,6 +30,7 @@ export function primerLugarLibre(t, c) {
   return libre ? String(libre.n) : null;
 }
 export const lugaresDeSala = s => (s ? (s.posiciones || []).filter(p => !p.inst).length : 0);
+export const esReformer = s => !!s && s.tipo === "reformer";
 
 export function preregVencida(t, c, r) { return r.estado === "prereg" && minsPara(c) <= config(t).min_confirma; }
 export function estadoInstructor(t, c) {

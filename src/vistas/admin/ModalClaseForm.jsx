@@ -24,6 +24,9 @@ export default function ModalClaseForm({ fecha, claseId }) {
   }));
   const tipos = q.tiposDe(t, f.categoria_id);
   const cupo = q.cupoDe(t, f.categoria_id);
+  const area = q.sala(t, f.sala_id);
+  const lugares = s => q.lugaresDeSala(s) + " " + (q.esReformer(s) ? "camas" : "estaciones");
+  const tope = Math.min(cupo, area ? q.lugaresDeSala(area) : cupo);
   const calificados = useMemo(() => { const c = t.profesores.filter(p => p.activo !== false && (p.especialidades || []).includes(f.tipo_id)); return c.length ? c : t.profesores.filter(p => p.activo !== false); }, [t.profesores, f.tipo_id]);
   const set = (k, v) => setF(x => ({ ...x, [k]: v }));
 
@@ -47,9 +50,9 @@ export default function ModalClaseForm({ fecha, claseId }) {
       </div>
       <div className="fila">
         <div><label>Instructor(a) — con esa especialidad</label><select value={f.profesor_id} onChange={e => set("profesor_id", e.target.value)}><option value="">Sin asignar</option>{calificados.map(p => <option key={p.id} value={p.id}>{p.nombre}</option>)}</select></div>
-        <div><label>Sala (mapa de lugares)</label><select value={f.sala_id} onChange={e => cambiarSala(e.target.value)}><option value="">Sin mapa de sala</option>{t.salas.map(s => <option key={s.id} value={s.id}>{s.nombre} ({q.lugaresDeSala(s)} lugares)</option>)}</select></div>
+        <div><label>Área del estudio (mapa de lugares)</label><select value={f.sala_id} onChange={e => cambiarSala(e.target.value)}><option value="">Sin mapa de lugares</option>{t.salas.map(s => <option key={s.id} value={s.id}>{s.nombre} ({lugares(s)})</option>)}</select></div>
       </div>
-      <div className="fila uno"><div><label>Capacidad (limitada por el cupo de la categoría: {cupo})</label><input type="number" min={1} max={Math.max(cupo, ec ? ec.capacidad : 0)} value={f.capacidad} onChange={e => set("capacidad", e.target.value)} /></div></div>
+      <div className="fila uno"><div><label>Capacidad {area ? `(tope: ${lugares(area)} de ${area.nombre})` : `(tope: cupo de la categoría, ${cupo})`}</label><input type="number" min={1} max={Math.max(tope, ec ? ec.capacidad : 0)} value={f.capacidad} onChange={e => set("capacidad", e.target.value)} /><p style={{ fontSize: 11.5, color: "var(--gris)", marginTop: 5 }}>Los lugares del estudio son fijos. Baja la capacidad solo si vas a dejar lugares fuera de servicio.</p></div></div>
       {!ec && <div className="fila">
         <div><label>Repetir semanalmente (nº de semanas)</label><input type="number" min={1} max={52} value={f.repetir} onChange={e => set("repetir", e.target.value)} /></div>
         <div style={{ display: "flex", alignItems: "flex-end", paddingBottom: 8 }}><span style={{ fontSize: 12.5, color: "var(--gris)" }}>{(parseInt(f.repetir) || 1) <= 1 ? "Se creará solo esta clase" : `Se crearán ${parseInt(f.repetir)} clases, una por semana (mismo día y hora)`}</span></div>

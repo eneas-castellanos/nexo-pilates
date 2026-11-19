@@ -200,22 +200,39 @@ body.modo-cliente .main{max-width:920px;margin:0 auto;padding-top:30px}
 .pie-cliente button{background:none;border:none;color:var(--gris);font-size:12px;letter-spacing:1px;text-transform:uppercase;opacity:.7}
 .pie-cliente button:hover{opacity:1;text-decoration:underline}
 /* Sala / mapa de lugares */
-.sala-grid{display:grid;gap:4px;justify-content:start}
-.sala-celda{position:relative;width:36px;height:36px;border:1.5px dashed var(--linea-fuerte);border-radius:8px;background:transparent;font-size:14px;font-weight:800;color:var(--gris);padding:0;cursor:pointer;box-sizing:border-box;line-height:1;user-select:none;-webkit-user-select:none;-webkit-appearance:none;appearance:none;font-family:inherit;display:block}
-.celda-num{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;line-height:36px;text-align:center;pointer-events:none}
-.sala-celda.pos{background:var(--tinta);color:#fff;border:1.5px solid var(--tinta)}
-.sala-celda.instr{background:var(--azul);border:1.5px solid var(--azul);color:#fff;font-size:16px;cursor:pointer}
-.sala-celda.numerada{background:#DCE6F5;border:2px solid var(--verde);color:var(--bosque);font-size:15px}
-.sala-celda.pos.libre{background:var(--ok);border-color:var(--ok)}
-.sala-celda.pos.libre:hover{transform:scale(1.12)}
-.sala-celda.ocupado{background:var(--rojo-bg);color:var(--rojo);border:1.5px solid var(--rojo);cursor:not-allowed}
-.sala-grid.mini .sala-celda{cursor:default;border-radius:4px}
-span.sala-celda{cursor:default}
+/* Plano del estudio — instalaciones fijas: 10 camas de reformer (5 por lado) y 10 estaciones + instructor.
+   Cada lugar se coloca por coordenada en metros (datos/estudio.js) escalada a px, no por rejilla. */
+.plano{position:relative;border:1.5px solid var(--linea-fuerte);border-radius:12px;background:var(--arena-sutil);flex-shrink:0}
+.plano.mini{border-radius:8px;background:var(--crema)}
+.pasillo{position:absolute;top:6px;bottom:6px;border-left:1.5px dashed var(--linea-fuerte);border-right:1.5px dashed var(--linea-fuerte);display:flex;align-items:center;justify-content:center}
+.pasillo span{font-size:9px;font-weight:700;color:var(--gris);letter-spacing:1.4px;text-transform:uppercase;writing-mode:vertical-rl;transform:rotate(180deg)}
+.lugar{position:absolute;display:flex;align-items:center;gap:6px;padding:0 8px;border:1.5px solid var(--linea-fuerte);border-radius:7px;background:var(--blanco);color:var(--gris);overflow:hidden;box-sizing:border-box;font-family:inherit}
+.lugar.estacion{flex-direction:column;justify-content:center;gap:1px;padding:3px;text-align:center}
+/* La barra marca el cabecero de la cama, del lado del muro */
+.lugar.cama::before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:4px;border-radius:0 3px 3px 0;background:currentColor;opacity:.4}
+.lugar.cama.der::before{left:auto;right:0;border-radius:3px 0 0 3px}
+.lugar-num{font-size:12.5px;font-weight:800;line-height:1;flex-shrink:0;color:inherit}
+.lugar-nombre{font-size:9.5px;font-weight:600;line-height:1.1;color:inherit;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lugar.libre{color:var(--ok);border-color:var(--ok);background:var(--ok-bg)}
+.lugar.ocupado{color:var(--rojo);border-color:var(--rojo);background:var(--rojo-bg);cursor:not-allowed}
+.lugar.instructor{color:var(--azul);border-color:var(--azul);background:var(--azul-bg)}
+.lugar.instructor .lugar-num{font-size:15px}
+.lugar.clicable{cursor:pointer;transition:transform .12s,box-shadow .12s}
+.lugar.clicable:hover{transform:translateY(-2px);box-shadow:var(--sombra-hover);z-index:2}
+.lugar.clicable:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(80,122,188,.32);z-index:2}
+.plano.mini .lugar{padding:0 3px;gap:2px;border-radius:5px;border-width:1px}
+.plano.mini .lugar-num{font-size:9px}
+.plano.mini .lugar.cama::before{width:2px;top:3px;bottom:3px}
+.plano.mini .lugar.instructor .lugar-num{font-size:9px}
+/* El estudio completo: las dos áreas separadas por el muro */
+.plano-estudio{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start;padding-bottom:6px}
+.plano-estudio .area{display:flex;flex-direction:column;gap:8px;flex-shrink:0}
+.plano-estudio .area+.area{border-left:3px solid var(--linea-fuerte);padding-left:18px}
+.area-cab{display:flex;flex-direction:column;gap:2px}
+.area-cab b{font-size:15px;font-family:var(--display)}
+.area-cab span{font-size:12px;color:var(--gris)}
+.area-nota{font-size:11.5px;color:var(--gris);max-width:420px;line-height:1.35}
 .mapa-scroll{overflow-x:auto;padding-bottom:6px}
-.lug-wrap{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:54px}
-.lug-nombre{font-size:9.5px;font-weight:600;color:var(--gris);max-width:56px;text-align:center;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lug-nombre.ocupado{color:var(--rojo)}
-.lug-nombre.libre{color:var(--ok)}
 /* POS */
 .pos{display:grid;grid-template-columns:1fr 350px;gap:18px;align-items:start}
 .pos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}

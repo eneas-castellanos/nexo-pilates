@@ -114,12 +114,16 @@ create table if not exists perfiles (
 -- ------------------------------------------------------------
 -- Estudio
 -- ------------------------------------------------------------
+-- Áreas del estudio. Son instalaciones fijas (10 camas de reformer, 5 de cada lado del
+-- pasillo; área funcional para 11 personas contando al instructor): la app las dibuja,
+-- no las edita. El plano vive en src/datos/estudio.js y se siembra desde ahí.
 create table if not exists salas (
-  id       uuid primary key default gen_random_uuid(),
-  nombre   text not null,
-  filas    int not null default 3,
-  columnas int not null default 4,
-  posiciones jsonb not null default '[]'::jsonb   -- layout, no es dato personal
+  id     uuid primary key default gen_random_uuid(),
+  nombre text not null,
+  tipo   text not null default 'funcional',       -- 'reformer' | 'funcional'
+  plano  jsonb not null default '{}'::jsonb,      -- { ancho, alto, lado, pasillo, nota } en metros
+  posiciones jsonb not null default '[]'::jsonb,  -- [{ n, x, y, w, h, lado, inst }] en metros
+  constraint salas_tipo_valido check (tipo in ('reformer', 'funcional'))
 );
 
 create table if not exists categorias (

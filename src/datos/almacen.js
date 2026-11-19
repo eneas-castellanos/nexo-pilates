@@ -3,6 +3,7 @@
 // para que el adaptador de Supabase (Etapa 5) devuelva exactamente las mismas formas.
 import { useSyncExternalStore } from "react";
 import { semilla } from "./semilla.js";
+import { salasFijas } from "./estudio.js";
 
 export const TABLAS = [
   "clientes", "clientes_clinico", "clientes_alerta_salud", "profesores", "perfiles",
@@ -10,14 +11,14 @@ export const TABLAS = [
   "paquetes", "compras", "pagos", "productos", "ventas", "egresos",
   "cupones", "cupon_usos", "invitados", "avisos", "config", "notificaciones_log",
 ];
-const CLAVE = "nexoPilatesSandboxV1";
+const CLAVE = "nexoPilatesSandboxV2";
 
 function vacio() { const t = {}; TABLAS.forEach(n => { t[n] = []; }); return t; }
 
 function cargar() {
   try {
     const d = JSON.parse(localStorage.getItem(CLAVE));
-    if (d && d.tablas && d.tablas.clientes) return { ...vacio(), ...d.tablas };
+    if (d && d.tablas && d.tablas.clientes) return { ...vacio(), ...d.tablas, salas: salasFijas() };
   } catch { /* sin datos previos */ }
   const t = { ...vacio(), ...semilla() };
   return t;
@@ -53,7 +54,7 @@ export const almacen = {
   eliminarDonde(n, pred) { tablas = { ...tablas, [n]: (tablas[n] || []).filter(f => !pred(f)) }; notificar(); },
   reiniciar() { localStorage.removeItem(CLAVE); tablas = { ...vacio(), ...semilla() }; notificar(); },
   exportar() { return JSON.stringify({ tablas, exportado: new Date().toISOString() }, null, 1); },
-  importar(json) { const d = JSON.parse(json); if (!d.tablas || !d.tablas.clientes) throw new Error("Archivo no válido"); tablas = { ...vacio(), ...d.tablas }; notificar(); },
+  importar(json) { const d = JSON.parse(json); if (!d.tablas || !d.tablas.clientes) throw new Error("Archivo no válido"); tablas = { ...vacio(), ...d.tablas, salas: salasFijas() }; notificar(); },
   suscribir(fn) { oyentes.add(fn); return () => oyentes.delete(fn); },
 };
 

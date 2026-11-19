@@ -1,10 +1,11 @@
 // Datos semilla del sandbox (demo). Fechas relativas a hoy para que la demo siempre esté viva.
 import { hoyStr, sumarDias, deStr, fechaStr } from "../utiles.js";
+import { salasFijas, SALA_REFORMER, SALA_FUNCIONAL } from "./estudio.js";
 
 const id = (p, n) => `00000000-0000-4000-8000-${p}${String(n).padStart(8, "0")}`;
 // Prefijos de 4 hex por tabla para que los UUID demo sean legibles
 export const ID = {
-  cat: n => id("0ca7", n), tipo: n => id("71d0", n), paq: n => id("0a90", n), sala: n => id("5a1a", n),
+  cat: n => id("0ca7", n), tipo: n => id("71d0", n), paq: n => id("0a90", n),
   prof: n => id("0f0f", n), cli: n => id("c11e", n), clase: n => id("c1a5", n), res: n => id("4e5e", n),
   compra: n => id("c0a0", n), pago: n => id("0a60", n), prod: n => id("0d0d", n), egr: n => id("e6e6", n),
   aviso: n => id("a1a1", n), cupon: n => id("c090", n), inv: n => id("1a1a", n), esp: n => id("e5e5", n), venta: n => id("0e7a", n),
@@ -17,8 +18,8 @@ export function semilla() {
   const anio = Number(hoy.slice(0, 4));
 
   const categorias = [
-    { id: ID.cat(1), nombre: "Pilates", cupo: 10 },
-    { id: ID.cat(2), nombre: "Funcional", cupo: 12 },
+    { id: ID.cat(1), nombre: "Pilates Reformer", cupo: 10 },
+    { id: ID.cat(2), nombre: "Funcional", cupo: 10 },
   ];
   const tipos_clase = [
     { id: ID.tipo(1), categoria_id: ID.cat(1), nombre: "Full Body" },
@@ -34,15 +35,8 @@ export function semilla() {
     { id: ID.paq(3), nombre: "Paquete 8 clases", clases: 8, precio: 1600, vigencia_dias: 30, congelamiento_dias: 5, activo: true },
     { id: ID.paq(4), nombre: "Ilimitado mensual", clases: 999, precio: 2400, vigencia_dias: 30, congelamiento_dias: 7, activo: true },
   ];
-  // Sala Reformer: 3 filas x 4 columnas; el instructor al frente-centro
-  const posiciones = [];
-  let n = 0;
-  for (let f = 0; f < 3; f++) for (let c = 0; c < 4; c++) {
-    if (f === 0 && c === 1) { posiciones.push({ r: f, c, inst: true }); continue; }
-    if (f === 0 && c === 2) continue;
-    posiciones.push({ r: f, c, n: ++n });
-  }
-  const salas = [{ id: ID.sala(1), nombre: "Salón Reformer", filas: 3, columnas: 4, posiciones }];
+  // Las dos áreas del estudio son instalaciones fijas (ver datos/estudio.js)
+  const salas = salasFijas();
 
   const profesores = [
     { id: ID.prof(1), codigo: "2001", nombre: "Mariana López", especialidades: [ID.tipo(1), ID.tipo(2), ID.tipo(3)], telefono: "5215511110001", fecha_nac: "1990-04-12", color: "#5b7d99", bio: "Certificada en Pilates Reformer y Mat.", pago_tipo: "clase", pago_monto: 250, foto_path: null, activo: true, creado_en: hoy },
@@ -111,7 +105,7 @@ export function semilla() {
         const yaPaso = pasada(fecha);
         clases.push({
           id: cid, fecha, hora: b.hora, tipo_id: ID.tipo(b.tipo), categoria_id: ID.cat(b.cat), profesor_id: ID.prof(b.prof),
-          sala_id: b.cat === 1 ? ID.sala(1) : null, capacidad: b.cat === 1 ? 10 : 12,
+          sala_id: b.cat === 1 ? SALA_REFORMER : SALA_FUNCIONAL, capacidad: 10,
           instructor_checkin: yaPaso ? new Date(deStr(fecha).getTime() + (Number(b.hora.slice(0, 2)) * 60 - 35) * 60000).toISOString() : null,
           cancelada: false, creado_en: hoy,
         });
@@ -126,17 +120,30 @@ export function semilla() {
           reservas.push({
             id: ID.res(++nr), clase_id: cid, cliente_id: ID.cli(cli), invitado_id: null,
             compra_id: compras.find(c => c.cliente_id === ID.cli(cli))?.id || null,
-            estado, lugar: b.cat === 1 ? String(k + 1) : null,
+            estado, lugar: String(k + 1),
             confirmada_ts: estado === "reservada" || estado === "asistio" ? hoy : null, cancelada_ts: null, cancelada_por: null, creado_en: hoy,
           });
         }
       });
     }
   }
-  // Una clase de hoy llena con lista de espera (la última del día)
+  // Una clase de hoy llena con lista de espera (la última del día). Se llena con alumnos
+  // hasta ocupar el aforo del área, porque los lugares son fijos: no se recorta el cupo.
   const hoyTarde = clases.filter(c => c.fecha === hoy).sort((a, b) => b.hora.localeCompare(a.hora))[0];
   if (hoyTarde) {
-    hoyTarde.capacidad = 5;
+    const suyas = reservas.filter(r => r.clase_id === hoyTarde.id);
+    const ocupados = new Set(suyas.map(r => r.lugar));
+    const dentro = new Set(suyas.map(r => r.cliente_id));
+    for (let i = 1; i <= 10 && dentro.size < hoyTarde.capacidad; i++) {
+      const cli = ID.cli(i);
+      if (dentro.has(cli)) continue;
+      let lug = 1; while (ocupados.has(String(lug))) lug++;
+      if (lug > hoyTarde.capacidad) break;
+      ocupados.add(String(lug)); dentro.add(cli);
+      reservas.push({ id: ID.res(++nr), clase_id: hoyTarde.id, cliente_id: cli, invitado_id: null,
+        compra_id: compras.find(c => c.cliente_id === cli)?.id || null, estado: "reservada", lugar: String(lug),
+        confirmada_ts: hoy, cancelada_ts: null, cancelada_por: null, creado_en: hoy });
+    }
     lista_espera.push({ id: ID.esp(++ne), clase_id: hoyTarde.id, cliente_id: ID.cli(9), creado_en: hoy });
   }
   // Ana reincidente: 3 faltas en la semana pasada

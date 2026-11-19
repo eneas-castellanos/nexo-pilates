@@ -2,42 +2,92 @@ import { useAlmacen } from "../../datos/almacen.js";
 import * as q from "../../datos/consultas.js";
 import { fmtFecha, hm } from "../../utiles.js";
 
-const nombreCorto = cl => { if (!cl) return ""; const p = cl.nombre.trim().split(/\s+/); return p[0] + (p[1] ? " " + p[1][0] + "." : ""); };
+// El plano se dibuja a escala desde las medidas en metros de datos/estudio.js: cada lugar
+// se coloca por coordenada, no por casilla de rejilla, para que se vea como el estudio.
+const ANCHO_PX = 420;   // ancho con el que se pinta un área en el modal
+const ANCHO_MINI = 180; // ancho de la vista en miniatura
 
-/** Mapa de lugares de la sala de una clase. Si recibe `onElegir(n)`, los lugares libres son clicables. */
-export function MapaSala({ clase, onElegir }) {
+const nombreCorto = cl => { if (!cl) return ""; const p = cl.nombre.trim().split(/\s+/); return p[0] + (p[1] ? " " + p[1][0] + "." : ""); };
+const escalaDe = (sala, mini, ancho) => (ancho || (mini ? ANCHO_MINI : ANCHO_PX)) / ((sala.plano || {}).ancho || 1);
+
+/** Un lugar del plano: cama del reformer o estación del área funcional. */
+function Lugar({ t, forma, p, ocupanteId, onElegir, mini }) {
+  const esc = p.esc;
+  const caja = { left: p.x * esc, top: p.y * esc, width: p.w * esc, height: p.h * esc };
+  const base = "lugar " + forma + (p.lado === "der" ? " der" : "");
+  const compacto = mini || p.w * esc < 60; // en cajas angostas solo cabe el número
+
+  if (p.inst) return (
+    <div className={base + " instructor"} style={caja} title="Lugar del instructor — no cuenta en el aforo">
+      <span className="lugar-num">🧑‍🏫</span>{!compacto && <span className="lugar-nombre">Instructor</span>}
+    </div>);
+
+  if (ocupanteId) {
+    const alumno = q.cliente(t, ocupanteId);
+    const inv = alumno ? null : q.invitado(t, ocupanteId);
+    const per = alumno || inv;
+    const anfitrion = inv ? q.cliente(t, inv.alumno_id) : null;
+    return (
+      <div className={base + " ocupado"} style={caja}
+        title={(per ? per.nombre : "Ocupado") + (inv ? " — Invitado de " + (anfitrion ? anfitrion.nombre : "—") : "")}>
+        <span className="lugar-num">{p.n}</span>
+        {!compacto && <span className="lugar-nombre">{inv ? "🤝 " : ""}{nombreCorto(per) || "Ocupado"}</span>}
+      </div>);
+  }
+
+  if (onElegir) return (
+    <div role="button" tabIndex={0} className={base + " libre clicable"} style={caja} title={"Apartar el lugar " + p.n}
+      onClick={() => onElegir(String(p.n))}
+      onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onElegir(String(p.n)); } }}>
+      <span className="lugar-num">{p.n}</span>{!compacto && <span className="lugar-nombre">Libre</span>}
+    </div>);
+
+  return (
+    <div className={base + " libre"} style={caja} title={"Lugar " + p.n + " — libre"}>
+      <span className="lugar-num">{p.n}</span>{!compacto && <span className="lugar-nombre">Libre</span>}
+    </div>);
+}
+
+/**
+ * Plano de un área del estudio, a escala. `ocupados` mapea lugar → id de persona.
+ * Con `onElegir(lugar)` los lugares libres son clicables.
+ */
+export function PlanoSala({ sala, ocupados = {}, onElegir, mini, ancho }) {
+  const t = useAlmacen();
+  if (!sala) return null;
+  const pl = sala.plano || {};
+  const esc = escalaDe(sala, mini, ancho);
+  const forma = sala.tipo === "reformer" ? "cama" : "estacion";
+  return (
+    <div className={"plano" + (mini ? " mini" : "")} style={{ width: pl.ancho * esc, height: pl.alto * esc }}>
+      {pl.pasillo && <div className="pasillo" style={{ left: pl.pasillo.x * esc, width: pl.pasillo.w * esc }}>{!mini && <span>Pasillo</span>}</div>}
+      {(sala.posiciones || []).map(p => (
+        <Lugar key={p.inst ? "inst" : p.n} t={t} forma={forma} mini={mini} onElegir={onElegir}
+          p={{ ...p, esc }} ocupanteId={ocupados[String(p.n)]} />
+      ))}
+    </div>
+  );
+}
+
+/** Mapa de lugares de la clase. Si recibe `onElegir(n)`, los lugares libres son clicables. */
+export function MapaSala({ clase, onElegir, mini }) {
   const t = useAlmacen();
   const s = q.sala(t, clase.sala_id); if (!s) return null;
-  const occ = q.lugaresOcupados(t, clase.id);
-  const celdas = [];
-  for (let r = 0; r < s.filas; r++) for (let col = 0; col < s.columnas; col++) {
-    const p = (s.posiciones || []).find(x => x.r === r && x.c === col);
-    const k = r + "-" + col;
-    if (!p) { celdas.push(<span key={k} />); continue; }
-    if (p.inst) { celdas.push(<div className="lug-wrap" key={k}><span className="sala-celda instr" style={{ cursor: "default" }} title="Lugar del instructor"><span className="celda-num">🧑‍🏫</span></span><span className="lug-nombre" style={{ color: "var(--azul)" }}>Instructor</span></div>); continue; }
-    const ocId = occ[String(p.n)];
-    if (ocId) {
-      const ocl = q.cliente(t, ocId), oinv = !ocl ? q.invitado(t, ocId) : null, per = ocl || oinv;
-      const anf = oinv ? q.cliente(t, oinv.alumno_id) : null;
-      celdas.push(<div className="lug-wrap" key={k}><span className="sala-celda ocupado" title={(per ? per.nombre : "Ocupado") + (oinv ? " — Invitado de " + (anf ? anf.nombre : "—") : "")}><span className="celda-num">{p.n}</span></span>
-        <span className="lug-nombre ocupado" title={per ? per.nombre : ""}>{oinv ? "🤝 " : ""}{nombreCorto(per) || "Ocupado"}</span>
-        {oinv && <span className="lug-nombre" style={{ color: "var(--azul)" }}>Inv. de {anf ? nombreCorto(anf) : "—"}</span>}</div>);
-    } else if (onElegir) {
-      celdas.push(<div className="lug-wrap" key={k}><div role="button" tabIndex={0} className="sala-celda pos libre" onClick={() => onElegir(String(p.n))}><span className="celda-num">{p.n}</span></div><span className="lug-nombre libre">Libre</span></div>);
-    } else {
-      celdas.push(<div className="lug-wrap" key={k}><span className="sala-celda pos libre" style={{ cursor: "default" }}><span className="celda-num">{p.n}</span></span><span className="lug-nombre libre">Libre</span></div>);
-    }
-  }
-  return <div className="mapa-scroll"><div className="sala-grid" style={{ gridTemplateColumns: `repeat(${s.columnas}, 56px)` }}>{celdas}</div></div>;
+  return (
+    <div className="mapa-scroll">
+      <PlanoSala sala={s} ocupados={q.lugaresOcupados(t, clase.id)} onElegir={onElegir} mini={mini} />
+    </div>
+  );
 }
 
 /** Selector de lugar al reservar. `onElegir(lugar|null)`; `onCancelar()`. */
 export function SelectorLugar({ clase, persona, esInvitado, onElegir, onCancelar }) {
   const t = useAlmacen();
   const s = q.sala(t, clase.sala_id);
+  const esReformer = s && s.tipo === "reformer";
   return (
     <>
-      <h3>Elige tu lugar — {q.nombreTipo(t, clase)}</h3>
+      <h3>Elige tu {esReformer ? "cama" : "lugar"} — {q.nombreTipo(t, clase)}</h3>
       <p style={{ color: "var(--gris)", fontSize: 13, marginBottom: 4 }}>{s ? s.nombre : ""} · {fmtFecha(clase.fecha)} {hm(clase.hora)} · {q.nombreInstructor(t, clase)}</p>
       <p style={{ color: "var(--gris)", fontSize: 12.5, marginBottom: 12 }}>Reservando para <b>{persona ? persona.nombre : ""}{esInvitado ? " (invitado)" : ""}</b> — los lugares ocupados muestran quién estará ahí, por si quieres quedar cerca de alguien 😉</p>
       <MapaSala clase={clase} onElegir={onElegir} />
