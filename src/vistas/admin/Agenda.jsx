@@ -61,7 +61,7 @@ export default function Agenda() {
         {hayFiltro && <button className="btn sec mini" onClick={() => setFiltro({ q: "", tipo: "", inst: "" })}>Limpiar</button>}
       </div>
       <div className="leyenda">
-        {t.profesores.map(p => <span key={p.id} className="chip" style={{ color: p.color || "#8b8880", background: (p.color || "#8b8880") + "1a" }}>{p.nombre}</span>)}
+        {t.profesores.map(p => <span key={p.id} className="chip" style={{ color: p.color || "#6E6159", background: (p.color || "#6E6159") + "1a" }}>{p.nombre}</span>)}
         <span className="chip gris">✔ instructor registrado</span><span className="chip ambar">⏳ pasar lista</span><span className="chip rojo">🔴 llena</span><span className="chip azul">+N esp. = lista de espera</span>
       </div>
       {modo === "dia" && <Dia t={t} clases={clasesDe(fechaStr(base))} abrirClase={abrirClase} />}
@@ -158,7 +158,7 @@ function Ocupacion({ t, ini, pasaFiltro, abrirClase }) {
   if (!datos.length) return <div className="card"><div className="vacio">Sin clases esta semana (revisa los filtros)</div></div>;
   const vacias = datos.filter(x => x.n === 0), llenas = datos.filter(x => x.n >= x.c.capacidad), parciales = datos.filter(x => x.n > 0 && x.n < x.c.capacidad);
   const prom = Math.round(datos.reduce((s, x) => s + x.pct, 0) / datos.length), totAl = datos.reduce((s, x) => s + x.n, 0);
-  const colorDe = x => x.n === 0 ? "var(--linea-fuerte)" : x.pct >= 100 ? "var(--ok)" : x.pct >= 50 ? "#7A9E78" : "var(--ambar)";
+  const colorDe = x => x.n === 0 ? "var(--linea-fuerte)" : x.pct >= 100 ? "var(--ok)" : x.pct >= 50 ? "#7D8A5A" : "var(--ambar)";
   const buckets = [["Vacías (0)", x => x.n === 0], ["1–49%", x => x.n > 0 && x.pct < 50], ["50–99%", x => x.pct >= 50 && x.pct < 100], ["Llenas (100%)", x => x.pct >= 100]];
   const maxB = Math.max(...buckets.map(([, fn]) => datos.filter(fn).length), 1);
   const vaciasProx = vacias.filter(x => !claseYaPaso(x.c));
@@ -178,7 +178,7 @@ function Ocupacion({ t, ini, pasaFiltro, abrirClase }) {
           <span className="bar-num">{x.n}</span>
           <div className="bar-col"><div className="bar-fill" style={{ height: Math.max(x.pct, 3) + "%", background: colorDe(x) }} /></div>
           <span className="bar-lbl">{DIAS[deStr(x.c.fecha).getDay()]}<br />{hm(x.c.hora)}</span></div>); })}</div>
-      <div className="leyenda" style={{ marginTop: 10 }}><span className="chip gris">Vacía</span><span className="chip ambar">&lt;50%</span><span className="chip" style={{ color: "#4F764F", background: "var(--ok-bg)" }}>50–99%</span><span className="chip ok">Llena</span> <span style={{ fontSize: 12, color: "var(--gris)" }}>· toca una barra para abrir la clase</span></div></div>
+      <div className="leyenda" style={{ marginTop: 10 }}><span className="chip gris">Vacía</span><span className="chip ambar">&lt;50%</span><span className="chip" style={{ color: "#5C6E44", background: "var(--ok-bg)" }}>50–99%</span><span className="chip ok">Llena</span> <span style={{ fontSize: 12, color: "var(--gris)" }}>· toca una barra para abrir la clase</span></div></div>
     <div className="card"><div className="seccion-titulo">📈 Distribución de llenado</div><table><tbody>
       {buckets.map(([lbl, fn]) => { const n = datos.filter(fn).length; return <tr key={lbl}><td style={{ width: 120 }}><b>{lbl}</b></td><td><div className="barra" style={{ maxWidth: 420 }}><i style={{ width: Math.round(n / maxB * 100) + "%" }} /></div></td><td style={{ width: 90 }}>{n} clase(s)</td></tr>; })}
     </tbody></table></div>

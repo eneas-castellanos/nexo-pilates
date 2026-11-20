@@ -18,7 +18,7 @@ export default function PortalProfesor() {
   const [listaDe, setListaDe] = useState(null);
   const p = q.profesor(t, sesion.profesor_id);
   if (!p) return <div className="login-wrap"><div className="card vacio">Tu cuenta no está vinculada a un instructor. Pregunta en recepción.<div style={{ marginTop: 10 }}><button className="btn sec" onClick={salir}>Salir</button></div></div></div>;
-  const hoy = hoyStr(), cfg = q.config(t), col = p.color || "#2E5373";
+  const hoy = hoyStr(), cfg = q.config(t), col = p.color || "#8F6338";
   const todas = q.clasesDeProfesor(t, p.id).filter(c => !c.cancelada);
   const mias = todas.filter(c => !claseYaPaso(c)).sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora)).slice(0, 20);
   const hoyMias = todas.filter(c => c.fecha === hoy);

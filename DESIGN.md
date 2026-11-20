@@ -1,53 +1,54 @@
 ---
 name: Nexo Pilates
-description: Sistema visual del estudio — marino de marca sobre lienzo de arena, serif para lo importante, tarjetas que apenas flotan. Paleta oficial del manual de marca.
+description: Sistema visual del estudio — ciruela y miel sobre lienzo de alabastro, serif de display para lo importante, tarjetas que apenas flotan. Paleta del manual IDENTIDAD NEXO.
 colors:
-  negro: "#221E1F"
-  cobalto: "#2E5373"
-  cobalto-hover: "#2B445B"
-  chispa: "#507ABC"
-  uva: "#7F4192"
-  hematita-roja: "#DE513C"
-  arena: "#E9D7B7"
-  lienzo: "#F7F1E6"
-  arena-ui: "#F2E7D4"
-  arena-sutil: "#FBF7F1"
-  linea: "#EEE0C7"
-  linea-fuerte: "#D1C1A5"
-  gris: "#6B6862"
-  gris-tierra: "#6d6a63"
+  alabastro: "#FAF5EF"
+  blush-ballet: "#E8C1C5"
+  luz-champagne: "#F8D1AA"
+  madera-miel: "#AA794D"
+  ciruela-cacao: "#3B1C24"
+  onix-mate: "#241F20"
+  ciruela-honda: "#2A1319"
+  champagne-lavado: "#F7EADC"
+  arena-ui: "#F3E6D6"
+  arena-sutil: "#FCF9F4"
+  linea: "#EDE1D1"
+  linea-fuerte: "#D8C0A4"
+  gris: "#6E6159"
+  gris-tierra: "#6E5B4A"
   blanco: "#ffffff"
-  hematita-tinta: "#C53621"
-  hematita-fondo: "#FBE8E6"
-  ambar: "#89672A"
-  ambar-fondo: "#F8EFDA"
-  ok: "#4F764F"
-  ok-fondo: "#EAF0EA"
-  azul: "#436CAE"
-  azul-fondo: "#E8EEF6"
-  uva-fondo: "#EEE6F1"
+  terracota-tinta: "#B23A2B"
+  terracota-fondo: "#FAE6E1"
+  ocre: "#8A6224"
+  ocre-fondo: "#F9EEDB"
+  ok: "#5C6E44"
+  ok-fondo: "#EEF1E7"
+  azul: "#4A5A72"
+  azul-fondo: "#E9EDF2"
+  blush-tinta: "#93485C"
+  blush-fondo: "#F7E7EA"
 typography:
   display:
-    fontFamily: "Zalando Sans Expanded, Zalando Sans, Montserrat, system-ui, sans-serif"
-    fontSize: "32px"
+    fontFamily: "Cormorant, Cormorant Garamond, Georgia, Times New Roman, serif"
+    fontSize: "36px"
     fontWeight: 600
     lineHeight: 1.15
     letterSpacing: "0.3px"
   headline:
-    fontFamily: "Zalando Sans Expanded, Zalando Sans, Montserrat, system-ui, sans-serif"
-    fontSize: "22px"
+    fontFamily: "Cormorant, Cormorant Garamond, Georgia, Times New Roman, serif"
+    fontSize: "25px"
     fontWeight: 600
     lineHeight: 1.2
     letterSpacing: "0.2px"
   title:
-    fontFamily: "Zalando Sans Expanded, Zalando Sans, Montserrat, system-ui, sans-serif"
-    fontSize: "17px"
+    fontFamily: "Cormorant, Cormorant Garamond, Georgia, Times New Roman, serif"
+    fontSize: "19px"
     fontWeight: 600
     lineHeight: 1.3
     letterSpacing: "0.2px"
   numeral:
-    fontFamily: "Zalando Sans Expanded, Zalando Sans, Montserrat, system-ui, sans-serif"
-    fontSize: "30px"
+    fontFamily: "Cormorant, Cormorant Garamond, Georgia, Times New Roman, serif"
+    fontSize: "34px"
     fontWeight: 600
     lineHeight: 1.1
     letterSpacing: "0.3px"
@@ -78,21 +79,21 @@ spacing:
   xl: "34px"
 components:
   button-primary:
-    backgroundColor: "{colors.cobalto-oscuro}"
-    textColor: "{colors.lienzo}"
+    backgroundColor: "{colors.ciruela-cacao}"
+    textColor: "{colors.alabastro}"
     rounded: "{rounded.pill}"
     padding: "10px 20px"
   button-primary-hover:
-    backgroundColor: "{colors.cobalto-hover}"
-    textColor: "{colors.lienzo}"
+    backgroundColor: "{colors.ciruela-honda}"
+    textColor: "{colors.alabastro}"
   button-secondary:
     backgroundColor: "{colors.blanco}"
-    textColor: "{colors.cobalto-oscuro}"
+    textColor: "{colors.ciruela-cacao}"
     rounded: "{rounded.pill}"
     padding: "10px 20px"
   button-danger:
-    backgroundColor: "{colors.hematita-fondo}"
-    textColor: "{colors.hematita-tinta}"
+    backgroundColor: "{colors.terracota-fondo}"
+    textColor: "{colors.terracota-tinta}"
     rounded: "{rounded.pill}"
     padding: "10px 20px"
   button-ghost:
@@ -116,7 +117,7 @@ components:
     typography: "{typography.label}"
   input:
     backgroundColor: "{colors.blanco}"
-    textColor: "{colors.cobalto-oscuro}"
+    textColor: "{colors.onix-mate}"
     rounded: "{rounded.md}"
     padding: "10px 12px"
   modal:
@@ -124,11 +125,11 @@ components:
     rounded: "{rounded.modal}"
     padding: "26px 28px"
   sidebar:
-    backgroundColor: "{colors.cobalto-oscuro}"
-    textColor: "#e9e6dc"
+    backgroundColor: "{colors.ciruela-cacao}"
+    textColor: "#F0E5DA"
     width: "236px"
   nav-item-active:
-    backgroundColor: "rgba(244,241,232,.13)"
+    backgroundColor: "rgba(250,245,239,.14)"
     textColor: "#ffffff"
     rounded: "{rounded.md}"
     padding: "8px 13px"
@@ -140,17 +141,21 @@ components:
 
 **Creative North Star: "El salón en calma"**
 
-La app se ve como el salón antes de la clase: superficies claras, aire entre las cosas, y un solo trazo de color que dice lo importante. El fondo es arena diluida, no blanco; las tarjetas son blancas y se despegan de él apenas medio milímetro. Los títulos y los números grandes hablan con la expandida de la marca (Zalando Sans Expanded), de trazo ancho y seguro; todo lo demás —etiquetas, cuerpo, botones— es Montserrat, que no compite. El resultado es sereno y cálido, y al mismo tiempo preciso: cada estado se lee de un vistazo por su chip y su color semántico, sin que la pantalla grite.
+La app se ve como el salón antes de la clase: superficies claras, aire entre las cosas, y un solo trazo de color que dice lo importante. El fondo es alabastro, no blanco; las tarjetas son blancas y se despegan de él apenas medio milímetro. Los títulos y los números grandes hablan con la serif de la marca (Cormorant), de asta fina y remate clásico; todo lo demás —etiquetas, cuerpo, botones— es Montserrat, que no compite. El resultado es sereno y cálido, y al mismo tiempo preciso: cada estado se lee de un vistazo por su chip y su color semántico, sin que la pantalla grite.
 
-El sistema nació monocromo porque el logo lo era. **El 23-oct-2026 se adoptó la identidad de marca** de la `Guía rápida de uso de marca v03` y el manual del logotipo (`Empresas/Nexo Pilates/`). Los cinco colores oficiales son los **hex que entregó el estudio de diseño** el 23-oct-2026 —Negro #221E1F, Cobalto #2E5373, Uva #7F4192, Hematita Roja #DE513C, Arena #E9D7B7—, que son además los valores que el propio PDF rendea. Los RGB impresos en la guía son la conversión desde CMYK y quedan medio tono apagados; los hex que la guía imprime están equivocados (repite #231F20 en los cinco). De las tres direcciones que se probaron sobre la app real, Eneas eligió la **C**: Cobalto protagonista en botón primario y barra lateral, la chispa #507ABC del punto del isotipo en acentos y foco, y lienzo de Arena diluida en vez de hueso neutro.
+**El 20-nov-2026 se adoptó el manual `IDENTIDAD NEXO`** (Jose Rafael García Palafox, en `docs/IDENTIDAD NEXO.pdf`), que sustituye por completo a la `Guía rápida de uso de marca v03` aplicada el 23-oct. El logotipo y el isotipo **no cambiaron**: los SVG de `public/` se habían recortado del manual anterior y resultaron ser exactamente el mismo dibujo que trae el manual nuevo (coinciden al centésimo de punto). Lo que cambió es todo lo demás: la paleta pasó de marino, uva y hematita a seis tonos cálidos con nombre propio, y la tipografía de display pasó de una sans expandida a una serif.
 
-Las tintas semánticas no son los colores de marca en crudo: se oscurecen lo mínimo para dar **4.5:1 sobre su propio fondo pálido y sobre el lienzo**, porque el público incluye adultas mayores y la app se usa de pie, con prisa y a plena luz. La Hematita Roja #DE513C vive en los rellenos y barras; su tinta de texto es #C53621.
+Los seis tonos del manual son **Alabastro #FAF5EF, Blush Ballet #E8C1C5, Luz Champagne #F8D1AA, Madera Miel #AA794D, Ciruela Cacao #3B1C24 y Ónix Mate #241F20**. El manual fija una sola regla de aplicación: sobre fondo claro el logo va en tono oscuro y sobre fondo oscuro en tono claro, y cuando el fondo es Blush Ballet el logo va en Alabastro. Nombra además a Madera Miel y Ciruela Cacao como los dos Pantones protagonistas, y pide que ese mismo criterio rija todo elemento gráfico que los use.
 
-No es una app de gimnasio (nada de negro con neón ni gamificación), no es un ERP (nada de azul corporativo ni tablas grises) y no es un spa de Instagram (nada de rosas pastel, degradados ni cursivas). Es una herramienta de trabajo con modales, refinada y contenida.
+De ahí sale el reparto de la app: **Ciruela Cacao** como voz fuerte (botón primario, arranque de la barra lateral, toast, pestaña activa), **Madera Miel** como acento de marca en bordes, barras finas y anillo de foco, **Ónix Mate** como tinta de texto y cierre del degradado de la barra, y **Alabastro** como lienzo. Blush Ballet y Luz Champagne no pintan superficies grandes: viven en los tintes lavados (fondo de tarjeta de clase, festejos del día) y en la atmósfera de la página.
+
+Las tintas semánticas no son los colores de marca en crudo ni pretenden estarlo: se afinan para dar **4.5:1 sobre su propio fondo pálido, sobre el lienzo y sobre blanco**, porque el público incluye adultas mayores y la app se usa de pie, con prisa y a plena luz.
+
+No es una app de gimnasio (nada de negro con neón ni gamificación), no es un ERP (nada de azul corporativo ni tablas grises) y no es un spa de Instagram (nada de degradados ni cursivas decorativas). Es una herramienta de trabajo con modales, refinada y contenida.
 
 **Key Characteristics:**
-- Arena diluida como lienzo, blanco como superficie, Cobalto como única voz fuerte.
-- Zalando Sans Expanded (principal de marca) solo para títulos de página, encabezados de modal, títulos de sección y numerales; Montserrat (secundaria de marca) para todo lo operativo.
+- Alabastro como lienzo, blanco como superficie, Ciruela Cacao como única voz fuerte y Madera Miel como acento.
+- Cormorant (serif del manual) solo para títulos de página, encabezados de modal, títulos de sección y numerales; Montserrat para todo lo operativo.
 - Etiquetas en mayúsculas pequeñas con tracking amplio (11px / 0.9px): el ritmo visual del sistema.
 - Color semántico siempre en par tinta + fondo pálido; nunca saturado, nunca de relleno grande.
 - Botones píldora; tarjetas y campos con esquinas de 10–16px; modales de 20px.
@@ -159,67 +164,72 @@ No es una app de gimnasio (nada de negro con neón ni gamificación), no es un E
 
 ## Colors
 
-Un neutro cálido de papel con una sola tinta, y cuatro colores funcionales que siempre aparecen atenuados.
+Un neutro cálido de papel con una sola tinta fuerte, un acento de marca y cinco colores funcionales que siempre aparecen atenuados.
 
 ### Primary
-- **Marino** (#2F4363, `--verde-osc`): el acento del sistema. Botón primario, pestaña activa, arranque del degradado de la barra lateral, avatares de iniciales.
-- **Marino oscuro** (#1E2E46, `--bosque`): hover del botón primario y fondo del toast.
-- **Chispa** (#507ABC, `--verde`): el azul del punto del isotipo, único color del logo. Barra superior de las tarjetas de estadística, borde del día activo, anillo de foco y el par semántico `--azul`. Tratar como "acento secundario".
-- **Tinta** (#231F20, `--tinta`): el negro del logotipo. Texto principal y cierre del degradado de la barra lateral. Es tinta, no acento: no rellena botones.
+- **Ciruela Cacao** (#3B1C24, `--verde-osc`, alias `--ciruela`): la voz fuerte del sistema. Botón primario, pestaña activa, arranque del degradado de la barra lateral, selección de texto.
+- **Ciruela honda** (#2A1319, `--bosque`): hover del botón primario y fondo del toast.
+- **Madera Miel** (#AA794D, `--verde`, alias `--miel`): el acento de marca. Barra superior de las tarjetas de estadística, borde del día de hoy, anillo de foco, borde izquierdo de la tarjeta de clase, relleno de las barras de progreso. **Se usa solo como elemento no textual**: sobre alabastro da 3.49:1, suficiente para componentes de interfaz (WCAG 1.4.11 pide 3:1) pero no para texto. Cuando Madera Miel tiene que ser texto —el color de un instructor en su chip— se usa la miel honda #8F6338, que da 4.59:1 sobre su propio tinte.
+- **Ónix Mate** (#241F20, `--tinta`, alias `--onix`): el negro del logotipo. Texto principal y cierre del degradado de la barra lateral. Es tinta, no acento: no rellena botones.
 
-Los nombres `--verde*` son históricos (vienen de cuando el acento era verde). Son los tokens de acento; no se renombran para no tocar las 24 referencias del CSS.
+Los nombres `--verde*` son históricos (vienen de cuando el acento era verde) y se conservan porque el CSS y los JSX los referencian en decenas de lugares. Los alias `--ciruela`, `--miel`, `--onix`, `--alabastro`, `--blush` y `--champagne` existen en `:root` con los nombres del manual: **para código nuevo, usar los alias**.
 
 ### Neutral
-Todos los neutros cálidos salen de la Arena de marca (#EAD7BA) mezclada con blanco; no hay grises fríos en el sistema.
+Los neutros intermedios se derivan mezclando Luz Champagne con Alabastro y blanco; no hay grises fríos en el sistema.
 
-- **Lienzo** (#F7F1E6, Arena al 35%): fondo de página. Lleva dos halos radiales casi imperceptibles que evitan el plano.
+- **Alabastro** (#FAF5EF): fondo de página. Lleva dos halos radiales casi imperceptibles —uno de Madera Miel al 10 %, otro de blush al 7 %— que evitan el plano.
 - **Blanco** (#ffffff): superficie de tarjetas, modales, campos y botón secundario.
-- **Arena UI** (#F2E7D4, al 60%): chip neutro, pestañas inactivas, campos deshabilitados, barras de progreso vacías.
-- **Arena sutil** (#FBF7F1, al 20%): hover de fila de tabla y de fila de acción.
-- **Línea** (#EEE0C7): borde de tarjetas, campos y separadores.
-- **Línea fuerte** (#D1C1A5): borde del botón secundario, hover de campo, celda de sala vacía, barra de desplazamiento.
-- **Gris** (#6B6862): texto secundario, etiquetas, subtítulos. Da 4.5:1 sobre lienzo, blanco y Arena UI; el #8b8880 anterior se quedaba en 3.1 y era el defecto de accesibilidad más extendido del sistema.
-- **Gris tierra** (#6d6a63): acentos discretos (fecha de cumpleaños en el perfil).
+- **Arena UI** (#F3E6D6): chip neutro, pestañas inactivas, campos deshabilitados, barras de progreso vacías.
+- **Arena sutil** (#FCF9F4): hover de fila de tabla y de fila de acción.
+- **Línea** (#EDE1D1): borde de tarjetas, campos y todos los separadores de fila.
+- **Línea fuerte** (#D8C0A4): borde del botón secundario, hover de campo, contorno del plano del estudio, barra de desplazamiento.
+- **Gris** (#6E6159): texto secundario, etiquetas, subtítulos. Da ≥4.5:1 sobre alabastro (5.51), blanco (5.97), Arena UI (4.86) y Arena sutil (5.69).
+- **Gris tierra** (#6E5B4A): acentos discretos (fecha de cumpleaños en el perfil).
 
 ### Semantic
-Cada par da ≥4.5:1 de tinta sobre su fondo.
+Cada par da ≥4.5:1 de tinta sobre su fondo pálido, sobre el lienzo y sobre blanco.
 
-- **Hematita** (#C53621) sobre **#FBE8E6**: faltas, saldos por cobrar, clase llena, acciones destructivas, egresos. Es la Hematita Roja de marca dos pasos más oscura, para que el chip de 11.5px se lea.
-- **Ámbar** (#89672A) sobre **#F8EFDA**: pendientes (asistencias por marcar, check-in tardío, lista de espera, stock bajo, bandera de salud). Es el extremo oscuro de la Arena.
-- **Verde ok** (#4F764F) sobre **#EAF0EA**: confirmado, asistió, validado, ingresos, lugar libre. **Es el único color funcional fuera de la marca**: la paleta no tiene verde y el estado "confirmado" necesita distinguirse del rojo sin depender del texto.
-- **Azul** (#436CAE) sobre **#E8EEF6**: informativo (pre-registro, invitado, cupón, lugar del instructor, avisos). Es la chispa del isotipo oscurecida para texto.
-- **Uva** (#7F4192) sobre **#EEE6F1**: cumpleaños y aniversarios del mes, incluido el icono parpadeante del día.
+- **Terracota** (#B23A2B) sobre **#FAE6E1**: faltas, saldos por cobrar, clase llena, acciones destructivas, egresos.
+- **Ocre** (#8A6224) sobre **#F9EEDB**: pendientes (asistencias por marcar, check-in tardío, lista de espera, stock bajo, bandera de salud). Es el extremo oscuro de Luz Champagne.
+- **Verde ok** (#5C6E44) sobre **#EEF1E7**: confirmado, asistió, validado, ingresos, lugar libre. Es un olivo apagado, elegido para convivir con los cálidos sin convertirse en un verde de semáforo.
+- **Azul** (#4A5A72) sobre **#E9EDF2**: informativo (pre-registro, invitado, cupón, lugar del instructor, avisos). Es un pizarra desaturado, no un azul corporativo.
+- **Blush oscuro** (#93485C) sobre **#F7E7EA**: cumpleaños y aniversarios del mes, incluido el icono parpadeante del día. Es el único semántico que sí sale del manual: es Blush Ballet llevado a tinta.
+
+**Verde ok y azul son los dos colores funcionales fuera del manual**, y lo son a propósito: la paleta no tiene ni verde ni azul, y los estados "confirmado" e "informativo" necesitan distinguirse del resto sin depender del texto. Son señales de estado, no marca; por eso viven solo en chips, iconos de fila y el mapa del estudio, nunca en superficies grandes.
 
 ### Named Rules
-**The Single Accent Rule.** El único acento saturado de la interfaz es el marino de marca, con la chispa #507ABC como secundario en bordes, barras finas y foco. Ningún color semántico —terracota, ámbar, verde, morado— rellena un botón primario ni una tarjeta completa.
-**The Readable Ink Rule.** Un color de marca se usa tal cual en rellenos, barras y bordes; cuando se vuelve texto, se usa su tinta oscurecida. Ningún texto del sistema baja de 4.5:1 sobre su fondo.
+**The Single Accent Rule.** El único relleno saturado de la interfaz es la Ciruela Cacao del botón primario, con Madera Miel como acento secundario en bordes, barras finas y foco. Ningún color semántico —terracota, ocre, verde, azul, blush— rellena un botón primario ni una tarjeta completa.
+**The Readable Ink Rule.** Un color de marca se usa tal cual en rellenos, barras y bordes; cuando se vuelve texto, se usa su tinta oscurecida. Ningún texto del sistema baja de 4.5:1 sobre su fondo. Madera Miel es el caso límite y por eso está vedado como texto.
 **The Pale Pair Rule.** Todo color semántico aparece como par: tinta (texto/borde) sobre su fondo pálido. Nunca tinta sobre blanco a gran tamaño, nunca fondo saturado con texto blanco (excepción única: el badge de alertas del menú).
-**The Instructor Color Rule.** Cada instructor tiene un color propio (elegido por admin) que tiñe sus tarjetas de clase con un degradado horizontal de 50 % → 20 % → 6 % de opacidad. Es el único color libre del sistema y siempre va lavado, nunca sólido.
+**The Instructor Color Rule.** Cada instructor tiene un color propio (elegido por admin) que tiñe sus tarjetas de clase con un degradado horizontal de 50 % → 20 % → 6 % de opacidad. Es el único color libre del sistema y siempre va lavado, nunca sólido. Los tres de la semilla son #8F6338 (miel honda), #8C4A5C (blush honda) y #6E5B4A (tierra); los tres dan ≥4.5:1 como texto sobre su propio tinte al 10 %, que es la prueba que debe pasar cualquier color nuevo de instructor.
 
 ## Typography
 
-**Display Font:** Zalando Sans Expanded — **principal de marca** (con Zalando Sans, Montserrat, system-ui), pesos 500–700
-**Body Font:** Montserrat — **secundaria de marca** (con Avenir Next, Segoe UI, system-ui), pesos 300–700
+**Display Font:** Cormorant — **tipografía del manual** (con Cormorant Garamond, Georgia, Times New Roman, serif), pesos 400–700 más itálicas
+**Body Font:** Montserrat (con Avenir Next, Segoe UI, system-ui), pesos 300–700
 **Label/Mono Font:** ninguno distinto; las etiquetas son Montserrat 600 en mayúsculas.
 
-**Character:** Las dos caras las fija la guía de marca. La expandida se reserva para lo que se lee una vez y de lejos —el título de la página, el número grande, el nombre de la alumna en el modal—: su ancho es el mismo gesto de las letras del logotipo, de peso visual fuerte y bordes internos suaves. Montserrat sostiene lo que se lee cien veces al día. El contraste no es serif contra sans, sino ancho contra normal.
+**Character:** El manual nombra una sola cara, Cormorant, y la muestra en sus variantes Variable y Variable Concept. Cormorant es una serif de display: asta fina, mucho contraste entre trazos, altura de x baja y remates clásicos. Da exactamente el aire del manual en un título o en una cifra, y se vuelve ilegible en una tabla densa a 14px. Por eso **el cuerpo de la app sigue en Montserrat** y Cormorant se reserva para lo que se lee una vez y de lejos: el título de la página, el número grande, el nombre de la alumna en el modal. Es una decisión declarada, no un olvido; está anotada abajo entre las excepciones. El contraste del sistema es serif contra sans.
+
+Por esa altura de x baja, **todos los tamaños de display subieron ~12 %** respecto al sistema anterior: una cifra de 30px en la sans expandida y una de 30px en Cormorant no pesan lo mismo en pantalla.
 
 ### Hierarchy
-- **Display** (Zalando Sans Expanded 600, 32px, tracking 0.3px): título de página. En móvil baja a 24px.
-- **Headline** (Zalando Sans Expanded 600, 22px): encabezado de modal. Nombre del alumno en su perfil.
-- **Title** (Zalando Sans Expanded 600, 17px): título de sección dentro de tarjetas, siempre con una línea de 1px que corre hasta el borde derecho (`.seccion-titulo::after`). Semana en la agenda (19px). Logo tipográfico de respaldo (26px, tracking 3px).
-- **Numeral** (Zalando Sans Expanded 600, 30px): cifra de las tarjetas de estadística; 26px en el total del ticket; 22px en el precio de producto; 20px en el día del calendario semanal y la utilidad neta.
+- **Display** (Cormorant 600, 36px, tracking 0.3px): título de página. En móvil baja a 27px.
+- **Headline** (Cormorant 600, 25px): encabezado de modal. Nombre del alumno en su perfil.
+- **Title** (Cormorant 600, 19px): título de sección dentro de tarjetas, siempre con una línea de 1px que corre hasta el borde derecho (`.seccion-titulo::after`). Semana en la agenda (21px). Logo tipográfico de respaldo (30px, tracking 3px).
+- **Numeral** (Cormorant 600, 34px): cifra de las tarjetas de estadística; 29px en el total del ticket; 25px en el precio de producto; 22px en el día del calendario semanal; 19px en el precio del POS. En móvil la cifra de estadística baja a 27px.
 - **Body** (Montserrat 400, 15px, 1.5): texto general; 14px en celdas de tabla y campos; 13–13.5px en descripciones secundarias en gris; 12–12.5px en notas al pie de tarjeta.
 - **Label** (Montserrat 600, 11px, mayúsculas, tracking 0.9px, gris): etiquetas de campo, encabezados de tabla (10.5px, tracking 1.1px), etiqueta de estadística (tracking 1.1px), título de grupo del menú (tracking 1.4px), lema (9.5px, tracking 1.1px).
 - **Nav** (Montserrat 500, 15.5px): ítems del menú lateral; 600 cuando activo.
 
 ### Named Rules
-**The Display Once Rule.** En cualquier tarjeta hay a lo sumo un elemento en la expandida: su título o su cifra. Nunca párrafos.
+**The Display Once Rule.** En cualquier tarjeta hay a lo sumo un elemento en Cormorant: su título o su cifra. Nunca párrafos.
 **The Quiet Label Rule.** Toda etiqueta de campo o de columna es mayúscula pequeña, gris y con tracking; nunca negrita negra de 14px. La jerarquía la da el valor, no la etiqueta.
+**The Serif Floor Rule.** Cormorant no baja de 17px en ningún uso. Por debajo de ese tamaño su asta fina se rompe en pantallas sin retina y su altura de x la deja más pequeña que el cuerpo que la rodea.
 
 ## Layout
 
-Aplicación de dos columnas: barra lateral fija de 236px (negra, pegajosa, con scroll propio) y contenido con ancho máximo de 1220px y relleno de 34px 40px 60px. Los portales de alumno, instructor y kiosko ocultan la barra y centran el contenido a 920px.
+Aplicación de dos columnas: barra lateral fija de 236px (ciruela a ónix, pegajosa, con scroll propio) y contenido con ancho máximo de 1220px y relleno de 34px 40px 60px. Los portales de alumno, instructor y kiosko ocultan la barra y centran el contenido a 920px.
 
 La página se compone de tarjetas apiladas con 18px entre ellas. Dentro de una tarjeta el relleno es 22px 24px. Las rejillas usan `auto-fit`: estadísticas en columnas de mínimo 180px (4 arriba), tarjetas de contenido en columnas de mínimo 330px (2 arriba), productos del POS en 150px, catálogo público en 215px. La agenda semanal es una rejilla fija de 7 columnas con 10px de separación.
 
@@ -227,118 +237,120 @@ Ritmo vertical: título de página (6px) → subtítulo gris (26px) → contenid
 
 Densidad: operativa pero aireada. Filas de tabla de 11px 12px; nunca menos de 32px de alto tocable.
 
-Responsive (< 900px): la barra lateral pasa a barra superior compacta y pegajosa con logo de 104px y hamburguesa; el menú se despliega debajo con ítems de 16.5px. El contenido baja a 16px 14px 50px; las estadísticas van a 2 columnas; la agenda semanal a 2 columnas; el calendario mensual conserva 560px de mínimo con scroll horizontal; el POS apila el ticket bajo la rejilla; las filas de modal pasan a una columna. Anchos < 600px apilan también las rejillas de casillas.
+Responsive (< 900px): la barra lateral pasa a barra superior compacta y pegajosa con isotipo y hamburguesa; el menú se despliega debajo con ítems de 16.5px. El contenido baja a 16px 14px 50px; las estadísticas van a 2 columnas; la agenda semanal a 2 columnas; el calendario mensual conserva 560px de mínimo con scroll horizontal; el POS apila el ticket bajo la rejilla; las filas de modal pasan a una columna. Anchos < 600px apilan también las rejillas de casillas.
 
 ## Elevation & Depth
 
-Híbrido con predominio del borde: cada superficie blanca lleva un borde de 1px en color línea, y una sombra ambiental tan suave que solo se percibe como separación del hueso. La sombra no construye jerarquía; el borde y el color de fondo lo hacen. En hover la sombra crece y la tarjeta de estadística sube 2px: la profundidad responde al cursor, no está impuesta.
+Híbrido con predominio del borde: cada superficie blanca lleva un borde de 1px en color línea, y una sombra ambiental tan suave que solo se percibe como separación del alabastro. La sombra no construye jerarquía; el borde y el color de fondo lo hacen. En hover la sombra crece y la tarjeta de estadística sube 2px: la profundidad responde al cursor, no está impuesta.
 
-El modal es la única superficie con sombra estructural, sobre un velo oscuro con desenfoque de 4px. El toast flota en negro con sombra fuerte. La barra lateral no tiene sombra en escritorio y sí en móvil (barra superior).
+El modal es la única superficie con sombra estructural, sobre un velo oscuro con desenfoque de 4px. El toast flota en ciruela honda con sombra fuerte. La barra lateral no tiene sombra en escritorio y sí en móvil (barra superior).
 
 ### Shadow Vocabulary
-- **Reposo** (`0 1px 2px rgba(38,36,31,.05), 0 8px 24px -8px rgba(38,36,31,.09)`): tarjetas, estadísticas, días de la agenda, calendario mensual, tarjetas de producto.
-- **Hover** (`0 2px 4px rgba(38,36,31,.06), 0 14px 34px -8px rgba(38,36,31,.14)`): las mismas superficies al pasar el cursor.
-- **Botón primario** (`0 2px 8px -2px rgba(66,80,58,.4)`; hover `0 4px 14px -2px rgba(66,80,58,.5)`): un halo mínimo bajo la tinta.
+- **Reposo** (`0 1px 2px rgba(36,31,32,.05), 0 8px 24px -8px rgba(36,31,32,.09)`): tarjetas, estadísticas, días de la agenda, calendario mensual, tarjetas de producto.
+- **Hover** (`0 2px 4px rgba(36,31,32,.06), 0 14px 34px -8px rgba(36,31,32,.14)`): las mismas superficies al pasar el cursor.
+- **Botón primario** (`0 2px 8px -2px rgba(59,28,36,.38)`; hover `0 4px 14px -2px rgba(59,28,36,.48)`): un halo mínimo bajo la tinta.
 - **Modal** (`0 24px 80px -12px rgba(0,0,0,.35)`): la única sombra que separa niveles.
 - **Toast** (`0 10px 30px -6px rgba(0,0,0,.4)`).
 - **Tarjeta de clase hover** (`0 3px 10px -3px rgba(38,36,31,.3)`).
-- **Logo en la barra** (`0 4px 14px rgba(0,0,0,.35)`): la caja blanca del logo sobre el negro.
+- **Anillo de foco** (`0 0 0 3px rgba(170,121,77,.32)`): Madera Miel al 32 % en campos; 38 % en lugares del plano y en el día de hoy.
 
 ### Named Rules
-**The Border-Does-The-Work Rule.** Ninguna superficie depende de su sombra para leerse como superficie. Si se quitaran todas las sombras, la interfaz seguiría funcionando gracias al borde de 1px y al contraste blanco/hueso.
+**The Border-Does-The-Work Rule.** Ninguna superficie depende de su sombra para leerse como superficie. Si se quitaran todas las sombras, la interfaz seguiría funcionando gracias al borde de 1px y al contraste blanco/alabastro.
 **The Hover-Lifts Rule.** La elevación aumenta solo como respuesta (hover, apertura de modal). Nada está "levantado" en reposo salvo el modal y el toast.
 
 ## Shapes
 
-Esquinas redondeadas en toda la interfaz, con una escala corta y consistente: 5px para píldoras de calendario, 9px para tarjetas de clase, 10px para campos, ítems de menú, filas destacadas y celdas de sala, 12px para el icono cuadrado de las filas de lista, 14px para los días de la agenda y la caja del logo, 16px para tarjetas y estadísticas, 20px para el modal. Todo lo que es acción es píldora (24px): botones, pestañas, chips (20px), métodos de pago (18px).
+Esquinas redondeadas en toda la interfaz, con una escala corta y consistente: 5px para píldoras de calendario, 9px para tarjetas de clase, 10px para campos, ítems de menú, filas destacadas y celdas del plano, 12px para el icono cuadrado de las filas de lista, 14px para los días de la agenda, 16px para tarjetas y estadísticas, 20px para el modal. Todo lo que es acción es píldora (24px): botones, pestañas, chips (20px), métodos de pago (18px).
 
-Los círculos se reservan para personas y cantidades: avatares, botones +/− del ticket. El lugar del salón es un cuadrado de 36px con esquinas de 8px; vacío se dibuja con borde punteado, ocupado por una persona es sólido.
+Los círculos se reservan para personas y cantidades: avatares, botones +/− del ticket. Los lugares del plano del estudio son rectángulos de 7px de radio: las camas con una barra de 4px en el cabecero, del lado del muro, y las estaciones apiladas con el número arriba.
 
-Bordes: 1px línea en superficies; 1.5px en campos, botón secundario y chips de pestaña; 2px bajo los encabezados de tabla; borde izquierdo de 4–5px en tarjetas de clase y filas de día (color del instructor) — es el único acento lateral del sistema y va siempre con el degradado lavado del mismo color, nunca solo.
+Bordes: 1px línea en superficies; 1.5px en campos, botón secundario, chips de pestaña y lugares del plano; 2px bajo los encabezados de tabla; borde izquierdo de 5px en tarjetas de clase (color del instructor) — es el único acento lateral del sistema y va siempre con el degradado lavado del mismo color, nunca solo.
 
 ## Components
 
 ### Buttons
 - **Shape:** píldora (24px); mini 16px.
-- **Primary:** Cobalto #2E5373 con texto hueso (#fbf9f3), 10px 20px, Montserrat 600 14px; hover a #2B445B con 1px de elevación.
-- **Secondary:** blanco con borde 1.5px #d8d1c1 y texto negro; hover a beige claro sin elevación.
-- **Danger:** rojo fondo con texto rojo, sin sombra; hover ligeramente más oscuro.
-- **Ghost:** transparente, texto gris, 5px 9px; hover a rojo sobre rojo fondo (se usa para ✕ y 🗑️).
+- **Primary:** Ciruela Cacao #3B1C24 con texto alabastro (#FAF5EF), 10px 20px, Montserrat 600 14px; hover a #2A1319 con 1px de elevación.
+- **Secondary:** blanco con borde 1.5px #D8C0A4 y texto ciruela; hover a champagne lavado sin elevación.
+- **Danger:** terracota fondo con texto terracota, sin sombra; hover ligeramente más oscuro (#F5DCD5).
+- **Ghost:** transparente, texto gris, 5px 9px; hover a terracota sobre terracota fondo (se usa para ✕ y 🗑️).
 - **Mini:** 5px 13px, 12.5px; misma paleta. Es la variante de las acciones en filas y tablas.
 - **Disabled:** opacidad 0.4, sin cambio de forma.
 - El botón primario es el único elemento con color de relleno saturado en una pantalla; hay a lo sumo uno por tarjeta o modal.
 
 ### Chips
 - **Style:** píldora 20px, 3.5px 11px, Montserrat 600 11.5px, con un punto de 5px del mismo color antes del texto (`::before`).
-- **Variantes:** rojo, ámbar, ok, azul (par tinta + fondo pálido) y gris (gris sobre beige). Estado de reserva, vigencia de paquete, código de cupón, cupo de clase.
+- **Variantes:** terracota, ocre, ok, azul (par tinta + fondo pálido) y gris (gris sobre Arena UI). Estado de reserva, vigencia de paquete, código de cupón, cupo de clase.
 - Nunca interactivos; para filtros se usan pestañas.
 
 ### Tabs (mini-tabs)
-- Píldoras de 22px, 7px 17px, Montserrat 600 13px, gris sobre Arena UI; activa: hueso sobre Cobalto con la sombra del botón primario. Selector de vista (día/semana/mes), pestañas de modal, periodos de analítica.
+- Píldoras de 22px, 7px 17px, Montserrat 600 13px, gris sobre Arena UI; activa: alabastro sobre Ciruela Cacao con la sombra del botón primario. Selector de vista (día/semana/mes), pestañas de modal, periodos de analítica.
 
 ### Cards / Containers
 - **Corner Style:** 16px.
-- **Background:** blanco sobre hueso.
+- **Background:** blanco sobre alabastro.
 - **Shadow Strategy:** reposo → hover (ver Elevación).
 - **Border:** 1px línea.
 - **Internal Padding:** 22px 24px (16px 14px en móvil).
-- **Stat:** misma tarjeta con barra superior de 3px (chispa; hematita/ámbar/verde según estado), cifra en la expandida a 30px y etiqueta gris en mayúsculas.
-- **Título de sección:** expandida 17px seguida de una línea de 1px que llena el resto del ancho.
+- **Stat:** misma tarjeta con barra superior de 3px (Madera Miel; terracota/ocre/verde según estado), cifra en Cormorant a 34px y etiqueta gris en mayúsculas.
+- **Título de sección:** Cormorant 19px seguida de una línea de 1px que llena el resto del ancho.
 
 ### Inputs / Fields
 - **Style:** blanco, borde 1.5px línea, 10px de radio, 10px 12px, Montserrat 14px, ancho completo.
-- **Hover:** borde línea fuerte (#DBC9AC). **Focus:** borde chispa + anillo de 3px rgba(80,122,188,.28).
+- **Hover:** borde línea fuerte (#D8C0A4). **Focus:** borde Madera Miel + anillo de 3px rgba(170,121,77,.32).
 - **Label:** encima, mayúscula pequeña gris.
-- **Disabled:** fondo beige. **Error:** no existe tratamiento propio; los errores se comunican por toast o `alert`.
+- **Disabled:** fondo Arena UI. **Error:** no existe tratamiento propio; los errores se comunican por toast o `alert`.
 
 ### Navigation
-- Barra lateral en degradado 170° de Cobalto #2E5373 a Negro #221E1F, con el **logotipo apilado en blanco a 128px** arriba (sin caja), lema en 9.5px mayúsculas al 50 %, e ítems Montserrat 15.5px al 68 % de opacidad. Hover: opacidad 1, fondo blanco al 7 %, desplazamiento de 2px. Activo: fondo hueso al 13 %, negrita, y una pestaña blanca de 3.5px en el borde izquierdo. Grupos plegables con título en mayúsculas 11px al 45 % y flecha que gira 90°. Badge rojo de alertas en el ítem Inicio.
-- Móvil: barra superior pegajosa con el **isotipo en blanco a 34px** y hamburguesa; el menú desplegado ocupa el ancho. La guía de marca fija 70px como reducción mínima del isotipo; esa cifra es para reproducción impresa y una barra que la respetara se comería 70px de alto permanentes en el teléfono del dueño, así que aquí se baja a 34px, que en SVG se lee sin pérdida. Es la única desviación consciente de la guía.
+- Barra lateral en degradado 170° de Ciruela Cacao #3B1C24 a Ónix Mate #241F20, con el **logotipo apilado en blanco a 128px** arriba (sin caja), lema en 9.5px mayúsculas al 50 %, e ítems Montserrat 15.5px en #F0E5DA al 68 % de opacidad. Hover: opacidad 1, fondo blanco al 7 %, desplazamiento de 2px. Activo: fondo alabastro al 14 %, negrita, y una pestaña blanca de 3.5px en el borde izquierdo. Grupos plegables con título en mayúsculas 11px al 45 % y flecha que gira 90°. Badge terracota de alertas en el ítem Inicio.
+- Móvil: barra superior pegajosa con el **isotipo en blanco a 34px** y hamburguesa; el menú desplegado ocupa el ancho. El manual anterior fijaba 70px como reducción mínima del isotipo; esa cifra es para reproducción impresa y una barra que la respetara se comería 70px de alto permanentes en el teléfono del dueño, así que aquí se baja a 34px, que en SVG se lee sin pérdida. Es la única desviación consciente de la guía.
 
 ### Lista de acciones (`.alerta-item`) — componente firma
-- Fila de 12px de alto con icono cuadrado de 38px (radio 12px, fondo pálido semántico), texto en dos líneas (negrita 14px + gris 12.5px) y acciones a la derecha. Es la unidad de todo lo operativo: alertas, historial, paquetes, lista de espera, alumnos de una clase. Hover a #faf7f0.
+- Fila de 12px de alto con icono cuadrado de 38px (radio 12px, fondo pálido semántico), texto en dos líneas (negrita 14px + gris 12.5px) y acciones a la derecha. Es la unidad de todo lo operativo: alertas, historial, paquetes, lista de espera, alumnos de una clase. Hover a Arena sutil.
 
 ### Tarjeta de clase (agenda) — componente firma
-- Bloque de 9px de radio con borde izquierdo de 5px del color del instructor y degradado horizontal lavado del mismo color; hora en negrita 12.5px, tipo de clase, cupo `n/cap` y nombre del instructor. Estados: llena (cupo en rojo), pasada (50 % opacidad, desaturada), pendiente de lista (contorno punteado ámbar). Hover: 2px a la derecha y sombra.
+- Bloque de 9px de radio con borde izquierdo de 5px del color del instructor y degradado horizontal lavado del mismo color; hora en negrita 12.5px, tipo de clase, cupo `n/cap` y nombre del instructor. Estados: llena (cupo en terracota), pasada (50 % opacidad, desaturada), pendiente de lista (contorno punteado ocre). Hover: 2px a la derecha y sombra.
 
-### Mapa de sala — componente firma
-- Rejilla de cuadrados de 36px (56px con nombre debajo). Vacío: borde punteado. Lugar: tinta sólida con número blanco; libre elegible: verde; ocupado: rojo fondo con nombre corto debajo; instructor: azul con 🧑‍🏫. Es el diferenciador del producto y debe leerse igual en cualquier pantalla.
+### Plano del estudio — componente firma
+- Dos áreas fijas lado a lado, separadas por un borde de 3px: Pilates Reformer (10 camas, 5 por lado de un pasillo punteado) y Área Funcional (10 estaciones + instructor). Cada lugar se coloca por coordenada en metros, no por rejilla. Libre: verde ok sobre su fondo. Ocupado: terracota sobre su fondo, con el nombre corto debajo. Instructor: azul con 🧑‍🏫. Es el diferenciador del producto y debe leerse igual en cualquier pantalla.
 
 ### Modal
-- Blanco, 20px de radio, 26px 28px, máximo 580px, sobre velo oscuro con desenfoque. Entra con una subida de 14px y escala 0.98→1 en 220ms. Encabezado en la expandida a 22px; filas de campos en dos columnas (una en móvil); pie con botones a la derecha.
+- Blanco, 20px de radio, 26px 28px, máximo 580px, sobre velo rgba(36,31,32,.55) con desenfoque. Entra con una subida de 14px y escala 0.98→1 en 220ms. Encabezado en Cormorant a 25px; filas de campos en dos columnas (una en móvil); pie con botones a la derecha.
 
 ### Toast
-- Píldora negra flotante al pie, texto hueso 14px, 2.5s, sube 8px al aparecer.
+- Píldora de ciruela honda flotante al pie, texto alabastro 14px, 2.5s, sube 8px al aparecer.
 
 ## Excepciones declaradas
 
-El detector mecánico marca cuatro cosas que en este proyecto son intencionales, y así se quedan:
+El detector mecánico marca estas cosas; en este proyecto son intencionales y así se quedan:
 
-- **Borde lateral de 5px en la tarjeta de clase y en la fila de día.** Lleva el color del instructor con su degradado lavado; es el componente firma de la agenda y el único lugar donde existe ese borde.
+- **Montserrat como tipografía de cuerpo, con un manual que nombra solo Cormorant.** Cormorant es una serif de display de asta fina y altura de x baja; a 14–15px en tablas de asistencia y listas de pagos se vuelve ilegible, y esta app se opera de pie y con prisa. Cormorant queda para display (≥17px) y Montserrat sostiene lo operativo. Si el estudio de diseño quiere la serif también en cuerpo, es una decisión suya y hay que probarla en la tabla de clientes antes de adoptarla.
+- **Verde ok (#5C6E44) y azul (#4A5A72) fuera del manual.** Son señales de estado, no marca; la paleta no tiene verde ni azul y "confirmado" e "informativo" deben distinguirse sin leer el texto.
+- **Borde lateral de 5px en la tarjeta de clase.** Lleva el color del instructor con su degradado lavado; es el componente firma de la agenda y el único lugar donde existe ese borde.
 - **Barra superior de 3px en la tarjeta de estadística.** Es el acento de estado del componente, no decoración.
-- **Montserrat como tipografía de cuerpo.** El detector la considera una cara sobreexpuesta; es la **secundaria oficial de la marca** y manda la guía, no la preferencia del sistema.
-- **Tamaños de tipografía fuera de la rampa documentada.** Es una app administrativa densa con escalas finas heredadas de Fase 2; la rampa de DESIGN.md describe los seis roles, no el inventario completo.
-
-Lo que **sí** se corrigió en la pasada de pulido del 23-oct-2026: el anillo de foco y el borde del día de hoy seguían en el verde del sistema anterior; el morado de cumpleaños era #7c5cbf; el mapa de sala tenía un celeste sin marca; el modal y el toast entraban con sobreimpulso (`cubic-bezier(.2,.9,.3,1.1/1.2)`) y ahora desaceleran con `cubic-bezier(.22,1,.36,1)`.
+- **Tamaños de tipografía fuera de la rampa documentada.** Es una app administrativa densa con escalas finas heredadas de Fase 2; la rampa describe los seis roles, no el inventario completo.
+- **Madera Miel a 3.49:1 sobre alabastro.** Está por debajo de 4.5:1 y por encima del 3:1 que WCAG 1.4.11 pide para componentes de interfaz. Por eso solo aparece en bordes, barras y anillos de foco, nunca como texto.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** usar el lienzo de Arena (#F7F1E6) como fondo de página y blanco solo para superficies; el contraste entre ambos es la profundidad base.
-- **Do** reservar Zalando Sans Expanded para título de página, encabezado de modal, título de sección y cifras; todo lo demás en Montserrat.
+- **Do** usar Alabastro (#FAF5EF) como fondo de página y blanco solo para superficies; el contraste entre ambos es la profundidad base.
+- **Do** reservar Cormorant para título de página, encabezado de modal, título de sección y cifras, siempre a 17px o más; todo lo demás en Montserrat.
 - **Do** escribir toda etiqueta de campo, columna y estadística en mayúscula pequeña gris con tracking (11px / 0.9px).
-- **Do** expresar cada estado con su par semántico (tinta + fondo pálido) en un chip; rojo = falta/deuda/destructivo, ámbar = pendiente, verde = confirmado, azul = informativo.
+- **Do** expresar cada estado con su par semántico (tinta + fondo pálido) en un chip; terracota = falta/deuda/destructivo, ocre = pendiente, verde = confirmado, azul = informativo, blush = festejo.
 - **Do** teñir las tarjetas de clase con el color del instructor en degradado lavado (50 → 20 → 6 %); es la única aparición de color libre.
-- **Do** mantener un solo botón primario negro por tarjeta o modal; las demás acciones son secundarias, mini o fantasma.
+- **Do** comprobar que cualquier color nuevo de instructor dé ≥4.5:1 como texto sobre su propio tinte al 10 % antes de ofrecerlo en el selector.
+- **Do** mantener un solo botón primario de ciruela por tarjeta o modal; las demás acciones son secundarias, mini o fantasma.
 - **Do** confirmar acciones destructivas o con consecuencia de negocio (cancelar descuenta la clase) antes de ejecutarlas, y avisar el resultado con toast.
 - **Do** conservar la iconografía por emoji en menú, títulos de sección e iconos de fila: es parte del sistema heredado y lo reconocen las usuarias.
 
 ### Don't:
-- **Don't** pintar color a mano: todo entra por los tokens (`--verde-osc`, `--bosque`, `--verde`, `--morado`…). Tampoco usar colores fuera del manual de marca: la paleta ya está cerrada.
-- **Don't** usar rojo, ámbar, verde o azul saturados como relleno de botón, fondo de tarjeta o texto sobre blanco a gran tamaño; siempre atenuados y en par.
-- **Don't** parecer app de gimnasio (negro con neón, fotos de stock, gamificación), ERP (azul corporativo, tablas grises densas) ni spa de Instagram (rosa pastel, degradados suaves, cursivas).
-- **Don't** poner párrafos ni texto de cuerpo en Zalando Sans Expanded: es una expandida, solo aguanta títulos cortos y cifras. Tampoco etiquetas en negrita negra grande.
+- **Don't** pintar color a mano: todo entra por los tokens (`--ciruela`, `--miel`, `--onix`, `--alabastro`…). Para código nuevo, usar los alias con nombre de manual, no los históricos `--verde*`.
+- **Don't** usar Madera Miel como color de texto: no llega a 4.5:1 sobre ningún fondo claro del sistema. Para texto, #8F6338.
+- **Don't** usar terracota, ocre, verde, azul o blush saturados como relleno de botón, fondo de tarjeta o texto sobre blanco a gran tamaño; siempre atenuados y en par.
+- **Don't** parecer app de gimnasio (negro con neón, fotos de stock, gamificación), ERP (azul corporativo, tablas grises densas) ni spa de Instagram (degradados suaves, cursivas decorativas).
+- **Don't** poner párrafos ni texto de cuerpo en Cormorant, ni usarla por debajo de 17px: es una serif de display y a tamaños pequeños desaparece.
 - **Don't** añadir sombras estructurales a tarjetas en reposo ni quitar el borde de 1px confiando en la sombra.
-- **Don't** usar bordes laterales gruesos de color fuera de la tarjeta de clase y la fila de día (donde llevan el color del instructor y su degradado); en cualquier otra tarjeta el acento es la barra superior de 3px de las estadísticas o nada.
-- **Don't** usar easing elástico o con rebote en interacciones nuevas; la única curva con sobreimpulso es la entrada del modal heredada (`cubic-bezier(.2,.9,.3,1.1)`), y no se extiende.
+- **Don't** usar bordes laterales gruesos de color fuera de la tarjeta de clase; en cualquier otra tarjeta el acento es la barra superior de 3px de las estadísticas o nada.
+- **Don't** usar easing elástico o con rebote; la curva del sistema es `cubic-bezier(.22,1,.36,1)`, que desacelera sin sobreimpulso.
 - **Don't** usar íconos vectoriales de una librería mezclados con los emojis heredados en la misma superficie; una migración de iconografía es una decisión de sistema, no de pantalla.

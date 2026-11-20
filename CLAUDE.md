@@ -77,7 +77,8 @@ docs/
   PENDIENTES.md      lista viva de pendientes (backend, diseño, decisiones de negocio, higiene) — revisar al iniciar sesión
   SETUP.md           infraestructura (GitHub, Netlify, variables)
   gobernanza/        método `Code/Blueprint a SO`: 00-blueprint (Lectura B: Claude Code operando la Fase 3), 01-auditoria (READY WITH CONDITIONS), 02-test-pack, diagrama-proceso.mmd y diagrama-estados.mmd, y los siguientes entregables 03–08
-PRODUCT.md / DESIGN.md   contexto de producto y sistema visual para Impeccable (paleta registrada como provisional)
+PRODUCT.md / DESIGN.md   contexto de producto y sistema visual para Impeccable
+docs/IDENTIDAD NEXO.pdf   manual de marca vigente (20-nov-2026): paleta de seis tonos y Cormorant
 referencia/
   nexo-pilates.html  app Fase 2 completa (3,344 líneas): fuente de verdad de UI y lógica a portar
   schema-fase2.sql   la tabla `estado` jsonb que se reemplaza
@@ -127,4 +128,4 @@ Decisiones abiertas: WhatsApp manual asistido vs API; edición de perfil por ins
 - **Toda función `security definer` lleva `set search_path = public`.**
 - **RLS se valida con pruebas.** Un `or` de más en una política abre todo sin dar señal.
 - No editar datos directamente en Supabase; siempre desde la app.
-- Diseño minimalista; la paleta de la app se decide en la Etapa 6 (mockups de color en la carpeta original de Proyectos).
+- Diseño minimalista. La identidad vigente es el manual `docs/IDENTIDAD NEXO.pdf` (20-nov-2026): Alabastro #FAF5EF, Blush Ballet #E8C1C5, Luz Champagne #F8D1AA, Madera Miel #AA794D, Ciruela Cacao #3B1C24 y Ónix Mate #241F20, con Cormorant para display y Montserrat para cuerpo. Todo el color entra por los tokens de `src/estilos.css`; el detalle y las excepciones están en `DESIGN.md`.
