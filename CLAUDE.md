@@ -8,6 +8,27 @@ Este repo es la **continuación en React + Vite** del proyecto que vivía en `Cl
 
 ---
 
+## Dos versiones del proyecto
+
+El proyecto se maneja en **dos versiones vivas al mismo tiempo**, en un solo repositorio:
+
+| | Versión 1 (congelada) | Versión 2 (activa) |
+|---|---|---|
+| Rama | `version-1` | `main` |
+| Etiqueta | `v1` (en `2fb2854`, 23-oct-2026) | — |
+| Carpeta | `../Nexo Pilates v1` (worktree de git) | esta carpeta |
+| Sandbox | `npm run dev` → `localhost:5176` | `npm run dev` → `localhost:5175` |
+| Producción local | `npm run prod:local` → `localhost:5186` | `npm run prod:local` → `localhost:5185` |
+| Netlify | no se publica | se publica en cada push a `main` |
+
+**Versión 1** = la Fase 3 tal como quedó el 23-oct-2026, con la paleta oficial del estudio de diseño y la sala editable, **antes** de las adecuaciones del 19-nov-2026 (layout de dos áreas fijas e iconografía). Está congelada: se consulta y se compara, no se desarrolla. Su único commit propio (`fab1e55`) cambia puertos y nombres de `.claude/launch.json`, nada de la aplicación.
+
+**Versión 2** = `main`, donde sigue el desarrollo, con las adecuaciones del 19-nov y lo que venga.
+
+Las dos carpetas comparten el mismo `.git`, así que los commits de ambas viven en un solo historial. Los puertos son distintos a propósito: se pueden levantar los dos sandbox a la vez y el `localStorage` no se mezcla (cada puerto es un origen distinto para el navegador).
+
+Para abrir la versión 1 desde esta carpeta: `cd "../Nexo Pilates v1"`. Para ver el estado de las dos: `git worktree list`. Si alguna vez hay que eliminar la carpeta de la versión 1, se hace con `git worktree remove "../Nexo Pilates v1"`, nunca borrándola a mano (la rama `version-1` y la etiqueta `v1` quedan en el repo de todos modos, así que la versión 1 nunca se pierde).
+
 ## Política de trabajo (leer primero)
 
 Todo se desarrolla y se prueba en local. **No se publica salvo que Eneas lo pida**: cada push a `main` dispara un build en Netlify y consume créditos. Los pushes los hace Eneas con GitHub Desktop; esta terminal no tiene credenciales.
@@ -15,6 +36,7 @@ Todo se desarrolla y se prueba en local. **No se publica salvo que Eneas lo pida
 - **Sandbox** = `npm run dev` → `http://localhost:5175`. Modo local sin Supabase: las 23 tablas viven en `localStorage` (`nexoPilatesSandboxV1`) con datos semilla relativos a hoy (`src/datos/semilla.js`). Usuarios de desarrollo en `src/datos/acceso-local.json`: admin@nexo.local / admin1234 · mariana@nexo.local / instructor1234 (instructor) · ana@nexo.local / alumna1234 (alumna); la pantalla de login los muestra con botón de entrada. Recarga automática. Aquí se verifica cada cambio antes de darlo por hecho.
 - **Producción local** = `npm run prod:local` → `http://localhost:5185`. El mismo código compilado como en producción (`vite build --mode produccion`) con variables de `.env.produccion.local` (ignorado; plantilla en `.env.produccion.local.example`). **Se recompila tras cada cambio de código, por iniciativa de Claude**, y al terminar un cambio se confirma que 5175 y 5185 están al día. *Hasta que existan Auth (Etapa 4) y el adaptador Supabase (Etapa 5), producción local corre también en modo local; `VITE_MODO=supabase` activará el backend real.*
 - Los dos servidores están definidos en `.claude/launch.json` (`sandbox`, `prod-local`) para abrirlos en el navegador integrado.
+- Esta carpeta es la **versión 2** (rama `main`). La versión 1, congelada, vive en `../Nexo Pilates v1` con sus propios puertos; ver *Dos versiones del proyecto* arriba.
 - **Paridad**: el sandbox debe poder hacer todo lo que hace producción. Si una función depende del backend (Auth, RLS, Storage, correo), se le da equivalente local.
 - **Commits** en local conforme se avanza, mensaje en español; nunca `amend` sobre un commit existente.
 - **Secretos**: nunca en el chat ni en archivos versionados. La `service_role` key vive solo en las variables de la Edge Function y jamás llega al navegador. `.env` y `.env.*.local` están ignorados.
