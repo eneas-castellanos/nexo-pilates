@@ -12,7 +12,7 @@ Este repo es la **continuación en React + Vite** del proyecto que vivía en `Cl
 
 El proyecto se maneja en **dos versiones vivas al mismo tiempo**, en un solo repositorio:
 
-| | Versión 1 (congelada) | Versión 2 (activa) |
+| | Versión 1 | Versión 2 |
 |---|---|---|
 | Rama | `version-1` | `main` |
 | Etiqueta | `v1` (en `2fb2854`, 23-oct-2026) | — |
@@ -21,9 +21,11 @@ El proyecto se maneja en **dos versiones vivas al mismo tiempo**, en un solo rep
 | Producción local | `npm run prod:local` → `localhost:5186` | `npm run prod:local` → `localhost:5185` |
 | Netlify | no se publica | se publica en cada push a `main` |
 
-**Versión 1** = la Fase 3 tal como quedó el 23-oct-2026, con la paleta oficial del estudio de diseño y la sala editable, **antes** de las adecuaciones del 19-nov-2026 (layout de dos áreas fijas e iconografía). Está congelada: se consulta y se compara, no se desarrolla. Su único commit propio (`fab1e55`) cambia puertos y nombres de `.claude/launch.json`, nada de la aplicación.
+**Versión 1** = arranca en la Fase 3 tal como quedó el 23-oct-2026, con la paleta oficial del estudio de diseño y la sala editable, **antes** de las adecuaciones del 19-nov-2026 (layout de dos áreas fijas e iconografía). Es una **línea de desarrollo propia**, no un archivo muerto: se trabaja en la carpeta `../Nexo Pilates v1` y en su propio chat de Claude Code. La etiqueta `v1` no se mueve: marca el punto de partida.
 
-**Versión 2** = `main`, donde sigue el desarrollo, con las adecuaciones del 19-nov y lo que venga.
+**Versión 2** = `main`, esta carpeta y su propio chat, con las adecuaciones del 19-nov y lo que venga.
+
+Las dos líneas avanzan por separado. Nada pasa de una a otra sola: para llevar un cambio de un lado al otro hay que pedirlo (`git merge` o `git cherry-pick`), y conviene hacerlo a sabiendas, porque el layout del estudio y la iconografía ya divergen.
 
 Las dos carpetas comparten el mismo `.git`, así que los commits de ambas viven en un solo historial. Los puertos son distintos a propósito: se pueden levantar los dos sandbox a la vez y el `localStorage` no se mezcla (cada puerto es un origen distinto para el navegador).
 
@@ -36,7 +38,7 @@ Todo se desarrolla y se prueba en local. **No se publica salvo que Eneas lo pida
 - **Sandbox** = `npm run dev` → `http://localhost:5175`. Modo local sin Supabase: las 23 tablas viven en `localStorage` (`nexoPilatesSandboxV1`) con datos semilla relativos a hoy (`src/datos/semilla.js`). Usuarios de desarrollo en `src/datos/acceso-local.json`: admin@nexo.local / admin1234 · mariana@nexo.local / instructor1234 (instructor) · ana@nexo.local / alumna1234 (alumna); la pantalla de login los muestra con botón de entrada. Recarga automática. Aquí se verifica cada cambio antes de darlo por hecho.
 - **Producción local** = `npm run prod:local` → `http://localhost:5185`. El mismo código compilado como en producción (`vite build --mode produccion`) con variables de `.env.produccion.local` (ignorado; plantilla en `.env.produccion.local.example`). **Se recompila tras cada cambio de código, por iniciativa de Claude**, y al terminar un cambio se confirma que 5175 y 5185 están al día. *Hasta que existan Auth (Etapa 4) y el adaptador Supabase (Etapa 5), producción local corre también en modo local; `VITE_MODO=supabase` activará el backend real.*
 - Los dos servidores están definidos en `.claude/launch.json` (`sandbox`, `prod-local`) para abrirlos en el navegador integrado.
-- Esta carpeta es la **versión 2** (rama `main`). La versión 1, congelada, vive en `../Nexo Pilates v1` con sus propios puertos; ver *Dos versiones del proyecto* arriba.
+- Esta carpeta es la **versión 2** (rama `main`). La versión 1 vive en `../Nexo Pilates v1` con sus propios puertos y su propio chat; ver *Dos versiones del proyecto* arriba. **No mezclar las dos en una misma sesión.**
 - **Paridad**: el sandbox debe poder hacer todo lo que hace producción. Si una función depende del backend (Auth, RLS, Storage, correo), se le da equivalente local.
 - **Commits** en local conforme se avanza, mensaje en español; nunca `amend` sobre un commit existente.
 - **Secretos**: nunca en el chat ni en archivos versionados. La `service_role` key vive solo en las variables de la Edge Function y jamás llega al navegador. `.env` y `.env.*.local` están ignorados.
