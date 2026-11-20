@@ -30,7 +30,7 @@ Lista viva. Se actualiza al cerrar cada punto (fecha entre paréntesis = cuándo
 ## Colores del escritorio (20-nov-2026)
 - [x] **Selector de temas**: botón en *Respaldo → Colores del escritorio*. Eneas elige uno de los seis tonos del manual como lienzo y el resto de la combinación se deriva sola en `src/datos/tema.js`, con el contraste comprobado (`npm run prueba:temas` y una auditoría sobre la página renderizada). Se guarda en `config.tema`. (20-nov-2026)
 - [ ] **Llevar `config.tema` a Supabase**: la columna ya está en `supabase/01-schema.sql`, así que entra sola cuando se corra el esquema en la Etapa 2. Si para entonces el esquema ya estuviera corrido, hace falta `alter table config add column tema text not null default 'alabastro';`. (20-nov-2026)
-- [ ] **¿El tema debe alcanzar a los portales?** Hoy sí: es una preferencia del estudio y se aplica a admin, portales y kiosko. Si Juan Antonio prefiere que alumnas e instructores vean siempre el tema de marca, es acotar el efecto de `App.jsx` al rol admin. (20-nov-2026)
+- [x] **El tema alcanza a todos los roles.** Decisión de Eneas (20-nov-2026): el color es del estudio, no del escritorio del administrador, así que el tema elegido se aplica igual a administración, portal de alumna, portal de instructor y kiosko. Es lo que ya hacía el efecto de `App.jsx`; queda como comportamiento querido, no como pendiente. Si algún día hubiera que acotarlo a un rol, el cambio es ahí.
 - [ ] **Aviso en el alta de instructor**: el selector de color deja elegir cualquiera. `parInstructor()` ya lo corrige para que se lea en cualquier tema, pero convendría avisar en el formulario cuando el color elegido queda muy lavado. (20-nov-2026)
 
 ## Decisiones abiertas del negocio (requieren al dueño, Juan Antonio González Plata)
