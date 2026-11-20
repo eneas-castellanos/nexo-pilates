@@ -320,6 +320,35 @@ Bordes: 1px línea en superficies; 1.5px en campos, botón secundario, chips de 
 ### Toast
 - Píldora de ciruela honda flotante al pie, texto alabastro 14px, 2.5s, sube 8px al aparecer.
 
+## Temas del escritorio
+
+Desde el 20-nov-2026 el lienzo es elegible. En *Respaldo → Colores del escritorio* el admin escoge uno de los seis tonos del manual como fondo de la aplicación, y el resto de la combinación —superficie de tarjeta, tinta, grises, líneas, acento, botón, barra lateral y los cinco pares semánticos— se **deriva** de él en `src/datos/tema.js`. La preferencia se guarda en `config.tema` y vale para los tres roles.
+
+Lo que hace que esto no sea un rompecabezas de 23 colores por tema: cada lienzo declara solo cuatro cosas —qué tono es la superficie, cuál la tinta, cuál el acento y cuál la acción primaria— y todo lo demás se calcula mezclando sobre la superficie real y corrigiendo hasta alcanzar su objetivo de contraste. Si el estudio cambia un hex del manual, los seis temas se recalculan solos.
+
+| Lienzo | Fondo | Superficie | Tinta | Acento | Acción |
+|---|---|---|---|---|---|
+| Alabastro *(por defecto)* | `#FAF5EF` | blanco | Ónix Mate | Madera Miel | Ciruela Cacao |
+| Luz Champagne | `#F8D1AA` | `#FFFCF8` | Ónix Mate | miel honda `#8F6338` | Ciruela Cacao |
+| Blush Ballet | `#E8C1C5` | `#FFFDFD` | Ónix Mate | blush honda `#93485C` | Ciruela Cacao |
+| Madera Miel | `#D5B392` | `#FFFCF8` | Ónix Mate | `#7F5730` | Ciruela Cacao |
+| Ciruela Cacao | `#3B1C24` | `#4A2630` | Alabastro | Luz Champagne | Luz Champagne |
+| Ónix Mate | `#241F20` | `#312B2C` | Alabastro | Blush Ballet | Blush Ballet |
+
+**Alabastro no se deriva.** Lleva los valores afinados a mano contra la interfaz real en la pasada de pulido, los que documenta este archivo. La derivación los acerca pero no los clava, y no tiene sentido que el tema que usa todo el mundo se mueva medio tono por un redondeo. Pasa las mismas comprobaciones que los otros cinco.
+
+**Madera Miel va lavado al 55 %.** El tono pleno del manual es un tono medio: con él de fondo, el texto secundario no llega a 4.5:1 por mucho que se oscurezca. Se usa lavado como lienzo y pleno como acento, que es donde el manual lo quiere.
+
+### Named Rules
+**The Derived Palette Rule.** Un tema declara cuatro tonos; el resto se calcula. Nadie escribe a mano la lista completa de tokens de un tema, porque entonces nadie la vuelve a verificar.
+**The Free Colour Rule.** El color de un instructor lo elige el admin y puede ser cualquiera, así que nunca se pinta directo: pasa por `parInstructor()`, que le construye un fondo tenue sobre la superficie del tema y le corrige la tinta hasta 4.5:1. Sin eso, un color pensado para fondo claro se queda en 2.2:1 al cambiar a un tema oscuro.
+**The Inverted Pair Rule.** Cuando un color semántico tiene que ser relleno y no tinta —el badge de alertas del menú—, se invierte el par: relleno en la tinta, texto en el fondo pálido. Así conserva el contraste garantizado del par en todos los temas. El blanco fijo que llevaba antes se quedaba en 2.4:1 en los temas oscuros.
+
+### Cómo se verifica
+Dos capas, y las dos tienen que pasar antes de tocar un tema:
+- `npm run prueba:temas` deriva los seis y mide cada token contra los fondos reales donde aparece. Falla con código distinto de cero.
+- Una auditoría sobre la página renderizada que recorre cada nodo de texto, compone las capas translúcidas hasta el primer fondo opaco y compara con 4.5:1 (3:1 para texto grande). Es la que encontró el badge y el chip de instructor; la derivación sola no los veía porque uno llevaba un color fijo en el CSS y el otro venía de datos.
+
 ## Excepciones declaradas
 
 El detector mecánico marca estas cosas; en este proyecto son intencionales y así se quedan:

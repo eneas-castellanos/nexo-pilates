@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useSesion } from "../auth/sesion.jsx";
 import { useAlmacen } from "../datos/almacen.js";
 import * as q from "../datos/consultas.js";
+import { parInstructor } from "../datos/tema.js";
 import * as api from "../datos/api.js";
 import { useAccion } from "../ui/useAccion.js";
 import Avatar from "../ui/Avatar.jsx";
@@ -58,7 +59,7 @@ function FilaClase({ c, t, col, ejecutar, onLista, hoy, pasada }) {
     : (ei === "alerta" ? <span className="chip rojo">⚠ Registra tu llegada</span> : <span className="chip gris">Check-in pendiente</span>);
   const porMarcar = pasada && res.filter(r => r.estado === "prereg" || r.estado === "reservada").length;
   return (
-    <div className="alerta-item"><div className="alerta-ico" style={{ background: col + "22", color: col, fontWeight: 800, fontSize: 12 }}>{hm(c.hora)}</div>
+    <div className="alerta-item"><div className="alerta-ico" style={{ ...parInstructor(col), fontWeight: 800, fontSize: 12 }}>{hm(c.hora)}</div>
       <div className="txt"><b>{q.nombreTipo(t, c)} · {c.fecha === hoy ? "Hoy" : fmtFecha(c.fecha)}</b><span>{res.length}/{c.capacidad} alumnos{esp ? " · " + esp + " en espera" : ""}{porMarcar ? " · " + porMarcar + " por marcar" : ""}</span></div>
       {pasada ? (porMarcar ? <span className="chip ambar">⏳ Pasar lista</span> : <span className="chip ok">Lista completa</span>) : chip}
       {!c.instructor_checkin && c.fecha === hoy && !pasada && <button className="btn mini" onClick={() => ejecutar(api.checkInInstructor, c.id)}>Registrar llegada</button>}

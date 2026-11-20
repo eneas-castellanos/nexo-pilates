@@ -27,6 +27,12 @@ Lista viva. Se actualiza al cerrar cada punto (fecha entre paréntesis = cuándo
 - [x] **Dónde vive el PDF del manual**: Eneas decidió **versionarlo** en `docs/IDENTIDAD NEXO.pdf` (8.4 MB), para que la fuente de la identidad viaje con el repo y las rutas que citan `DESIGN.md` y `src/estilos.css` resuelvan en cualquier clon. Queda en el historial de forma permanente; si en el futuro hubiera que adelgazar el repo, es el archivo a mirar. (20-nov-2026)
 - [x] **Paleta de marca (superada)**: cerrada con el manual de marca (`Empresas/Nexo Pilates/Nexo-Logo-Paleta-de-colores.pdf`). Aplicada por tokens la dirección C —marino #2F4363 protagonista, chispa #507ABC, lienzo de arena #F7F1E6, terracota #C84930, morado #6E3483—. Logotipo e isotipo nuevos en `public/*.svg`, recortados en vector del propio manual; `logo.jpeg` y el favicon genérico se retiraron. (23-oct-2026)
 
+## Colores del escritorio (20-nov-2026)
+- [x] **Selector de temas**: botón en *Respaldo → Colores del escritorio*. Eneas elige uno de los seis tonos del manual como lienzo y el resto de la combinación se deriva sola en `src/datos/tema.js`, con el contraste comprobado (`npm run prueba:temas` y una auditoría sobre la página renderizada). Se guarda en `config.tema`. (20-nov-2026)
+- [ ] **Llevar `config.tema` a Supabase**: la columna ya está en `supabase/01-schema.sql`, así que entra sola cuando se corra el esquema en la Etapa 2. Si para entonces el esquema ya estuviera corrido, hace falta `alter table config add column tema text not null default 'alabastro';`. (20-nov-2026)
+- [ ] **¿El tema debe alcanzar a los portales?** Hoy sí: es una preferencia del estudio y se aplica a admin, portales y kiosko. Si Juan Antonio prefiere que alumnas e instructores vean siempre el tema de marca, es acotar el efecto de `App.jsx` al rol admin. (20-nov-2026)
+- [ ] **Aviso en el alta de instructor**: el selector de color deja elegir cualquiera. `parInstructor()` ya lo corrige para que se lea en cualquier tema, pero convendría avisar en el formulario cuando el color elegido queda muy lavado. (20-nov-2026)
+
 ## Decisiones abiertas del negocio (requieren al dueño, Juan Antonio González Plata)
 - [ ] Plazo de retención del permiso médico (LFPDPPP exige plazo definido). (01-sep-2026)
 - [ ] Aviso de privacidad publicado en la app (obligatorio al capturar CURP y datos clínicos). (01-sep-2026)

@@ -4,6 +4,7 @@
 import { almacen } from "./almacen.js";
 import * as q from "./consultas.js";
 import { uuid, hoyStr, sumarDias, fmtFecha, claseDT, minsPara } from "../utiles.js";
+import { LIENZOS } from "./tema.js";
 const ff = fmtFecha;
 
 const t = () => almacen.get();
@@ -440,6 +441,13 @@ export function guardarAviso(id, d) {
 export function alternarAviso(id) { const a = almacen.buscar("avisos", id); almacen.actualizar("avisos", id, { activo: !a.activo }); return ok(a.activo ? "Aviso oculto" : "Aviso publicado"); }
 export function borrarAviso(id) { almacen.eliminar("avisos", id); return ok("Aviso eliminado"); }
 export function guardarConfig(cambios) { almacen.upsertPor("config", "id", 1, { ...cambios, actualizado_en: ahora() }); return ok("Configuración guardada"); }
+/** Tema del escritorio. Solo se acepta un id de `tema.js`: la columna alimenta
+ *  el color de toda la app y no debe poder quedar en un valor inventado. */
+export function guardarTema(tema) {
+  if (!LIENZOS.some(l => l.id === tema)) return err("Ese tema no existe");
+  almacen.upsertPor("config", "id", 1, { tema, actualizado_en: ahora() });
+  return ok("Colores guardados 🎨");
+}
 
 /* ---- Productos ---- */
 export function guardarProducto(id, d) {

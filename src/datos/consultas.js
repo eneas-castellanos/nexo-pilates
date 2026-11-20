@@ -1,7 +1,7 @@
 // Lecturas derivadas sobre el conjunto de tablas `t` (puras, sin efectos).
 import { hoyStr, fechaStr, deStr, claseYaPaso, minsPara, claseDT, sumarDias } from "../utiles.js";
 
-export const config = t => (t.config && t.config[0]) || { min_confirma: 5, min_instructor: 30, max_clases_invitado: 2, politicas: "" };
+export const config = t => (t.config && t.config[0]) || { min_confirma: 5, min_instructor: 30, max_clases_invitado: 2, politicas: "", tema: "alabastro" };
 export const cliente = (t, id) => t.clientes.find(c => c.id === id) || null;
 export const profesor = (t, id) => t.profesores.find(p => p.id === id) || null;
 export const invitado = (t, id) => t.invitados.find(i => i.id === id) || null;

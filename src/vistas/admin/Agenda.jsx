@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useAlmacen } from "../../datos/almacen.js";
 import * as q from "../../datos/consultas.js";
+import { parInstructor } from "../../datos/tema.js";
 import { useModal } from "../../ui/Modal.jsx";
 import ModalClase from "./ModalClase.jsx";
 import ModalClaseForm from "./ModalClaseForm.jsx";
@@ -61,7 +62,7 @@ export default function Agenda() {
         {hayFiltro && <button className="btn sec mini" onClick={() => setFiltro({ q: "", tipo: "", inst: "" })}>Limpiar</button>}
       </div>
       <div className="leyenda">
-        {t.profesores.map(p => <span key={p.id} className="chip" style={{ color: p.color || "#6E6159", background: (p.color || "#6E6159") + "1a" }}>{p.nombre}</span>)}
+        {t.profesores.map(p => <span key={p.id} className="chip" style={parInstructor(p.color || "#6E6159")}>{p.nombre}</span>)}
         <span className="chip gris">✔ instructor registrado</span><span className="chip ambar">⏳ pasar lista</span><span className="chip rojo">🔴 llena</span><span className="chip azul">+N esp. = lista de espera</span>
       </div>
       {modo === "dia" && <Dia t={t} clases={clasesDe(fechaStr(base))} abrirClase={abrirClase} />}

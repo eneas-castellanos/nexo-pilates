@@ -35,7 +35,7 @@ Para abrir la versión 1 desde esta carpeta: `cd "../Nexo Pilates v1"`. Para ver
 
 Todo se desarrolla y se prueba en local. **No se publica salvo que Eneas lo pida**: cada push a `main` dispara un build en Netlify y consume créditos. Los pushes los hace Eneas con GitHub Desktop; esta terminal no tiene credenciales.
 
-- **Sandbox** = `npm run dev` → `http://localhost:5175`. Modo local sin Supabase: las 23 tablas viven en `localStorage` (`nexoPilatesSandboxV1`) con datos semilla relativos a hoy (`src/datos/semilla.js`). Usuarios de desarrollo en `src/datos/acceso-local.json`: admin@nexo.local / admin1234 · mariana@nexo.local / instructor1234 (instructor) · ana@nexo.local / alumna1234 (alumna); la pantalla de login los muestra con botón de entrada. Recarga automática. Aquí se verifica cada cambio antes de darlo por hecho.
+- **Sandbox** = `npm run dev` → `http://localhost:5175`. Modo local sin Supabase: las 23 tablas viven en `localStorage` (`nexoPilatesSandboxV2`) con datos semilla relativos a hoy (`src/datos/semilla.js`). Usuarios de desarrollo en `src/datos/acceso-local.json`: admin@nexo.local / admin1234 · mariana@nexo.local / instructor1234 (instructor) · ana@nexo.local / alumna1234 (alumna); la pantalla de login los muestra con botón de entrada. Recarga automática. Aquí se verifica cada cambio antes de darlo por hecho.
 - **Producción local** = `npm run prod:local` → `http://localhost:5185`. El mismo código compilado como en producción (`vite build --mode produccion`) con variables de `.env.produccion.local` (ignorado; plantilla en `.env.produccion.local.example`). **Se recompila tras cada cambio de código, por iniciativa de Claude**, y al terminar un cambio se confirma que 5175 y 5185 están al día. *Hasta que existan Auth (Etapa 4) y el adaptador Supabase (Etapa 5), producción local corre también en modo local; `VITE_MODO=supabase` activará el backend real.*
 - Los dos servidores están definidos en `.claude/launch.json` (`sandbox`, `prod-local`) para abrirlos en el navegador integrado.
 - Esta carpeta es la **versión 2** (rama `main`). La versión 1 vive en la carpeta vecina `Nexo Pilates v1`, con sus propios puertos y su propio chat; ver *Dos versiones del proyecto* arriba. **No mezclar las dos en una misma sesión.**
@@ -54,6 +54,7 @@ src/
   utiles.js          fechas, dinero, helpers de clase (claseYaPaso, minsPara…)
   auth/sesion.jsx    contexto de sesión; sandbox = usuarios de acceso-local.json; Etapa 4 = Supabase Auth
   datos/
+    tema.js          paleta del manual y derivación de los 6 temas de color (ver DESIGN.md)
     almacen.js       store reactivo (useSyncExternalStore) con las 23 tablas en snake_case, persistido en localStorage
     semilla.js       datos demo (UUIDs legibles: prefijo por tabla)
     consultas.js     lecturas derivadas puras: calcAlertas, compraActiva, datosPyL, estadoInstructor, conflictosDe…
@@ -66,12 +67,15 @@ src/
     Login.jsx · PortalAlumno.jsx (créditos, reservar con lugar, confirmar, cancelar, historial) · PortalProfesor.jsx (check-in, pase de lista con bandera de salud) · Kiosko.jsx (horario, equipo, productos)
     admin/Layout.jsx (sidebar con grupos plegables) · Inicio.jsx · Agenda.jsx (día/semana/mes/año/ocupación)
     admin/ModalClase.jsx (pase de lista, espera, invitados) · ModalClaseForm.jsx (alta/edición) · MapaSala.jsx
+    admin/ModalTema.jsx (colores del escritorio; se abre desde Respaldo)
     admin/Invitados · Profesores · CatalogoClases · Paquetes · Salas (editor de posiciones) · Avisos (+ políticas) · Productos · Cupones (+ analítica) · Egresos · Reportes (P&L, histórico, cartera, nómina, ventas, cancelaciones) · Respaldo (reglas del estudio, exportar/importar, demo)
     admin/POS.jsx (ticket, cupón prorrateado, stock) · Pagos.jsx (pendientes, historial con corrección/eliminación)
     admin/Clientes.jsx · ModalPerfil.jsx (ficha, clínico, paquetes, historial) · ModalCliente.jsx (alta/edición, 3 tablas) · ModalVenta.jsx (cupones) · ModalesCompra.jsx (cobro, editar compra/pagos, datos de alta)
 supabase/
   01-schema.sql      esquema normalizado Fase 3: 23 tablas, UUIDs, FKs
   02-rls.sql         políticas RLS por rol (44), helpers security definer, grants por columna
+pruebas/
+  contraste-temas.mjs  `npm run prueba:temas`: falla si algún tema de color baja del contraste objetivo
 docs/
   PLAN-FASE3.md      plan por etapas, arquitectura destino, decisiones abiertas
   PENDIENTES.md      lista viva de pendientes (backend, diseño, decisiones de negocio, higiene) — revisar al iniciar sesión
@@ -128,4 +132,5 @@ Decisiones abiertas: WhatsApp manual asistido vs API; edición de perfil por ins
 - **Toda función `security definer` lleva `set search_path = public`.**
 - **RLS se valida con pruebas.** Un `or` de más en una política abre todo sin dar señal.
 - No editar datos directamente en Supabase; siempre desde la app.
+- **Color**: el escritorio tiene seis temas, uno por tono del manual. El admin elige el lienzo en *Respaldo → Colores del escritorio* y el resto se deriva en `src/datos/tema.js` con el contraste calculado; se guarda en `config.tema` y vale para toda la app. Nunca escribir un color a mano en un JSX: sale de un token o de `parInstructor()`. Correr `npm run prueba:temas` al tocar la paleta o la derivación.
 - Diseño minimalista. La identidad vigente es el manual `docs/IDENTIDAD NEXO.pdf` (20-nov-2026): Alabastro #FAF5EF, Blush Ballet #E8C1C5, Luz Champagne #F8D1AA, Madera Miel #AA794D, Ciruela Cacao #3B1C24 y Ónix Mate #241F20, con Cormorant para display y Montserrat para cuerpo. Todo el color entra por los tokens de `src/estilos.css`; el detalle y las excepciones están en `DESIGN.md`.

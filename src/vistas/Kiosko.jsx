@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useAlmacen } from "../datos/almacen.js";
 import * as q from "../datos/consultas.js";
+import { parInstructor } from "../datos/tema.js";
 import Avatar from "../ui/Avatar.jsx";
 import { CardAvisos, CardPoliticas } from "../ui/CardsEstudio.jsx";
 import { ImgProducto } from "./admin/POS.jsx";
@@ -26,7 +27,7 @@ export default function Kiosko({ salir }) {
         {!dias.length && <div className="card"><div className="vacio">Próximamente publicaremos el horario de la semana</div></div>}
         {dias.map(({ i, fs, clases }) => <div className="card" key={fs}><div className="seccion-titulo">{i === 0 ? "Hoy" : i === 1 ? "Mañana" : fmtFecha(fs)}</div>
           {clases.map(c => { const col = q.colorInst(t, c); const lug = c.capacidad - q.activos(t, c.id).length; return (
-            <div className="alerta-item" key={c.id}><div className="alerta-ico" style={{ background: col + "22", color: col, fontWeight: 700, fontSize: 13 }}>{hm(c.hora)}</div>
+            <div className="alerta-item" key={c.id}><div className="alerta-ico" style={{ ...parInstructor(col), fontWeight: 700, fontSize: 13 }}>{hm(c.hora)}</div>
               <div className="txt"><b>{q.nombreTipo(t, c)} <span className="chip gris" style={{ fontSize: 10, padding: "2px 8px" }}>{q.nombreCategoria(t, c)}</span></b><span style={{ color: col, fontWeight: 600 }}>{q.nombreInstructor(t, c)}</span></div>
               <span className={"chip " + (lug <= 2 ? "ambar" : "ok")}>{lug <= 0 ? "Lista de espera" : lug + " lugares"}</span></div>); })}
         </div>)}

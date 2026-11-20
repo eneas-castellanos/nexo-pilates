@@ -1,6 +1,7 @@
 import { useSesion } from "../auth/sesion.jsx";
 import { useAlmacen } from "../datos/almacen.js";
 import * as q from "../datos/consultas.js";
+import { parInstructor } from "../datos/tema.js";
 import * as api from "../datos/api.js";
 import { useAccion } from "../ui/useAccion.js";
 import { useModal } from "../ui/Modal.jsx";
@@ -72,7 +73,7 @@ export default function PortalAlumno() {
       <div className="card"><div className="seccion-titulo">📌 Mis próximas clases</div>
         {!mias.length && <div className="vacio">No tienes clases reservadas</div>}
         {mias.map(({ cl, r, eIdx }) => { const col = q.colorInst(t, cl); return (
-          <div className="alerta-item" key={cl.id}><div className="alerta-ico" style={{ background: col + "22", color: col, fontWeight: 800, fontSize: 13 }}>{hm(cl.hora)}</div>
+          <div className="alerta-item" key={cl.id}><div className="alerta-ico" style={{ ...parInstructor(col), fontWeight: 800, fontSize: 13 }}>{hm(cl.hora)}</div>
             <div className="txt"><b>{q.nombreTipo(t, cl)} {chipCat(q.nombreCategoria(t, cl))}{r && r.lugar ? ` · Lugar ${r.lugar}` : ""}</b><span>{fmtFecha(cl.fecha)} · {q.nombreInstructor(t, cl)}</span></div>
             <div className="acciones">
               {r && r.estado === "prereg" && (q.preregVencida(t, cl, r) ? <span className="chip rojo">⏰ No confirmaste a tiempo</span> : <><span className="chip azul">Pre-registro</span><button className="btn mini" onClick={() => ejecutar(api.confirmarComoAlumno, r.id)}>Confirmar asistencia</button><button className="btn mini ghost" onClick={() => cancelar(r)}>Cancelar</button></>)}

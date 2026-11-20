@@ -3,7 +3,8 @@ import { ProveedorSesion, useSesion } from "./auth/sesion.jsx";
 import { ProveedorToast } from "./ui/Toast.jsx";
 import { ProveedorModal } from "./ui/Modal.jsx";
 import { useAlmacen } from "./datos/almacen.js";
-import { calcAlertas } from "./datos/consultas.js";
+import { calcAlertas, config as leerConfig } from "./datos/consultas.js";
+import { aplicarTema } from "./datos/tema.js";
 import Login from "./vistas/Login.jsx";
 import Layout from "./vistas/admin/Layout.jsx";
 import Inicio from "./vistas/admin/Inicio.jsx";
@@ -59,7 +60,12 @@ function Admin() {
 
 function Raiz() {
   const { sesion } = useSesion();
+  const t = useAlmacen();
   const esAdmin = sesion && sesion.rol === "admin";
+  // El tema es una preferencia del estudio (tabla `config`), no del navegador:
+  // se aplica en cuanto el almacén lo trae y vale para los tres roles.
+  const tema = leerConfig(t).tema;
+  useEffect(() => { aplicarTema(tema); }, [tema]);
   useEffect(() => { document.body.classList.toggle("modo-cliente", !esAdmin); }, [esAdmin]);
   if (!sesion) return <main className="main"><Login /></main>;
   if (sesion.rol === "alumno") return <main className="main"><PortalAlumno /></main>;
