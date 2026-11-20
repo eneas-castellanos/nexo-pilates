@@ -33,6 +33,10 @@ Lista viva. Se actualiza al cerrar cada punto (fecha entre paréntesis = cuándo
 - [x] **El tema alcanza a todos los roles.** Decisión de Eneas (20-nov-2026): el color es del estudio, no del escritorio del administrador, así que el tema elegido se aplica igual a administración, portal de alumna, portal de instructor y kiosko. Es lo que ya hacía el efecto de `App.jsx`; queda como comportamiento querido, no como pendiente. Si algún día hubiera que acotarlo a un rol, el cambio es ahí.
 - [ ] **Aviso en el alta de instructor**: el selector de color deja elegir cualquiera. `parInstructor()` ya lo corrige para que se lea en cualquier tema, pero convendría avisar en el formulario cuando el color elegido queda muy lavado. (20-nov-2026)
 
+## Bóveda Segundo Cerebro
+- [x] **Ingesta del tramo 23-oct → 20-nov-2026**: hecha desde el chat de la versión 1 (Fase A aprobada por Eneas, Fase B comprometida en la bóveda, `d6078fb`, proyecto `nexo-pilates`). Cubre los dos manuales de marca, el layout de dos áreas fijas, el inventario de emojis, los seis temas de color derivados y la partición en dos versiones — o sea, también el trabajo de `main` de hoy. Fuente: `2026-11-20 Registro · Nexo Pilates, dos manuales de marca y la partición en dos versiones`; evidencias EV-0065 a EV-0069, decisiones DEC-0095 a DEC-0098; DEC-0054 (la paleta estaba abierta) quedó `deprecated`, superada por DEC-0096.
+- [ ] **La próxima ingesta arranca en el 20-nov-2026.** No volver a ingestar nada anterior. Protocolo completo: leer primero el `CLAUDE.md` de la bóveda, Fase A → aprobación de Eneas → Fase B, candado `vault-lock.sh`, IDs solo con `next-id.sh`. (20-nov-2026)
+
 ## Decisiones abiertas del negocio (requieren al dueño, Juan Antonio González Plata)
 - [ ] Plazo de retención del permiso médico (LFPDPPP exige plazo definido). (01-sep-2026)
 - [ ] Aviso de privacidad publicado en la app (obligatorio al capturar CURP y datos clínicos). (01-sep-2026)
