@@ -61,26 +61,43 @@ Para que no se vuelva un desorden ni canibalice los planes:
 
 ---
 
-## 3. Primera experiencia: **Nexo Café**
+## 3. Primera experiencia: **Nexo Café · Sobremesa 01**
 
-*Alternativas de nombre: "Ritual de Sábado", "Café y Reformer", "Molienda". Recomiendo **Nexo Café** porque nombra una serie, no un evento: después vienen Nexo Café 02, 03.*
+La serie se llama **Nexo Café**; cada edición es una *Sobremesa* numerada. "Sobremesa" nombra exactamente lo que es: lo que pasa cuando ya nadie tiene prisa por levantarse de la mesa.
 
-**Promesa de una línea:** una hora de Reformer y después un café de especialidad servido y explicado, sin prisa.
+**Promesa de una línea:** entrenamos, y después nos quedamos a tomar café.
 
-**Fecha propuesta:** sábado **12-dic-2026**, 09:00 a 11:00.
-**Por qué:** 18 días de margen, es el mejor sábado de diciembre (el 19 y el 26 ya están tomados por posadas y Navidad), y deja el material listo para empujar enero, que es cuando la gente contrata planes. Segunda edición el **sábado 16-ene-2027**.
+**Qué es y qué no es.** No es una cata con experto ni un taller. Es apertura social: la gente llega, toma su clase de pilates y después se sienta a convivir, platicar y probar café mientras alguien que lo ama lo prepara y lo cuenta. El café es el pretexto y el hilo de la conversación, no el examen.
 
-### Formato, minuto a minuto
+**Quién lo conduce.** Eneas, como anfitrión. No es barista profesional y eso se dice en voz alta, en la invitación y en la mesa: baja la barrera de entrada para quien no sabe nada de café, que es la mayoría, y quita la presión de sostener un discurso técnico.
+
+**Fecha propuesta:** sábado **12-dic-2026**, 09:00 a 11:30. Es el mejor sábado de diciembre (el 19 y el 26 ya están tomados por posadas y Navidad), caen 18 días de margen y el perfil navideño de los últimos dos cafés queda en su momento. Segunda edición el **sábado 16-ene-2027**.
+
+### Formato
 
 | Hora | Qué pasa |
 |---|---|
-| 08:45 | Llegada. Agua, música baja, el tostador ya montado y oliendo a café |
-| 09:00 | Pilates Reformer, 50 min, 10 camas |
-| 09:50 | Respiración y estiramiento largo, luces bajas |
-| 10:00 | Mesa de café: dos orígenes, molido al momento, servido en V60 o Chemex, explicado por quien lo tuesta. Fruta y pan |
-| 10:30 | Conversación suelta. Aquí es donde se venden los planes, sin hablar de planes |
-| 10:50 | Foto de grupo y entrega del cupón impreso |
-| 11:00 | Cierra |
+| 08:45 | Llegada y registro. Agua, música baja, el equipo de café ya montado a la vista |
+| 09:00 | Clase de Pilates Reformer, 50 min |
+| 09:50 | Respiración y estiramiento largo |
+| 10:00 | A la mesa. Arranca la sobremesa |
+| 11:15 | Foto de grupo y cupón |
+| 11:30 | Cierra, sin apurar a nadie |
+
+### Los cuatro cafés (el corazón de la experiencia)
+
+| Turno | Perfil | Método | De qué se platica |
+|---|---|---|---|
+| 1 | Frutal | V60 Switch | Qué es el grano, de dónde viene, por qué sabe a fruta si nadie le puso fruta |
+| 2 | Frutal | Kalita Wave | Cómo cambia el mismo café con otro método. Aquí cae la regla del azúcar |
+| 3 | Con cuerpo, perfil navideño | Flair 49 | Qué es un espresso de palanca y por qué este café sí pide leche |
+| 4 | Con cuerpo, perfil navideño | Aeropress | Leche texturizada. Cierre dulce sin azúcar añadida |
+
+**En la mesa no hay azúcar.** Es la regla de la casa y es, a la vez, el mejor gancho de comunicación que tiene esta experiencia: el azúcar tapa la fruta del café. Se explica, no se impone.
+
+Los dos primeros se toman solos. Los dos últimos, con leche. Ese arco (del café claro y frutal al café con cuerpo y especia) es también el arco de la conversación: empieza técnica y curiosa, termina relajada.
+
+> Pendiente: Eneas define los cuatro orígenes, variedades y procesos. Los textos de la campaña los tienen como huecos.
 
 ### Precio (supuesto, a confirmar)
 
@@ -88,9 +105,9 @@ Tomando como piso los $420 que cuesta hoy una clase suelta de Reformer:
 
 | Quién | Precio | Lógica |
 |---|---|---|
-| Público general | $550 | La clase de Reformer más la cata; sigue siendo menos que un brunch en la zona |
-| Con plan activo | $300 | Solo paga la mesa de café. Opción b: $0 + 2 créditos de su plan, cuando la app sepa manejar créditos |
-| Preventa (hasta el 1-dic) | $490 / $270 | Llena los primeros lugares, que son los que dan confianza al resto |
+| Público general | $550 | La clase más la mesa; sigue siendo menos que un brunch en la zona |
+| Con plan activo | $300 | Solo paga la mesa. Opción b: $0 + 2 créditos, cuando la app maneje créditos |
+| Preventa (hasta dos semanas antes) | $490 / $270 | Llena los primeros lugares, que son los que dan confianza al resto |
 
 ### Economía del evento (supuestos, 10 lugares)
 
@@ -98,28 +115,28 @@ Tomando como piso los $420 que cuesta hoy una clase suelta de Reformer:
 |---|---|
 | Ingreso estimado (5 público + 5 con plan, ticket promedio $410) | **$4,100** |
 | Instructor de la clase | −$300 |
-| Tostador / barista invitado | −$1,000 |
-| Café de especialidad, 500 g en dos orígenes | −$450 |
-| Fruta, pan, servilletas, vasos | −$500 |
+| Café de especialidad, cuatro orígenes (4 × 250 g) | −$1,200 |
+| Leche entera y alternativa | −$150 |
+| Fruta y pan | −$500 |
+| Tazas de cerámica (inversión que sirve para todas las ediciones) | −$600 |
 | Flores y detalle de ambiente | −$200 |
-| Impresión de cartel y 10 cupones | −$150 |
-| **Costo total** | **−$2,600** |
-| **Margen del evento** | **$1,500 (37%)** |
-| Punto de equilibrio | **6 lugares** |
+| Impresión de cartel y cupones | −$150 |
+| **Costo total** | **−$3,100** |
+| **Margen de esta edición** | **$1,000 (24%)** |
+| **Margen de la segunda en adelante** (ya con tazas) | **$1,600 (39%)** |
+| Punto de equilibrio | **8 lugares esta vez, 6 las siguientes** |
 
-El negocio real no es ese margen: es el plan que se contrata la semana siguiente. Un solo Nexo Balance ($2,999) vale el doble que todo el evento, y es mensual.
-
-### Si el tostador entra por canje
-
-Es probable que un tostador de la zona acepte sin cobrar a cambio de vender su café en la mesa y aparecer en redes. Eso baja el costo a ~$1,600 y sube el margen a 61%. **Es la vía recomendada**, y no por el dinero: trae a su propia comunidad, que es gente que ya paga de más por algo bien hecho. Mixcoac, Escandón, Del Valle y la San Pedro de los Pinos están llenas de tostadores chicos. Pendiente elegir.
+Dos notas sobre estos números. La primera: el equipo de café (V60 Switch, Kalita, Flair 49, Aeropress, molino) lo pone el anfitrión, así que no entra como costo; si en algún momento el estudio compra el suyo, es inversión, no gasto del evento. La segunda, y la que importa: el negocio no es este margen, es el plan que se contrata la semana siguiente. Un solo Nexo Balance vale el doble que toda la edición, y es mensual.
 
 ### Qué hace falta conseguir
 
-- Aliado tostador: café, método y una persona que lo explique.
-- 10 tazas presentables. Esto se fotografía, nada de desechables.
-- Fruta y pan de una panadería local, de preferencia otra que también quiera aparecer.
-- Mesa y mantel para el salón Funcional, que es donde se monta el café.
-- Alguien que tome fotos **durante** la clase y la mesa, que no esté dando clase ni sirviendo café.
+- Los cuatro cafés, de preferencia de un tostador local al que se pueda nombrar y etiquetar. Nombrarlo cuesta cero y suele abrir la puerta a que ellos difundan.
+- 10 tazas de cerámica presentables. Esto se fotografía: nada de desechables.
+- Mesa larga y mantel para el salón Funcional, que es donde se monta.
+- Leche entera y una alternativa vegetal.
+- Fruta y pan de una panadería local.
+- Alguien que tome fotos y video **durante**, que no esté dando clase ni sirviendo café.
+- Agua filtrada y una báscula. Si se va a hablar de método, el método tiene que verse.
 - Playlist.
 
 ### Cómo se monta en la app (hoy, sin tocar código)
@@ -127,25 +144,27 @@ Es probable que un tostador de la zona acepte sin cobrar a cambio de vender su c
 La app no tiene todavía una entidad "experiencia". Se arma con lo que ya existe:
 
 1. **Catálogo de clases** → tipo de clase nuevo `Nexo Café` en la categoría Pilates Reformer.
-2. **Agenda** → la clase del 12-dic a las 09:00, con instructor y salón Pilates. El mapa de sala deja elegir cama, igual que siempre.
+2. **Agenda** → la clase a las 09:00, con instructor y salón Pilates. El mapa de sala deja elegir cama, igual que siempre.
 3. **Paquetes** → paquete `Nexo Café 01` de 1 clase, precio $550, vigencia 20 días, se desactiva después del evento. Así el cobro queda como compra, entra al P&L y la reserva descuenta de ahí y no de su plan.
 4. **Invitados** → las que no son alumnas entran como invitadas ligadas a quien las trajo, o se dan de alta como alumnas nuevas si llegan por su cuenta. Ojo: el tope de clases por invitado dice 2 en configuración y 3 en el texto de políticas; hay que alinearlo.
-5. **Cupones** → cupón `NEXOCAFE` por monto **$400**, válido del 12 al 22-dic, límite 10 usos, una vez por alumno. Es el "lo que pagaste se te acredita": con él, Nexo Move queda en $1,199 el primer mes y Balance en $2,599.
+5. **Cupones** → cupón `NEXOCAFE` por monto **$400**, válido 10 días después del evento, límite 10 usos, una vez por alumno. Es el "lo que pagaste se te acredita".
 6. **Productos** → stock de calcetas antes del evento; quien prueba Reformer por primera vez las necesita y es la venta más fácil del día.
-7. **Avisos** → publicar el aviso; se ve en el portal del alumno y en el kiosko de recepción.
-8. **Egresos** → café, fruta y pago al barista con categoría propia, para medir el margen real en Reportes.
+7. **Avisos** → publicar el aviso; se ve en el portal del alumno y en el kiosko.
+8. **Egresos** → café, leche, fruta y tazas con categoría propia, para medir el margen real en Reportes.
 
 ### Qué se mide
 
 | Métrica | Meta | Dónde |
 |---|---|---|
-| Lugares vendidos | 10 de 10 | Agenda → clase del 12-dic |
+| Lugares vendidos | 10 de 10 | Agenda → la clase del evento |
 | Asistentes que no eran alumnas | ≥ 5 | Invitados / Clientes |
-| Planes contratados con `NEXOCAFE` antes del 22-dic | ≥ 3 | Cupones → analítica |
+| Planes contratados con `NEXOCAFE` en los 10 días siguientes | ≥ 3 | Cupones → analítica |
 | Ingreso atribuido (evento + planes) | ≥ $9,000 | Reportes → ventas |
-| Margen del evento | ≥ 35% | Reportes → P&L con egresos etiquetados |
-| Fotos utilizables | ≥ 30 | Carpeta del estudio |
-| Lista de espera para enero | ≥ 5 nombres | Lista de espera de la clase |
+| Margen del evento | ≥ 24% esta edición | Reportes → P&L con egresos etiquetados |
+| Fotos y video utilizables | ≥ 30 fotos y 8 clips verticales | Carpeta del estudio |
+| Lista de espera para la 02 | ≥ 5 nombres | Lista de espera de la clase |
+
+Los contenidos de Instagram y TikTok para esta edición están en `docs/marketing/contenidos-cafe.md`.
 
 ---
 
