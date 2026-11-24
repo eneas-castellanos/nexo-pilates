@@ -230,6 +230,20 @@ Vertical, 9:16. Gancho en los primeros 2 segundos o no hay video. Nada de músic
 
 ---
 
+## 6b. Dirección de arte (el estudio real)
+
+El salón es **blanco y luminoso**: columnas redondas blancas, espejos de arco, candelabros circulares de cristal, de tres aros, piso de duela de roble claro y camas Reformer de madera clara con tapicería negra. Nada de madera oscura ni de penumbra cálida.
+
+Eso tiene una consecuencia práctica: **el color de la marca entra por la mesa, no por el espacio**. Lino crudo, tazas de cerámica en blush o champagne, una raja de canela, fruta de verdad. Sobre el blanco y el roble claro, esos tonos se ven exactos a la gráfica.
+
+Reglas para cualquier foto o video:
+
+- Encuadres que usen las columnas y los arcos. Son la firma visual del lugar y ningún estudio vecino las tiene.
+- Luz natural siempre que se pueda; los candelabros se ven bien encendidos de fondo, no como fuente principal.
+- El negro de la tapicería contra la madera clara da el contraste; no hace falta subirle saturación a nada.
+- La taza sobre la madera de la cama Reformer es **la foto firma de la serie**. Repetirla en cada edición.
+- Nada de filtros cálidos tipo cafetería. El lugar es claro, y esa claridad es parte de lo que se está vendiendo.
+
 ## 7. Qué hay que fotografiar y grabar el día del evento
 
 Esto es lo que alimenta todo diciembre y enero, así que no se improvisa. Alguien que **no** esté dando clase ni sirviendo café:
