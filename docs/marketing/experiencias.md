@@ -75,9 +75,15 @@ La serie se llama **Nexo Café**; cada edición es una *Sobremesa* numerada. "So
 
 **Quién lo conduce.** Eneas, como anfitrión. No es barista profesional y eso se dice en voz alta, en la invitación y en la mesa: baja la barrera de entrada para quien no sabe nada de café, que es la mayoría, y quita la presión de sostener un discurso técnico.
 
-**Fecha propuesta:** sábado **12-dic-2026**, 09:00 a 11:30. Es el mejor sábado de diciembre (el 19 y el 26 ya están tomados por posadas y Navidad), caen 18 días de margen y el perfil navideño de los últimos dos cafés cae en su momento. Que el estudio tenga tres semanas de vida juega a favor: la experiencia funciona como segunda inauguración, esta vez con un motivo para pagar la entrada. Segunda edición el **sábado 16-ene-2027**, que es cuando la gente contrata planes.
+**Fecha confirmada:** sábado **5 de diciembre de 2026**, 09:00 a 11:30.
+
+Son **11 días desde hoy**. Es poco, y hay que decirlo claro: la preventa se acorta a cinco días y la producción de contenido se hace en una sola sesión, no a lo largo de dos semanas. A cambio, el 5 cae antes de que arranque la temporada de posadas, que a partir del 12 se come todos los sábados. Con dos semanas de vida del estudio, la experiencia funciona como una segunda inauguración, esta vez con un motivo para pagar la entrada.
+
+Segunda edición: **sábado 16-ene-2027**, que es cuando la gente contrata planes.
 
 **Riesgo de la fecha:** diciembre es el peor mes del año para vender planes de ejercicio y el mejor para vender convivencia. Por eso esta edición se mide por lugares llenos, fotos y lista de espera, y la de enero por planes contratados. Si se juzga a diciembre con la vara de enero, va a parecer un fracaso cuando no lo es.
+
+**Lo que hay que resolver esta semana, en este orden:** confirmar la hora (está puesta 09:00, que es el horario de Reformer de los sábados), cerrar el precio, comprar los cuatro cafés y las tazas, y hacer la sesión de fotos de los métodos antes del jueves 26.
 
 ### Formato
 
@@ -113,7 +119,7 @@ Tomando como piso los $420 que cuesta hoy una clase suelta de Reformer:
 |---|---|---|
 | Público general | $550 | La clase más la mesa; sigue siendo menos que un brunch en la zona |
 | Con plan activo | $300 | Solo paga la mesa. Opción b: $0 + 2 créditos, cuando la app maneje créditos |
-| Preventa (hasta dos semanas antes) | $490 / $270 | Llena los primeros lugares, que son los que dan confianza al resto |
+| Preventa (hasta el domingo 29-nov) | $490 / $270 | Llena los primeros lugares, que son los que dan confianza al resto. Con 11 días de campaña, la preventa son cinco |
 
 ### Economía del evento (supuestos, 10 lugares)
 

@@ -1,7 +1,7 @@
 # Nexo Café · Sobremesa 01 — contenidos para Instagram y TikTok
 
 Documento de trabajo. 24-nov-2026. Artica Digital.
-Fecha del evento: **por confirmar**. El calendario está en días relativos (D = día del evento) para que sirva con cualquier fecha.
+**Evento: sábado 5 de diciembre de 2026, 09:00.** Quedan 11 días. La hora está puesta como 09:00 (el horario de Reformer de los sábados); si cambia, hay que corregirla aquí y en las piezas.
 
 ---
 
@@ -68,7 +68,7 @@ Cómo se usa sin caer en lo cursi:
 
 ## 5. Instagram
 
-### IG-1 · Teaser (reel vertical, 6–8 s) — D-14
+### IG-1 · Teaser (reel vertical, 6–8 s) — miércoles 25-nov
 **Visual:** plano cerrado de una taza puesta sobre la cama de un Reformer. Nada más. Corte a negro.
 **Texto en pantalla:** `Un sábado. Primero el cuerpo.`
 **Copy:**
@@ -76,7 +76,7 @@ Cómo se usa sin caer en lo cursi:
 > Pista: pasa después de entrenar y en la mesa no va a haber azúcar.
 > Cupo muy chico. Avisamos aquí primero.
 
-### IG-2 · Anuncio (carrusel de 6) — D-12
+### IG-2 · Anuncio (carrusel de 6) — jueves 26-nov
 Una idea por lámina, texto corto y grande, tipografía Cormorant en los titulares y Montserrat en el cuerpo, sobre alabastro.
 
 1. **NEXO CAFÉ** / Sobremesa 01
@@ -84,7 +84,7 @@ Una idea por lámina, texto corto y grande, tipografía Cormorant en los titular
 3. Cuatro cafés. Cuatro métodos. Una hora de plática.
 4. En esta mesa no hay azúcar.
 5. No lo da un barista profesional. Lo da alguien a quien le encanta el café.
-6. Sábado [FECHA] · [HORA] · Mixcoac · [N] lugares · Reserva por WhatsApp
+6. Sábado 5 de diciembre · 09:00 · Mixcoac · 10 lugares · Reserva por WhatsApp
 
 **Copy:**
 > **Nexo Café · Sobremesa 01**
@@ -98,12 +98,12 @@ Una idea por lámina, texto corto y grande, tipografía Cormorant en los titular
 >
 > No lo da un profesional. Lo da alguien que lleva años tomando café con demasiada atención y tiene ganas de compartirlo.
 >
-> 🗓️ Sábado [FECHA], [HORA]
-> 📍 [DIRECCIÓN], Mixcoac
-> 🎟️ [N] lugares. Se aparta pagando.
+> 🗓️ Sábado 5 de diciembre, 09:00 a 11:30
+> 📍 Av. Insurgentes Sur 1391, piso 1, local 104 · Insurgentes Mixcoac
+> 🎟️ 10 lugares. Se aparta pagando. Preventa hasta el domingo 29.
 > Escríbenos por WhatsApp para tu lugar.
 
-### IG-3 · Los cuatro métodos (carrusel de 5) — D-9
+### IG-3 · Los cuatro cafés (carrusel de 5) — sábado 28-nov
 Una foto por método, limpia, fondo alabastro, el aparato solo.
 1. V60 Switch · 2. Kalita Wave · 3. Flair 49 · 4. Aeropress · 5. "¿Cuál quieres probar?"
 **Copy:**
@@ -123,7 +123,7 @@ Una foto por método, limpia, fondo alabastro, el aparato solo.
 >
 > No necesitas saber nada de esto para venir. Para eso vamos.
 
-### IG-4 · Sin azúcar (reel 15–20 s) — D-7
+### IG-4 · Sin azúcar (reel 15–20 s) — lunes 30-nov
 **Visual:** una mano quita el azucarero de la mesa y lo deja fuera de cuadro. Se sirve el café. Primer sorbo.
 **Texto en pantalla:** `En esta mesa no hay azúcar.` → `No es regla. Es que no hace falta.`
 **Copy:**
@@ -133,7 +133,7 @@ Una foto por método, limpia, fondo alabastro, el aparato solo.
 >
 > El sábado quitamos el velo. ¿Te animas a probar?
 
-### IG-5 · El anfitrión (foto + copy largo) — D-5
+### IG-5 · El anfitrión (foto + copy largo) — martes 1-dic
 **Visual:** tú sirviendo, manos y cafetera, sin pose.
 **Copy:**
 > No soy barista. No tengo certificación ni cafetería.
@@ -144,23 +144,23 @@ Una foto por método, limpia, fondo alabastro, el aparato solo.
 >
 > Si sabes mucho de café, vente a corregirme. Si no sabes nada, mejor: vas a probar cosas por primera vez.
 
-### IG-6 · Últimos lugares — D-3
+### IG-6 · Últimos lugares — jueves 3-dic
 **Visual:** la mesa montada vacía, luz de mañana, sillas puestas.
 **Copy:**
-> Quedan [N] lugares para el sábado.
+> Quedan [N] lugares para el sábado 5.
 >
 > Clase de pilates, cuatro cafés, cuatro métodos y la sobremesa. Se aparta pagando y no abrimos más cupo: la mesa es del tamaño que es.
 >
 > WhatsApp y te decimos cómo.
 
-### IG-7 · Stories (del D-12 al D)
+### IG-7 · Stories (del 26-nov al 5-dic)
 - Encuesta: **¿Café con o sin azúcar?** (y al día siguiente: "el sábado lo resolvemos")
 - Encuesta: **¿V60 o Aeropress?** aunque la mitad no sepa qué es — la curiosidad es el punto
 - Cuenta regresiva con liga a WhatsApp
 - Caja de preguntas: "¿Qué siempre has querido preguntar sobre el café?" → las respuestas son contenido para los días siguientes y guion para la mesa
-- El día D: montaje, molida, la clase desde atrás, la primera taza, la mesa llena
+- El sábado 5: montaje, molida, la clase desde atrás, la primera taza, la mesa llena
 
-### IG-8 · Después (carrusel de 8 fotos) — D+2
+### IG-8 · Después (carrusel de 8 fotos) — lunes 7-dic
 **Copy:**
 > Así se vio la primera Sobremesa.
 >
@@ -168,14 +168,14 @@ Una foto por método, limpia, fondo alabastro, el aparato solo.
 >
 > Nadie pidió azúcar. (Bueno, uno. Y lo entendimos.)
 >
-> La 02 ya tiene fecha: [FECHA]. Los de esta mesa entran primero.
+> La 02 ya tiene fecha: sábado 16 de enero. Los de esta mesa entran primero.
 
-### IG-9 · Cierre del ciclo — D+5
+### IG-9 · Cierre del ciclo — jueves 10-dic
 **Visual:** una taza vacía sobre la cama del Reformer, igual que el teaser. Cierra el círculo.
 **Copy:**
 > Lo que aprendimos de la primera: la clase junta a la gente, pero la que platica es la mesa.
 >
-> Sobremesa 02: [FECHA]. Lista de espera abierta.
+> Sobremesa 02: sábado 16 de enero. Lista de espera abierta.
 
 ---
 
@@ -272,23 +272,31 @@ Esto es lo que alimenta todo diciembre y enero, así que no se improvisa. Alguie
 
 ---
 
-## 8. Calendario
+## 8. Calendario (11 días)
 
-| Día | Instagram | TikTok | Otro |
+Hoy es martes 24 de noviembre. El evento es el sábado 5 de diciembre.
+
+| Día | Instagram | TikTok | Fuera de redes |
 |---|---|---|---|
-| D-14 | IG-1 teaser | — | Mensaje privado a las alumnas más activas: preventa |
-| D-12 | IG-2 anuncio | TT-1 el café va después | Aviso en la app y en el kiosko |
-| D-10 | Stories: encuesta del azúcar | — | WhatsApp a planes vencidos |
-| D-9 | IG-3 los métodos | TT-3 ASMR cuatro métodos | — |
-| D-7 | IG-4 sin azúcar | TT-2 sin azúcar | Correo a toda la base |
-| D-5 | IG-5 el anfitrión | TT-4 no soy barista | — |
-| D-3 | IG-6 últimos lugares | TT-5 cómo se toma un café | WhatsApp a quien preguntó y no cerró |
-| D-1 | Stories: cuenta regresiva | TT-6 café navideño | Confirmación a los inscritos |
-| **D** | Stories en vivo | — | Fotos y video |
-| D+2 | IG-8 así se vio | TT-7 así se vio | Agradecimiento con el cupón |
-| D+5 | IG-9 cierre | — | Lista de espera para la 02 |
+| **Mié 25-nov** | IG-1 teaser | — | Preventa privada por WhatsApp: a quienes ya compraron plan y a quienes fueron a la inauguración |
+| **Jue 26-nov** | IG-2 anuncio | TT-1 el café va después | Aviso en la app y en el kiosko |
+| **Vie 27-nov** | Stories: encuesta del azúcar | TT-3 ASMR cuatro métodos | — |
+| **Sáb 28-nov** | IG-3 los cuatro cafés | — | Es sábado: hay gente en el estudio, se graban las stories del montaje |
+| **Dom 29-nov** | Stories: últimos de preventa | TT-2 sin azúcar | **Cierra la preventa** |
+| **Lun 30-nov** | IG-4 sin azúcar | — | Correo a toda la base |
+| **Mar 1-dic** | IG-5 el anfitrión | TT-4 no soy barista | Compra de café, leche, fruta y tazas |
+| **Mié 2-dic** | Stories: caja de preguntas | TT-5 cómo se toma un café | WhatsApp a quien preguntó y no cerró |
+| **Jue 3-dic** | IG-6 últimos lugares | TT-6 café navideño | — |
+| **Vie 4-dic** | Stories: cuenta regresiva | — | Confirmación a los inscritos. Se monta lo que se pueda dejar montado |
+| **Sáb 5-dic** | Stories en vivo | — | **El evento.** Fotos y video |
+| **Lun 7-dic** | IG-8 así se vio | TT-7 así se vio | Agradecimiento con el cupón `NEXOCAFE` |
+| **Jue 10-dic** | IG-9 cierre | — | Lista de espera para la 02 del 16 de enero |
 
-Dos semanas, once piezas. Es sostenible para una persona si las fotos de producto se toman todas en una sola sesión de una hora, antes de empezar a publicar.
+**Esto es apretado y conviene saberlo.** Once días, nueve piezas de Instagram y seis de TikTok. Para que sea posible:
+
+- **Todo el material de producto se graba en una sola sesión**, idealmente el miércoles 25 o el jueves 26: los cuatro métodos en cenital, el molino, el grano, las tazas y los clips verticales de cada preparación. De ahí salen IG-1, IG-3, TT-3 y TT-5 completos.
+- **Si hay que recortar, el orden de prioridad es este:** IG-2 (anuncio), TT-2 (sin azúcar), IG-6 (últimos lugares) y las stories. Con esas cuatro y la preventa por WhatsApp se llenan diez lugares. Todo lo demás suma, pero no es lo que vende.
+- **Lo que no se puede recortar es la preventa por WhatsApp del día 25.** En un estudio con dos semanas de vida, los primeros cinco lugares salen de mensajes uno a uno, no de un post.
 
 ## 9. Lo que cada pieza tiene que lograr
 
@@ -303,7 +311,7 @@ Dos semanas, once piezas. Es sostenible para una persona si las fotos de product
 
 ## 10. Lo que falta para publicar
 
-1. Fecha, hora y precio cerrados.
+1. **Hora y precio.** La fecha ya está: sábado 5 de diciembre. Falta confirmar que la clase es a las 09:00 y cerrar el precio.
 2. Los cuatro cafés: origen, variedad, proceso. Sin eso los textos quedan con huecos.
 3. Cuenta de Instagram y de TikTok del estudio, y WhatsApp real. Hoy la página apunta a cuentas vacías y a un teléfono de plantilla.
 4. Hoja de permiso de imagen.
