@@ -34,20 +34,37 @@ Todo el mundo publica el café **antes** de entrenar, en vaso de cartón, de cam
 - Se puede ser específico sin ser snob: decir "frutal, casi a mandarina" está bien; decir "acidez cítrica de alta complejidad con final prolongado" espanta.
 - Cero testimonios, cero cifras de asistentes, cero frases en boca de alumnas, hasta que existan de verdad.
 
-## 4. El arco del día (es también el arco del contenido)
+## 4. Los cuatro cafés (ya definidos)
 
-| Momento | Café | Método | De qué se habla |
-|---|---|---|---|
-| 1 | Frutal | V60 Switch | Qué es el grano, de dónde viene, por qué sabe a fruta si nadie le puso fruta |
-| 2 | Frutal | Kalita Wave | Cómo cambia el mismo café con otro método. Aquí cae la frase del azúcar |
-| 3 | Con cuerpo, perfil navideño | Flair 49 | Qué es un espresso de palanca y por qué este café sí pide leche |
-| 4 | Con cuerpo, perfil navideño | Aeropress | Leche texturizada. Cierre dulce sin azúcar añadida |
+Los cuatro cafés están elegidos. **No se menciona ni se etiqueta al tostador en ninguna pieza**: hablamos de notas, origen, variedad y proceso, que es lo que hace rica la conversación y además no regala publicidad. A los productores sí se les puede nombrar en la mesa; esas historias son el mejor material de plática.
 
-Cuatro cafés = cuatro piezas de contenido naturales, antes y después del evento. No hay que inventar temas: el día ya los trae.
+| Turno | En la taza | Método | Tueste | Origen, variedad y proceso |
+|---|---|---|---|---|
+| 1 | Mora azul, zarzamora, vino, uva morada, lavanda | V60 Switch | Nórdico | Totutla, Veracruz (Obatá y Anacafé 14, natural con 144 h de fermentación) + Risaralda, Colombia (Caturra, natural con microorganismos seleccionados) |
+| 2 | Fresa, frambuesa, cáscara de café, sandía | Kalita Wave | Nórdico | Piendamó, Cauca (Castillo, natural con choque térmico, 1,900 msnm) + Risaralda (Caturra, maceración carbónica) |
+| 3 | Manzana, canela, caramelo, mantequilla | Flair 49 | Medio | La Concordia, Chiapas (Típica y Borbón, lavado, 1,650 msnm) + Cauca, Colombia (Castillo, lote experimental) |
+| 4 | Ciruela negra, pera deshidratada, melaza, chocolate cremoso | Aeropress | Espresso | Zona Mazateca Alta, Oaxaca (Típica y Bourbon, lavado con doble fermentación, 1,800–2,000 msnm) |
 
-> Pendiente: Eneas comparte los orígenes, variedades y procesos exactos. En los textos de abajo van como `[ORIGEN 1]`, `[ORIGEN 2]`, etc.
+Los dos primeros son jugosos y se toman solos. Los dos últimos tienen cuerpo y van con leche.
 
----
+**Tres cosas que valen oro para el contenido, y que salen de estos cafés:**
+
+1. **"Sabe a sandía. En serio."** La taza 2 sabe a paleta de sandía sin que nadie le haya puesto sandía. Eso es un TikTok completo, sin guion.
+2. **Ninguno lleva saborizante.** La canela de la taza 3 y la ciruela de la 4 vienen del grano, del proceso y del tueste. Decirlo en voz alta vale más que cualquier adjetivo.
+3. **El cuarto café es mexicano y colectivo.** Viene de una organización de productores de la Mazateca Alta, en Oaxaca, no de una finca con nombre propio. Es la historia más bonita de la mesa y cierra la experiencia.
+
+### El tono navideño
+
+No hay que forzarlo: **ya está en los cafés**. Manzana, canela, caramelo, ciruela negra, pera deshidratada y melaza son, literalmente, el perfil de un ponche y de una rosca.
+
+> **Ángulo de diciembre:** *"Un café que sabe a ponche, y no le pusimos nada."*
+
+Cómo se usa sin caer en lo cursi:
+- **Sí:** nombrar las notas y dejar que la gente haga la conexión sola. Luz cálida, una raja de canela de verdad sobre la mesa, tazas humeantes, lino. La paleta del manual ya es navideña de por sí: ciruela cacao, champagne y blush.
+- **No:** gorros de Santa, renos, rojo y verde, "edición navideña", jarabes de temporada. No va con la marca y además contradice el mensaje del azúcar.
+- Las únicas menciones explícitas que valen la pena: el sello **"Dic 2026"** de las piezas y la frase *"Diciembre sabe a esto"*.
+
+> Gramaje: cuatro cafés para diez personas se van en unos 400–500 g en total, así que con 250 g de cada uno sobra para vender o regalar en la mesa.
 
 ## 5. Instagram
 
@@ -75,7 +92,7 @@ Una idea por lámina, texto corto y grande, tipografía Cormorant en los titular
 >
 > Primero una clase de pilates. Al terminar, la mesa: cuatro cafés preparados en cuatro métodos distintos, y el tiempo para quedarnos platicando de a qué sabe cada uno.
 >
-> Los dos primeros son frutales y se toman solos. Los dos últimos tienen más cuerpo y perfil navideño, esos sí con leche.
+> Los dos primeros son frutales y se toman solos: uno sabe a mora, uva y lavanda; el otro, a sandía con fresa y frambuesa. Los dos últimos tienen más cuerpo y van con leche: manzana con canela y caramelo, y un oaxaqueño de ciruela negra, pera y melaza.
 >
 > En la mesa no hay azúcar. No es una regla, es una invitación: el café ya trae lo suyo.
 >
@@ -90,7 +107,14 @@ Una idea por lámina, texto corto y grande, tipografía Cormorant en los titular
 Una foto por método, limpia, fondo alabastro, el aparato solo.
 1. V60 Switch · 2. Kalita Wave · 3. Flair 49 · 4. Aeropress · 5. "¿Cuál quieres probar?"
 **Copy:**
-> El mismo grano sabe distinto según cómo lo prepares. Eso es lo que vamos a comprobar el sábado, taza por taza.
+> Cuatro cafés, cada uno con su método. Esto es lo que vamos a tomar:
+>
+> **1 · Mora azul, uva morada y lavanda** en V60 Switch. Tueste nórdico, jugoso, sin leche.
+> **2 · Sandía, fresa y frambuesa** en Kalita. Sí, sabe a paleta de sandía. Sin saborizantes.
+> **3 · Manzana, canela y caramelo** en Flair 49, con leche.
+> **4 · Ciruela negra, pera y melaza** en Aeropress, con leche. Café mexicano de la Mazateca Alta, en Oaxaca.
+>
+> Los dos últimos saben a diciembre y no les pusimos nada: así vienen del grano.
 >
 > **V60 Switch** — inmersión y filtrado en el mismo aparato. Saca la fruta sin que se pierda el cuerpo.
 > **Kalita Wave** — fondo plano, extracción pareja. El mismo café, otra cara.
@@ -140,7 +164,7 @@ Una foto por método, limpia, fondo alabastro, el aparato solo.
 **Copy:**
 > Así se vio la primera Sobremesa.
 >
-> Entrenamos, y después nos quedamos [tiempo real] platicando. Probamos [ORIGEN 1] y [ORIGEN 2] en V60 Switch y Kalita, y cerramos con [ORIGEN 3] y [ORIGEN 4] con leche.
+> Entrenamos, y después nos quedamos [tiempo real] platicando. Empezamos con mora y lavanda en V60 Switch, seguimos con el que sabe a sandía en Kalita, y cerramos con leche: manzana y canela en Flair, y un oaxaqueño de ciruela y melaza en Aeropress.
 >
 > Nadie pidió azúcar. (Bueno, uno. Y lo entendimos.)
 >
@@ -194,8 +218,8 @@ Vertical, 9:16. Gancho en los primeros 2 segundos o no hay video. Nada de músic
 ### TT-6 · "Café navideño sin que sepa a postre" (20 s)
 - **Hook:** *"Café navideño, pero sin jarabe, sin crema batida y sin azúcar."*
 - Flair 49 + leche texturizada en Aeropress, en primer plano.
-- Explicas que la especia viene del grano, no de la botella.
-- **Cierre:** *"Diciembre en una taza. Nada más."*
+- *"Este sabe a manzana, canela y caramelo. Y este otro a ciruela negra, pera deshidratada y melaza. ¿Te suena a algo?"*
+- **Cierre:** *"Sabe a ponche. Y no le pusimos nada: así viene del grano."*
 
 ### TT-7 · Post evento: "Así se vio" (30 s)
 - Montaje rápido del día: montaje de la mesa, clase, primer café, risas, mesa vacía al final.
@@ -270,3 +294,24 @@ Dos semanas, once piezas. Es sostenible para una persona si las fotos de product
 3. Cuenta de Instagram y de TikTok del estudio, y WhatsApp real. Hoy la página apunta a cuentas vacías y a un teléfono de plantilla.
 4. Hoja de permiso de imagen.
 5. Una hora de sesión de fotos de los métodos antes del D-12.
+
+---
+
+## 11. Piezas gráficas listas
+
+En `docs/marketing/piezas/` hay 13 imágenes hechas con la paleta y las tipografías del manual (Alabastro, Blush Ballet, Luz Champagne, Madera Miel y Ciruela Cacao; Cormorant en display, Montserrat en cuerpo):
+
+| Archivo | Qué es | Medida |
+|---|---|---|
+| `01-portada` … `07-cierre` | Carrusel de anuncio, 7 láminas | 1080 × 1350 |
+| `11-taza-1` … `14-taza-4` | Una ficha por café, con notas, método, origen y proceso | 1080 × 1350 |
+| `20-story-sin-azucar` | Historia vertical con la frase del azúcar | 1080 × 1920 |
+| `21-story-fecha` | Historia vertical con fecha y cupo | 1080 × 1920 |
+
+Las fichas de café sirven dos veces: como carrusel antes del evento y como etiqueta impresa junto a cada método el día de la mesa.
+
+**Para editarlas:** el generador es `docs/marketing/piezas/generar.py`. Se cambia el texto ahí y se corre `python3 docs/marketing/piezas/generar.py`; cada pieza se redibuja en HTML y se exporta a PNG. Los `[FECHA]` y `[HORA]` están como hueco a propósito.
+
+**Una nota de identidad:** la promo de inauguración usa rosa claro con dorado y letra manuscrita, que no es la paleta del manual `IDENTIDAD NEXO`. Estas piezas siguen el manual, como se pidió. Vale la pena cerrar cuál de las dos manda antes de que convivan en el mismo feed.
+
+**Lo que falta ponerles encima:** fotos reales. Son tipográficas a propósito, para que sirvan desde hoy; en cuanto existan las fotos del día, las de la segunda edición se arman con imagen de fondo y mucho menos texto.

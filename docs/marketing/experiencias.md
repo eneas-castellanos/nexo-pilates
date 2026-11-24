@@ -9,8 +9,10 @@ Las cifras marcadas como *supuesto* hay que confirmarlas con el estudio antes de
 
 > **Provisionales.** La página se montó para probar y ajustar con el equipo directivo, así que precios, disciplinas y horarios se están moviendo. Lo que sigue es la foto del 24-nov y sirve para dimensionar, no para publicar. En cuanto cierren los números definitivos se actualiza esta sección y todo lo que cuelga de ella (precio de la experiencia, economía del evento y valor del cupón).
 
-- **Ubicación**: Insurgentes Sur, Mixcoac, CDMX. Contacto publicado: hola@nexohub.mx.
+- **El estudio abrió el 21-nov-2026.** Lleva tres días de vida. Es el dato que manda sobre todo lo demás de este documento.
+- **Dirección**: Av. Insurgentes Sur 1391, piso 1, local 104, Col. Insurgentes Mixcoac, Alcaldía Benito Juárez, CDMX. Contacto publicado en la página: hola@nexohub.mx.
 - **Instalaciones**: 10 camas Reformer, dos salones (Pilates y Funcional), cupo máximo 15, grupos de 10 a 15.
+- **Cómo se ve el salón** (de la foto de la invitación de inauguración): camas Reformer de madera clara con tapicería negra, espejos de arco en la pared, candiles circulares de aro, piso de madera clara, luz cálida. Cualquier imagen que se genere o se encargue tiene que respetar esos aparatos y ese salón.
 - **Cuatro disciplinas**, todas de 50 min: Pilates Reformer (10 camas), Pilates Mat (15 lugares), Entrenamiento Funcional (12), Danza Funcional (12).
 - **Horario**: 07:00, 09:00, 12:00, 18:00 y 19:30 entre semana; sábado y domingo por la mañana.
 - **El modelo es por créditos, no por clases.** Reformer cuesta 2 créditos; Mat, Funcional y Danza, 1 crédito.
@@ -40,10 +42,11 @@ No es la clase demo. La demo ya existe, es gratis y sirve para quien **ya** est�
 
 **Para qué sirve, en orden de importancia:**
 
-1. **Captar a quien no venía buscando un estudio.** La demo gratis solo convierte intención que ya existe. La experiencia crea la intención: se paga, se agenda con amigas y se publica en redes, cosa que una clase gratis no logra.
-2. **Reactivar a quien se enfrió.** A una alumna con plan vencido no se le escribe "¿regresas?". Se le escribe "guardé un lugar para el sábado".
-3. **Hacer material propio con gente real.** La página ya tiene fotos del salón y de clases, pero no hay nada de comunidad: ni mesa, ni convivencia, ni caras conocidas. Un evento de 10 personas con luz de mañana es la sesión de fotos más barata que existe, y da contenido para todo enero.
-4. **Ticket extra.** Margen del evento, más venta de mostrador el mismo día.
+1. **Llenar un estudio que acaba de abrir.** Es la razón número uno y cambia el orden de todo lo demás. Con tres días de vida no hay alumnas que reactivar ni comunidad que premiar: hay que construirla. Una experiencia de pago, con cupo chico y fecha fija, llena diez lugares con gente que de otro modo tardaría meses en cruzar la puerta.
+2. **Captar a quien no venía buscando un estudio.** La clase demo gratis solo convierte intención que ya existe, y un estudio nuevo todavía no genera esa intención. La experiencia la crea: se paga, se agenda con amigas y se publica, cosa que una clase gratis no logra.
+3. **Hacer material propio con gente real.** La página ya tiene fotos del salón y de las clases, pero no hay nada de comunidad: ni mesa, ni convivencia, ni caras. Un evento de diez personas con luz de mañana es la sesión de fotos más barata que existe, y da contenido para todo enero.
+4. **Dar a los primeros clientes una razón para volver y traer a alguien.** Los que entraron esta semana son los fundadores de la comunidad. Tratarlos como tales, invitándolos primero, vale más que cualquier descuento.
+5. **Ticket extra.** Margen del evento, más venta de mostrador el mismo día.
 
 ## 2. Reglas del programa
 
@@ -53,7 +56,7 @@ Para que no se vuelva un desorden ni canibalice los planes:
 |---|---|
 | Una experiencia al mes, en sábado por la mañana | No pelea con el horario regular y el sábado ya está abierto |
 | Aforo de 10 lugares cuando sea en Reformer | Es el número de camas; sobrevender es lo único que arruina un evento así |
-| Mínimo la mitad de los lugares para quien **no** es alumna | Si la llenan las de siempre, es una fiesta, no una campaña |
+| Mínimo la mitad de los lugares para quien **no** es alumna | Si la llenan las de siempre, es una fiesta, no una campaña. Con el estudio recién abierto esto es casi automático, pero hay que cuidarlo desde la edición 02 |
 | Precio único, pagado por adelantado | Sin apartados de palabra. El que paga, llega |
 | No se descuenta de créditos ni los reemplaza | La experiencia es ingreso nuevo, no consumo de créditos ya vendidos |
 | Cancelación: hasta 48 h antes se mueve a la siguiente edición; después no hay reembolso | Los insumos ya están comprados |
@@ -71,7 +74,9 @@ La serie se llama **Nexo Café**; cada edición es una *Sobremesa* numerada. "So
 
 **Quién lo conduce.** Eneas, como anfitrión. No es barista profesional y eso se dice en voz alta, en la invitación y en la mesa: baja la barrera de entrada para quien no sabe nada de café, que es la mayoría, y quita la presión de sostener un discurso técnico.
 
-**Fecha propuesta:** sábado **12-dic-2026**, 09:00 a 11:30. Es el mejor sábado de diciembre (el 19 y el 26 ya están tomados por posadas y Navidad), caen 18 días de margen y el perfil navideño de los últimos dos cafés queda en su momento. Segunda edición el **sábado 16-ene-2027**.
+**Fecha propuesta:** sábado **12-dic-2026**, 09:00 a 11:30. Es el mejor sábado de diciembre (el 19 y el 26 ya están tomados por posadas y Navidad), caen 18 días de margen y el perfil navideño de los últimos dos cafés cae en su momento. Que el estudio tenga tres semanas de vida juega a favor: la experiencia funciona como segunda inauguración, esta vez con un motivo para pagar la entrada. Segunda edición el **sábado 16-ene-2027**, que es cuando la gente contrata planes.
+
+**Riesgo de la fecha:** diciembre es el peor mes del año para vender planes de ejercicio y el mejor para vender convivencia. Por eso esta edición se mide por lugares llenos, fotos y lista de espera, y la de enero por planes contratados. Si se juzga a diciembre con la vara de enero, va a parecer un fracaso cuando no lo es.
 
 ### Formato
 
@@ -130,7 +135,7 @@ Dos notas sobre estos números. La primera: el equipo de café (V60 Switch, Kali
 
 ### Qué hace falta conseguir
 
-- Los cuatro cafés, de preferencia de un tostador local al que se pueda nombrar y etiquetar. Nombrarlo cuesta cero y suele abrir la puerta a que ellos difundan.
+- Los cuatro cafés ya están definidos (ver `docs/marketing/contenidos-cafe.md`, sección 4). Decisión tomada: **no se menciona ni se etiqueta al tostador** en ninguna pieza.
 - 10 tazas de cerámica presentables. Esto se fotografía: nada de desechables.
 - Mesa larga y mantel para el salón Funcional, que es donde se monta.
 - Leche entera y una alternativa vegetal.
