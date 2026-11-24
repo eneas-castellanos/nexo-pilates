@@ -10,6 +10,9 @@ Lista viva. Se actualiza al cerrar cada punto (fecha entre paréntesis = cuándo
 - [ ] **Etapa 7 · Storage.** Fotos y permisos médicos a buckets privados (`fotos`, `permisos-medicos`) con URL firmada; `src/datos/archivos.js` cambia de data URL a ruta. (20-sep-2026)
 - [ ] **Etapa 8 · Notificaciones.** Edge Function + pg_cron; correo por SMTP de Google Workspace (no Resend). Disparadores: recordatorio 24 h, falta registrada, paquete por vencer, resumen diario a admin. `notificaciones_log` evita duplicados. WhatsApp: manual asistido (cola del día). (20-sep-2026)
 
+## Modelo de créditos (24-nov-2026)
+- [ ] **El estudio va a operar por créditos, no por número de clases.** Confirmado por Eneas el 24-nov-2026; se trabaja aquí, en el espacio de la versión 2. Hoy `paquetes` guarda `clases` (un entero) y cada reserva descuenta 1. El modelo real: el plan da créditos al mes y cada disciplina cuesta distinto (en la versión de prueba de `nexopfhub.com`, Reformer 2 créditos y Mat, Funcional y Danza 1). Toca `paquetes` (créditos y vigencia mensual), `tipos_clase` o `categorias` (costo en créditos), el consumo en `api.js`, el saldo del portal del alumno, el POS y los reportes. También aparecen planes mensuales con descuento por domiciliación, que hoy no existen como concepto. Los precios y las equivalencias siguen moviéndose con el equipo directivo, así que primero se cierran los números y luego se toca el esquema. (24-nov-2026)
+
 ## Gobernanza (método `Code/Blueprint a SO`, entregables en `docs/gobernanza/`)
 - [x] Prompt 01 · Auditoría: `01-auditoria.md` → **READY WITH CONDITIONS**; caso elegido para la prueba controlada: Etapa 2. (20-sep-2026)
 - [x] B1: proyecto Supabase nuevo → B3 (rotar la anon key del historial) queda sin efecto. (20-sep-2026)
