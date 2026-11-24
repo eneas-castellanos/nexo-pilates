@@ -5,9 +5,9 @@ Las cifras marcadas como *supuesto* hay que confirmarlas con el estudio antes de
 
 ---
 
-## 0. Datos reales del estudio (tomados de `nexopfhub.com`, 24-nov-2026)
+## 0. Datos de referencia (tomados de `nexopfhub.com`, 24-nov-2026)
 
-Esto manda sobre los datos demo del sandbox.
+> **Provisionales.** La página se montó para probar y ajustar con el equipo directivo, así que precios, disciplinas y horarios se están moviendo. Lo que sigue es la foto del 24-nov y sirve para dimensionar, no para publicar. En cuanto cierren los números definitivos se actualiza esta sección y todo lo que cuelga de ella (precio de la experiencia, economía del evento y valor del cupón).
 
 - **Ubicación**: Insurgentes Sur, Mixcoac, CDMX. Contacto publicado: hola@nexohub.mx.
 - **Instalaciones**: 10 camas Reformer, dos salones (Pilates y Funcional), cupo máximo 15, grupos de 10 a 15.
@@ -26,12 +26,9 @@ Esto manda sobre los datos demo del sandbox.
 - **Ya existe una clase demo gratis** como puerta de entrada, y la página menciona convenios con empresas.
 - Una clase de Reformer suelta cuesta **$420**. Ese es el piso para poner precio a cualquier experiencia que incluya Reformer.
 
-**Dos cosas que hay que arreglar antes de mandar tráfico a la página:**
+**Para la lista de pendientes de la página, cuando deje de ser versión de prueba:** los datos de contacto son de plantilla (teléfono +52 55 0000 0000, el botón de WhatsApp al mismo número, Instagram y Facebook sin cuenta) y el correo publicado `hola@nexohub.mx` no coincide con el dominio `nexopfhub.com`. Nada de esto urge mientras el sitio sea interno, pero la campaña no puede salir sin ello: es el último paso del embudo.
 
-1. Los datos de contacto son de plantilla: el teléfono dice +52 55 0000 0000, el botón de WhatsApp apunta a ese mismo número y los iconos de Instagram y Facebook van a `instagram.com/` y `facebook.com/` sin cuenta. Una campaña que mande gente ahí se cae en el último paso.
-2. El correo publicado (`hola@nexohub.mx`) no coincide con el dominio del sitio (`nexopfhub.com`). Conviene unificarlo.
-
-**Nota para el proyecto de la app:** el sandbox tiene paquetes por número de clases ($250 la suelta, $900 las 4, etc.) y el negocio real vende **créditos con equivalencias por disciplina**. Son dos modelos distintos, no un cambio de precios. Queda anotado en `docs/PENDIENTES.md`.
+**Nota para el proyecto de la app:** el sandbox tiene paquetes por número de clases ($250 la suelta, $900 las 4, etc.) y el modelo que se está probando vende **créditos con equivalencias por disciplina**. Son dos modelos distintos, no un cambio de precios, y si el de créditos se confirma hay trabajo de fondo en la capa de datos. Queda anotado en `docs/PENDIENTES.md`.
 
 ---
 
