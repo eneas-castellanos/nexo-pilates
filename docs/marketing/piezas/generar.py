@@ -12,6 +12,20 @@ C = dict(
     arena="#F3E6D6", linea="#EDE1D1", champagne_lavado="#F7EADC",
 )
 
+# Logotipo oficial recortado del manual IDENTIDAD NEXO (public/logo.svg y logo-blanco.svg).
+# Se usa la version blanca sobre los fondos oscuros y la negra sobre los claros.
+PUBLIC = os.path.normpath(os.path.join(AQUI, "..", "..", "..", "public"))
+LOGO_OSCURO = io.open(os.path.join(PUBLIC, "logo.svg"), encoding="utf-8").read()
+LOGO_BLANCO = io.open(os.path.join(PUBLIC, "logo-blanco.svg"), encoding="utf-8").read()
+FONDOS_OSCUROS = {C["ciruela"], C["onix"], C["miel"]}
+
+
+def marca(bg):
+    svg = LOGO_BLANCO if bg in FONDOS_OSCUROS else LOGO_OSCURO
+    svg = svg.split("?>", 1)[-1].strip()
+    return '<div class="logo">%s</div>' % svg
+
+
 BASE = """<!doctype html><html lang="es"><head><meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,6 +36,8 @@ html,body{width:%(W)spx;height:%(H)spx;overflow:hidden}
 body{display:flex;flex-direction:column;justify-content:space-between;
   padding:%(PAD)spx;background:%(bg)s;color:%(fg)s;
   font-family:Montserrat,sans-serif;-webkit-font-smoothing:antialiased}
+.logo svg{display:block;width:248px;height:auto}
+.logo{line-height:0}
 .marca{font-family:Montserrat;font-weight:600;font-size:22px;letter-spacing:.42em;text-transform:uppercase;opacity:.75}
 .etq{font-family:Montserrat;font-weight:500;font-size:19px;letter-spacing:.24em;text-transform:uppercase;opacity:.6}
 .display{font-family:Cormorant;font-weight:600;line-height:1.02;letter-spacing:-.5px}
@@ -44,6 +60,7 @@ body{display:flex;flex-direction:column;justify-content:space-between;
 
 
 def pagina(nombre, cuerpo, bg, fg, w=1080, h=1350, pad=96):
+    cuerpo = cuerpo.replace("{{LOGO}}", marca(bg))
     html = BASE % dict(W=w, H=h, PAD=pad, bg=bg, fg=fg, cuerpo=cuerpo)
     ruta = os.path.join(AQUI, nombre + ".html")
     io.open(ruta, "w", encoding="utf-8").write(html)
@@ -58,7 +75,7 @@ paginas = []
 
 # ---------- carrusel de anuncio ----------
 paginas.append(pagina("01-portada", """
-<div class="marca">Nexo</div>
+{{LOGO}}
 <div>
   <div class="etq" style="margin-bottom:34px">Edición de diciembre</div>
   <div class="display" style="font-size:168px">Nexo<br>Café</div>
@@ -68,7 +85,7 @@ paginas.append(pagina("01-portada", """
 """, C["ciruela"], C["alabastro"]))
 
 paginas.append(pagina("02-clase-y-mesa", """
-<div class="marca">Nexo Café</div>
+{{LOGO}}
 <div>
   <div class="display" style="font-size:112px">Una clase<br>de pilates.<br>Y después,<br>la mesa.</div>
 </div>
@@ -76,7 +93,7 @@ paginas.append(pagina("02-clase-y-mesa", """
 """, C["alabastro"], C["ciruela"]))
 
 paginas.append(pagina("03-cuatro", """
-<div class="marca">Nexo Café</div>
+{{LOGO}}
 <div>
   <div class="display" style="font-size:122px">Cuatro cafés.<br>Cuatro métodos.<br>Una hora<br>de plática.</div>
   <div class="regla" style="margin:48px 0 34px"></div>
@@ -86,7 +103,7 @@ paginas.append(pagina("03-cuatro", """
 """, C["champagne_lavado"], C["ciruela"]))
 
 paginas.append(pagina("04-sin-azucar", """
-<div class="marca">Nexo Café</div>
+{{LOGO}}
 <div>
   <div class="display" style="font-size:150px">En esta<br>mesa no<br>hay azúcar.</div>
   <div class="cuerpo" style="margin-top:46px;max-width:78%">No es una regla de dieta. Es que el azúcar tapa
@@ -96,7 +113,7 @@ paginas.append(pagina("04-sin-azucar", """
 """, C["ciruela"], C["champagne"]))
 
 paginas.append(pagina("05-diciembre", """
-<div class="marca">Nexo Café</div>
+{{LOGO}}
 <div>
   <div class="etq" style="margin-bottom:30px">La segunda mitad de la mesa</div>
   <div class="display" style="font-size:126px">Diciembre<br>sabe a esto.</div>
@@ -110,7 +127,7 @@ paginas.append(pagina("05-diciembre", """
 """, C["blush"], C["ciruela"]))
 
 paginas.append(pagina("06-anfitrion", """
-<div class="marca">Nexo Café</div>
+{{LOGO}}
 <div>
   <div class="display" style="font-size:118px">No lo da<br>un barista.</div>
   <div class="serif" style="font-size:62px;line-height:1.22;margin-top:34px;opacity:.82">
@@ -122,7 +139,7 @@ paginas.append(pagina("06-anfitrion", """
 """, C["arena"], C["ciruela"]))
 
 paginas.append(pagina("07-cierre", """
-<div class="marca">Nexo</div>
+{{LOGO}}
 <div>
   <div class="display" style="font-size:112px">Sábado 5<br>de diciembre</div>
   <div style="margin-top:56px">
@@ -171,7 +188,7 @@ for c in cafes:
     notas = "".join('<div class="nota">%s</div>' % n for n in c["notas"])
     paginas.append(pagina("1%s-taza-%s" % (c["n"], c["n"]), """
 <div style="display:flex;justify-content:space-between;align-items:flex-start">
-  <div class="marca">Nexo Café</div><div class="etq">Taza %(n)s de 4</div>
+  {{LOGO}}<div class="etq">Taza %(n)s de 4</div>
 </div>
 <div>
   <div class="num" style="font-size:230px;opacity:.26">0%(n)s</div>
@@ -190,7 +207,7 @@ for c in cafes:
 
 # ---------- historias verticales ----------
 paginas.append(pagina("20-story-sin-azucar", """
-<div class="marca">Nexo Café</div>
+{{LOGO}}
 <div>
   <div class="display" style="font-size:166px">En esta<br>mesa no<br>hay azúcar.</div>
   <div class="cuerpo" style="margin-top:52px;font-size:31px">El azúcar tapa la fruta.<br>Quítalo una vez y aparece el café.</div>
@@ -199,7 +216,7 @@ paginas.append(pagina("20-story-sin-azucar", """
 """, C["ciruela"], C["champagne"], w=1080, h=1920, pad=104))
 
 paginas.append(pagina("21-story-fecha", """
-<div class="marca">Nexo</div>
+{{LOGO}}
 <div>
   <div class="etq" style="margin-bottom:34px">Pilates y café</div>
   <div class="display" style="font-size:150px">Sobremesa 01</div>

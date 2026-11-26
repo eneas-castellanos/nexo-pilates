@@ -332,6 +332,8 @@ En `docs/marketing/piezas/` hay 13 imágenes hechas con la paleta y las tipograf
 
 Las fichas de café sirven dos veces: como carrusel antes del evento y como etiqueta impresa junto a cada método el día de la mesa.
 
+**Logotipo:** todas las piezas llevan el logotipo horizontal con bajada del manual, tomado de `public/logo.svg` y `public/logo-blanco.svg` (los mismos SVG recortados del manual que usa la app). Va en blanco sobre los fondos oscuros (ciruela cacao y madera miel) y en negro con el punto azul sobre los claros. Está puesto a 248 px de ancho, por encima de la reducción mínima que fija la guía (209.47 px).
+
 **Para editarlas:** el generador es `docs/marketing/piezas/generar.py`. Se cambia el texto ahí y se corre `python3 docs/marketing/piezas/generar.py`; cada pieza se redibuja en HTML y se exporta a PNG. Los `[FECHA]` y `[HORA]` están como hueco a propósito.
 
 **Una nota de identidad:** la promo de inauguración usa rosa claro con dorado y letra manuscrita, que no es la paleta del manual `IDENTIDAD NEXO`. Estas piezas siguen el manual, como se pidió. Vale la pena cerrar cuál de las dos manda antes de que convivan en el mismo feed.
