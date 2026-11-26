@@ -75,7 +75,7 @@ La serie se llama **Nexo Café**; cada edición es una *Sobremesa* numerada. "So
 
 **Quién lo conduce.** Eneas, como anfitrión. No es barista profesional y eso se dice en voz alta, en la invitación y en la mesa: baja la barrera de entrada para quien no sabe nada de café, que es la mayoría, y quita la presión de sostener un discurso técnico.
 
-**Fecha confirmada:** sábado **5 de diciembre de 2026**, 09:00 a 11:30.
+**Fecha y hora confirmadas:** sábado **5 de diciembre de 2026**, **11:00**. Clase de Pilates Reformer y, al terminar, la experiencia sensorial de café.
 
 Son **11 días desde hoy**. Es poco, y hay que decirlo claro: la preventa se acorta a cinco días y la producción de contenido se hace en una sola sesión, no a lo largo de dos semanas. A cambio, el 5 cae antes de que arranque la temporada de posadas, que a partir del 12 se come todos los sábados. Con dos semanas de vida del estudio, la experiencia funciona como una segunda inauguración, esta vez con un motivo para pagar la entrada.
 
@@ -83,18 +83,18 @@ Segunda edición: **sábado 16-ene-2027**, que es cuando la gente contrata plane
 
 **Riesgo de la fecha:** diciembre es el peor mes del año para vender planes de ejercicio y el mejor para vender convivencia. Por eso esta edición se mide por lugares llenos, fotos y lista de espera, y la de enero por planes contratados. Si se juzga a diciembre con la vara de enero, va a parecer un fracaso cuando no lo es.
 
-**Lo que hay que resolver esta semana, en este orden:** confirmar la hora (está puesta 09:00, que es el horario de Reformer de los sábados), cerrar el precio, comprar los cuatro cafés y las tazas, y hacer la sesión de fotos de los métodos antes del jueves 26.
+**Lo que hay que resolver esta semana, en este orden:** cerrar el precio, comprar los cuatro cafés y las tazas, y hacer la sesión de fotos de los métodos antes del jueves 26.
 
 ### Formato
 
 | Hora | Qué pasa |
 |---|---|
-| 08:45 | Llegada y registro. Agua, música baja, el equipo de café ya montado a la vista |
-| 09:00 | Clase de Pilates Reformer, 50 min |
-| 09:50 | Respiración y estiramiento largo |
-| 10:00 | A la mesa. Arranca la sobremesa |
-| 11:15 | Foto de grupo y cupón |
-| 11:30 | Cierra, sin apurar a nadie |
+| 10:45 | Llegada y registro. Agua, música baja, el equipo de café ya montado a la vista |
+| 11:00 | Clase de Pilates Reformer, 50 min |
+| 11:50 | Respiración y estiramiento largo |
+| 12:00 | A la mesa. Arranca la sobremesa |
+| 13:15 | Foto de grupo y cupón |
+| 13:30 | Cierra, sin apurar a nadie |
 
 ### Los cuatro cafés (el corazón de la experiencia)
 
@@ -156,7 +156,7 @@ Dos notas sobre estos números. La primera: el equipo de café (V60 Switch, Kali
 La app no tiene todavía una entidad "experiencia". Se arma con lo que ya existe:
 
 1. **Catálogo de clases** → tipo de clase nuevo `Nexo Café` en la categoría Pilates Reformer.
-2. **Agenda** → la clase a las 09:00, con instructor y salón Pilates. El mapa de sala deja elegir cama, igual que siempre.
+2. **Agenda** → la clase a las 11:00, con instructor y salón Pilates. El mapa de sala deja elegir cama, igual que siempre.
 3. **Paquetes** → paquete `Nexo Café 01` de 1 clase, precio $550, vigencia 20 días, se desactiva después del evento. Así el cobro queda como compra, entra al P&L y la reserva descuenta de ahí y no de su plan.
 4. **Invitados** → las que no son alumnas entran como invitadas ligadas a quien las trajo, o se dan de alta como alumnas nuevas si llegan por su cuenta. Ojo: el tope de clases por invitado dice 2 en configuración y 3 en el texto de políticas; hay que alinearlo.
 5. **Cupones** → cupón `NEXOCAFE` por monto **$400**, válido 10 días después del evento, límite 10 usos, una vez por alumno. Es el "lo que pagaste se te acredita".
@@ -196,11 +196,10 @@ Regla: ninguna idea nueva entra al calendario hasta que la anterior tenga su nú
 
 ## 5. Decisiones abiertas (requieren a Juan Antonio)
 
-1. ~~**Fecha**~~: cerrada. Sábado **5-dic-2026**.
+1. ~~**Fecha y hora**~~: cerradas. Sábado **5-dic-2026, 11:00**.
 2. ~~**Tostador aliado**~~: no hay. El café lo pone Eneas y **la marca del tostador no se menciona ni se etiqueta** en ninguna pieza. Si algún día se quiere patrocinio, es otra conversación.
-3. **Hora**: 09:00 a 11:30 es supuesto, tomado del horario de sábado. **Falta confirmar.**
-4. **Precio final** y si existe preventa.
-5. **Quién da la clase.**
-6. **Quién toma las fotos**, y si hay presupuesto para que las tome alguien que sepa.
+3. **Precio final** y si existe preventa.
+4. **Quién da la clase.**
+5. **Quién toma las fotos**, y si hay presupuesto para que las tome alguien que sepa.
 6. **Datos de contacto reales** en la página: teléfono, WhatsApp y cuentas de redes. Sin esto la campaña no tiene a dónde llegar.
 7. **Uso de imagen**: para publicar fotos con caras hace falta consentimiento por escrito. Se junta con el pendiente del aviso de privacidad de la LFPDPPP.

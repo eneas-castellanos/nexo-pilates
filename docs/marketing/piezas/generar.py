@@ -143,7 +143,7 @@ paginas.append(pagina("07-cierre", """
 <div>
   <div class="display" style="font-size:112px">Sábado 5<br>de diciembre</div>
   <div style="margin-top:56px">
-    <div class="dato"><span>Horario</span><span>09:00 a 11:30</span></div>
+    <div class="dato"><span>Horario</span><span>11:00 a 13:30</span></div>
     <div class="dato"><span>Dónde</span><span>Estudio Nexo · Mixcoac</span></div>
     <div class="dato"><span>Cupo</span><span>10 lugares</span></div>
     <div class="dato"><span>Preventa</span><span>Hasta el domingo 29 de noviembre</span></div>
@@ -220,7 +220,7 @@ paginas.append(pagina("21-story-fecha", """
 <div>
   <div class="etq" style="margin-bottom:34px">Pilates y café</div>
   <div class="display" style="font-size:150px">Sobremesa 01</div>
-  <div class="serif" style="font-size:58px;margin-top:40px;opacity:.78">Sábado 5 de diciembre · 09:00</div>
+  <div class="serif" style="font-size:58px;margin-top:40px;opacity:.78">Sábado 5 de diciembre · 11:00</div>
   <div class="cuerpo" style="margin-top:40px;font-size:31px">Clase de Reformer y cuatro cafés.<br>10 lugares.</div>
 </div>
 <div style="display:flex;justify-content:space-between;align-items:flex-end">

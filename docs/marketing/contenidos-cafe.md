@@ -1,7 +1,7 @@
 # Nexo Café · Sobremesa 01 — contenidos para Instagram y TikTok
 
 Documento de trabajo. 24-nov-2026. Artica Digital.
-**Evento: sábado 5 de diciembre de 2026, 09:00.** Quedan 11 días. La hora está puesta como 09:00 (el horario de Reformer de los sábados); si cambia, hay que corregirla aquí y en las piezas.
+**Evento: sábado 5 de diciembre de 2026, 11:00.** Fecha y hora confirmadas por Eneas el 26-nov. Clase de Pilates Reformer y, al terminar, la experiencia sensorial de café. Quedan 9 días.
 
 ---
 
@@ -84,7 +84,7 @@ Una idea por lámina, texto corto y grande, tipografía Cormorant en los titular
 3. Cuatro cafés. Cuatro métodos. Una hora de plática.
 4. En esta mesa no hay azúcar.
 5. No lo da un barista profesional. Lo da alguien a quien le encanta el café.
-6. Sábado 5 de diciembre · 09:00 · Mixcoac · 10 lugares · Reserva por WhatsApp
+6. Sábado 5 de diciembre · 11:00 · Mixcoac · 10 lugares · Reserva por WhatsApp
 
 **Copy:**
 > **Nexo Café · Sobremesa 01**
@@ -98,7 +98,7 @@ Una idea por lámina, texto corto y grande, tipografía Cormorant en los titular
 >
 > No lo da un profesional. Lo da alguien que lleva años tomando café con demasiada atención y tiene ganas de compartirlo.
 >
-> 🗓️ Sábado 5 de diciembre, 09:00 a 11:30
+> 🗓️ Sábado 5 de diciembre, 11:00 a 13:30
 > 📍 Av. Insurgentes Sur 1391, piso 1, local 104 · Insurgentes Mixcoac
 > 🎟️ 10 lugares. Se aparta pagando. Preventa hasta el domingo 29.
 > Escríbenos por WhatsApp para tu lugar.
@@ -359,7 +359,7 @@ Hoy es martes 24 de noviembre. El evento es el sábado 5 de diciembre.
 
 ## 10. Lo que falta para publicar
 
-1. **Hora y precio.** La fecha ya está: sábado 5 de diciembre. Falta confirmar que la clase es a las 09:00 y cerrar el precio.
+1. **Precio.** La fecha y la hora ya están: sábado 5 de diciembre, 11:00. Falta cerrar el precio.
 2. Los cuatro cafés: origen, variedad, proceso. Sin eso los textos quedan con huecos.
 3. Cuenta de Instagram y de TikTok del estudio, y WhatsApp real. Hoy la página apunta a cuentas vacías y a un teléfono de plantilla.
 4. Hoja de permiso de imagen.
@@ -368,6 +368,17 @@ Hoy es martes 24 de noviembre. El evento es el sábado 5 de diciembre.
 ---
 
 ## 11. Piezas gráficas listas
+
+### El mosaico 3×3 (la invitación)
+
+Aparte del carrusel, está `piezas/mosaico/`: **nueve piezas de 1080×1350 que son una
+sola imagen cortada en nueve**, con un arco gigante que las cruza y las amarra. La fila
+de arriba es pilates, la de abajo es café, y en medio la hora, el nombre y el primer
+café. Se puede usar de dos maneras —carrusel de una sola publicación, o cuadrícula del
+perfil publicada al revés— y el detalle, el calendario y las nueve líneas de copy están
+en `piezas/mosaico/LEEME.md`.
+
+### El carrusel y las fichas
 
 En `docs/marketing/piezas/` hay 13 imágenes hechas con la paleta y las tipografías del manual (Alabastro, Blush Ballet, Luz Champagne, Madera Miel y Ciruela Cacao; Cormorant en display, Montserrat en cuerpo):
 
