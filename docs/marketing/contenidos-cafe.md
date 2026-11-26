@@ -232,17 +232,65 @@ Vertical, 9:16. Gancho en los primeros 2 segundos o no hay video. Nada de músic
 
 ## 6b. Dirección de arte (el estudio real)
 
-El salón es **blanco y luminoso**: columnas redondas blancas, espejos de arco, candelabros circulares de cristal, de tres aros, piso de duela de roble claro y camas Reformer de madera clara con tapicería negra. Nada de madera oscura ni de penumbra cálida.
+Descrito desde las fotos que el propio estudio publica en Facebook
+(`facebook.com/people/NEXO-Pilates-Functional-HUB/61596480704433`), revisadas el
+26-nov-2026. Dos de ellas, las que no tienen gente, están guardadas en
+`referencia-estudio/`. Esto manda sobre cualquier imagen de IA: si una imagen no se
+parece a esto, no se usa.
 
-Eso tiene una consecuencia práctica: **el color de la marca entra por la mesa, no por el espacio**. Lino crudo, tazas de cerámica en blush o champagne, una raja de canela, fruta de verdad. Sobre el blanco y el roble claro, esos tonos se ven exactos a la gráfica.
+### El salón de Pilates
 
-Reglas para cualquier foto o video:
+Muro blanco con **tres arcos**: nichos de arco con espejo adentro y una tira de luz
+cálida que recorre el contorno del arco por fuera. Hay otra tira de luz a ras del
+zoclo. **Columnas redondas blancas**. Techo con cornisa y **luz de cornisa cálida**
+en todo el perímetro. Tres **candelabros circulares de dos aros, de cristal con
+armazón dorado** —no son aros de vidrio lisos, cuelgan cristales—, y junto al
+ventanal unos **plafones esfera de vidrio opalino**. Piso de **duela clara de tabla
+ancha**. Muro de cristal con perfil negro hacia la calle.
 
-- Encuadres que usen las columnas y los arcos. Son la firma visual del lugar y ningún estudio vecino las tiene.
-- Luz natural siempre que se pueda; los candelabros se ven bien encendidos de fondo, no como fuente principal.
-- El negro de la tapicería contra la madera clara da el contraste; no hace falta subirle saturación a nada.
-- La taza sobre la madera de la cama Reformer es **la foto firma de la serie**. Repetirla en cada edición.
-- Nada de filtros cálidos tipo cafetería. El lugar es claro, y esa claridad es parte de lo que se está vendiendo.
+Diez **camas Reformer de madera clara con tapicería negra** (marca IRONSIDE visible
+de lado), con sus cajas negras encima, en dos hileras que se miran. El logotipo
+oficial está **pintado en negro sobre el muro del fondo**: aparece solo en esa foto y
+no hay que volver a montarlo encima.
+
+### El salón funcional
+
+Es otro mundo y conviene saberlo: **piso de hule gris jaspeado**, **techo industrial
+negro a la vista con tubos de luz lineales** en zigzag, un **muro de panel acanalado
+de madera**, y los mismos arcos pero aquí como **paneles de arco retroiluminados en
+crema** contra cristal oscuro. Está siempre más oscuro. Para el café no se usa, pero
+si sale en un video hay que saber que no es el mismo lugar.
+
+### Lo que esto corrige
+
+**El estudio no es "blanco y luminoso" a secas. Es blanco con luz cálida, y de noche
+es deliberadamente oscuro.** El propio estudio se describe en Facebook como *"Pilates
+Reformer, Functional Sculpt y rituales a media luz"*. La foto de los arcos encendidos
+en penumbra es la mejor que tienen y es exactamente el tono de una sobremesa de café.
+Así que la serie no pelea contra la penumbra: la usa.
+
+El blush del manual **no existe en el espacio**. Lo que sí existe es champagne (la luz
+de cornisa y de los arcos), madera miel (la duela y las camas), ónix (la tapicería y
+la ropa de todo mundo) y alabastro (los muros). Cuatro de los seis tonos del manual ya
+están puestos en el lugar. El blush entra **solo por la mesa**: lino crudo, tazas de
+cerámica, fruta.
+
+### Reglas para cualquier foto, video o prompt
+
+- **El arco es la firma.** Si el encuadre no tiene un arco o una columna, está
+  desperdiciado. Ningún estudio vecino los tiene.
+- **La luz cálida de cornisa y de arco es la fuente principal**, no un fondo. La taza
+  se fotografía contra esa luz, no contra una ventana.
+- **La taza sobre la madera de la cama Reformer es la foto firma de la serie.** La
+  madera clara y la tapicería negra ya dan todo el contraste; no hay que subirle nada.
+- **Fuera de cuadro: las pelotas lilas y las mancuernas verdes.** Son el único color
+  del estudio que pelea con la paleta. Para el café se guardan.
+- **La ropa negra de todo mundo es un regalo.** Es ónix mate. No hay que pedirle a
+  nadie que se vista de otra cosa.
+- Nada de filtro de cafetería ni de madera oscura. El lugar es claro y cálido al mismo
+  tiempo, que es más difícil y más suyo.
+- La toma de noche —arcos encendidos, camas en silueta— es para la pieza de cierre y
+  para cualquier cosa que hable de la sobremesa.
 
 ## 7. Qué hay que fotografiar y grabar el día del evento
 

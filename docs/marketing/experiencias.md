@@ -12,8 +12,8 @@ Las cifras marcadas como *supuesto* hay que confirmarlas con el estudio antes de
 - **El estudio abrió el 21-nov-2026.** Lleva tres días de vida. Es el dato que manda sobre todo lo demás de este documento.
 - **Dirección**: Av. Insurgentes Sur 1391, piso 1, local 104, Col. Insurgentes Mixcoac, Alcaldía Benito Juárez, CDMX. Contacto publicado en la página: hola@nexohub.mx.
 - **Instalaciones**: 10 camas Reformer, dos salones (Pilates y Funcional), cupo máximo 15, grupos de 10 a 15.
-- **Cómo se ve el salón de verdad** (de la invitación de inauguración y del video del 23-nov): columnas redondas blancas, paredes blancas, espejos de arco, techo con plafón y luz de cuna, candelabros circulares de cristal, de tres aros, piso de duela de roble claro. Las camas son **Reformer de madera clara con tapicería negra, cables negros y barra de madera**. El conjunto es **blanco, luminoso y limpio**, con la madera clara como único color cálido.
-- **Consecuencia para las fotos y para la mesa:** la paleta del manual (ciruela cacao, blush, champagne) **no está en el salón**, está en la gráfica. Si la mesa se monta con mantel de lino crudo, tazas de cerámica en blush o champagne y una raja de canela, el color de la marca aparece en el espacio sin pintar una sola pared, y además contrasta bien contra el blanco y la madera. Cualquier imagen que se genere o se encargue tiene que respetar ese salón y esos aparatos; una foto de estudio cálido y oscuro no es Nexo.
+- **Cómo se ve el salón de verdad** (ahora descrito desde las fotos que el estudio publica en Facebook, revisadas el 26-nov-2026; las dos que no tienen gente están en `referencia-estudio/`): muro blanco con **tres nichos de arco con espejo**, cada arco recorrido por una tira de luz cálida, columnas redondas blancas, techo con cornisa y luz cálida de perímetro, **tres candelabros circulares de dos aros, de cristal con armazón dorado**, plafones esfera de vidrio opalino junto al ventanal y piso de duela clara de tabla ancha. Las camas son **Reformer de madera clara con tapicería negra**, diez, en dos hileras. El logotipo está pintado en negro sobre el muro del fondo. El segundo salón, el funcional, es otra cosa: piso de hule gris, techo industrial negro con tubos de luz y paneles de arco retroiluminados.
+- **Consecuencia para las fotos y para la mesa:** el salón **no es solo blanco y luminoso; es blanco con luz cálida, y de noche es a propósito oscuro** —el estudio se describe a sí mismo como *rituales a media luz*—. De los seis tonos del manual, cuatro ya están en el lugar: alabastro en los muros, champagne en la luz, madera miel en la duela y las camas, ónix en la tapicería y en la ropa negra de todo mundo. El que falta es el blush, y ese entra **solo por la mesa**: lino crudo, tazas de cerámica, fruta. Fuera de cuadro las pelotas lilas y las mancuernas verdes, que son el único color del estudio que pelea con la paleta. El detalle está en la sección 6b de `contenidos-cafe.md`.
 - **Cuatro disciplinas**, todas de 50 min: Pilates Reformer (10 camas), Pilates Mat (15 lugares), Entrenamiento Funcional (12), Danza Funcional (12).
 - **Horario**: 07:00, 09:00, 12:00, 18:00 y 19:30 entre semana; sábado y domingo por la mañana.
 - **El modelo es por créditos, no por clases.** Reformer cuesta 2 créditos; Mat, Funcional y Danza, 1 crédito.
@@ -196,10 +196,11 @@ Regla: ninguna idea nueva entra al calendario hasta que la anterior tenga su nú
 
 ## 5. Decisiones abiertas (requieren a Juan Antonio)
 
-1. **Fecha**: ¿12-dic-2026 o directo a enero?
-2. **Tostador aliado**: ¿quién? ¿canje o pago?
-3. **Precio final** y si existe preventa.
-4. **Quién da la clase.**
-5. **Quién toma las fotos**, y si hay presupuesto para que las tome alguien que sepa.
+1. ~~**Fecha**~~: cerrada. Sábado **5-dic-2026**.
+2. ~~**Tostador aliado**~~: no hay. El café lo pone Eneas y **la marca del tostador no se menciona ni se etiqueta** en ninguna pieza. Si algún día se quiere patrocinio, es otra conversación.
+3. **Hora**: 09:00 a 11:30 es supuesto, tomado del horario de sábado. **Falta confirmar.**
+4. **Precio final** y si existe preventa.
+5. **Quién da la clase.**
+6. **Quién toma las fotos**, y si hay presupuesto para que las tome alguien que sepa.
 6. **Datos de contacto reales** en la página: teléfono, WhatsApp y cuentas de redes. Sin esto la campaña no tiene a dónde llegar.
 7. **Uso de imagen**: para publicar fotos con caras hace falta consentimiento por escrito. Se junta con el pendiente del aviso de privacidad de la LFPDPPP.
