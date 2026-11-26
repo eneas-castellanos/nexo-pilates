@@ -70,7 +70,7 @@ PIEZAS = [
       <div class="pie">2026</div>
     </div>""" % C),
 
-    (0, 2, foto("cafe-vertido.jpg", ".30")),
+    (0, 2, foto("navidad-canela.jpg", ".30")),
 
     (1, 0, """<div class="bloque" style="background:%(miel)s;color:%(alabastro)s;padding-left:430px">
       <div class="etq">Empieza</div>
@@ -78,7 +78,7 @@ PIEZAS = [
         <div class="display" style="font-size:210px">11:00</div>
         <div class="cuerpo" style="margin-top:26px">Cincuenta minutos de<br>Reformer. Y después,<br>nadie se va corriendo.</div>
       </div>
-      <div class="pie">Diez lugares</div>
+      <div class="pie">Por reserva · Cupo para diez</div>
     </div>""" % C),
 
     # El centro: el mensaje que amarra las dos mitades.
@@ -90,7 +90,8 @@ PIEZAS = [
       </div>
       <div>
         <div class="regla"></div>
-        <div class="pie" style="margin-top:28px">Insurgentes Sur 1391 · Mixcoac</div>
+        <div class="pie" style="margin-top:26px">Precio preferencial de apertura</div>
+        <div class="pie" style="margin-top:10px;opacity:.42">Insurgentes Sur 1391 · Mixcoac</div>
       </div>
     </div>""" % C),
 
@@ -104,7 +105,7 @@ PIEZAS = [
       <div>
         <div class="display" style="font-size:104px">Cuatro cafés.<br>Cuatro métodos.<br>Cero azúcar.</div>
       </div>
-      <div class="pie">Una cata, no un coffee break</div>
+      <div class="pie">Los dos últimos saben a ponche</div>
     </div>""" % C),
 
     (2, 2, foto("pilates-barra.jpg", ".34")),

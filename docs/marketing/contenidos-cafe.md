@@ -375,7 +375,17 @@ Aparte del carrusel, está `piezas/mosaico/`: **nueve piezas de 1080×1350 que s
 sola imagen cortada en nueve**, con un arco gigante que las cruza y las amarra. Las dos
 mitades del evento van **entretejidas, no apiladas**: cada fila y cada columna mezcla
 pilates y café, y al centro está la foto que los une —la taza sobre la madera de la
-cama Reformer— con el mensaje *una clase, y después la mesa*. Se puede usar de dos maneras —carrusel de una sola publicación, o cuadrícula del
+cama Reformer— con el mensaje *una clase, y después la mesa*. Se publica **de un solo
+golpe, como carrusel de nueve**.
+
+Y para publicar hoy está `piezas/savethedate/`: un **1×3**, tres piezas que son una
+sola imagen, arte aparte del mosaico y sin nada repetido. El tono navideño de las dos
+entra por el café mismo —canela, anís, manzana y pera, que son las notas reales de los
+dos últimos cafés de la cata—, nunca por esferas ni por rojo y verde.
+
+**Ninguna de las dos piezas lleva precio impreso.** Dicen *por reserva*, *diez lugares*
+y *precio preferencial de apertura*; el número va en el copy y en WhatsApp, que es
+donde se puede explicar y donde se levanta la reserva. Se puede usar de dos maneras —carrusel de una sola publicación, o cuadrícula del
 perfil publicada al revés— y el detalle, el calendario y las nueve líneas de copy están
 en `piezas/mosaico/LEEME.md`.
 
