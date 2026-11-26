@@ -54,6 +54,18 @@ def foto(archivo, linea, abajo=".82"):
             '<div class="linea">%s</div></div>') % (abajo, archivo, linea)
 
 
+# Las dos patas del arco del mosaico 3x3, en las mismas x (300 y 2940), para que
+# cuando el save the date quede debajo del mosaico en la cuadricula la linea siga
+# de corrido y los doce se lean como una sola pieza.
+ARCO_PATAS = """
+<svg class="patas" viewBox="0 0 {CW} {H}" width="{CW}" height="{H}">
+  <path d="M 300 -10 L 300 1360 M 2940 -10 L 2940 1360"
+        fill="none" stroke="{champagne}" stroke-width="26" opacity=".11"/>
+  <path d="M 300 -10 L 300 1360 M 2940 -10 L 2940 1360"
+        fill="none" stroke="{champagne}" stroke-width="9" opacity=".78"/>
+</svg>""".format(CW=CW, H=H, champagne=C["champagne"])
+
+
 # ----------------------------------------------------------- las tres piezas
 PIEZAS = [
     (0, foto("navidad-reformer.jpg", "La posada empieza moviéndose.", ".82")),
@@ -92,6 +104,7 @@ body{width:%(VW)spx;height:%(VH)spx;font-family:Montserrat,sans-serif;
   font-family:Cormorant;font-weight:500;font-size:62px;line-height:1.16}
 .bloque{position:relative;width:100%%;height:100%%}
 .arcoluz{position:absolute;left:0;top:0;pointer-events:none}
+.patas{position:absolute;left:0;top:0;pointer-events:none}
 .capa{position:relative;width:100%%;height:100%%;padding:92px;display:flex;
   flex-direction:column;justify-content:space-between}
 .logo{line-height:0}
@@ -110,7 +123,7 @@ PLANTILLA = """<!doctype html><html lang="es"><head><meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>%(css)s</style></head>
-<body><div id="marco"><div id="lienzo">%(celdas)s</div></div></body></html>"""
+<body><div id="marco"><div id="lienzo">%(celdas)s%(patas)s</div></div></body></html>"""
 
 
 def celdas_html():
@@ -124,7 +137,7 @@ def celdas_html():
 def escribir(nombre, ox, vw, vh, esc=1.0):
     css = CSS % dict(VW=vw, VH=vh, CW=CW, CH=CH, OX=ox, W=W, H=H, ESC=esc,
                      alabastro=C["alabastro"], champagne=C["champagne"])
-    html = PLANTILLA % dict(css=css, celdas=celdas_html())
+    html = PLANTILLA % dict(css=css, celdas=celdas_html(), patas=ARCO_PATAS)
     ruta = os.path.join(SALIDA, nombre + ".html")
     io.open(ruta, "w", encoding="utf-8").write(html)
     return nombre, ruta, vw, vh

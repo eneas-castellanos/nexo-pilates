@@ -385,7 +385,16 @@ dos últimos cafés de la cata—, nunca por esferas ni por rojo y verde.
 
 **Ninguna de las dos piezas lleva precio impreso.** Dicen *por reserva*, *diez lugares*
 y *precio preferencial de apertura*; el número va en el copy y en WhatsApp, que es
-donde se puede explicar y donde se levanta la reserva. Se puede usar de dos maneras —carrusel de una sola publicación, o cuadrícula del
+donde se puede explicar y donde se levanta la reserva.
+
+Los dos artes **están diseñados como una sola pieza de doce**: como el save the date se
+publica primero, en la cuadrícula queda hasta abajo y el mosaico se le acomoda encima;
+las patas del arco bajan de uno al otro. `piezas/conjunto.png` es esa vista.
+
+Para **Facebook** está `piezas/facebook/`, con otra lógica: allá no hay cuadrícula de
+perfil y cada publicación se ve sola, así que cada arte se resuelve en una sola imagen
+—save the date, invitación y portada de evento— con las mismas fotos y la misma
+paleta. Se puede usar de dos maneras —carrusel de una sola publicación, o cuadrícula del
 perfil publicada al revés— y el detalle, el calendario y las nueve líneas de copy están
 en `piezas/mosaico/LEEME.md`.
 

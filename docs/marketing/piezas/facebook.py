@@ -1,0 +1,181 @@
+# -*- coding: utf-8 -*-
+"""Versiones para Facebook de Nexo Cafe Sobremesa 01 (5-dic-2026, 11:00).
+
+Facebook no tiene cuadricula de perfil, asi que el mosaico no aplica: alla cada
+publicacion se ve sola y de una en una. Por eso aqui cada arte se resuelve en
+UNA imagen que se basta sola, con las mismas fotos, la misma paleta y el mismo
+logotipo que las piezas de Instagram.
+
+  fb-savethedate   1080x1350   el save the date, para publicar hoy
+  fb-invitacion    1080x1350   la invitacion completa, para publicar despues
+  fb-evento        1920x1005   portada del evento de Facebook
+
+Ninguna lleva precio impreso. Uso: python3 facebook.py
+"""
+import io, os, subprocess
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+SALIDA = os.path.join(AQUI, "facebook")
+CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+
+C = dict(alabastro="#FAF5EF", blush="#E8C1C5", champagne="#F8D1AA",
+         miel="#AA794D", ciruela="#3B1C24", onix="#241F20")
+
+PUBLIC = os.path.normpath(os.path.join(AQUI, "..", "..", "..", "public"))
+LOGO_BLANCO = io.open(os.path.join(PUBLIC, "logo-blanco.svg"), encoding="utf-8").read()
+
+
+def marca(ancho=360):
+    svg = LOGO_BLANCO.split("?>", 1)[-1].strip()
+    return '<div class="logo" style="width:%dpx">%s</div>' % (ancho, svg)
+
+
+def arco_luz(w, h, x0, x1, base, radio, op=".26", desenfoque=34):
+    """La luz calida de un arco del estudio, detras del texto."""
+    return """
+<svg class="arcoluz" viewBox="0 0 {w} {h}" width="{w}" height="{h}">
+  <defs>
+    <linearGradient id="g{x0}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="{ch}" stop-opacity="{op}"/>
+      <stop offset="100%" stop-color="{ch}" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="f{x0}" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="{des}"/>
+    </filter>
+  </defs>
+  <path d="M {x0} {hh} L {x0} {base} A {r} {r} 0 0 1 {x1} {base} L {x1} {hh} Z"
+        fill="url(#g{x0})" filter="url(#f{x0})"/>
+</svg>""".format(w=w, h=h, hh=h + 30, x0=x0, x1=x1, base=base, r=radio,
+                 ch=C["champagne"], op=op, des=desenfoque)
+
+
+CSS = """
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:%(W)spx;height:%(H)spx;overflow:hidden}
+body{position:relative;font-family:Montserrat,sans-serif;-webkit-font-smoothing:antialiased;
+  background:%(bg)s}
+#foto{position:absolute;inset:0;background-size:cover;background-position:center}
+.arcoluz{position:absolute;left:0;top:0;pointer-events:none}
+#capa{position:relative;width:100%%;height:100%%;padding:%(PAD)spx;color:%(fg)s;
+  display:flex;flex-direction:column;justify-content:space-between}
+.logo{line-height:0}
+.logo svg{display:block;width:100%%;height:auto}
+.display{font-family:Cormorant;font-weight:600;line-height:1.02;letter-spacing:-1px}
+.serif{font-family:Cormorant;font-weight:500;line-height:1.08}
+.etq{font-family:Montserrat;font-weight:500;font-size:23px;letter-spacing:.26em;
+  text-transform:uppercase;opacity:.62}
+.pie{font-family:Montserrat;font-weight:500;font-size:21px;letter-spacing:.14em;
+  text-transform:uppercase;opacity:.66}
+.regla{height:1px;background:currentColor;opacity:.26}
+.centro{align-items:center;text-align:center}
+/* La portada del evento se recorta de los lados en el celular: el texto no
+   se acerca al borde y no pasa de la mitad del ancho. */
+#capa.evento{padding-left:230px;padding-right:230px}
+#capa.evento>div{max-width:1180px}
+"""
+
+PLANTILLA = """<!doctype html><html lang="es"><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>%(css)s</style></head>
+<body>%(foto)s%(arco)s<div id="capa"%(clase)s>%(cuerpo)s</div></body></html>"""
+
+
+def pieza(nombre, cuerpo, w, h, pad, archivo=None, velo="", arco="",
+          bg=None, fg=None, clase=""):
+    css = CSS % dict(W=w, H=h, PAD=pad, bg=bg or C["ciruela"], fg=fg or C["alabastro"])
+    foto = ('<div id="foto" style="background-image:%s url(\'../fotos/%s\')"></div>'
+            % (velo, archivo)) if archivo else ""
+    clase = (' class="%s"' % clase) if clase else ""
+    html = PLANTILLA % dict(css=css, foto=foto, arco=arco, cuerpo=cuerpo,
+                            clase=clase)
+    ruta = os.path.join(SALIDA, nombre + ".html")
+    io.open(ruta, "w", encoding="utf-8").write(html)
+    return nombre, ruta, w, h
+
+
+# El texto se lee sobre el lado oscuro y la foto respira del otro.
+VELO_VERT = ("linear-gradient(180deg,rgba(36,31,32,.34) 0%,rgba(36,31,32,0) 26%,"
+             "rgba(36,31,32,.58) 100%),"
+             "linear-gradient(96deg,rgba(36,31,32,.93) 0%,rgba(36,31,32,.80) 46%,"
+             "rgba(36,31,32,.26) 100%),")
+VELO_HORZ = ("linear-gradient(90deg,rgba(36,31,32,.94) 0%,rgba(36,31,32,.80) 42%,"
+             "rgba(36,31,32,.34) 72%,rgba(36,31,32,.22) 100%),")
+
+
+def construir():
+    piezas = []
+
+    # ------------------------------------------------ save the date (hoy)
+    piezas.append(pieza("fb-savethedate", """
+      %(LOGO)s
+      <div>
+        <div class="etq">Save the date</div>
+        <div class="display" style="font-size:150px;margin-top:24px">05 de<br>diciembre</div>
+        <div class="serif" style="font-size:58px;margin-top:22px;opacity:.82">Sábado · 11:00 h</div>
+        <div class="serif" style="font-size:46px;margin-top:30px;opacity:.72">
+          Pilates Reformer y, al terminar,<br>cuatro cafés en la mesa.</div>
+      </div>
+      <div>
+        <div class="regla"></div>
+        <div class="pie" style="margin-top:26px">Por reserva · Diez lugares</div>
+        <div class="pie" style="margin-top:10px;opacity:.78">Precio preferencial de apertura</div>
+        <div class="pie" style="margin-top:10px;opacity:.5">Insurgentes Sur 1391 · Mixcoac</div>
+      </div>""" % dict(LOGO=marca()),
+        1080, 1350, 88, archivo="navidad-reformer.jpg", velo=VELO_VERT,
+        arco=arco_luz(1080, 1350, 110, 970, 660, 430)))
+
+    # ------------------------------------------- la invitación (después)
+    piezas.append(pieza("fb-invitacion", """
+      %(LOGO)s
+      <div>
+        <div class="display" style="font-size:132px">Una clase.<br>Y después,<br>la mesa.</div>
+        <div class="serif" style="font-size:52px;margin-top:26px;opacity:.74">Nexo Café · Sobremesa 01</div>
+        <div class="serif" style="font-size:44px;margin-top:34px;opacity:.9">
+          Sábado 5 de diciembre · 11:00 h</div>
+        <div class="serif" style="font-size:40px;margin-top:14px;opacity:.7">
+          Cincuenta minutos de Reformer.<br>
+          Cuatro cafés, cuatro métodos, cero azúcar.</div>
+      </div>
+      <div>
+        <div class="regla"></div>
+        <div class="pie" style="margin-top:26px">Por reserva · Diez lugares</div>
+        <div class="pie" style="margin-top:10px;opacity:.78">Precio preferencial de apertura</div>
+        <div class="pie" style="margin-top:10px;opacity:.5">Insurgentes Sur 1391 · Mixcoac</div>
+      </div>""" % dict(LOGO=marca()),
+        1080, 1350, 88, archivo="union-taza-reformer.jpg", velo=VELO_VERT,
+        arco=arco_luz(1080, 1350, 110, 970, 640, 430, op=".22")))
+
+    # --------------------------- portada del evento de Facebook (1920x1005)
+    # Facebook recorta los lados en el celular: todo el texto va al centro.
+    piezas.append(pieza("fb-evento", """
+      %(LOGO)s
+      <div>
+        <div class="etq">Sábado 5 de diciembre · 11:00 h</div>
+        <div class="display" style="font-size:118px;margin-top:22px">Una clase.<br>Y después, la mesa.</div>
+        <div class="serif" style="font-size:46px;margin-top:24px;opacity:.78">
+          Nexo Café · Sobremesa 01 · Por reserva, diez lugares</div>
+      </div>
+      <div class="pie">Insurgentes Sur 1391 · Mixcoac</div>""" % dict(LOGO=marca(330)),
+        1920, 1005, 112, archivo="navidad-mesa.jpg", velo=VELO_HORZ,
+        arco=arco_luz(1920, 1005, 250, 1030, 520, 390, op=".20"), clase="evento"))
+
+    return piezas
+
+
+def render(nombre, ruta, w, h):
+    png = os.path.join(SALIDA, nombre + ".png")
+    subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars",
+                    "--force-device-scale-factor=1", "--virtual-time-budget=15000",
+                    "--window-size=%d,%d" % (w, h), "--screenshot=" + png,
+                    "file://" + ruta], check=True,
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    return png
+
+
+if __name__ == "__main__":
+    if not os.path.isdir(SALIDA):
+        os.makedirs(SALIDA)
+    for nombre, ruta, w, h in construir():
+        print(nombre, "->", os.path.basename(render(nombre, ruta, w, h)), "%dx%d" % (w, h))

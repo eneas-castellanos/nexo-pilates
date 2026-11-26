@@ -1,0 +1,35 @@
+# Versiones para Facebook
+
+**Facebook no tiene cuadrícula de perfil.** Allá cada publicación se ve sola, una por
+una, y la página no arma mosaico. Por eso el 3×3 y el 1×3 no se traducen tal cual: lo
+que funciona es **una sola imagen que se baste sola**.
+
+Se generan con `python3 facebook.py` desde la carpeta de arriba. Mismas fotos, misma
+paleta y mismo logotipo que las piezas de Instagram, para que sea la misma campaña.
+
+| Archivo | Medida | Para qué |
+|---|---|---|
+| `fb-savethedate.png` | 1080 × 1350 | El save the date. Se publica hoy, al mismo tiempo que el 1×3 de Instagram |
+| `fb-invitacion.png` | 1080 × 1350 | La invitación completa. Se publica después, cuando salga el 3×3 |
+| `fb-evento.png` | 1920 × 1005 | Portada del **evento** de Facebook, si se crea uno para el 5 de diciembre |
+
+**Ninguna lleva precio impreso.** Las tres dicen *por reserva*, *diez lugares* y
+*precio preferencial de apertura*; el número va en el texto de la publicación.
+
+## Detalles que importan
+
+- **El evento de Facebook vale la pena.** Es gratis, manda recordatorio a quien dice
+  que asiste, y la gente puede invitar a sus conocidos. Para diez lugares, es la
+  herramienta más barata que hay. La portada ya está hecha a la medida.
+- La portada de evento **se recorta de los lados en el celular**, así que el texto
+  está metido al centro a propósito. No moverlo hacia las orillas.
+- Si en vez de una imagen se quiere subir el mosaico completo a Facebook, **no se sube
+  cortado en nueve**: se sube `../mosaico/mosaico-completo.png`, que es la imagen
+  entera. Cortada no se arma sola allá.
+- Facebook comprime fuerte. Subir siempre el PNG, no una captura.
+
+## Antes de publicar
+
+- **Las fotos son de IA.** Nunca presentadas como fotos del estudio ni de alumnas.
+  Ver `../referencia/LEEME.md`.
+- **La marca del tostador no aparece** en ninguna pieza ni se etiqueta.

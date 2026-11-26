@@ -14,6 +14,23 @@ desliza en orden, de `pieza-1` a `pieza-9`.
 > nuevo arriba a la izquierda, y no se puede publicar nada más en el feed hasta que
 > estén las nueve.
 
+## Las doce juntas
+
+El save the date (1×3) y el mosaico (3×3) **están diseñados como una sola pieza de
+doce**. Como se publica primero el save the date, en la cuadrícula queda hasta abajo
+—lo más nuevo sube—, así que la composición se lee:
+
+```
+ fila 1   mosaico      la clase · 05 diciembre · la canela
+ fila 2   mosaico      11:00 · una clase y después la mesa · la taza en la cama
+ fila 3   mosaico      la taza en las manos · cuatro cafés · la barra
+ fila 4   save date    la posada empieza · SAVE THE DATE · y termina en la mesa
+```
+
+Las dos patas del arco bajan del mosaico y siguen de corrido por el save the date, que
+es lo que amarra los doce. `conjunto.png`, en la carpeta de arriba, es esa vista; se
+arma con `python3 conjunto.py` después de correr los otros dos.
+
 ## Cómo está armado
 
 Las dos mitades del evento **van entretejidas, no apiladas**: cada fila y cada columna

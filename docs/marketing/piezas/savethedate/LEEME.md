@@ -16,10 +16,17 @@ Se generan con `python3 savethedate.py` desde la carpeta de arriba.
 seguidas —*la posada empieza moviéndose… y termina en la mesa*—, así que el orden
 importa: `std-1`, `std-2`, `std-3`.
 
-## Es arte aparte del mosaico
+## Es la base de las doce
 
-Fotos propias, composición propia. **Nada se repite** con el mosaico 3×3, que sigue
-completo con sus nueve piezas y se publica después, de un solo golpe. La idea es que
+El save the date y el mosaico 3×3 **son una sola pieza de doce**. Como este se publica
+primero, en la cuadrícula queda hasta abajo y el mosaico se le acomoda encima. Las dos
+patas del arco del mosaico bajan y siguen de corrido por estas tres piezas: eso es lo
+que hace que los doce cierren. La vista del conjunto es `../conjunto.png`.
+
+## Lo que no se repite
+
+Fotos propias y composición propia. **Ninguna imagen se repite** con el mosaico, que
+sigue completo con sus nueve piezas y se publica después, de un solo golpe. La idea es que
 quien vea los dos no sienta que le enseñaron lo mismo dos veces.
 
 Lo único que comparten es la familia: el arco del estudio (aquí como la luz cálida

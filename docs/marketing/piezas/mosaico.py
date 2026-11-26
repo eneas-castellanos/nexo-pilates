@@ -75,8 +75,9 @@ PIEZAS = [
     (1, 0, """<div class="bloque" style="background:%(miel)s;color:%(alabastro)s;padding-left:430px">
       <div class="etq">Empieza</div>
       <div>
-        <div class="display" style="font-size:210px">11:00</div>
-        <div class="cuerpo" style="margin-top:26px">Cincuenta minutos de<br>Reformer. Y después,<br>nadie se va corriendo.</div>
+        <div class="display" style="font-size:176px">11:00</div>
+        <div class="serif" style="font-size:62px;margin-top:16px;opacity:.9">Pilates Reformer</div>
+        <div class="cuerpo" style="margin-top:22px;font-size:27px">Cincuenta minutos.<br>Diez camas.<br>Todos los niveles,<br>también si nunca<br>te has subido a una.</div>
       </div>
       <div class="pie">Por reserva · Cupo para diez</div>
     </div>""" % C),
