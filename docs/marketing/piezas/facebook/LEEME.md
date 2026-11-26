@@ -9,8 +9,8 @@ paleta y mismo logotipo que las piezas de Instagram, para que sea la misma campa
 
 | Archivo | Medida | Para qué |
 |---|---|---|
-| `fb-savethedate.png` | 1080 × 1350 | El save the date. Se publica hoy, al mismo tiempo que el 1×3 de Instagram |
-| `fb-invitacion.png` | 1080 × 1350 | La invitación completa. Se publica después, cuando salga el 3×3 |
+| `fb-savethedate.png` | 1080 × 1350 | El save the date. Se publica hoy, al mismo tiempo que las piezas 7 a 9 de Instagram |
+| `fb-invitacion.png` | 1080 × 1350 | La invitación completa. Se publica después, cuando salgan las piezas 1 a 6 |
 | `fb-evento.png` | 1920 × 1005 | Portada del **evento** de Facebook, si se crea uno para el 5 de diciembre |
 
 **Ninguna lleva precio impreso.** Las tres dicen *reservas · WhatsApp 56 3275 0477*,

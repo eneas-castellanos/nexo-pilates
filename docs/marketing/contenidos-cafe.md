@@ -369,19 +369,23 @@ Hoy es martes 24 de noviembre. El evento es el sábado 5 de diciembre.
 
 ## 11. Piezas gráficas listas
 
-### El mosaico 3×3 (la invitación)
+### La invitación 3×3 (nueve piezas, dos momentos)
 
-Aparte del carrusel, está `piezas/mosaico/`: **nueve piezas de 1080×1350 que son una
-sola imagen cortada en nueve**, con un arco gigante que las cruza y las amarra. Las dos
-mitades del evento van **entretejidas, no apiladas**: cada fila y cada columna mezcla
-pilates y café, y al centro está la foto que los une —la taza sobre la madera de la
-cama Reformer— con el mensaje *una clase, y después la mesa*. Se publica **de un solo
-golpe, como carrusel de nueve**.
+En `piezas/mosaico/` están **nueve piezas de 1080×1350 que son una sola imagen de
+3240×4050 cortada en nueve**, con un arco gigante que las cruza y las amarra. Se
+publican en dos tiempos:
 
-Y para publicar hoy está `piezas/savethedate/`: un **1×3**, tres piezas que son una
-sola imagen, arte aparte del mosaico y sin nada repetido. El tono navideño de las dos
-entra por el café mismo —canela, anís, manzana y pera, que son las notas reales de los
-dos últimos cafés de la cata—, nunca por esferas ni por rojo y verde.
+- **Hoy, el save the date**: las tres de abajo (`pieza-7`, `8`, `9`), en orden inverso.
+- **Después, la información del evento**: las seis de arriba, también en inverso.
+
+Como Instagram acomoda lo más nuevo arriba, el save the date queda hasta abajo y la
+información se le va acomodando encima hasta que las nueve cierran. La columna de en
+medio es la espina —la clase, el café y la fecha— y las seis de los lados son fotos
+cuyas líneas se leen de corrido.
+
+El tono navideño entra por el café mismo —canela, anís, manzana y pera, que son las
+notas reales de los dos últimos cafés de la cata—, nunca por esferas ni por rojo y
+verde.
 
 **Ninguna pieza lleva precio impreso.** Dicen *reservas · WhatsApp 56 3275 0477*,
 *diez lugares* y *precio preferencial de apertura*; el número va en el copy y en
@@ -392,16 +396,12 @@ café de especialidad**, para que nadie crea que va a una clase con café de cor
 La dirección impresa es **Av. Insurgentes Sur 1391, piso 1, local 104 · Mixcoac**.
 *Sur*, no *Centro*: la ficha de empresa de WhatsApp del estudio tiene mal ese dato.
 
-Los dos artes **están diseñados como una sola pieza de doce**: como el save the date se
-publica primero, en la cuadrícula queda hasta abajo y el mosaico se le acomoda encima;
-las patas del arco bajan de uno al otro. `piezas/conjunto.png` es esa vista.
-
 Para **Facebook** está `piezas/facebook/`, con otra lógica: allá no hay cuadrícula de
 perfil y cada publicación se ve sola, así que cada arte se resuelve en una sola imagen
 —save the date, invitación y portada de evento— con las mismas fotos y la misma
-paleta. Se puede usar de dos maneras —carrusel de una sola publicación, o cuadrícula del
-perfil publicada al revés— y el detalle, el calendario y las nueve líneas de copy están
-en `piezas/mosaico/LEEME.md`.
+paleta.
+
+El detalle, el orden de publicación y el copy están en `piezas/mosaico/LEEME.md`.
 
 ### El carrusel y las fichas
 

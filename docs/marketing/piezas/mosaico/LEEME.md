@@ -1,111 +1,126 @@
-# Mosaico 3×3 — la invitación
+# La invitación 3×3 — nueve piezas, dos momentos
 
-**Sábado 5 de diciembre de 2026, 11:00.** Clase de Pilates Reformer y, al terminar, la
-experiencia sensorial de café.
+**Sábado 5 de diciembre de 2026, 11:00.** Una experiencia sensorial: Pilates Reformer
+y cata de café de especialidad.
 
-Nueve piezas de 1080×1350 px que son **una sola imagen cortada en nueve**. Se generan
-con `python3 mosaico.py` desde la carpeta de arriba. Las fotos vienen de `../fotos/`.
-
-**Cómo se publica: de un solo golpe, como carrusel de nueve.** Decidido el 26-nov. Se
-desliza en orden, de `pieza-1` a `pieza-9`.
-
-> Si algún día se quiere además como cuadrícula del perfil, se publican de una en una
-> **al revés** —`pieza-9` primero, `pieza-1` al final—, porque Instagram acomoda lo más
-> nuevo arriba a la izquierda, y no se puede publicar nada más en el feed hasta que
-> estén las nueve.
-
-## Las doce juntas
-
-El save the date (1×3) y el mosaico (3×3) **están diseñados como una sola pieza de
-doce**. Como se publica primero el save the date, en la cuadrícula queda hasta abajo
-—lo más nuevo sube—, así que la composición se lee:
+Nueve piezas de 1080×1350 px que son **una sola imagen de 3240×4050 cortada en nueve**.
+Se generan con `python3 mosaico.py` desde la carpeta de arriba; las fotos vienen de
+`../fotos/`.
 
 ```
- fila 1   mosaico      la clase · 05 diciembre · la canela
- fila 2   mosaico      11:00 · una clase y después la mesa · la taza en la cama
- fila 3   mosaico      la taza en las manos · cuatro cafés · la barra
- fila 4   save date    la posada empieza · SAVE THE DATE · y termina en la mesa
+ 1 primero el cuerpo   2  11:00               3 aquí se juntan      ┐
+                          PILATES REFORMER                          │ info del evento
+ 4 diciembre ya está   5  cuatro cafés        6 y nadie se va       │ (2×3, después)
+   en la taza             cero azúcar            corriendo          ┘
+
+ 7 la posada empieza   8  SAVE THE DATE       9 y termina           ┐ save the date
+   moviéndose             05 de diciembre        en la mesa         ┘ (1×3, hoy)
 ```
 
-Las dos patas del arco bajan del mosaico y siguen de corrido por el save the date, que
-es lo que amarra los doce. `conjunto.png`, en la carpeta de arriba, es esa vista; se
-arma con `python3 conjunto.py` después de correr los otros dos.
+**La columna de en medio es la espina**: la clase, el café y la fecha, en tres paneles
+de color que bajan por el centro —madera miel, ónix, ciruela cacao—. Las seis de los
+lados son fotos, y sus seis líneas se leen de corrido de arriba abajo.
 
-## Cómo está armado
+Un **arco gigante** —la firma arquitectónica del estudio— cruza siete de las nueve. Es
+lo que las hace rompecabezas: cada pieza enseña un pedazo de arco que sola no se
+explica, y juntas lo cierran.
 
-Las dos mitades del evento **van entretejidas, no apiladas**: cada fila y cada columna
-mezcla pilates y café, para que se lea como una sola experiencia y no como dos cosas
-pegadas.
+## Cómo se publica
+
+Instagram acomoda lo más nuevo arriba a la izquierda. Como el save the date sale
+primero, **queda hasta abajo** y la información se le va acomodando encima hasta que
+las nueve cierran.
+
+**Hoy, el save the date.** En este orden, que es al revés:
+
+| Orden | Pieza | Qué es |
+|---|---|---|
+| 1º | `pieza-9` | Y termina en la mesa |
+| 2º | `pieza-8` | Save the date · 05 de diciembre |
+| 3º | `pieza-7` | La posada empieza moviéndose |
+
+**Después, la información del evento.** También al revés: `pieza-6`, `pieza-5`,
+`pieza-4`, y luego `pieza-3`, `pieza-2`, `pieza-1`. Al terminar, la cuadrícula se lee
+en orden de 1 a 9.
+
+**La regla**: entre la primera y la última no se publica nada más en el feed, o se
+desacomoda. Stories y reels sí, esos no tocan la cuadrícula.
+
+> **Si no te quieres amarrar**, la alternativa es un carrusel: las tres del save the
+> date hoy en una sola publicación (`pieza-7`, `8`, `9`, en orden de lectura) y las
+> seis restantes después en otra. Pierdes el mosaico del perfil, pero nada depende del
+> orden ni de dejar el feed quieto.
+
+## Lo que dicen las piezas
+
+Las fotos llevan una línea corta; el resto va en los tres paneles del centro.
+
+- **`pieza-2` · la clase.** 11:00 · Pilates Reformer. Cincuenta minutos. Diez camas.
+  Todos los niveles, también si nunca te has subido a una. *Por reserva · Cupo para
+  diez.* Esa línea de «también si nunca te has subido a una» es la que quita el miedo
+  de entrar.
+- **`pieza-5` · el café.** Cuatro cafés. Cuatro métodos. Cero azúcar. Una cata, no un
+  coffee break. Los dos últimos saben a ponche.
+- **`pieza-8` · el save the date.** 05 de diciembre, sábado 11:00. *Una experiencia
+  sensorial: Pilates Reformer y cata de café de especialidad.* Reservas · WhatsApp
+  **56 3275 0477**. Diez lugares · Precio preferencial de apertura. Av. Insurgentes
+  Sur 1391 · Mixcoac.
+
+Las seis líneas de las fotos, en orden de lectura: *Primero el cuerpo. · Aquí se
+juntan. · Diciembre ya está en la taza. · Y nadie se va corriendo. · La posada empieza
+moviéndose. · Y termina en la mesa.*
+
+## El precio
+
+**No está impreso en ninguna pieza, a propósito.** Dicen *por reserva*, *diez lugares*
+y *precio preferencial de apertura*; el número va en el copy y en WhatsApp, donde se
+puede explicar y donde se levanta la reserva. Así nada caduca si el precio se mueve.
+
+**Enlace de WhatsApp** con el mensaje ya escrito, para la bio o el sticker de stories:
 
 ```
- 1 la clase          2  05 diciembre      3 la canela
- 4 11:00             5  una clase y       6 la taza sobre
-                        después la mesa      la cama   ←  la unión
- 7 la taza en        8  cuatro cafés      9 la barra del
-   las manos            cero azúcar          Reformer
+https://wa.me/525632750477?text=Hola,%20quiero%20reservar%20mi%20lugar%20para%20Nexo%20Caf%C3%A9%20del%205%20de%20diciembre
 ```
 
-- **Fila 1:** pilates · fecha · café
-- **Fila 2:** la hora · el mensaje que los amarra · la foto que los une
-- **Fila 3:** café · la cata · pilates
+## Copy sugerido para la publicación de hoy
 
-`pieza-6` es **la taza sobre la madera de la cama Reformer**: dice todo el evento en una
-sola toma y es la foto firma de la serie. `pieza-5`, al centro, lleva el mensaje:
-*una clase, y después la mesa*.
-
-Un **arco gigante** —la firma arquitectónica del estudio— cruza siete de las nueve
-piezas. Es lo que las hace rompecabezas: cada pieza enseña un pedazo de arco que sola
-no se explica, y juntas lo cierran.
+> **Save the date.** Sábado 5 de diciembre, 11:00.
+>
+> Una experiencia sensorial: **Pilates Reformer y cata de café de especialidad.**
+> Primero cincuenta minutos de clase. Después nos quedamos en la mesa a probar cuatro
+> cafés con cuatro métodos distintos, y a platicar de dónde vienen, cómo se preparan y
+> cómo se toman de verdad. En esa mesa no hay azúcar: es para que cada café sepa a lo
+> que sabe.
+>
+> Los dos últimos saben a ponche —manzana, canela, ciruela—, así que sí, es nuestra
+> posada. Solo que esta empieza moviéndose.
+>
+> **Es por reserva y somos diez.** Precio preferencial por apertura.
+> Reserva por WhatsApp: **56 3275 0477**.
+>
+> Av. Insurgentes Sur 1391, piso 1, local 104 · Insurgentes Mixcoac, CDMX
 
 ## El tono navideño
 
 No entra por gorros ni por rojo y verde, sino **por el café mismo**: los dos últimos de
-la cata saben a manzana, canela, caramelo y ciruela, que es exactamente a lo que sabe
-un ponche. De ahí salen las dos cosas navideñas del mosaico:
+la cata saben a manzana, canela, caramelo y ciruela, que es a lo que sabe un ponche. De
+ahí salen la foto de la canela (`pieza-4`), el bodegón con anís y pera (`pieza-9`) y la
+palabra que amarra la fila de abajo: **posada**, la única fiesta de diciembre que
+empieza moviéndose.
 
-- `pieza-3`, la canela cayendo sobre la espuma, con manzana deshidratada y palos de
-  canela sobre lino.
-- El pie de `pieza-8`: *los dos últimos saben a ponche*.
-
-Nada más. En diciembre todo el mundo pone esferas; lo que distingue a esta mesa es que
-el diciembre está adentro de la taza.
-
-## Los datos que llevan impresos
-
-`pieza-4` dice *Por reserva · Cupo para diez*. `pieza-5`, al centro, lleva el resto:
-
-- **Reservas · WhatsApp 56 3275 0477**
-- **Precio preferencial de apertura** — sin cifra, a propósito
-- **Av. Insurgentes Sur 1391 · Mixcoac** — *Sur*, no *Centro*; la ficha de WhatsApp
-  del estudio tiene mal ese dato y hay que corregirla
-- Y la línea que explica qué es: *experiencia sensorial de Pilates Reformer y cata de
-  café de especialidad*
-
-El precio va en el copy y en WhatsApp, donde se puede explicar. Así las piezas no
-caducan si se mueve.
-
-## Qué dice cada pieza
-
-Las piezas de foto no llevan texto a propósito: el dato va en el copy. Estas son las
-nueve líneas, una por pieza, listas para pegar.
-
-1. **La clase.** Cincuenta minutos de Reformer. Lo que pasa después es la otra mitad.
-2. **05 de diciembre.** Sábado. Apúntalo.
-3. **La canela.** Diciembre no se pone encima: ya está adentro de la taza.
-4. **11:00.** Llegas a las 10:45 y te vas cuando quieras.
-5. **Una clase. Y después, la mesa.** Eso es todo el plan.
-6. **La taza sobre la cama.** Si te preguntas de qué se trata, es exactamente esto.
-7. **La taza en las manos.** La parte que normalmente no cabe en un estudio.
-8. **Cero azúcar.** No es regla de nadie: es para que el café sepa a lo que sabe.
-9. **La barra.** Primero el cuerpo.
+En diciembre todo el mundo pone esferas. Lo que distingue a esta mesa es que el
+diciembre está adentro de la taza.
 
 ## Antes de publicar
 
+- **La dirección va como Insurgentes *Sur*.** La ficha de empresa de WhatsApp del
+  estudio dice «Insurgentes Centro», pero el C.P. 03920, la colonia Mixcoac y el mapa
+  son de Insurgentes Sur. Esa ficha hay que corregirla.
 - **Las fotos son de IA.** Se pueden usar como invitación, **nunca presentadas como
   fotos del estudio ni de alumnas**. En cuanto existan las del 5 de diciembre, estas se
   retiran. Ver `../referencia/LEEME.md`.
 - **La marca del tostador no aparece** en ninguna pieza ni se etiqueta.
+- **Facebook va aparte**: allá no hay cuadrícula de perfil. Ver `../facebook/LEEME.md`.
 
-**Repuesto:** `../fotos/cafe-tazas.jpg` (las cuatro tazas desde arriba) y
-`../fotos/cafe-vertido.jpg` (el vertido) no están en el mosaico y quedan libres para
-stories o para el carrusel de métodos.
+**Repuesto:** `../fotos/cafe-tazas.jpg`, `../fotos/cafe-vertido.jpg` y
+`../fotos/navidad-reformer.jpg` no están en la invitación y quedan libres para stories.
