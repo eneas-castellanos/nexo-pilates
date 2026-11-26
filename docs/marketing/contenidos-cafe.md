@@ -372,9 +372,10 @@ Hoy es martes 24 de noviembre. El evento es el sábado 5 de diciembre.
 ### El mosaico 3×3 (la invitación)
 
 Aparte del carrusel, está `piezas/mosaico/`: **nueve piezas de 1080×1350 que son una
-sola imagen cortada en nueve**, con un arco gigante que las cruza y las amarra. La fila
-de arriba es pilates, la de abajo es café, y en medio la hora, el nombre y el primer
-café. Se puede usar de dos maneras —carrusel de una sola publicación, o cuadrícula del
+sola imagen cortada en nueve**, con un arco gigante que las cruza y las amarra. Las dos
+mitades del evento van **entretejidas, no apiladas**: cada fila y cada columna mezcla
+pilates y café, y al centro está la foto que los une —la taza sobre la madera de la
+cama Reformer— con el mensaje *una clase, y después la mesa*. Se puede usar de dos maneras —carrusel de una sola publicación, o cuadrícula del
 perfil publicada al revés— y el detalle, el calendario y las nueve líneas de copy están
 en `piezas/mosaico/LEEME.md`.
 

@@ -55,7 +55,9 @@ def foto(archivo, oscuro=".46"):
 
 
 # ------------------------------------------------------------- las piezas
-# (fila, columna, html). Fila 0 = pilates. Fila 2 = cafe.
+# (fila, columna, html). Las dos mitades del evento van entretejidas: cada
+# fila y cada columna mezcla pilates y cafe, y en el centro esta la foto que
+# los une, la taza sobre la madera de la cama.
 PIEZAS = [
     (0, 0, foto("pilates-clase.jpg", ".40")),
 
@@ -68,22 +70,23 @@ PIEZAS = [
       <div class="pie">2026</div>
     </div>""" % C),
 
-    (0, 2, foto("pilates-barra.jpg", ".34")),
+    (0, 2, foto("cafe-vertido.jpg", ".30")),
 
     (1, 0, """<div class="bloque" style="background:%(miel)s;color:%(alabastro)s;padding-left:430px">
       <div class="etq">Empieza</div>
       <div>
         <div class="display" style="font-size:210px">11:00</div>
-        <div class="cuerpo" style="margin-top:26px">Pilates Reformer,<br>cincuenta minutos.</div>
+        <div class="cuerpo" style="margin-top:26px">Cincuenta minutos de<br>Reformer. Y después,<br>nadie se va corriendo.</div>
       </div>
       <div class="pie">Diez lugares</div>
     </div>""" % C),
 
+    # El centro: el mensaje que amarra las dos mitades.
     (1, 1, """<div class="bloque hero" style="background:%(alabastro)s;color:%(ciruela)s">
       {{LOGO_OSCURO}}
       <div>
-        <div class="display" style="font-size:158px">Nexo<br>Café</div>
-        <div class="serif" style="font-size:62px;margin-top:22px;opacity:.68">Sobremesa 01</div>
+        <div class="display" style="font-size:124px">Una clase.<br>Y después,<br>la mesa.</div>
+        <div class="serif" style="font-size:56px;margin-top:30px;opacity:.66">Nexo Café · Sobremesa 01</div>
       </div>
       <div>
         <div class="regla"></div>
@@ -91,8 +94,10 @@ PIEZAS = [
       </div>
     </div>""" % C),
 
-    (1, 2, foto("cafe-vertido.jpg", ".30")),
-    (2, 0, foto("cafe-tazas.jpg", ".36")),
+    # La foto que une las dos mitades: la taza sobre la madera de la cama.
+    (1, 2, foto("union-taza-reformer.jpg", ".16")),
+
+    (2, 0, foto("cafe-manos.jpg", ".26")),
 
     (2, 1, """<div class="bloque" style="background:%(onix)s;color:%(champagne)s">
       <div class="etq">Después de la clase</div>
@@ -102,7 +107,7 @@ PIEZAS = [
       <div class="pie">Una cata, no un coffee break</div>
     </div>""" % C),
 
-    (2, 2, foto("cafe-manos.jpg", ".26")),
+    (2, 2, foto("pilates-barra.jpg", ".34")),
 ]
 
 CSS = """
