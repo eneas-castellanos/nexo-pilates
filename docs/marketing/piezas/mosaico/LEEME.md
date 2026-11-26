@@ -113,9 +113,9 @@ diciembre está adentro de la taza.
 
 ## Antes de publicar
 
-- **La dirección va como Insurgentes *Sur*.** La ficha de empresa de WhatsApp del
-  estudio dice «Insurgentes Centro», pero el C.P. 03920, la colonia Mixcoac y el mapa
-  son de Insurgentes Sur. Esa ficha hay que corregirla.
+- **La dirección va como Insurgentes *Sur*.** Si la ficha de WhatsApp o el mapa dicen
+  «Insurgentes Centro», es porque **Google Maps tiene mal etiquetada toda la avenida**.
+  No es un dato por corregir del lado del estudio: lo correcto es Sur y así va impreso.
 - **Las fotos son de IA.** Se pueden usar como invitación, **nunca presentadas como
   fotos del estudio ni de alumnas**. En cuanto existan las del 5 de diciembre, estas se
   retiran. Ver `../referencia/LEEME.md`.
@@ -124,3 +124,5 @@ diciembre está adentro de la taza.
 
 **Repuesto:** `../fotos/cafe-tazas.jpg`, `../fotos/cafe-vertido.jpg` y
 `../fotos/navidad-reformer.jpg` no están en la invitación y quedan libres para stories.
+`../fotos/pilates-clase-con-columna.jpg` es la versión anterior de `pieza-1`, retirada
+el 26-nov porque tenía una columna blanca atravesada en el centro del encuadre.

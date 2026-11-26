@@ -19,8 +19,8 @@ publicación. Las tres explican también qué es: **una experiencia sensorial de
 Reformer y cata de café de especialidad**.
 
 La dirección va como **Av. Insurgentes Sur 1391, piso 1, local 104 · Mixcoac**. *Sur*,
-no *Centro*: la ficha de empresa de WhatsApp del estudio tiene mal ese dato y hay que
-corregirla allá.
+no *Centro*: si Google Maps o la ficha de WhatsApp dicen «Centro», es porque Google
+tiene mal etiquetada toda la avenida.
 
 ## Detalles que importan
 

@@ -394,7 +394,8 @@ además qué es, en una línea: **una experiencia sensorial de Pilates Reformer 
 café de especialidad**, para que nadie crea que va a una clase con café de cortesía.
 
 La dirección impresa es **Av. Insurgentes Sur 1391, piso 1, local 104 · Mixcoac**.
-*Sur*, no *Centro*: la ficha de empresa de WhatsApp del estudio tiene mal ese dato.
+*Sur*, no *Centro*: Google Maps tiene mal etiquetada toda la avenida y de ahí sale el
+«Centro» que aparece en la ficha de WhatsApp.
 
 Para **Facebook** está `piezas/facebook/`, con otra lógica: allá no hay cuadrícula de
 perfil y cada publicación se ve sola, así que cada arte se resuelve en una sola imagen
