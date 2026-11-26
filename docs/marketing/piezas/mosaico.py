@@ -86,13 +86,16 @@ PIEZAS = [
     (1, 1, """<div class="bloque hero" style="background:%(alabastro)s;color:%(ciruela)s">
       {{LOGO_OSCURO}}
       <div>
-        <div class="display" style="font-size:124px">Una clase.<br>Y después,<br>la mesa.</div>
-        <div class="serif" style="font-size:56px;margin-top:30px;opacity:.66">Nexo Café · Sobremesa 01</div>
+        <div class="display" style="font-size:118px">Una clase.<br>Y después,<br>la mesa.</div>
+        <div class="serif" style="font-size:52px;margin-top:24px;opacity:.66">Nexo Café · Sobremesa 01</div>
+        <div class="serif" style="font-size:38px;margin-top:22px;opacity:.6;line-height:1.3">
+          Experiencia sensorial de Pilates<br>Reformer y cata de café<br>de especialidad.</div>
       </div>
       <div>
         <div class="regla"></div>
-        <div class="pie" style="margin-top:26px">Precio preferencial de apertura</div>
-        <div class="pie" style="margin-top:10px;opacity:.42">Insurgentes Sur 1391 · Mixcoac</div>
+        <div class="pie" style="margin-top:24px">Reservas · WhatsApp 56 3275 0477</div>
+        <div class="pie" style="margin-top:9px;opacity:.72">Precio preferencial de apertura</div>
+        <div class="pie" style="margin-top:9px;opacity:.42">Av. Insurgentes Sur 1391 · Mixcoac</div>
       </div>
     </div>""" % C),
 

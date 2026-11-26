@@ -42,31 +42,46 @@ las notas reales de los dos últimos cafés de la cata. Un ramito de pino y nada
 La palabra que amarra es **posada**: es la única fiesta de diciembre que empieza
 moviéndose, y aquí literalmente empieza en el Reformer.
 
-## Precio y cupo
+## Los datos que llevan impresos
 
-**Ninguna pieza lleva precio impreso.** `std-2` dice:
+- **Reservas · WhatsApp 56 3275 0477** — es el número de la ficha de empresa del
+  estudio y es por donde se levanta la reserva.
+- **Diez lugares · Precio preferencial de apertura** — sin cifra, a propósito.
+- **Av. Insurgentes Sur 1391 · Mixcoac** — *Sur*, no *Centro*. La ficha de WhatsApp
+  del estudio dice «Insurgentes Centro», pero el C.P. 03920, la colonia y el mapa son
+  de Insurgentes Sur; Insurgentes Centro está en la Cuauhtémoc. Esa ficha hay que
+  corregirla.
 
-- *Por reserva · Diez lugares*
-- *Precio preferencial de apertura*
+`std-2` también explica qué es, en una línea: **una experiencia sensorial de Pilates
+Reformer y cata de café de especialidad**. Es la frase que evita que alguien crea que
+va a una clase con café de cortesía.
 
-El número va en el copy y en WhatsApp, que es donde se puede explicar y donde se
-levanta la reserva.
+El precio no va impreso: va en el copy y en WhatsApp, donde se puede explicar.
 
 ## Copy sugerido para la publicación
 
 > **Save the date.** Sábado 5 de diciembre, 11:00.
 >
-> Clase de Pilates Reformer y, al terminar, nos quedamos. Cuatro cafés, cuatro
-> métodos, y una plática de cómo se toma realmente un café. En esa mesa no hay azúcar:
-> es para que cada café sepa a lo que sabe.
+> Una experiencia sensorial: **Pilates Reformer y cata de café de especialidad.**
+> Primero cincuenta minutos de clase. Después nos quedamos en la mesa a probar cuatro
+> cafés con cuatro métodos distintos, y a platicar de dónde vienen, cómo se preparan y
+> cómo se toman de verdad. En esa mesa no hay azúcar: es para que cada café sepa a lo
+> que sabe.
 >
 > Los dos últimos saben a ponche —manzana, canela, ciruela—, así que sí, es nuestra
 > posada. Solo que esta empieza moviéndose.
 >
-> **Es por reserva y somos diez.** Precio preferencial por apertura. Escríbenos por
-> DM o WhatsApp y te apartamos lugar.
+> **Es por reserva y somos diez.** Precio preferencial por apertura.
+> Reserva por WhatsApp: **56 3275 0477**.
 >
-> Av. Insurgentes Sur 1391, piso 1, local 104 · Mixcoac
+> Av. Insurgentes Sur 1391, piso 1, local 104 · Insurgentes Mixcoac, CDMX
+
+**Enlace directo de WhatsApp** para la bio o para las stories, con el mensaje ya
+escrito:
+
+```
+https://wa.me/525632750477?text=Hola,%20quiero%20reservar%20mi%20lugar%20para%20Nexo%20Caf%C3%A9%20del%205%20de%20diciembre
+```
 
 ## Antes de publicar
 

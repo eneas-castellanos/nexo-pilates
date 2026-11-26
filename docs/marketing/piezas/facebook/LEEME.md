@@ -13,8 +13,14 @@ paleta y mismo logotipo que las piezas de Instagram, para que sea la misma campa
 | `fb-invitacion.png` | 1080 × 1350 | La invitación completa. Se publica después, cuando salga el 3×3 |
 | `fb-evento.png` | 1920 × 1005 | Portada del **evento** de Facebook, si se crea uno para el 5 de diciembre |
 
-**Ninguna lleva precio impreso.** Las tres dicen *por reserva*, *diez lugares* y
-*precio preferencial de apertura*; el número va en el texto de la publicación.
+**Ninguna lleva precio impreso.** Las tres dicen *reservas · WhatsApp 56 3275 0477*,
+*diez lugares* y *precio preferencial de apertura*; el número va en el texto de la
+publicación. Las tres explican también qué es: **una experiencia sensorial de Pilates
+Reformer y cata de café de especialidad**.
+
+La dirección va como **Av. Insurgentes Sur 1391, piso 1, local 104 · Mixcoac**. *Sur*,
+no *Centro*: la ficha de empresa de WhatsApp del estudio tiene mal ese dato y hay que
+corregirla allá.
 
 ## Detalles que importan
 

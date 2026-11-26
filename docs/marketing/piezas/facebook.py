@@ -114,14 +114,14 @@ def construir():
         <div class="etq">Save the date</div>
         <div class="display" style="font-size:150px;margin-top:24px">05 de<br>diciembre</div>
         <div class="serif" style="font-size:58px;margin-top:22px;opacity:.82">Sábado · 11:00 h</div>
-        <div class="serif" style="font-size:46px;margin-top:30px;opacity:.72">
-          Pilates Reformer y, al terminar,<br>cuatro cafés en la mesa.</div>
+        <div class="serif" style="font-size:44px;margin-top:28px;opacity:.76;line-height:1.3">
+          Una experiencia sensorial:<br>Pilates Reformer y cata de café<br>de especialidad.</div>
       </div>
       <div>
         <div class="regla"></div>
-        <div class="pie" style="margin-top:26px">Por reserva · Diez lugares</div>
-        <div class="pie" style="margin-top:10px;opacity:.78">Precio preferencial de apertura</div>
-        <div class="pie" style="margin-top:10px;opacity:.5">Insurgentes Sur 1391 · Mixcoac</div>
+        <div class="pie" style="margin-top:24px">Reservas · WhatsApp 56 3275 0477</div>
+        <div class="pie" style="margin-top:9px;opacity:.78">Diez lugares · Precio preferencial de apertura</div>
+        <div class="pie" style="margin-top:9px;opacity:.52">Av. Insurgentes Sur 1391, piso 1, local 104 · Mixcoac</div>
       </div>""" % dict(LOGO=marca()),
         1080, 1350, 88, archivo="navidad-reformer.jpg", velo=VELO_VERT,
         arco=arco_luz(1080, 1350, 110, 970, 660, 430)))
@@ -134,15 +134,16 @@ def construir():
         <div class="serif" style="font-size:52px;margin-top:26px;opacity:.74">Nexo Café · Sobremesa 01</div>
         <div class="serif" style="font-size:44px;margin-top:34px;opacity:.9">
           Sábado 5 de diciembre · 11:00 h</div>
-        <div class="serif" style="font-size:40px;margin-top:14px;opacity:.7">
-          Cincuenta minutos de Reformer.<br>
-          Cuatro cafés, cuatro métodos, cero azúcar.</div>
+        <div class="serif" style="font-size:38px;margin-top:14px;opacity:.7;line-height:1.34">
+          Experiencia sensorial: cincuenta minutos de Reformer<br>
+          y cata de café de especialidad. Cuatro cafés,<br>
+          cuatro métodos, cero azúcar.</div>
       </div>
       <div>
         <div class="regla"></div>
-        <div class="pie" style="margin-top:26px">Por reserva · Diez lugares</div>
-        <div class="pie" style="margin-top:10px;opacity:.78">Precio preferencial de apertura</div>
-        <div class="pie" style="margin-top:10px;opacity:.5">Insurgentes Sur 1391 · Mixcoac</div>
+        <div class="pie" style="margin-top:24px">Reservas · WhatsApp 56 3275 0477</div>
+        <div class="pie" style="margin-top:9px;opacity:.78">Diez lugares · Precio preferencial de apertura</div>
+        <div class="pie" style="margin-top:9px;opacity:.52">Av. Insurgentes Sur 1391, piso 1, local 104 · Mixcoac</div>
       </div>""" % dict(LOGO=marca()),
         1080, 1350, 88, archivo="union-taza-reformer.jpg", velo=VELO_VERT,
         arco=arco_luz(1080, 1350, 110, 970, 640, 430, op=".22")))
@@ -154,10 +155,13 @@ def construir():
       <div>
         <div class="etq">Sábado 5 de diciembre · 11:00 h</div>
         <div class="display" style="font-size:118px;margin-top:22px">Una clase.<br>Y después, la mesa.</div>
-        <div class="serif" style="font-size:46px;margin-top:24px;opacity:.78">
-          Nexo Café · Sobremesa 01 · Por reserva, diez lugares</div>
+        <div class="serif" style="font-size:42px;margin-top:22px;opacity:.78;line-height:1.3">
+          Experiencia sensorial de Pilates Reformer<br>y cata de café de especialidad.</div>
       </div>
-      <div class="pie">Insurgentes Sur 1391 · Mixcoac</div>""" % dict(LOGO=marca(330)),
+      <div>
+        <div class="pie">Reservas · WhatsApp 56 3275 0477 · Diez lugares</div>
+        <div class="pie" style="margin-top:9px;opacity:.5">Av. Insurgentes Sur 1391, piso 1, local 104 · Mixcoac, CDMX</div>
+      </div>""" % dict(LOGO=marca(330)),
         1920, 1005, 112, archivo="navidad-mesa.jpg", velo=VELO_HORZ,
         arco=arco_luz(1920, 1005, 250, 1030, 520, 390, op=".20"), clase="evento"))
 

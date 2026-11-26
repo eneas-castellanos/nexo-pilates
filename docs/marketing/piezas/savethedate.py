@@ -76,13 +76,16 @@ PIEZAS = [
         {{LOGO}}
         <div>
           <div class="etq">Save the date</div>
-          <div class="display" style="font-size:146px;margin-top:26px">05 de<br>diciembre</div>
-          <div class="serif" style="font-size:56px;margin-top:24px;opacity:.74">Sábado · 11:00 h</div>
+          <div class="display" style="font-size:132px;margin-top:22px">05 de<br>diciembre</div>
+          <div class="serif" style="font-size:52px;margin-top:20px;opacity:.78">Sábado · 11:00 h</div>
+          <div class="serif" style="font-size:40px;margin-top:26px;opacity:.68;line-height:1.3">
+            Una experiencia sensorial:<br>Pilates Reformer y cata<br>de café de especialidad.</div>
         </div>
         <div>
           <div class="regla"></div>
-          <div class="pie" style="margin-top:26px">Por reserva · Diez lugares</div>
-          <div class="pie" style="margin-top:10px;opacity:.78">Precio preferencial de apertura</div>
+          <div class="pie" style="margin-top:24px">Reservas · WhatsApp 56 3275 0477</div>
+          <div class="pie" style="margin-top:9px;opacity:.78">Diez lugares · Precio preferencial de apertura</div>
+          <div class="pie" style="margin-top:9px;opacity:.48">Av. Insurgentes Sur 1391 · Mixcoac</div>
         </div>
       </div>
     </div>""" % dict(C, arco=ARCO_LUZ)),

@@ -70,15 +70,19 @@ un ponche. De ahí salen las dos cosas navideñas del mosaico:
 Nada más. En diciembre todo el mundo pone esferas; lo que distingue a esta mesa es que
 el diciembre está adentro de la taza.
 
-## Precio y cupo
+## Los datos que llevan impresos
 
-**Ninguna pieza lleva precio impreso, a propósito.** Lo que sí dicen:
+`pieza-4` dice *Por reserva · Cupo para diez*. `pieza-5`, al centro, lleva el resto:
 
-- `pieza-4`: *Por reserva · Cupo para diez*
-- `pieza-5`: *Precio preferencial de apertura*
+- **Reservas · WhatsApp 56 3275 0477**
+- **Precio preferencial de apertura** — sin cifra, a propósito
+- **Av. Insurgentes Sur 1391 · Mixcoac** — *Sur*, no *Centro*; la ficha de WhatsApp
+  del estudio tiene mal ese dato y hay que corregirla
+- Y la línea que explica qué es: *experiencia sensorial de Pilates Reformer y cata de
+  café de especialidad*
 
-El número va en el copy de la publicación y en la respuesta por WhatsApp, donde se
-puede explicar. Así las piezas no caducan si el precio se mueve.
+El precio va en el copy y en WhatsApp, donde se puede explicar. Así las piezas no
+caducan si se mueve.
 
 ## Qué dice cada pieza
 

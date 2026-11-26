@@ -383,9 +383,14 @@ sola imagen, arte aparte del mosaico y sin nada repetido. El tono navideño de l
 entra por el café mismo —canela, anís, manzana y pera, que son las notas reales de los
 dos últimos cafés de la cata—, nunca por esferas ni por rojo y verde.
 
-**Ninguna de las dos piezas lleva precio impreso.** Dicen *por reserva*, *diez lugares*
-y *precio preferencial de apertura*; el número va en el copy y en WhatsApp, que es
-donde se puede explicar y donde se levanta la reserva.
+**Ninguna pieza lleva precio impreso.** Dicen *reservas · WhatsApp 56 3275 0477*,
+*diez lugares* y *precio preferencial de apertura*; el número va en el copy y en
+WhatsApp, que es donde se puede explicar y donde se levanta la reserva. Todas explican
+además qué es, en una línea: **una experiencia sensorial de Pilates Reformer y cata de
+café de especialidad**, para que nadie crea que va a una clase con café de cortesía.
+
+La dirección impresa es **Av. Insurgentes Sur 1391, piso 1, local 104 · Mixcoac**.
+*Sur*, no *Centro*: la ficha de empresa de WhatsApp del estudio tiene mal ese dato.
 
 Los dos artes **están diseñados como una sola pieza de doce**: como el save the date se
 publica primero, en la cuadrícula queda hasta abajo y el mosaico se le acomoda encima;
