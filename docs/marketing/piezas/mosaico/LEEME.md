@@ -124,5 +124,10 @@ diciembre está adentro de la taza.
 
 **Repuesto:** `../fotos/cafe-tazas.jpg`, `../fotos/cafe-vertido.jpg` y
 `../fotos/navidad-reformer.jpg` no están en la invitación y quedan libres para stories.
-`../fotos/pilates-clase-con-columna.jpg` es la versión anterior de `pieza-1`, retirada
-el 26-nov porque tenía una columna blanca atravesada en el centro del encuadre.
+
+**Retiradas:** `../fotos/pilates-clase-con-columna.jpg` es la versión anterior de la
+`pieza-1`, con una columna blanca atravesada en el encuadre.
+`../fotos/pilates-barra.jpg` es la anterior de la `pieza-7`: un recorte de manos sobre
+una barra de madera que no se leía como reformer. Las dos se cambiaron el 26-nov. Las
+otras candidatas que se consideraron para la `pieza-7` están en
+`../fotos/opciones-pieza7/`.

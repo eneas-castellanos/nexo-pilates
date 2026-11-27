@@ -114,7 +114,7 @@ PIEZAS = [
     (1, 2, foto("cafe-manos.jpg", "Y nadie se va corriendo.", ".58")),
 
     # ------------------------------------------ fila 3 · save the date
-    (2, 0, foto("pilates-barra.jpg", "La posada empieza moviéndose.", ".62")),
+    (2, 0, foto("pilates-sala.jpg", "La posada empieza moviéndose.", ".78")),
 
     (2, 1, bloque(C["ciruela"], C["alabastro"], """
       {{LOGO}}
