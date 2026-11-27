@@ -96,7 +96,7 @@ def cuerpo(t):
       <div>
         <div class="etq" style="font-size:%(fetq)spx">Te invitamos</div>
         <div class="display" style="font-size:%(ffecha)spx;margin-top:%(s1)spx">05 de<br>diciembre</div>
-        <div class="serif" style="font-size:%(fhora)spx;margin-top:%(s2)spx;opacity:.82">Sábado · 11:00 h</div>
+        <div class="serif" style="font-size:%(fhora)spx;margin-top:%(s2)spx;opacity:.82">Sábado · 11:00 hrs</div>
         <div class="serif" style="font-size:%(fbaja)spx;margin-top:%(s3)spx;opacity:.72;line-height:1.3">
           Nexo Café · Sobremesa 01<br>Una experiencia sensorial.</div>
       </div>

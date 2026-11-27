@@ -113,7 +113,7 @@ def construir():
       <div>
         <div class="etq">Save the date</div>
         <div class="display" style="font-size:150px;margin-top:24px">05 de<br>diciembre</div>
-        <div class="serif" style="font-size:58px;margin-top:22px;opacity:.82">Sábado · 11:00 h</div>
+        <div class="serif" style="font-size:58px;margin-top:22px;opacity:.82">Sábado · 11:00 hrs</div>
         <div class="serif" style="font-size:44px;margin-top:28px;opacity:.76;line-height:1.3">
           Una experiencia sensorial:<br>Pilates Reformer y cata de café<br>de especialidad.</div>
       </div>
@@ -133,7 +133,7 @@ def construir():
         <div class="display" style="font-size:132px">Una clase.<br>Y después,<br>la mesa.</div>
         <div class="serif" style="font-size:52px;margin-top:26px;opacity:.74">Nexo Café · Sobremesa 01</div>
         <div class="serif" style="font-size:44px;margin-top:34px;opacity:.9">
-          Sábado 5 de diciembre · 11:00 h</div>
+          Sábado 5 de diciembre · 11:00 hrs</div>
         <div class="serif" style="font-size:38px;margin-top:14px;opacity:.7;line-height:1.34">
           Experiencia sensorial: cincuenta minutos de Reformer<br>
           y cata de café de especialidad. Cuatro cafés,<br>
@@ -153,7 +153,7 @@ def construir():
     piezas.append(pieza("fb-evento", """
       %(LOGO)s
       <div>
-        <div class="etq">Sábado 5 de diciembre · 11:00 h</div>
+        <div class="etq">Sábado 5 de diciembre · 11:00 hrs</div>
         <div class="display" style="font-size:118px;margin-top:22px">Una clase.<br>Y después, la mesa.</div>
         <div class="serif" style="font-size:42px;margin-top:22px;opacity:.78;line-height:1.3">
           Experiencia sensorial de Pilates Reformer<br>y cata de café de especialidad.</div>

@@ -121,7 +121,7 @@ PIEZAS = [
       <div>
         <div class="etq">Save the date</div>
         <div class="display" style="font-size:128px;margin-top:20px">05 de<br>diciembre</div>
-        <div class="serif" style="font-size:50px;margin-top:18px;opacity:.78">Sábado · 11:00 h</div>
+        <div class="serif" style="font-size:50px;margin-top:18px;opacity:.78">Sábado · 11:00 hrs</div>
         <div class="serif" style="font-size:38px;margin-top:24px;opacity:.66;line-height:1.3">
           Una experiencia sensorial:<br>Pilates Reformer y cata<br>de café de especialidad.</div>
       </div>
