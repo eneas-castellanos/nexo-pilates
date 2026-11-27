@@ -25,6 +25,13 @@ Un **arco gigante** —la firma arquitectónica del estudio— cruza siete de la
 lo que las hace rompecabezas: cada pieza enseña un pedazo de arco que sola no se
 explica, y juntas lo cierran.
 
+`mapa-arco.png` es ese arco visto entero, con los cortes encima y el nombre del pedazo
+que le toca a cada pieza: arranca en el piso de la 7, sube por la 4, cruza la 1,
+corona en la 2 y baja igual del otro lado —3, 6, 9—. Las únicas dos que no lo llevan
+son la 5 y la 8; la 8 tiene en su lugar su propio arco de luz detrás de la fecha. Se
+genera con `python3 mapa-arco.py`, que lee las piezas de `mosaico.py`, así que siempre
+refleja el arte vigente.
+
 ## Cómo se publica
 
 Instagram acomoda lo más nuevo arriba a la izquierda. Como el save the date sale
