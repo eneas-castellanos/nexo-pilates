@@ -92,7 +92,7 @@ PIEZAS = [
       {{LOGO}}
       <div>
         <div class="etq">Empieza</div>
-        <div class="display" style="font-size:168px;margin-top:14px">11:00</div>
+        <div class="display" style="font-size:168px;margin-top:14px">11:00<span style="font-size:62px;opacity:.72;margin-left:14px">am</span></div>
         <div class="serif" style="font-size:58px;margin-top:12px;opacity:.9">Pilates Reformer</div>
         <div class="cuerpo" style="margin-top:20px">Cincuenta minutos.<br>Diez camas.<br>Todos los niveles,<br>también si nunca<br>te has subido a una.</div>
       </div>
@@ -121,7 +121,7 @@ PIEZAS = [
       <div>
         <div class="etq">Save the date</div>
         <div class="display" style="font-size:128px;margin-top:20px">05 de<br>diciembre</div>
-        <div class="serif" style="font-size:50px;margin-top:18px;opacity:.78">Sábado · 11:00 hrs</div>
+        <div class="serif" style="font-size:50px;margin-top:18px;opacity:.78">Sábado · 11:00 am</div>
         <div class="serif" style="font-size:38px;margin-top:24px;opacity:.66;line-height:1.3">
           Una experiencia sensorial:<br>Pilates Reformer y cata<br>de café de especialidad.</div>
       </div>
