@@ -130,6 +130,9 @@ diciembre está adentro de la taza.
 - **Facebook va aparte**: allá no hay cuadrícula de perfil. Ver `../facebook/LEEME.md`.
 - **WhatsApp también va aparte**: la pieza se reenvía sola, así que trae el programa
   de la mañana impreso. Ver `../whatsapp/LEEME.md`.
+- **Al subir, abrir la imagen a 4:5** con el icono de flechas (⤢), o Instagram la
+  recorta a cuadrado y se come el pie de la pieza. Pasó el 27-nov; el detalle y el
+  margen de seguridad para las piezas nuevas están en `../encuadre-instagram.md`.
 
 **Repuesto:** `../fotos/cafe-tazas.jpg`, `../fotos/cafe-vertido.jpg` y
 `../fotos/navidad-reformer.jpg` no están en la invitación y quedan libres para stories.
