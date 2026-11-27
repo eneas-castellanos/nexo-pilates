@@ -388,7 +388,7 @@ notas reales de los dos últimos cafés de la cata—, nunca por esferas ni por 
 verde.
 
 **Ninguna pieza lleva precio impreso.** Dicen *reservas · WhatsApp 56 3275 0477*,
-*diez lugares* y *precio preferencial de apertura*; el número va en el copy y en
+*diez lugares* y *precio preferencial por apertura*; el número va en el copy y en
 WhatsApp, que es donde se puede explicar y donde se levanta la reserva. Todas explican
 además qué es, en una línea: **una experiencia sensorial de Pilates Reformer y cata de
 café de especialidad**, para que nadie crea que va a una clase con café de cortesía.

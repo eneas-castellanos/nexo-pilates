@@ -14,7 +14,7 @@ paleta y mismo logotipo que las piezas de Instagram, para que sea la misma campa
 | `fb-evento.png` | 1920 × 1005 | Portada del **evento** de Facebook, si se crea uno para el 5 de diciembre |
 
 **Ninguna lleva precio impreso.** Las tres dicen *reservas · WhatsApp 56 3275 0477*,
-*diez lugares* y *precio preferencial de apertura*; el número va en el texto de la
+*diez lugares* y *precio preferencial por apertura*; el número va en el texto de la
 publicación. Las tres explican también qué es: **una experiencia sensorial de Pilates
 Reformer y cata de café de especialidad**.
 

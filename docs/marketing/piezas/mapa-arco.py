@@ -166,6 +166,8 @@ if __name__ == "__main__":
     png = os.path.join(SALIDA, "mapa-arco.png")
     subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars",
                     "--force-device-scale-factor=1", "--virtual-time-budget=15000",
+                    "--run-all-compositor-stages-before-draw",
+                    "--force-color-profile=srgb",
                     "--window-size=%d,%d" % (VW, VH), "--screenshot=" + png,
                     "file://" + ruta], check=True,
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

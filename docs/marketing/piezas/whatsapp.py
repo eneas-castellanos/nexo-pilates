@@ -110,7 +110,7 @@ def cuerpo(t):
         <div class="regla"></div>
         <div class="pie" style="font-size:%(ftel)spx;margin-top:%(s6)spx;opacity:1;
           color:%(champagne)s;font-weight:600">Reserva por WhatsApp · 56 3275 0477</div>
-        <div class="pie" style="font-size:%(fpie)spx;margin-top:9px;opacity:.78">Diez lugares · Precio preferencial de apertura</div>
+        <div class="pie" style="font-size:%(fpie)spx;margin-top:9px;opacity:.78">Diez lugares · Precio preferencial por apertura</div>
         <div class="pie" style="font-size:%(fpie)spx;margin-top:9px;opacity:.5">Av. Insurgentes Sur 1391, piso 1, local 104 · Mixcoac</div>
       </div>""" % dict(
         LOGO=F.marca(t["flogo"]),

@@ -70,7 +70,7 @@ Las fotos llevan una línea corta; el resto va en los tres paneles del centro.
   coffee break. Los dos últimos saben a ponche.
 - **`pieza-8` · el save the date.** 05 de diciembre, sábado 11:00. *Una experiencia
   sensorial: Pilates Reformer y cata de café de especialidad.* Reservas · WhatsApp
-  **56 3275 0477**. Diez lugares · Precio preferencial de apertura. Av. Insurgentes
+  **56 3275 0477**. Diez lugares · Precio preferencial por apertura. Av. Insurgentes
   Sur 1391 · Mixcoac.
 
 Las seis líneas de las fotos, en orden de lectura: *Primero el cuerpo. · Aquí se
@@ -80,7 +80,7 @@ moviéndose. · Y termina en la mesa.*
 ## El precio
 
 **No está impreso en ninguna pieza, a propósito.** Dicen *por reserva*, *diez lugares*
-y *precio preferencial de apertura*; el número va en el copy y en WhatsApp, donde se
+y *precio preferencial por apertura*; el número va en el copy y en WhatsApp, donde se
 puede explicar y donde se levanta la reserva. Así nada caduca si el precio se mueve.
 
 **Enlace de WhatsApp** con el mensaje ya escrito, para la bio o el sticker de stories:

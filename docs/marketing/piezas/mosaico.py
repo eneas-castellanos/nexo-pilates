@@ -128,7 +128,7 @@ PIEZAS = [
       <div>
         <div class="regla"></div>
         <div class="pie" style="margin-top:22px">Reservas · WhatsApp 56 3275 0477</div>
-        <div class="pie" style="margin-top:9px;opacity:.78">Diez lugares · Precio preferencial de apertura</div>
+        <div class="pie" style="margin-top:9px;opacity:.78">Diez lugares · Precio preferencial por apertura</div>
         <div class="pie" style="margin-top:9px;opacity:.48">Av. Insurgentes Sur 1391 · Mixcoac</div>
       </div>""", luz=arco_luz(130, 950, 650, 410))),
 
@@ -194,6 +194,8 @@ def render(nombre, ruta, w, h):
     png = os.path.join(SALIDA, nombre + ".png")
     subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars",
                     "--force-device-scale-factor=1", "--virtual-time-budget=15000",
+                    "--run-all-compositor-stages-before-draw",
+                    "--force-color-profile=srgb",
                     "--window-size=%d,%d" % (w, h), "--screenshot=" + png,
                     "file://" + ruta], check=True,
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
