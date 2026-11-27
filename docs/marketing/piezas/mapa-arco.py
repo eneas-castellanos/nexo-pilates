@@ -88,10 +88,6 @@ h1{font-family:Cormorant;font-weight:600;font-size:64px;line-height:1}
    logotipo y la etiqueta de la pieza */
 .ficha{position:absolute;display:flex;flex-direction:row-reverse;
   align-items:center;gap:10px}
-.num{width:56px;height:56px;border-radius:50%%;background:%(champagne)s;color:#241F20;
-  font-family:Cormorant;font-weight:600;font-size:36px;display:flex;
-  align-items:center;justify-content:center}
-.num.sin{background:rgba(250,245,239,.22);color:%(alabastro)s}
 .que{font-size:16px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;
   padding:7px 12px;background:rgba(26,22,23,.78);color:%(champagne)s}
 .que.sin{color:rgba(250,245,239,.56)}
@@ -117,10 +113,10 @@ PLANTILLA = """<!doctype html><html lang="es"><head><meta charset="utf-8">
   %(fichas)s
 </div>
 <div id="pie">
-  <div><b>Una sola curva.</b> Arranca en el piso de la pieza 7, sube por la 4,
-  cruza la 1, corona en la 2 y baja igual del otro lado: 3, 6, 9.</div>
-  <div><b>Dos piezas no lo llevan:</b> la 5 y la 8, las del centro.
-  La 8 tiene en su lugar su propio arco de luz, detrás de la fecha.</div>
+  <div><b>Una sola curva.</b> Arranca en el piso de abajo a la izquierda, sube
+  por esa columna, corona arriba al centro y baja igual del otro lado.</div>
+  <div><b>Dos piezas no lo llevan:</b> las dos del centro. La de la fecha tiene
+  en su lugar su propio arco de luz, detrás del día.</div>
   <div><b>Por eso es rompecabezas.</b> Suelta, cada pieza enseña un trazo que no
   se explica. Juntas, cierran el arco del estudio.</div>
 </div>
@@ -145,9 +141,9 @@ def fichas_html():
             texto = que if que else "sin arco"
             partes.append(
                 '<div class="ficha" style="right:%dpx;top:%dpx">'
-                '<div class="num%s">%d</div><div class="que%s">%s</div></div>'
+                '<div class="que%s">%s</div></div>'
                 % (MW - (col + 1) * M.W * ESC + 22, fila * M.H * ESC + 22,
-                   sin, n, sin, texto))
+                   sin, texto))
     return "".join(partes)
 
 
