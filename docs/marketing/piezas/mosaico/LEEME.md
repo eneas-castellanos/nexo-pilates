@@ -128,6 +128,8 @@ diciembre está adentro de la taza.
   retiran. Ver `../referencia/LEEME.md`.
 - **La marca del tostador no aparece** en ninguna pieza ni se etiqueta.
 - **Facebook va aparte**: allá no hay cuadrícula de perfil. Ver `../facebook/LEEME.md`.
+- **WhatsApp también va aparte**: la pieza se reenvía sola, así que trae el programa
+  de la mañana impreso. Ver `../whatsapp/LEEME.md`.
 
 **Repuesto:** `../fotos/cafe-tazas.jpg`, `../fotos/cafe-vertido.jpg` y
 `../fotos/navidad-reformer.jpg` no están en la invitación y quedan libres para stories.
