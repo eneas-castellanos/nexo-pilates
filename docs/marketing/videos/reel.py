@@ -1,0 +1,184 @@
+# -*- coding: utf-8 -*-
+"""Arma un reel vertical a partir de cuadros fijos ilustrados.
+
+Prueba de concepto de la linea de contenido en caricatura: los personajes
+no hablan, el chiste se cuenta en tres tiempos y el movimiento lo pone la
+camara, no la animacion. Esto NO es animacion de personaje -para eso hace
+falta credito en Higgsfield-; es el formato que si se puede producir hoy.
+
+  01-llega   "Que tan dificil puede ser."
+  02-sufre   "Minuto cuatro."
+  03-mesa    "Y luego, la mesa."
+  cierre     fecha y datos, con la paleta de la marca
+
+Los rotulos y la tarjeta de cierre se arman en HTML con las tipografias de
+la marca y se capturan con Chrome, igual que las piezas fijas. El video se
+pega con ffmpeg. Sin audio: el audio se le pone en la app al publicar.
+
+Uso: python3 reel.py
+"""
+import io, os, subprocess
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+SALIDA = os.path.join(AQUI, "prueba")
+CUADROS = os.path.join(SALIDA, "cuadros")
+TRABAJO = os.path.join(SALIDA, "trabajo")
+CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+
+W, H = 1080, 1920          # vertical de reel
+FPS = 30
+DUR = 2.8                  # segundos por cuadro
+CIERRE = 3.0               # segundos de la tarjeta final
+
+C = dict(
+    alabastro="#FAF5EF", blush="#E8C1C5", champagne="#F8D1AA",
+    miel="#AA794D", ciruela="#3B1C24", onix="#241F20",
+)
+
+PUBLIC = os.path.normpath(os.path.join(AQUI, "..", "..", "..", "public"))
+LOGO_BLANCO = io.open(os.path.join(PUBLIC, "logo-blanco.svg"), encoding="utf-8").read()
+
+
+def marca(ancho=380):
+    svg = LOGO_BLANCO.split("?>", 1)[-1].strip()
+    return '<div class="logo" style="width:%dpx">%s</div>' % (ancho, svg)
+
+
+CABEZA = """<!doctype html><html lang="es"><head><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>%s</style></head><body>%s</body></html>"""
+
+# --- rotulo: texto abajo sobre un degradado, fondo transparente -----------
+CSS_ROTULO = """
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:%(W)spx;height:%(H)spx;overflow:hidden;background:transparent}
+#velo{position:absolute;left:0;right:0;bottom:0;height:720px;
+  background:linear-gradient(180deg,rgba(36,31,32,0) 0%%,rgba(36,31,32,.78) 62%%,
+  rgba(36,31,32,.92) 100%%)}
+#texto{position:absolute;left:96px;right:96px;bottom:300px;
+  font-family:Cormorant;font-weight:600;font-size:%(f)spx;line-height:1.06;
+  color:%(alabastro)s;letter-spacing:-1px;text-align:center}
+"""
+
+# --- tarjeta de cierre ----------------------------------------------------
+CSS_CIERRE = """
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:%(W)spx;height:%(H)spx;overflow:hidden}
+body{background:%(ciruela)s;color:%(alabastro)s;font-family:Montserrat,sans-serif;
+  -webkit-font-smoothing:antialiased;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:54px;padding:0 110px;
+  text-align:center}
+.logo{line-height:0}
+.logo svg{display:block;width:100%%;height:auto}
+.display{font-family:Cormorant;font-weight:600;font-size:132px;line-height:1.02;
+  letter-spacing:-1px}
+.serif{font-family:Cormorant;font-weight:500;font-size:52px;opacity:.82}
+.pie{font-family:Montserrat;font-weight:500;font-size:24px;letter-spacing:.14em;
+  text-transform:uppercase;opacity:.72;line-height:2}
+.regla{width:260px;height:1px;background:currentColor;opacity:.3}
+"""
+
+ROTULOS = [
+    ("01-llega", "Qué tan difícil<br>puede ser.", 104),
+    ("02-sufre", "Minuto cuatro.", 112),
+    ("03-mesa", "Y luego, la mesa.", 104),
+]
+
+
+def capturar(ruta_html, png, transparente):
+    cmd = [CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars",
+           "--force-device-scale-factor=1", "--virtual-time-budget=15000",
+           "--run-all-compositor-stages-before-draw", "--force-color-profile=srgb",
+           "--window-size=%d,%d" % (W, H), "--screenshot=" + png,
+           "file://" + ruta_html]
+    if transparente:
+        cmd.insert(2, "--default-background-color=00000000")
+    subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL,
+                   stderr=subprocess.DEVNULL)
+
+
+def armar_capas():
+    for nombre, texto, f in ROTULOS:
+        css = CSS_ROTULO % dict(W=W, H=H, f=f, alabastro=C["alabastro"])
+        html = CABEZA % (css, '<div id="velo"></div><div id="texto">%s</div>' % texto)
+        ruta = os.path.join(TRABAJO, "rotulo-%s.html" % nombre)
+        io.open(ruta, "w", encoding="utf-8").write(html)
+        capturar(ruta, os.path.join(TRABAJO, "rotulo-%s.png" % nombre), True)
+
+    cuerpo = """
+      %s
+      <div>
+        <div class="display">05 de<br>diciembre</div>
+        <div class="serif" style="margin-top:24px">Sábado · 11:00 am</div>
+      </div>
+      <div class="regla"></div>
+      <div class="pie">Nexo Café · Sobremesa 01<br>
+        Reserva por WhatsApp · 56 3275 0477<br>
+        Insurgentes Sur 1391 · Mixcoac</div>""" % marca()
+    css = CSS_CIERRE % dict(W=W, H=H, ciruela=C["ciruela"], alabastro=C["alabastro"])
+    ruta = os.path.join(TRABAJO, "cierre.html")
+    io.open(ruta, "w", encoding="utf-8").write(CABEZA % (css, cuerpo))
+    capturar(ruta, os.path.join(TRABAJO, "cierre.png"), False)
+
+
+def toma(cuadro, rotulo, salida, acerca):
+    """Un cuadro con zoom lento (el movimiento que no da la animacion)."""
+    n = int(DUR * FPS)
+    # El zoompan trabaja sobre una copia grande para que el paso sea suave.
+    z = ("'min(1.0001+0.00060*on,1.11)'" if acerca
+         else "'max(1.11-0.00060*on,1.0001)'")
+    filtro = (
+        "[0:v]scale=2160:3840:force_original_aspect_ratio=increase,"
+        "crop=2160:3840,"
+        "zoompan=z=%s:d=%d:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
+        "s=%dx%d:fps=%d[v];"
+        "[v][1:v]overlay=0:0,format=yuv420p[out]" % (z, n, W, H, FPS)
+    )
+    subprocess.run(["ffmpeg", "-y", "-loop", "1", "-i", cuadro,
+                    "-loop", "1", "-i", rotulo,
+                    "-filter_complex", filtro, "-map", "[out]",
+                    "-t", str(DUR), "-r", str(FPS), "-c:v", "libx264",
+                    "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+                    salida], check=True,
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def tarjeta(png, salida, dur):
+    subprocess.run(["ffmpeg", "-y", "-loop", "1", "-i", png,
+                    "-vf", "scale=%d:%d,format=yuv420p" % (W, H),
+                    "-t", str(dur), "-r", str(FPS), "-c:v", "libx264",
+                    "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+                    salida], check=True,
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+if __name__ == "__main__":
+    for d in (TRABAJO,):
+        if not os.path.isdir(d):
+            os.makedirs(d)
+
+    armar_capas()
+
+    tomas = []
+    for i, (nombre, _, _) in enumerate(ROTULOS):
+        mp4 = os.path.join(TRABAJO, "toma-%s.mp4" % nombre)
+        toma(os.path.join(CUADROS, "%s.jpg" % nombre),
+             os.path.join(TRABAJO, "rotulo-%s.png" % nombre),
+             mp4, acerca=(i != 1))
+        tomas.append(mp4)
+        print("toma", nombre, "lista")
+
+    fin = os.path.join(TRABAJO, "toma-cierre.mp4")
+    tarjeta(os.path.join(TRABAJO, "cierre.png"), fin, CIERRE)
+    tomas.append(fin)
+
+    lista = os.path.join(TRABAJO, "lista.txt")
+    io.open(lista, "w", encoding="utf-8").write(
+        "".join("file '%s'\n" % t for t in tomas))
+    final = os.path.join(SALIDA, "reel-primera-vez.mp4")
+    subprocess.run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", lista,
+                    "-c", "copy", final], check=True,
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    print("listo ->", os.path.basename(final))

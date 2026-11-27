@@ -29,3 +29,6 @@ Dos varios /
 .env.*.local
 *.mov
 *.mp4
+
+# Archivos intermedios del armado de video
+docs/marketing/videos/prueba/trabajo/
