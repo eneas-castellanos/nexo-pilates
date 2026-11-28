@@ -110,11 +110,12 @@ alguien que no venía por pilates termina quedándose.
 | 2 | Se detienen a oler; el aroma sale del arco de la entrada | *Algo olía demasiado bien.* |
 | 3 | Adentro: las camas y la encargada explicándoles | *¿Y esas camas?* |
 | 4 | Los dos en los reformers; al fondo la barra de café | *Se quedaron a la clase.* |
-| 5 | En la mesa con los seis del reel anterior y el barista | *Llegaron dos. Se fueron ocho.* |
+| 5 | En la mesa con los seis del reel anterior y el barista | *Llegaron dos y el grupo creció a ocho amigos.* |
 | cierre | Tarjeta de marca con fecha, teléfono y dirección | — |
 
 El último rótulo es el que carga el mensaje: **no se vende la clase, se vende con
-quién te quedas**. Y el cuadro 5 amarra los dos reels: los amigos nuevos son
+quién te quedas**. Decía *«Se fueron ocho»*, que se leía como que ocho se iban del
+lugar; quedó en *«el grupo creció a ocho amigos»*. Y el cuadro 5 amarra los dos reels: los amigos nuevos son
 literalmente el reparto del video del grupo.
 
 ### Dos personajes más
@@ -139,6 +140,46 @@ minimalista de la marca.
 El modelo escribe pésimo. Por eso el letrero sobre la puerta va **en blanco** (*blank
 unlettered sign board*) y el logotipo aparece solo en la tarjeta de cierre, donde es
 el SVG de verdad.
+
+## El estudio: hay que dibujar el real
+
+En `../referencia-estudio/` están las dos fotos del salón de verdad. **La caricatura
+se dibuja contra esas fotos, no contra lo que uno imagina que es un estudio de
+pilates.** Las primeras versiones tenían muros rosas y tapicería rosa: bonito, pero
+no es ese lugar.
+
+Lo que define al estudio real, y va en todos los prompts:
+
+- **Muros blanco cálido y crema.** No rosas. El blush entra solo en tapetes y toallas.
+- **Nichos de arco con espejo** metidos en el muro, cada uno con un **halo de luz LED
+  dorada** alrededor del arco. Es el rasgo que hace reconocible al lugar.
+- **Candiles redondos de cuentas de cristal**, de dos o tres aros, colgados de un techo
+  blanco con una **cornisa con luz LED cálida** escondida.
+- **Piso de duela de madera miel.**
+- **Camas de pilates de madera de pino clara con tapicería café espresso** y rieles
+  metálicos. Nunca tapicería rosa.
+- **Lámparas globo blancas** colgando.
+
+En el prompt conviene pasar como referencia el cuadro de apertura del reel, que ya
+trae el estudio correcto, y además describir todo lo anterior por escrito. El modelo
+se va al rosa si se lo dejas suelto.
+
+El primer reel de prueba (`prueba/`) se hizo antes de esta corrección y **tiene el
+estudio rosa**. Se queda como registro de la prueba; no se publica así.
+
+## El logotipo en la fachada
+
+En el reel de la pareja, la entrada lleva el logotipo de verdad. No lo escribe el
+modelo: la imagen se genera con **un letrero vacío** sobre la puerta y después
+`pareja/trabajo/letrero.py` le encima el `logo-blanco.svg` girado a la perspectiva del
+toldo, con Chrome. Se ajusta con cuatro números —centro en x, centro en y, ancho y
+grados de giro— y se revisa a ojo:
+
+```
+python3 pareja/trabajo/letrero.py 400 990 355 18.4
+```
+
+Es la única manera de que el letrero diga *Nexo* y no *NEXQ PILATFS*.
 
 ## Lo que esto NO es
 

@@ -99,7 +99,7 @@ GUIONES = [
         ("02-entrada", "Algo olía<br>demasiado bien.", 100),
         ("03-adentro", "¿Y esas camas?", 108),
         ("04-clase", "Se quedaron<br>a la clase.", 104),
-        ("05-cafe", "Llegaron dos.<br>Se fueron ocho.", 100),
+        ("05-cafe", "Llegaron dos<br>y el grupo creció<br>a ocho amigos.", 92),
     ]),
 ]
 
