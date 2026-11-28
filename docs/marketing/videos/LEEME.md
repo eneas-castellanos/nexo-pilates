@@ -141,6 +141,31 @@ El modelo escribe pésimo. Por eso el letrero sobre la puerta va **en blanco** (
 unlettered sign board*) y el logotipo aparece solo en la tarjeta de cierre, donde es
 el SVG de verdad.
 
+### El reparto se cuenta, no se confía
+
+El cuadro 5 del reel de la pareja salio mal y nadie lo noto por un rato: el modelo
+le puso el top verde olivo de **ella** a la rubia del otro grupo y la desaparecio de
+la mesa. Quedaban siete amigos y el rotulo decia ocho.
+
+**Regla:** al generar un cuadro con varias personas, contarlas una por una contra la
+lista del reparto antes de darlo por bueno. Y al pedirlo, enumerarlas en el prompt
+con numero y sena -"NINE PEOPLE IN TOTAL. Count them"- en vez de describir el grupo
+en bloque. Para los cuadros que mezclan dos repartos se pasan **dos referencias de
+sujeto**, una de cada reel.
+
+### La camara puede llevar el ojo a algo
+
+`toma()` acepta un **foco**: un punto del cuadro, de 0 a 1, que se queda quieto en
+pantalla mientras todo crece a su alrededor. El cuadro 2 del reel de la pareja lo
+usa, `(0.20, 0.36)`, que es donde esta el letrero.
+
+Hizo falta porque el logotipo estaba ahi pero **no se leia**: con el zoom al centro
+se quedaba chico y en un celular, pasando en 2.8 segundos, no registraba. Con la
+camara yendo hacia el, crece y se lee. El recuadro del logotipo dentro del letrero
+tambien se agrando en `letrero.py`.
+
+Es la diferencia entre que algo este en el cuadro y que se vea.
+
 ## El estudio: hay que dibujar el real
 
 En `../referencia-estudio/` están las dos fotos del salón de verdad. **La caricatura

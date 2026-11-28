@@ -80,7 +80,8 @@ body{background:%(ciruela)s;color:%(alabastro)s;font-family:Montserrat,sans-seri
 """
 
 # ------------------------------------------------------------- los guiones
-# (carpeta, archivo final, [(cuadro, rotulo, tamano de letra), ...])
+# (carpeta, archivo final, [(cuadro, rotulo, tamano de letra[, foco]), ...])
+# El foco es opcional: (x, y) de 0 a 1, el punto al que se acerca la camara.
 GUIONES = [
     ("prueba", "reel-primera-vez.mp4", [
         ("01-llega", "Qué tan difícil<br>puede ser.", 104),
@@ -96,7 +97,8 @@ GUIONES = [
     ]),
     ("pareja", "reel-aroma.mp4", [
         ("01-calle", "Iban pasando.", 116),
-        ("02-entrada", "Algo olía<br>demasiado bien.", 100),
+        # La camara se va sobre el letrero, o el logotipo no se alcanza a leer.
+        ("02-entrada", "Algo olía<br>demasiado bien.", 100, (0.20, 0.36)),
         ("03-adentro", "¿Y esas camas?", 108),
         ("04-clase", "Se quedaron<br>a la clase.", 104),
         ("05-cafe", "Llegaron dos<br>y el grupo creció<br>a ocho amigos.", 92),
@@ -117,7 +119,8 @@ def capturar(ruta_html, png, transparente):
 
 
 def armar_capas(trabajo, rotulos):
-    for nombre, texto, f in rotulos:
+    for paso in rotulos:
+        nombre, texto, f = paso[0], paso[1], paso[2]
         css = CSS_ROTULO % dict(W=W, H=H, f=f, alabastro=C["alabastro"])
         html = CABEZA % (css, '<div id="velo"></div><div id="texto">%s</div>' % texto)
         ruta = os.path.join(trabajo, "rotulo-%s.html" % nombre)
@@ -140,18 +143,31 @@ def armar_capas(trabajo, rotulos):
     capturar(ruta, os.path.join(trabajo, "cierre.png"), False)
 
 
-def toma(cuadro, rotulo, salida, acerca):
-    """Un cuadro con zoom lento (el movimiento que no da la animacion)."""
+def toma(cuadro, rotulo, salida, acerca, foco=None):
+    """Un cuadro con zoom lento (el movimiento que no da la animacion).
+
+    `foco` es un punto del cuadro, en coordenadas de 0 a 1, hacia el cual se
+    acerca la camara; ese punto se queda quieto en pantalla mientras el resto
+    crece a su alrededor. Sirve cuando hay algo que tiene que leerse -el
+    logotipo de la fachada- y con el zoom al centro se queda demasiado chico.
+    Sin foco, la camara trabaja desde el centro.
+    """
     n = int(DUR * FPS)
     # El zoompan trabaja sobre una copia grande para que el paso sea suave.
     z = ("'min(1.0001+0.00060*on,1.11)'" if acerca
          else "'max(1.11-0.00060*on,1.0001)'")
+    if foco:
+        nx, ny = foco
+        x = "'iw*%s*(1-1/zoom)'" % nx
+        y = "'ih*%s*(1-1/zoom)'" % ny
+    else:
+        x, y = "'iw/2-(iw/zoom/2)'", "'ih/2-(ih/zoom/2)'"
     filtro = (
         "[0:v]scale=2160:3840:force_original_aspect_ratio=increase,"
         "crop=2160:3840,"
-        "zoompan=z=%s:d=%d:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':"
+        "zoompan=z=%s:d=%d:x=%s:y=%s:"
         "s=%dx%d:fps=%d[v];"
-        "[v][1:v]overlay=0:0,format=yuv420p[out]" % (z, n, W, H, FPS)
+        "[v][1:v]overlay=0:0,format=yuv420p[out]" % (z, n, x, y, W, H, FPS)
     )
     subprocess.run(["ffmpeg", "-y", "-loop", "1", "-i", cuadro,
                     "-loop", "1", "-i", rotulo,
@@ -203,7 +219,9 @@ def construir(carpeta, final, rotulos):
 
     clips = os.path.join(base, "clips")
     tomas = []
-    for i, (nombre, _, _) in enumerate(rotulos):
+    for i, paso in enumerate(rotulos):
+        nombre = paso[0]
+        foco = paso[3] if len(paso) > 3 else None
         mp4 = os.path.join(trabajo, "toma-%s.mp4" % nombre)
         rotulo = os.path.join(trabajo, "rotulo-%s.png" % nombre)
         animado = os.path.join(clips, "%s.mp4" % nombre)
@@ -214,7 +232,7 @@ def construir(carpeta, final, rotulos):
             # Sin clip de Flow: cuadro fijo con zoom lento. El zoom alterna
             # -acercar, alejar- para que el reel no se sienta plano.
             toma(os.path.join(cuadros, "%s.jpg" % nombre), rotulo, mp4,
-                 acerca=(i % 2 == 0))
+                 acerca=(i % 2 == 0), foco=foco)
             print("  toma", nombre, "lista (fija)")
         tomas.append(mp4)
 

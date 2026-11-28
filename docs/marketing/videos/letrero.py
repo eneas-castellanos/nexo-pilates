@@ -29,9 +29,11 @@ LOGO = io.open(os.path.join(PUBLIC, "logo-blanco.svg"), encoding="utf-8").read()
 LOGO = LOGO.split("?>", 1)[-1].strip()
 PROP = 600.0 / 214.0            # proporcion del logotipo
 
-# recuadro del logotipo dentro de la cara del letrero, en coordenadas de
-# la cara (0 a 1): izquierda, arriba, derecha, abajo
-CAJA = (0.12, 0.26, 0.96, 0.74)
+# Recuadro del logotipo dentro de la cara del letrero, en coordenadas de la
+# cara (0 a 1): izquierda, arriba, derecha, abajo. Se escala alrededor del
+# centro para no deformar: el ancho y el alto crecen en la misma proporcion.
+# Ocupa casi toda la cara, porque en pantalla de celular el letrero es chico.
+CAJA = (0.03, 0.23, 0.97, 0.77)
 
 
 def resolver(orig, dest):
