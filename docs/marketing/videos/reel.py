@@ -100,7 +100,7 @@ GUIONES = [
         # La camara se va sobre el letrero, o el logotipo no se alcanza a leer.
         ("02-entrada", "Algo olía<br>demasiado bien.", 100, (0.20, 0.36)),
         ("03-adentro", "¿Y esas camas?", 108),
-        ("04-clase", "Se quedaron<br>a la clase.", 104),
+        ("04-clase", "Se quedaron a la clase<br>de Pilates Reformer.", 92),
         ("05-cafe", "Llegaron dos<br>y el grupo creció<br>a ocho amigos.", 92),
     ]),
 ]

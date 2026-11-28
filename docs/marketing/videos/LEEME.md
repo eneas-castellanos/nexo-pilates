@@ -109,7 +109,7 @@ alguien que no venía por pilates termina quedándose.
 | 1 | Pareja joven caminando de la mano por la calle, en ropa deportiva | *Iban pasando.* |
 | 2 | Se detienen a oler; el aroma sale del arco de la entrada | *Algo olía demasiado bien.* |
 | 3 | Adentro: las camas y la encargada explicándoles | *¿Y esas camas?* |
-| 4 | Los dos en los reformers; al fondo la barra de café | *Se quedaron a la clase.* |
+| 4 | Los dos en los reformers; al fondo la barra de café | *Se quedaron a la clase de Pilates Reformer.* |
 | 5 | En la mesa con los seis del reel anterior y el barista | *Llegaron dos y el grupo creció a ocho amigos.* |
 | cierre | Tarjeta de marca con fecha, teléfono y dirección | — |
 
