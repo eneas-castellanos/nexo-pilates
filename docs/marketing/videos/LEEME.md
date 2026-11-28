@@ -51,6 +51,54 @@ Tres tiempos, que es la estructura que conviene repetir:
 El tercer tiempo es el que vende: **el chiste termina en la sobremesa**, que es justo
 lo que se está promocionando.
 
+## Segundo reel: el grupo (`grupo/reel-sobremesa.mp4`)
+
+17 segundos, cinco cuadros más la tarjeta de marca. Cuenta la mañana completa del
+5 de diciembre, con un grupo en vez de un personaje solo.
+
+| Cuadro | Qué se ve | Rótulo |
+|---|---|---|
+| 1 | Llegan y se saludan de abrazo en la entrada | *A las once en punto.* |
+| 2 | Se quitan las chamarras, estiran, se preparan junto a las camas | *Primero, el cuerpo.* |
+| 3 | Los seis sobre los reformers, en plena clase | *Cincuenta minutos.* |
+| 4 | El barista sirviendo el V60; todos alrededor de la mesa | *Después, la mesa.* |
+| 5 | Sobremesa: tazas humeando, conversación, risas | *Aquí nadie se va corriendo.* |
+| cierre | Tarjeta de marca con fecha, teléfono y dirección | — |
+
+Los rótulos son **las frases de la campaña**, las mismas que trae impresa la pieza de
+WhatsApp. El reel y el arte fijo dicen lo mismo con las mismas palabras.
+
+### El reparto
+
+Seis personajes fijos, de 22 a 55 años, cuatro mujeres y dos hombres, para que
+cualquiera que vea el video encuentre a alguien de su edad:
+
+- Mujer de **22**, cabello negro largo, leggings blush
+- Mujer de **31**, castaña de cabello ondulado suelto, top crema
+- Mujer de **44**, melena corta rubia oscura, conjunto champagne
+- Mujer de **55**, cabello plateado en coleta, conjunto gris cálido
+- Hombre de **27**, barba corta, playera carbón
+- Hombre de **50**, canoso, playera gris
+
+Y un séptimo que entra en los dos últimos cuadros: **el barista**, hombre maduro de
+unos cincuenta, barba tupida entrecana, mandil de mezclilla. Es quien conduce la cata.
+
+El cuadro 1 es la **referencia de sujeto** de los otros cuatro: así los seis son los
+mismos en todo el video. Si se hace un reel nuevo, se vuelve a usar ese cuadro como
+referencia y el reparto se conserva.
+
+### Nada de nieve
+
+El modelo pinta diciembre como diciembre del hemisferio norte: la primera versión
+tenía **pinos nevados** por las ventanas de cuatro de los cinco cuadros. En México
+eso no existe y se nota de inmediato que la imagen no es de aquí.
+
+**Regla para todos los videos:** en el prompt va explícito *ABSOLUTELY NO SNOW* y, por
+las ventanas, **una calle soleada de la Ciudad de México con jacarandas y buganvilia**.
+Lo navideño entra solo adentro: guirnaldas de pino, rodajas de naranja seca, rajas de
+canela, luces cálidas y velas. Es el mismo criterio del mosaico —*el diciembre está
+en la taza, no en las esferas*—, nada más que aplicado al clima.
+
 ## Lo que esto NO es
 
 **No es animación de personaje.** Son cuadros fijos con movimiento de cámara —un zoom

@@ -1,28 +1,25 @@
 # -*- coding: utf-8 -*-
-"""Arma un reel vertical a partir de cuadros fijos ilustrados.
+"""Arma reels verticales a partir de cuadros fijos ilustrados.
 
-Prueba de concepto de la linea de contenido en caricatura: los personajes
-no hablan, el chiste se cuenta en tres tiempos y el movimiento lo pone la
-camara, no la animacion. Esto NO es animacion de personaje -para eso hace
-falta credito en Higgsfield-; es el formato que si se puede producir hoy.
+Linea de contenido en caricatura: personajes propios que NO hablan, un
+chiste o una historia por video, rotulo en pantalla y tarjeta de marca al
+final. Esto no es animacion de personaje -para eso hace falta credito en
+Higgsfield-; el movimiento lo pone la camara.
 
-  01-llega   "Que tan dificil puede ser."
-  02-sufre   "Minuto cuatro."
-  03-mesa    "Y luego, la mesa."
-  cierre     fecha y datos, con la paleta de la marca
+Cada reel vive en su carpeta, con sus cuadros numerados adentro:
+
+  prueba/cuadros/  01-llega 02-sufre 03-mesa            -> reel-primera-vez
+  grupo/cuadros/   01-llegan ... 05-sobremesa           -> reel-sobremesa
 
 Los rotulos y la tarjeta de cierre se arman en HTML con las tipografias de
 la marca y se capturan con Chrome, igual que las piezas fijas. El video se
-pega con ffmpeg. Sin audio: el audio se le pone en la app al publicar.
+pega con ffmpeg. Sin audio: se le pone en la app al publicar.
 
-Uso: python3 reel.py
+Uso: python3 reel.py            (arma todos los guiones de GUIONES)
 """
 import io, os, subprocess
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
-SALIDA = os.path.join(AQUI, "prueba")
-CUADROS = os.path.join(SALIDA, "cuadros")
-TRABAJO = os.path.join(SALIDA, "trabajo")
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 W, H = 1080, 1920          # vertical de reel
@@ -51,12 +48,14 @@ CABEZA = """<!doctype html><html lang="es"><head><meta charset="utf-8">
 <style>%s</style></head><body>%s</body></html>"""
 
 # --- rotulo: texto abajo sobre un degradado, fondo transparente -----------
+# El texto se queda arriba de los ultimos 300px: ahi Instagram encima su
+# propia interfaz (nombre, pie de foto, botones).
 CSS_ROTULO = """
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:%(W)spx;height:%(H)spx;overflow:hidden;background:transparent}
-#velo{position:absolute;left:0;right:0;bottom:0;height:720px;
-  background:linear-gradient(180deg,rgba(36,31,32,0) 0%%,rgba(36,31,32,.78) 62%%,
-  rgba(36,31,32,.92) 100%%)}
+#velo{position:absolute;left:0;right:0;bottom:0;height:760px;
+  background:linear-gradient(180deg,rgba(36,31,32,0) 0%%,rgba(36,31,32,.80) 60%%,
+  rgba(36,31,32,.94) 100%%)}
 #texto{position:absolute;left:96px;right:96px;bottom:300px;
   font-family:Cormorant;font-weight:600;font-size:%(f)spx;line-height:1.06;
   color:%(alabastro)s;letter-spacing:-1px;text-align:center}
@@ -80,10 +79,21 @@ body{background:%(ciruela)s;color:%(alabastro)s;font-family:Montserrat,sans-seri
 .regla{width:260px;height:1px;background:currentColor;opacity:.3}
 """
 
-ROTULOS = [
-    ("01-llega", "Qué tan difícil<br>puede ser.", 104),
-    ("02-sufre", "Minuto cuatro.", 112),
-    ("03-mesa", "Y luego, la mesa.", 104),
+# ------------------------------------------------------------- los guiones
+# (carpeta, archivo final, [(cuadro, rotulo, tamano de letra), ...])
+GUIONES = [
+    ("prueba", "reel-primera-vez.mp4", [
+        ("01-llega", "Qué tan difícil<br>puede ser.", 104),
+        ("02-sufre", "Minuto cuatro.", 112),
+        ("03-mesa", "Y luego, la mesa.", 104),
+    ]),
+    ("grupo", "reel-sobremesa.mp4", [
+        ("01-llegan", "A las once<br>en punto.", 108),
+        ("02-preparan", "Primero, el cuerpo.", 100),
+        ("03-clase", "Cincuenta minutos.", 100),
+        ("04-cata", "Después, la mesa.", 104),
+        ("05-sobremesa", "Aquí nadie<br>se va corriendo.", 96),
+    ]),
 ]
 
 
@@ -99,13 +109,13 @@ def capturar(ruta_html, png, transparente):
                    stderr=subprocess.DEVNULL)
 
 
-def armar_capas():
-    for nombre, texto, f in ROTULOS:
+def armar_capas(trabajo, rotulos):
+    for nombre, texto, f in rotulos:
         css = CSS_ROTULO % dict(W=W, H=H, f=f, alabastro=C["alabastro"])
         html = CABEZA % (css, '<div id="velo"></div><div id="texto">%s</div>' % texto)
-        ruta = os.path.join(TRABAJO, "rotulo-%s.html" % nombre)
+        ruta = os.path.join(trabajo, "rotulo-%s.html" % nombre)
         io.open(ruta, "w", encoding="utf-8").write(html)
-        capturar(ruta, os.path.join(TRABAJO, "rotulo-%s.png" % nombre), True)
+        capturar(ruta, os.path.join(trabajo, "rotulo-%s.png" % nombre), True)
 
     cuerpo = """
       %s
@@ -118,9 +128,9 @@ def armar_capas():
         Reserva por WhatsApp · 56 3275 0477<br>
         Insurgentes Sur 1391 · Mixcoac</div>""" % marca()
     css = CSS_CIERRE % dict(W=W, H=H, ciruela=C["ciruela"], alabastro=C["alabastro"])
-    ruta = os.path.join(TRABAJO, "cierre.html")
+    ruta = os.path.join(trabajo, "cierre.html")
     io.open(ruta, "w", encoding="utf-8").write(CABEZA % (css, cuerpo))
-    capturar(ruta, os.path.join(TRABAJO, "cierre.png"), False)
+    capturar(ruta, os.path.join(trabajo, "cierre.png"), False)
 
 
 def toma(cuadro, rotulo, salida, acerca):
@@ -154,31 +164,43 @@ def tarjeta(png, salida, dur):
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
-if __name__ == "__main__":
-    for d in (TRABAJO,):
-        if not os.path.isdir(d):
-            os.makedirs(d)
+def construir(carpeta, final, rotulos):
+    base = os.path.join(AQUI, carpeta)
+    cuadros, trabajo = os.path.join(base, "cuadros"), os.path.join(base, "trabajo")
+    if not os.path.isdir(trabajo):
+        os.makedirs(trabajo)
 
-    armar_capas()
+    armar_capas(trabajo, rotulos)
 
     tomas = []
-    for i, (nombre, _, _) in enumerate(ROTULOS):
-        mp4 = os.path.join(TRABAJO, "toma-%s.mp4" % nombre)
-        toma(os.path.join(CUADROS, "%s.jpg" % nombre),
-             os.path.join(TRABAJO, "rotulo-%s.png" % nombre),
-             mp4, acerca=(i != 1))
+    for i, (nombre, _, _) in enumerate(rotulos):
+        mp4 = os.path.join(trabajo, "toma-%s.mp4" % nombre)
+        # El zoom alterna: acercar, alejar, acercar. Si todas las tomas se
+        # mueven igual, el reel se siente plano.
+        toma(os.path.join(cuadros, "%s.jpg" % nombre),
+             os.path.join(trabajo, "rotulo-%s.png" % nombre),
+             mp4, acerca=(i % 2 == 0))
         tomas.append(mp4)
-        print("toma", nombre, "lista")
+        print("  toma", nombre, "lista")
 
-    fin = os.path.join(TRABAJO, "toma-cierre.mp4")
-    tarjeta(os.path.join(TRABAJO, "cierre.png"), fin, CIERRE)
+    fin = os.path.join(trabajo, "toma-cierre.mp4")
+    tarjeta(os.path.join(trabajo, "cierre.png"), fin, CIERRE)
     tomas.append(fin)
 
-    lista = os.path.join(TRABAJO, "lista.txt")
+    lista = os.path.join(trabajo, "lista.txt")
     io.open(lista, "w", encoding="utf-8").write(
         "".join("file '%s'\n" % t for t in tomas))
-    final = os.path.join(SALIDA, "reel-primera-vez.mp4")
+    salida = os.path.join(base, final)
     subprocess.run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", lista,
-                    "-c", "copy", final], check=True,
+                    "-c", "copy", salida], check=True,
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    print("listo ->", os.path.basename(final))
+    return salida
+
+
+if __name__ == "__main__":
+    for carpeta, final, rotulos in GUIONES:
+        if not os.path.isdir(os.path.join(AQUI, carpeta, "cuadros")):
+            print(carpeta, "-> sin cuadros, se salta")
+            continue
+        print(carpeta)
+        print("listo ->", os.path.basename(construir(carpeta, final, rotulos)))
