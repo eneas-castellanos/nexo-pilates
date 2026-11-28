@@ -47,3 +47,27 @@ de las 24 horas arranca con la primera generación, no a medianoche.
 - **Solo sirven los primeros tres segundos** de cada clip. Después la cámara se va
   de más y el vapor se vuelve garabato. El detalle está en `../LEEME.md`.
 - El de las camas, que parecía el más riesgoso, salió bien: las máquinas aguantaron.
+
+## El cuadro redibujado (28-nov-2026)
+
+`02-preparan` se volvió a generar para que pase el filtro de Google. El original
+quedó guardado en `base/02-preparan-descubierto.jpg`.
+
+Qué cambió, y por qué: **ropa que cubre**. Mangas largas y pants completos en los
+seis; nada de tops cortos, sombreras de deporte ni torsos descubiertos. Y las poses
+dejaron de ser estiramientos para volverse gestos cotidianos —acomodar una toalla,
+amarrarse una agujeta, destaparse la manga, sostener un termo—, que es lo mismo que
+contaba la escena sin que el encuadre se vaya a los cuerpos.
+
+Dos intentos. El primero cubrió la ropa pero **puso a los seis de beige**, y así no
+se reconocen al cortar entre tomas. El segundo trae el color de cada quien escrito
+en el prompt, persona por persona: blush, crema, champagne, gris cálido, carbón y
+gris. Ese es el que quedó.
+
+Como siempre, el cuadro 1 va de **referencia de sujeto** para conservar las caras.
+La URL del cuadro vigente en el CDN de Gamma se puede recuperar cruzando el tamaño
+exacto del archivo local contra las URLs del historial.
+
+**Falta probarlo.** Que el filtro lo acepte es una hipótesis —que lo que estorbaba
+eran los cuerpos y no otra cosa— y no se confirma hasta animarlo. Los créditos de
+Flow del día se agotaron; se intenta cuando se renueven.
