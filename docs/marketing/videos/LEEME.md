@@ -248,6 +248,21 @@ Los primeros tres segundos, en cambio, aguantan: la composición no se mueve, el
 dibujo no se deforma y el gesto alcanza a leerse. Por eso `reel.py` recorta cada
 clip a `DUR` y desecha el resto. No se pierde nada: el metraje extra era gratis.
 
+### Qué dispara el filtro: la pose, no la ropa
+
+`02-preparan` del reel del grupo fue rechazado tres veces y la primera conclusión
+fue que el problema era la ropa deportiva con el torso descubierto. **La prueba del
+cuadro 1 del reel de la pareja desmintió eso**: ahí ella trae exactamente el mismo
+tipo de top corto y pasó a la primera.
+
+Lo que distingue a los dos cuadros son **las poses**. El del grupo era gente
+estirándose, con los brazos arriba y el cuerpo como asunto del encuadre; el de la
+calle es gente caminando. **El filtro reacciona a la pose, no a la prenda.**
+
+Regla práctica: si el cuadro se puede describir por lo que la gente *hace*
+—caminar, señalar, servir café, conversar— pasa. Si solo se puede describir por
+cómo están *sus cuerpos*, hay que replantear la escena.
+
 ### El cuadro que el filtro no deja pasar
 
 `02-preparan` fue **rechazado tres veces** por el filtro de contenido de Google
