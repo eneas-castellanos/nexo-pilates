@@ -203,9 +203,9 @@ def construir():
       %(LOGO)s
       <div>
         <div class="etq">Sábado 5 de diciembre · 11:00 am</div>
-        <div class="display" style="font-size:96px;margin-top:18px">Una clase.<br>Y después, la mesa.</div>
-        <div class="serif" style="font-size:36px;margin-top:18px;opacity:.78;line-height:1.3">
-          Experiencia sensorial de Pilates Reformer<br>y cata de café de especialidad.</div>
+        <div class="display" style="font-size:88px;margin-top:18px">Una clase. Y después,<br>un cafecito de especialidad.</div>
+        <div class="serif" style="font-size:36px;margin-top:20px;opacity:.78;line-height:1.3">
+          Cincuenta minutos de Reformer y, después,<br>cuatro cafés con cuatro métodos.</div>
       </div>
       <div>
         <div class="pie">Reservas · WhatsApp 56 3275 0477 · Diez lugares</div>
