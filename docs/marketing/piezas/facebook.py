@@ -88,6 +88,10 @@ body{position:relative;font-family:Montserrat,sans-serif;-webkit-font-smoothing:
    - a los lados, el celular recorta; por eso el texto no se acerca al borde
      ni pasa de la mitad del ancho. */
 #capa.evento{padding:88px 230px 310px}
+/* El titulo va tan intenso como el logotipo: el mismo blanco puro del SVG y
+   el peso mas alto de Cormorant. La Cormorant es una serif de trazo fino, y
+   a 600 en alabastro se ve apagada junto a un logotipo macizo. */
+#capa.evento .display{font-weight:700;color:#FFFFFF}
 #capa.evento>div{max-width:1180px}
 /* Un respiro extra: la franja de abajo es una estimacion, no una medida
    oficial, asi que el ultimo bloque no se recarga en su borde. */
@@ -126,9 +130,13 @@ VELO_HORZ = ("linear-gradient(90deg,rgba(36,31,32,.94) 0%,rgba(36,31,32,.80) 42%
              "rgba(36,31,32,.34) 72%,rgba(36,31,32,.22) 100%),")
 # La portada concentra el texto en la mitad de arriba, asi que el oscurecido
 # tambien: abajo se deja respirar la foto, que ahi va tapada de todos modos.
-VELO_PORTADA = ("linear-gradient(180deg,rgba(36,31,32,.52) 0%,"
-                "rgba(36,31,32,.30) 62%,rgba(36,31,32,0) 100%),"
-                + VELO_HORZ)
+# El titulo es blanco puro de trazo fino: necesita campo oscuro abajo de el,
+# o la foto se le mete entre las astas y se despinta.
+VELO_PORTADA = ("linear-gradient(180deg,rgba(36,31,32,.56) 0%,"
+                "rgba(36,31,32,.34) 62%,rgba(36,31,32,0) 100%),"
+                "linear-gradient(90deg,rgba(36,31,32,.95) 0%,"
+                "rgba(36,31,32,.86) 50%,rgba(36,31,32,.42) 78%,"
+                "rgba(36,31,32,.24) 100%),")
 
 
 def construir():
