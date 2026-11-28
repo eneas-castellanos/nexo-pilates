@@ -194,19 +194,102 @@ Los cuatro números son el recuadro **en coordenadas de la cara del letrero**, d
 1, no de la imagen: así se mueve el logotipo sin volver a medir nada. El original sin
 logotipo se guarda en `pareja/base/`, porque cada corrida parte de él.
 
+## Animar con Google Flow (27-nov-2026)
+
+El reel del grupo ya no son cuadros fijos: **cuatro de sus cinco tomas están
+animadas** con Google Flow. El quinto sigue fijo, y abajo está por qué.
+
+### Lo que da la licencia de Artica
+
+Los planes **Workspace Business** incluyen Flow sin cargo extra, con **50 créditos
+de IA al día** —lo dice la ayuda de Google y lo confirma la cuenta—. No hay
+suscripción personal de Google AI de por medio.
+
+| | |
+|---|---|
+| Modelo | **Veo 3.1 Lite** |
+| Costo | **10 créditos** por clip de 4, 6 u 8 s |
+| Al día | 50 créditos = **5 clips** |
+| Resolución | **720p y nada más**: subir a 1080p pide suscripción de Google AI |
+| Duración | hasta 10 s; los 15 s son solo para suscriptores |
+
+Siempre se piden **8 segundos**: cuestan lo mismo que 4 y sobra metraje para
+escoger tramo. Los créditos **no se acumulan** y el reloj de 24 horas arranca con
+la primera generación del día, no a medianoche. Entre las **8 y las 11 de la
+mañana** de la Ciudad de México (2–5 p.m. UTC) puede que no deje generar video sin
+suscripción.
+
+Ajustes del cuadro de instrucción, que vienen mal por omisión: *Video → Fotogramas*,
+**9:16**, y sobre todo **x1**, porque llega en **x2** y cada intento costaría 20
+créditos en vez de 10. En la tuerca de arriba se activa *Generar videos sin sonido*.
+
+### Marca de agua y uso comercial
+
+Las dos preocupaciones que traían las comparativas resultaron falsas, verificado en
+la ayuda de Google:
+
+- **La marca de agua visible es opcional** y en esta cuenta está apagada. El
+  interruptor vive debajo de la foto de perfil. Google solo la fuerza en India,
+  Corea del Sur y Vietnam. Lo que sí lleva todo es **SynthID**, invisible.
+- **El uso comercial está permitido**: *«Google no reclamará la propiedad de ese
+  contenido.»*
+
+Flow pide, además, firmar una declaración de derechos sobre cada imagen que se sube.
+
+### Regla: solo los primeros segundos sirven
+
+Esto es lo más importante que salió del primer lote. Veo entiende *very slow push
+in* como un travelling considerable: **pasado el tercer segundo la cámara se va de
+más, los personajes se recomponen o desaparecen del encuadre, y el vapor de las
+tazas se convierte en garabatos blancos gruesos** —justo lo que ya habíamos
+corregido a mano en el reel de la pareja—.
+
+Los primeros tres segundos, en cambio, aguantan: la composición no se mueve, el
+dibujo no se deforma y el gesto alcanza a leerse. Por eso `reel.py` recorta cada
+clip a `DUR` y desecha el resto. No se pierde nada: el metraje extra era gratis.
+
+### El cuadro que el filtro no deja pasar
+
+`02-preparan` fue **rechazado tres veces** por el filtro de contenido de Google
+(*«Es posible que esta instrucción incumpla nuestras políticas sobre generación de
+contenido dañino»*), con tres instrucciones distintas: una descriptiva, una neutra
+sin mencionar cuerpos, y una que solo pedía movimiento de ambiente. Las tres
+fallaron, así que **lo que dispara el filtro es la imagen, no el texto**: son los
+cuerpos estirándose en ropa deportiva, con torsos descubiertos.
+
+Cada rechazo se reembolsa, así que no cuesta créditos, pero tampoco hay forma de
+rodearlo con palabras. Las salidas, si algún día estorba: redibujar ese cuadro con
+ropa más cubierta, o dejarlo fijo.
+
+**Por ahora se queda fijo**, y no se nota: `reel.py` le pone el mismo zoom lento de
+siempre y, entre cuatro tomas animadas, una con movimiento de cámara pasa
+desapercibida.
+
+### Cómo funciona ahora `reel.py`
+
+Si existe `<reel>/clips/<nombre>.mp4`, esa toma se arma con el clip animado
+(recortado a `DUR`, escalado a 1080x1920, sin audio). Si no existe, cae al cuadro
+fijo con zoom. **Los dos modos conviven en el mismo reel**, que es exactamente lo
+que pasa hoy en el del grupo.
+
+Los clips se guardan en `grupo/clips/` tal como los entrega Flow: 720x1280 a 24 fps
+y casi 8 segundos. El reel final sigue saliendo a 1080x1920 y 30 fps, así que los
+clips se escalan 1.5x. Es un escalón de calidad real y es el precio de no tener
+suscripción de Google AI.
+
 ## Lo que esto NO es
 
 **No es animación de personaje.** Son cuadros fijos con movimiento de cámara —un zoom
 lento sobre cada uno— y cortes. El personaje no se mueve.
 
-Para que de verdad se muevan hace falta **crédito en Higgsfield**, que es la
-herramienta de imagen a video. Al 27-nov-2026 la cuenta marcó *Not enough credits*, y
-el modelo Soul de generación de imagen marcó *Unavailable model*. Los cuadros de esta
-prueba se generaron con Gamma, que sí tiene crédito (≈50–70 por imagen, quedaban
-10,270).
+Eso vale para los reels de `prueba/` y `pareja/`, y para el cuadro 2 del grupo. El
+resto del reel del grupo **sí se mueve**: ver *Animar con Google Flow* arriba.
 
-Con crédito, el mismo guion de tres tiempos se puede animar: cada cuadro se convierte
-en un clip de unos segundos y se pegan igual, con `ffmpeg`.
+Se consideró Higgsfield y se descartó por precio: el plan mínimo útil es Plus, 59
+dólares al mes, y animar los tres reels con nuestra tasa real de intentos habría
+costado unos 1,620 créditos, cerca de 80 dólares. Flow hace lo mismo con la licencia
+de Workspace que Artica ya paga. Al 27-nov-2026 la cuenta de Higgsfield marcaba
+*Not enough credits* en video y *Unavailable model* en el Soul de imagen.
 
 ## Antes de publicar
 

@@ -162,6 +162,28 @@ def toma(cuadro, rotulo, salida, acerca):
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
+def toma_clip(mp4, rotulo, salida):
+    """Una toma a partir de un clip animado de Flow.
+
+    Flow entrega 720x1280 a 24 fps y ocho segundos. Se usan solo los
+    primeros DUR: despues la camara se va de mas, los personajes se
+    recomponen y el vapor de las tazas se vuelve garabato. El metraje
+    sobrante no cuesta nada -Veo cobra igual 4, 6 u 8 segundos- y sirve
+    de margen para elegir tramo.
+    """
+    filtro = (
+        "[0:v]trim=0:%s,setpts=PTS-STARTPTS,"
+        "scale=%d:%d:flags=lanczos,fps=%d[v];"
+        "[v][1:v]overlay=0:0,format=yuv420p[out]" % (DUR, W, H, FPS)
+    )
+    subprocess.run(["ffmpeg", "-y", "-i", mp4, "-loop", "1", "-i", rotulo,
+                    "-filter_complex", filtro, "-map", "[out]", "-an",
+                    "-t", str(DUR), "-r", str(FPS), "-c:v", "libx264",
+                    "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+                    salida], check=True,
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
 def tarjeta(png, salida, dur):
     subprocess.run(["ffmpeg", "-y", "-loop", "1", "-i", png,
                     "-vf", "scale=%d:%d,format=yuv420p" % (W, H),
@@ -179,16 +201,22 @@ def construir(carpeta, final, rotulos):
 
     armar_capas(trabajo, rotulos)
 
+    clips = os.path.join(base, "clips")
     tomas = []
     for i, (nombre, _, _) in enumerate(rotulos):
         mp4 = os.path.join(trabajo, "toma-%s.mp4" % nombre)
-        # El zoom alterna: acercar, alejar, acercar. Si todas las tomas se
-        # mueven igual, el reel se siente plano.
-        toma(os.path.join(cuadros, "%s.jpg" % nombre),
-             os.path.join(trabajo, "rotulo-%s.png" % nombre),
-             mp4, acerca=(i % 2 == 0))
+        rotulo = os.path.join(trabajo, "rotulo-%s.png" % nombre)
+        animado = os.path.join(clips, "%s.mp4" % nombre)
+        if os.path.isfile(animado):
+            toma_clip(animado, rotulo, mp4)
+            print("  toma", nombre, "lista (animada)")
+        else:
+            # Sin clip de Flow: cuadro fijo con zoom lento. El zoom alterna
+            # -acercar, alejar- para que el reel no se sienta plano.
+            toma(os.path.join(cuadros, "%s.jpg" % nombre), rotulo, mp4,
+                 acerca=(i % 2 == 0))
+            print("  toma", nombre, "lista (fija)")
         tomas.append(mp4)
-        print("  toma", nombre, "lista")
 
     fin = os.path.join(trabajo, "toma-cierre.mp4")
     tarjeta(os.path.join(trabajo, "cierre.png"), fin, CIERRE)
