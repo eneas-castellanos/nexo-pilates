@@ -6,9 +6,17 @@ publicacion se ve sola y de una en una. Por eso aqui cada arte se resuelve en
 UNA imagen que se basta sola, con las mismas fotos, la misma paleta y el mismo
 logotipo que las piezas de Instagram.
 
+Las tres publicaciones miden lo mismo -1080x1350, el vertical maximo que
+admite el feed- para que se suban sin pensar en el tamano:
+
   fb-savethedate   1080x1350   el save the date, para publicar hoy
   fb-invitacion    1080x1350   la invitacion completa, para publicar despues
-  fb-evento        1920x1005   portada del evento de Facebook
+  fb-evento        1080x1350   la posada, el angulo de diciembre
+
+Y una pieza que no es publicacion y por eso no mide igual:
+
+  fb-evento-portada 1920x1005  el encabezado del evento de Facebook, que
+                               Facebook recorta a banda ancha
 
 Ninguna lleva precio impreso. Uso: python3 facebook.py
 """
@@ -148,9 +156,31 @@ def construir():
         1080, 1350, 88, archivo="union-taza-reformer.jpg", velo=VELO_VERT,
         arco=arco_luz(1080, 1350, 110, 970, 640, 430, op=".22")))
 
-    # --------------------------- portada del evento de Facebook (1920x1005)
-    # Facebook recorta los lados en el celular: todo el texto va al centro.
+    # ------------------------------------- el evento, en 1080x1350 (publicar)
+    # Las tres publicaciones miden lo mismo: se suben sin pensar en el tamano.
     piezas.append(pieza("fb-evento", """
+      %(LOGO)s
+      <div>
+        <div class="etq">Sábado 5 de diciembre · 11:00 am</div>
+        <div class="display" style="font-size:132px;margin-top:24px">La posada<br>empieza<br>moviéndose.</div>
+        <div class="serif" style="font-size:44px;margin-top:28px;opacity:.78;line-height:1.3">
+          Cincuenta minutos de Reformer y,<br>después, cuatro cafés con cuatro<br>métodos. Los dos últimos<br>saben a ponche.</div>
+      </div>
+      <div>
+        <div class="regla"></div>
+        <div class="pie" style="margin-top:24px">Reservas · WhatsApp 56 3275 0477</div>
+        <div class="pie" style="margin-top:9px;opacity:.78">Diez lugares · Precio preferencial por apertura</div>
+        <div class="pie" style="margin-top:9px;opacity:.52">Av. Insurgentes Sur 1391, piso 1, local 104 · Mixcoac</div>
+      </div>""" % dict(LOGO=marca()),
+        1080, 1350, 88, archivo="navidad-mesa.jpg", velo=VELO_VERT,
+        arco=arco_luz(1080, 1350, 110, 970, 650, 430, op=".20")))
+
+    # ------------------- portada del evento de Facebook (1920x1005, aparte)
+    # Esta NO es una publicacion: es el encabezado del evento, y Facebook lo
+    # recorta a banda ancha. Si se sube ahi una de 1080x1350 se come el
+    # logotipo y el telefono. Por eso conserva su proporcion.
+    # Ademas recorta los lados en el celular: el texto va al centro.
+    piezas.append(pieza("fb-evento-portada", """
       %(LOGO)s
       <div>
         <div class="etq">Sábado 5 de diciembre · 11:00 am</div>

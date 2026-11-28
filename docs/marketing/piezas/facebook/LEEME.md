@@ -7,16 +7,28 @@ que funciona es **una sola imagen que se baste sola**.
 Se generan con `python3 facebook.py` desde la carpeta de arriba. Mismas fotos, misma
 paleta y mismo logotipo que las piezas de Instagram, para que sea la misma campaña.
 
+**Las tres publicaciones miden lo mismo**, 1080 × 1350 —el vertical más alto que
+admite el feed—, para subirlas sin pensar en el tamaño.
+
 | Archivo | Medida | Para qué |
 |---|---|---|
 | `fb-savethedate.png` | 1080 × 1350 | El save the date. Se publica hoy, al mismo tiempo que las piezas 7 a 9 de Instagram |
 | `fb-invitacion.png` | 1080 × 1350 | La invitación completa. Se publica después, cuando salgan las piezas 1 a 6 |
-| `fb-evento.png` | 1920 × 1005 | Portada del **evento** de Facebook, si se crea uno para el 5 de diciembre |
+| `fb-evento.png` | 1080 × 1350 | *La posada empieza moviéndose*: el ángulo de diciembre, para la tercera publicación |
+| `fb-evento-portada.png` | 1920 × 1005 | **No es publicación**: es el encabezado del evento de Facebook |
 
-**Ninguna lleva precio impreso.** Las tres dicen *reservas · WhatsApp 56 3275 0477*,
+La portada del evento **es la única que no mide igual, y tiene que ser así**. Facebook
+recorta el encabezado del evento a banda ancha; si ahí se sube una de 1080 × 1350 se
+come el logotipo de arriba y el teléfono de abajo. Por eso conserva su proporción.
+
+**Ninguna lleva precio impreso.** Todas dicen *reservas · WhatsApp 56 3275 0477*,
 *diez lugares* y *precio preferencial por apertura*; el número va en el texto de la
-publicación. Las tres explican también qué es: **una experiencia sensorial de Pilates
+publicación. Todas explican también qué es: **una experiencia sensorial de Pilates
 Reformer y cata de café de especialidad**.
+
+Las tres publicaciones **dicen cosas distintas**: la fecha, la promesa y el ángulo de
+diciembre. Ninguna repite el titular de otra, porque en Facebook se ven seguidas en la
+misma página.
 
 La dirección va como **Av. Insurgentes Sur 1391, piso 1, local 104 · Mixcoac**. *Sur*,
 no *Centro*: si Google Maps o la ficha de WhatsApp dicen «Centro», es porque Google
