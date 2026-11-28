@@ -170,16 +170,29 @@ estudio rosa**. Se queda como registro de la prueba; no se publica así.
 ## El logotipo en la fachada
 
 En el reel de la pareja, la entrada lleva el logotipo de verdad. No lo escribe el
-modelo: la imagen se genera con **un letrero vacío** sobre la puerta y después
-`pareja/trabajo/letrero.py` le encima el `logo-blanco.svg` girado a la perspectiva del
-toldo, con Chrome. Se ajusta con cuatro números —centro en x, centro en y, ancho y
-grados de giro— y se revisa a ojo:
+modelo —escribiría *NEXQ PILATFS*—: la imagen se genera con **el letrero vacío** y
+después se le encima el `logo-blanco.svg`.
+
+Y no basta girarlo. El letrero es un plano visto de lado, así que el logotipo tiene
+que **converger igual que el letrero**: más chico del lado que se aleja. Girado nada
+más, se ve como calcomanía pegada encima.
+
+El proceso, en dos scripts:
+
+- **`medir.py`** encuentra la cara del letrero por color —la ciruela es el único
+  morado oscuro de la fachada—, le saca el eje principal, recorta la cola delgada del
+  marco y devuelve las cuatro esquinas del trapecio.
+- **`letrero.py`** calcula la homografía que lleva el rectángulo del logotipo a un
+  recuadro dentro de esa cara, la aplica como `matrix3d` de CSS y captura con Chrome.
 
 ```
-python3 pareja/trabajo/letrero.py 400 990 355 18.4
+python3 letrero.py                       # usa el recuadro guardado
+python3 letrero.py 0.12 0.26 0.96 0.74   # izquierda, arriba, derecha, abajo
 ```
 
-Es la única manera de que el letrero diga *Nexo* y no *NEXQ PILATFS*.
+Los cuatro números son el recuadro **en coordenadas de la cara del letrero**, de 0 a
+1, no de la imagen: así se mueve el logotipo sin volver a medir nada. El original sin
+logotipo se guarda en `pareja/base/`, porque cada corrida parte de él.
 
 ## Lo que esto NO es
 
