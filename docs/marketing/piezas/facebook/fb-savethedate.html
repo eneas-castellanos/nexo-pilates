@@ -21,10 +21,18 @@ body{position:relative;font-family:Montserrat,sans-serif;-webkit-font-smoothing:
   text-transform:uppercase;opacity:.66}
 .regla{height:1px;background:currentColor;opacity:.26}
 .centro{align-items:center;text-align:center}
-/* La portada del evento se recorta de los lados en el celular: el texto no
-   se acerca al borde y no pasa de la mitad del ancho. */
-#capa.evento{padding-left:230px;padding-right:230px}
+/* La portada del evento tiene dos zonas prohibidas, no una:
+   - abajo, Facebook encima el titulo del evento, la fecha y los botones;
+     por eso se reservan 320px y nada del arte entra ahi.
+   - a los lados, el celular recorta; por eso el texto no se acerca al borde
+     ni pasa de la mitad del ancho. */
+#capa.evento{padding:88px 230px 310px}
 #capa.evento>div{max-width:1180px}
+/* Un respiro extra: la franja de abajo es una estimacion, no una medida
+   oficial, asi que el ultimo bloque no se recarga en su borde. */
+#capa.evento>div:last-child{margin-bottom:44px}
+/* La portada no repite la direccion: el evento de Facebook ya la lleva como
+   campo propio, debajo del encabezado. */
 </style></head>
 <body><div id="foto" style="background-image:linear-gradient(180deg,rgba(36,31,32,.34) 0%,rgba(36,31,32,0) 26%,rgba(36,31,32,.58) 100%),linear-gradient(96deg,rgba(36,31,32,.93) 0%,rgba(36,31,32,.80) 46%,rgba(36,31,32,.26) 100%), url('../fotos/navidad-reformer.jpg')"></div>
 <svg class="arcoluz" viewBox="0 0 1080 1350" width="1080" height="1350">

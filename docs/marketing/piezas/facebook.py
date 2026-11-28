@@ -18,7 +18,13 @@ Y una pieza que no es publicacion y por eso no mide igual:
   fb-evento-portada 1920x1005  el encabezado del evento de Facebook, que
                                Facebook recorta a banda ancha
 
-Ninguna lleva precio impreso. Uso: python3 facebook.py
+Ninguna lleva precio impreso.
+
+La foto de cada pieza tiene que decir que esto es un estudio de pilates. Los
+bodegones de cafe solos se leen como cafeteria y pierden la esencia; el cafe
+entra por el texto y por las tazas que estan SOBRE una cama de pilates.
+
+Uso: python3 facebook.py
 """
 import io, os, subprocess
 
@@ -76,10 +82,18 @@ body{position:relative;font-family:Montserrat,sans-serif;-webkit-font-smoothing:
   text-transform:uppercase;opacity:.66}
 .regla{height:1px;background:currentColor;opacity:.26}
 .centro{align-items:center;text-align:center}
-/* La portada del evento se recorta de los lados en el celular: el texto no
-   se acerca al borde y no pasa de la mitad del ancho. */
-#capa.evento{padding-left:230px;padding-right:230px}
+/* La portada del evento tiene dos zonas prohibidas, no una:
+   - abajo, Facebook encima el titulo del evento, la fecha y los botones;
+     por eso se reservan 320px y nada del arte entra ahi.
+   - a los lados, el celular recorta; por eso el texto no se acerca al borde
+     ni pasa de la mitad del ancho. */
+#capa.evento{padding:88px 230px 310px}
 #capa.evento>div{max-width:1180px}
+/* Un respiro extra: la franja de abajo es una estimacion, no una medida
+   oficial, asi que el ultimo bloque no se recarga en su borde. */
+#capa.evento>div:last-child{margin-bottom:44px}
+/* La portada no repite la direccion: el evento de Facebook ya la lleva como
+   campo propio, debajo del encabezado. */
 """
 
 PLANTILLA = """<!doctype html><html lang="es"><head><meta charset="utf-8">
@@ -110,6 +124,11 @@ VELO_VERT = ("linear-gradient(180deg,rgba(36,31,32,.34) 0%,rgba(36,31,32,0) 26%,
              "rgba(36,31,32,.26) 100%),")
 VELO_HORZ = ("linear-gradient(90deg,rgba(36,31,32,.94) 0%,rgba(36,31,32,.80) 42%,"
              "rgba(36,31,32,.34) 72%,rgba(36,31,32,.22) 100%),")
+# La portada concentra el texto en la mitad de arriba, asi que el oscurecido
+# tambien: abajo se deja respirar la foto, que ahi va tapada de todos modos.
+VELO_PORTADA = ("linear-gradient(180deg,rgba(36,31,32,.52) 0%,"
+                "rgba(36,31,32,.30) 62%,rgba(36,31,32,0) 100%),"
+                + VELO_HORZ)
 
 
 def construir():
@@ -172,7 +191,7 @@ def construir():
         <div class="pie" style="margin-top:9px;opacity:.78">Diez lugares · Precio preferencial por apertura</div>
         <div class="pie" style="margin-top:9px;opacity:.52">Av. Insurgentes Sur 1391, piso 1, local 104 · Mixcoac</div>
       </div>""" % dict(LOGO=marca()),
-        1080, 1350, 88, archivo="navidad-mesa.jpg", velo=VELO_VERT,
+        1080, 1350, 88, archivo="pilates-sala.jpg", velo=VELO_VERT,
         arco=arco_luz(1080, 1350, 110, 970, 650, 430, op=".20")))
 
     # ------------------- portada del evento de Facebook (1920x1005, aparte)
@@ -184,15 +203,14 @@ def construir():
       %(LOGO)s
       <div>
         <div class="etq">Sábado 5 de diciembre · 11:00 am</div>
-        <div class="display" style="font-size:118px;margin-top:22px">Una clase.<br>Y después, la mesa.</div>
-        <div class="serif" style="font-size:42px;margin-top:22px;opacity:.78;line-height:1.3">
+        <div class="display" style="font-size:96px;margin-top:18px">Una clase.<br>Y después, la mesa.</div>
+        <div class="serif" style="font-size:36px;margin-top:18px;opacity:.78;line-height:1.3">
           Experiencia sensorial de Pilates Reformer<br>y cata de café de especialidad.</div>
       </div>
       <div>
         <div class="pie">Reservas · WhatsApp 56 3275 0477 · Diez lugares</div>
-        <div class="pie" style="margin-top:9px;opacity:.5">Av. Insurgentes Sur 1391, piso 1, local 104 · Mixcoac, CDMX</div>
-      </div>""" % dict(LOGO=marca(330)),
-        1920, 1005, 112, archivo="navidad-mesa.jpg", velo=VELO_HORZ,
+      </div>""" % dict(LOGO=marca(270)),
+        1920, 1005, 88, archivo="pilates-clase.jpg", velo=VELO_PORTADA,
         arco=arco_luz(1920, 1005, 250, 1030, 520, 390, op=".20"), clase="evento"))
 
     return piezas

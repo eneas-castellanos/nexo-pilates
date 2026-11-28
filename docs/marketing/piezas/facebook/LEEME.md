@@ -14,7 +14,7 @@ admite el feed—, para subirlas sin pensar en el tamaño.
 |---|---|---|
 | `fb-savethedate.png` | 1080 × 1350 | El save the date. Se publica hoy, al mismo tiempo que las piezas 7 a 9 de Instagram |
 | `fb-invitacion.png` | 1080 × 1350 | La invitación completa. Se publica después, cuando salgan las piezas 1 a 6 |
-| `fb-evento.png` | 1080 × 1350 | *La posada empieza moviéndose*: el ángulo de diciembre, para la tercera publicación |
+| `fb-evento.png` | 1080 × 1350 | *La posada empieza moviéndose*: el ángulo de diciembre, sobre la fila de camas |
 | `fb-evento-portada.png` | 1920 × 1005 | **No es publicación**: es el encabezado del evento de Facebook |
 
 La portada del evento **es la única que no mide igual, y tiene que ser así**. Facebook
@@ -36,11 +36,22 @@ tiene mal etiquetada toda la avenida.
 
 ## Detalles que importan
 
+- **La foto tiene que decir que esto es pilates.** Un bodegón de café solo se lee
+  como cafetería y pierde la esencia del estudio. El café entra por el texto y por
+  las tazas que están **sobre una cama de pilates**; la portada del evento lleva
+  directamente a alguien en el reformer, con los arcos de fondo.
+- **La portada del evento reserva los 310 px de abajo.** Ahí Facebook encima el
+  título del evento, la fecha y los botones, y lo que caiga en esa franja no se ve
+  en celular. La primera versión perdía el teléfono y la dirección completos.
+- **La portada no repite la dirección.** El evento de Facebook ya la lleva como
+  campo propio debajo del encabezado; repetirla solo quitaba aire al arte.
 - **El evento de Facebook vale la pena.** Es gratis, manda recordatorio a quien dice
   que asiste, y la gente puede invitar a sus conocidos. Para diez lugares, es la
   herramienta más barata que hay. La portada ya está hecha a la medida.
 - La portada de evento **se recorta de los lados en el celular**, así que el texto
   está metido al centro a propósito. No moverlo hacia las orillas.
+- La medida 1920 × 1005 es la vigente. La anterior era 1920 × 1080 y Facebook la
+  cambió justamente para evitar recortes en celular; no usar la vieja.
 - Si en vez de una imagen se quiere subir el mosaico completo a Facebook, **no se sube
   cortado en nueve**: se sube `../mosaico/mosaico-completo.png`, que es la imagen
   entera. Cortada no se arma sola allá.
