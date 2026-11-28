@@ -94,6 +94,13 @@ GUIONES = [
         ("04-cata", "Después, la mesa.", 104),
         ("05-sobremesa", "Aquí nadie<br>se va corriendo.", 96),
     ]),
+    ("pareja", "reel-aroma.mp4", [
+        ("01-calle", "Iban pasando.", 116),
+        ("02-entrada", "Algo olía<br>demasiado bien.", 100),
+        ("03-adentro", "¿Y esas camas?", 108),
+        ("04-clase", "Se quedaron<br>a la clase.", 104),
+        ("05-cafe", "Llegaron dos.<br>Se fueron ocho.", 100),
+    ]),
 ]
 
 

@@ -99,6 +99,47 @@ Lo navideño entra solo adentro: guirnaldas de pino, rodajas de naranja seca, ra
 canela, luces cálidas y velas. Es el mismo criterio del mosaico —*el diciembre está
 en la taza, no en las esferas*—, nada más que aplicado al clima.
 
+## Tercer reel: la pareja (`pareja/reel-aroma.mp4`)
+
+17 segundos, cinco cuadros más la tarjeta. Es el reel de **captación**: cuenta cómo
+alguien que no venía por pilates termina quedándose.
+
+| Cuadro | Qué se ve | Rótulo |
+|---|---|---|
+| 1 | Pareja joven caminando de la mano por la calle, en ropa deportiva | *Iban pasando.* |
+| 2 | Se detienen a oler; el aroma sale del arco de la entrada | *Algo olía demasiado bien.* |
+| 3 | Adentro: las camas y la encargada explicándoles | *¿Y esas camas?* |
+| 4 | Los dos en los reformers; al fondo la barra de café | *Se quedaron a la clase.* |
+| 5 | En la mesa con los seis del reel anterior y el barista | *Llegaron dos. Se fueron ocho.* |
+| cierre | Tarjeta de marca con fecha, teléfono y dirección | — |
+
+El último rótulo es el que carga el mensaje: **no se vende la clase, se vende con
+quién te quedas**. Y el cuadro 5 amarra los dos reels: los amigos nuevos son
+literalmente el reparto del video del grupo.
+
+### Dos personajes más
+
+- **Ella**, 27, cabello castaño claro en cola alta, top verde olivo, leggings arena
+- **Él**, 29, cabello oscuro corto, playera azul marino, shorts grises
+- **La encargada**, 30 y tantos, bodysuit azul marino, cabello recogido. Es la misma
+  figura serena que aparece en el primer reel.
+
+### El aroma va fino
+
+Primera versión: una humareda blanca que se comía un tercio del cuadro. Parecía
+incendio, no café.
+
+**Regla:** el aroma se pide como *dos o tres líneas finas, translúcidas, como una
+cinta de vapor*, con el *NOT a thick cloud, NOT billowing smoke* explícito en el
+prompt. Es un recurso de caricatura, pero tiene que ser delicado o rompe el tono
+minimalista de la marca.
+
+### La fachada va sin letras
+
+El modelo escribe pésimo. Por eso el letrero sobre la puerta va **en blanco** (*blank
+unlettered sign board*) y el logotipo aparece solo en la tarjeta de cierre, donde es
+el SVG de verdad.
+
 ## Lo que esto NO es
 
 **No es animación de personaje.** Son cuadros fijos con movimiento de cámara —un zoom
