@@ -145,7 +145,7 @@ Dos notas sobre estos números. La primera: el equipo de café (V60 Switch, Kali
 
 ### Qué hace falta conseguir
 
-- Los cuatro cafés ya están definidos (ver `docs/marketing/contenidos-cafe.md`, sección 4). Decisión tomada: **no se menciona ni se etiqueta al tostador** en ninguna pieza.
+- Los cuatro cafés ya están definidos (ver `docs/nexo marketing/contenidos-cafe.md`, sección 4). Decisión tomada: **no se menciona ni se etiqueta al tostador** en ninguna pieza.
 - 10 tazas de cerámica presentables. Esto se fotografía: nada de desechables.
 - Mesa larga y mantel para el salón Funcional, que es donde se monta.
 - Leche entera y una alternativa vegetal.
@@ -179,7 +179,7 @@ La app no tiene todavía una entidad "experiencia". Se arma con lo que ya existe
 | Fotos y video utilizables | ≥ 30 fotos y 8 clips verticales | Carpeta del estudio |
 | Lista de espera para la 02 | ≥ 5 nombres | Lista de espera de la clase |
 
-Los contenidos de Instagram y TikTok para esta edición están en `docs/marketing/contenidos-cafe.md`.
+Los contenidos de Instagram y TikTok para esta edición están en `docs/nexo marketing/contenidos-cafe.md`.
 
 ---
 

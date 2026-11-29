@@ -81,6 +81,7 @@ docs/
   PENDIENTES.md      lista viva de pendientes (backend, diseño, decisiones de negocio, higiene) — revisar al iniciar sesión
   SETUP.md           infraestructura (GitHub, Netlify, variables)
   gobernanza/        método `Code/Blueprint a SO`: 00-blueprint (Lectura B: Claude Code operando la Fase 3), 01-auditoria (READY WITH CONDITIONS), 02-test-pack, diagrama-proceso.mmd y diagrama-estados.mmd, y los siguientes entregables 03–08
+  nexo marketing/    difusión de las experiencias: piezas de Instagram, Facebook, WhatsApp y kiosko (`piezas/`) y los reels de caricatura (`videos/`). El nombre lleva el estudio por delante —patrón `<estudio> <área>`— para que la carpeta diga de dónde es aunque se copie fuera del repo
 PRODUCT.md / DESIGN.md   contexto de producto y sistema visual para Impeccable
 docs/IDENTIDAD NEXO.pdf   manual de marca vigente (20-nov-2026): paleta de seis tonos y Cormorant
 referencia/
