@@ -81,7 +81,6 @@ docs/
   PENDIENTES.md      lista viva de pendientes (backend, diseño, decisiones de negocio, higiene) — revisar al iniciar sesión
   SETUP.md           infraestructura (GitHub, Netlify, variables)
   gobernanza/        método `Code/Blueprint a SO`: 00-blueprint (Lectura B: Claude Code operando la Fase 3), 01-auditoria (READY WITH CONDITIONS), 02-test-pack, diagrama-proceso.mmd y diagrama-estados.mmd, y los siguientes entregables 03–08
-  nexo marketing/    difusión de las experiencias: piezas de Instagram, Facebook, WhatsApp y kiosko (`piezas/`) y los reels de caricatura (`videos/`). El nombre lleva el estudio por delante —patrón `<estudio> <área>`— para que la carpeta diga de dónde es aunque se copie fuera del repo
 PRODUCT.md / DESIGN.md   contexto de producto y sistema visual para Impeccable
 docs/IDENTIDAD NEXO.pdf   manual de marca vigente (20-nov-2026): paleta de seis tonos y Cormorant
 referencia/
@@ -89,6 +88,16 @@ referencia/
   schema-fase2.sql   la tabla `estado` jsonb que se reemplaza
 public/              logo.svg · logo-blanco.svg (barra lateral) · isotipo.svg (favicon) · isotipo-blanco.svg — SVG recortados del manual de marca
 ```
+
+**La difusión no vive aquí.** Las piezas de Instagram, Facebook, WhatsApp y kiosko,
+los reels de caricatura y los textos de las experiencias están en
+`Code/Nexo Marketing/`, carpeta hermana de esta y proyecto aparte: se nombra
+`<estudio> <área>` para que diga de dónde es aunque se copie fuera. No es un
+repositorio y **no está respaldada en GitHub**; existe solo en el disco.
+
+Lleva su propia copia de `logo.svg` y `logo-blanco.svg` en `marca/`, para no
+depender de `public/` de este repo. **Si el manual de marca cambia, hay que
+actualizar los logotipos en los dos lados.**
 
 ---
 

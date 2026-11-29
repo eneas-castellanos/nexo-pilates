@@ -29,8 +29,3 @@ Dos varios /
 .env.*.local
 *.mov
 *.mp4
-
-# Archivos intermedios del armado de video
-docs/nexo marketing/videos/prueba/trabajo/
-docs/nexo marketing/videos/grupo/trabajo/
-docs/nexo marketing/videos/pareja/trabajo/
