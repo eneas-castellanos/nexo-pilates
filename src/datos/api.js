@@ -230,8 +230,8 @@ function nuevoToken() {
 }
 const limpio = v => { const s = (v ?? "").toString().trim(); return s === "" ? null : s; };
 
-/** Alta o edición. `datos` = columnas de clientes; `clinico` = columnas de clientes_clinico; `alerta` = {tiene_restriccion, nota_breve}. */
-export function guardarCliente(id, datos, clinico, alerta) {
+/** Alta o edición. `datos` = columnas de clientes; `clinico` = columnas de clientes_clinico; `alerta` = {tiene_restriccion, nota_breve}; `zonas` = mapa del cuerpo. */
+export function guardarCliente(id, datos, clinico, alerta, zonas) {
   if (!limpio(datos.nombre)) return err("El nombre es obligatorio");
   const fila = {
     nombre: datos.nombre.trim(), telefono: limpio(datos.telefono), email: limpio(datos.email), fecha_nac: limpio(datos.fecha_nac), lugar_nac: limpio(datos.lugar_nac),
@@ -251,6 +251,24 @@ export function guardarCliente(id, datos, clinico, alerta) {
   if (alerta) {
     if (alerta.tiene_restriccion || q.alertaSaludDe(t(), cid)) almacen.upsertPor("clientes_alerta_salud", "cliente_id", cid, { tiene_restriccion: !!alerta.tiene_restriccion, nota_breve: alerta.tiene_restriccion ? limpio(alerta.nota_breve) : null });
   }
+  if (zonas) {
+    // La pantalla manda la lista completa y aquí se reemplaza, igual que el
+    // resto del formulario, que tampoco guarda nada hasta que se oprime Guardar.
+    // A la zona que ya existía se le conservan `id` y `creado_en`: la marca no
+    // es nueva solo porque se haya vuelto a guardar la ficha.
+    const previas = q.zonasDe(t(), cid);
+    almacen.eliminarDonde("clientes_zonas", x => x.cliente_id === cid);
+    const filas = zonas.filter(z => z && z.zona && z.tipo).map(z => {
+      const antes = previas.find(p => p.zona === z.zona && p.lado === (z.lado || "centro"));
+      return {
+        id: (antes && antes.id) || uuid(), cliente_id: cid,
+        zona: z.zona, lado: z.lado || "centro", tipo: z.tipo,
+        nota: limpio(z.nota), desde: limpio(z.desde),
+        creado_en: (antes && antes.creado_en) || ahora(),
+      };
+    });
+    if (filas.length) almacen.insertarVarias("clientes_zonas", filas);
+  }
   return ok(mensaje, { id: cid });
 }
 export function crearInvitado({ nombre, telefono, email, fecha_nac, alumno_id, notas }) {
@@ -267,6 +285,7 @@ export function borrarCliente(id) {
   almacen.eliminarDonde("reservas", r => r.cliente_id === id);
   almacen.eliminarDonde("lista_espera", e => e.cliente_id === id);
   almacen.eliminarDonde("clientes_clinico", x => x.cliente_id === id);
+  almacen.eliminarDonde("clientes_zonas", x => x.cliente_id === id);
   almacen.eliminarDonde("clientes_alerta_salud", x => x.cliente_id === id);
   t().invitados.filter(i => i.alumno_id === id).forEach(i => almacen.actualizar("invitados", i.id, { alumno_id: null }));
   almacen.eliminar("clientes", id);

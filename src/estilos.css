@@ -378,3 +378,46 @@ body.modo-cliente .main{max-width:920px;margin:0 auto;padding-top:30px}
   .credencial{justify-content:center;text-align:center}
   .credencial-datos{align-items:center}
 }
+
+/* ---- Mapa del cuerpo (bloque clínico) ---- */
+.mapa-cuerpo{display:flex;flex-direction:column;align-items:center;gap:8px}
+.mapa-vistas{justify-content:center}
+.mapa-cuerpo svg{display:block;width:auto;max-width:100%}
+.cuerpo-pieza{fill:var(--arena);stroke:var(--linea-fuerte);stroke-width:1}
+.mapa-cuerpo.editable .zona{cursor:pointer;transition:fill .12s}
+.mapa-cuerpo.editable .zona:hover{fill:var(--verde-tinte)}
+.mapa-cuerpo .zona:focus-visible{outline:none;stroke:var(--tinta);stroke-width:2.5}
+.cuerpo-pieza.marcada.lesion{fill:var(--rojo);stroke:var(--rojo)}
+.cuerpo-pieza.marcada.dolor{fill:var(--ambar);stroke:var(--ambar)}
+.cuerpo-pieza.marcada.cirugia{fill:var(--morado);stroke:var(--morado)}
+.cuerpo-pieza.sel{stroke:var(--tinta);stroke-width:2.5}
+
+.zonas-editor{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;background:var(--arena-sutil);border:1px solid var(--linea);border-radius:12px;padding:12px}
+.zonas-panel{display:flex;flex-direction:column;gap:5px;min-width:0}
+.zonas-panel label{margin-top:4px}
+.zonas-panel .btn.mini{align-self:flex-start;margin-top:8px}
+.zonas-vacio{font-size:12.5px;color:var(--gris)}
+.zonas-tipos{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 2px}
+.chip-btn{border:1px solid var(--linea-fuerte);background:var(--blanco);color:var(--gris);border-radius:20px;padding:4px 13px;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.chip-btn:hover{border-color:var(--tinta);color:var(--tinta)}
+.chip-btn.activo.lesion{background:var(--rojo-bg);border-color:var(--rojo);color:var(--rojo)}
+.chip-btn.activo.dolor{background:var(--ambar-bg);border-color:var(--ambar);color:var(--ambar)}
+.chip-btn.activo.cirugia{background:var(--morado-bg);border-color:var(--morado);color:var(--morado)}
+
+.zonas-lista{list-style:none;margin-top:8px;display:flex;flex-direction:column;gap:1px}
+.zonas-lista li>button,.zonas-lista li>span{display:block;width:100%;text-align:left;padding:3px 5px;border-radius:7px;font:inherit;font-size:12.5px;color:var(--tinta)}
+.zonas-lista li>button{background:none;border:0;cursor:pointer}
+.zonas-lista li>button:hover,.zonas-lista li.sel>button{background:var(--arena)}
+.zonas-lista .punto{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.zonas-lista .punto.lesion{background:var(--rojo)}
+.zonas-lista .punto.dolor{background:var(--ambar)}
+.zonas-lista .punto.cirugia{background:var(--morado)}
+.zonas-tipo{color:var(--gris);margin-left:6px}
+.zonas-nota{color:var(--gris)}
+
+.zonas-ficha{display:flex;gap:16px;align-items:flex-start;margin-top:10px;flex-wrap:wrap}
+.zonas-ficha .zonas-lista{margin-top:0}
+
+@media (max-width:860px){
+  .zonas-editor{grid-template-columns:1fr}
+}

@@ -35,7 +35,7 @@ Para abrir la versión 1 desde esta carpeta: `cd "../Nexo Pilates v1"`. Para ver
 
 Todo se desarrolla y se prueba en local. **No se publica salvo que Eneas lo pida**: cada push a `main` dispara un build en Netlify y consume créditos. Los pushes los hace Eneas con GitHub Desktop; esta terminal no tiene credenciales.
 
-- **Sandbox** = `npm run dev` → `http://localhost:5175`. Modo local sin Supabase: las 23 tablas viven en `localStorage` (`nexoPilatesSandboxV2`) con datos semilla relativos a hoy (`src/datos/semilla.js`). Usuarios de desarrollo en `src/datos/acceso-local.json`: admin@nexo.local / admin1234 · mariana@nexo.local / instructor1234 (instructor) · ana@nexo.local / alumna1234 (alumna); la pantalla de login los muestra con botón de entrada. Recarga automática. Aquí se verifica cada cambio antes de darlo por hecho.
+- **Sandbox** = `npm run dev` → `http://localhost:5175`. Modo local sin Supabase: las 24 tablas viven en `localStorage` (`nexoPilatesSandboxV2`) con datos semilla relativos a hoy (`src/datos/semilla.js`). Usuarios de desarrollo en `src/datos/acceso-local.json`: admin@nexo.local / admin1234 · mariana@nexo.local / instructor1234 (instructor) · ana@nexo.local / alumna1234 (alumna); la pantalla de login los muestra con botón de entrada. Recarga automática. Aquí se verifica cada cambio antes de darlo por hecho.
 - **Producción local** = `npm run prod:local` → `http://localhost:5185`. El mismo código compilado como en producción (`vite build --mode produccion`) con variables de `.env.produccion.local` (ignorado; plantilla en `.env.produccion.local.example`). **Se recompila tras cada cambio de código, por iniciativa de Claude**, y al terminar un cambio se confirma que 5175 y 5185 están al día. *Hasta que existan Auth (Etapa 4) y el adaptador Supabase (Etapa 5), producción local corre también en modo local; `VITE_MODO=supabase` activará el backend real.*
 - Los dos servidores están definidos en `.claude/launch.json` (`sandbox`, `prod-local`) para abrirlos en el navegador integrado.
 - Esta carpeta es la **versión 2** (rama `main`). La versión 1 vive en la carpeta vecina `Nexo Pilates v1`, con sus propios puertos y su propio chat; ver *Dos versiones del proyecto* arriba. **No mezclar las dos en una misma sesión.**
@@ -57,14 +57,14 @@ src/
   auth/sesion.jsx    contexto de sesión; sandbox = usuarios de acceso-local.json; Etapa 4 = Supabase Auth
   datos/
     tema.js          paleta del manual y derivación de los 6 temas de color (ver DESIGN.md)
-    almacen.js       store reactivo (useSyncExternalStore) con las 23 tablas en snake_case, persistido en localStorage
+    almacen.js       store reactivo (useSyncExternalStore) con las 24 tablas en snake_case, persistido en localStorage
     semilla.js       datos demo (UUIDs legibles: prefijo por tabla)
     consultas.js     lecturas derivadas puras: calcAlertas, compraActiva, datosPyL, estadoInstructor, conflictosDe…
     api.js           mutaciones de negocio (crearClases, preRegistrar, marcar, liberarLugar…) → { ok, mensaje | error }
     archivos.js      fotos y permisos médicos: sandbox = data URL en *_path; Etapa 7 = Storage privado
     acceso-local.json  usuarios de desarrollo
   services/supabase.js   cliente Supabase (se usará en el adaptador de la Etapa 5)
-  ui/                Modal, Toast, Avatar, CampoFoto, CardsEstudio (avisos, políticas, hero), NavMeses, Credencial (QR de la alumna), useAccion (ejecuta api + toast)
+  ui/                Modal, Toast, Avatar, CampoFoto, CardsEstudio (avisos, políticas, hero), NavMeses, Credencial (QR de la alumna), MapaCuerpo (zonas del bloque clínico), useAccion (ejecuta api + toast)
   vistas/
     Login.jsx · PortalAlumno.jsx (créditos, reservar con lugar, confirmar, cancelar, historial) · PortalProfesor.jsx (check-in, pase de lista con bandera de salud) · Kiosko.jsx (horario, equipo, productos)
     admin/Layout.jsx (sidebar con grupos plegables) · Inicio.jsx · Agenda.jsx (día/semana/mes/año/ocupación) · Recepcion.jsx (llegadas: escaneo de credencial y registro manual)
@@ -74,7 +74,7 @@ src/
     admin/POS.jsx (ticket, cupón prorrateado, stock) · Pagos.jsx (pendientes, historial con corrección/eliminación)
     admin/Clientes.jsx · ModalPerfil.jsx (ficha, clínico, paquetes, historial) · ModalCliente.jsx (alta/edición, 3 tablas) · ModalVenta.jsx (cupones) · ModalesCompra.jsx (cobro, editar compra/pagos, datos de alta)
 supabase/
-  01-schema.sql      esquema normalizado Fase 3: 23 tablas, UUIDs, FKs
+  01-schema.sql      esquema normalizado Fase 3: 24 tablas, UUIDs, FKs
   02-rls.sql         políticas RLS por rol (44), helpers security definer, grants por columna
 pruebas/
   contraste-temas.mjs  `npm run prueba:temas`: falla si algún tema de color baja del contraste objetivo
@@ -106,7 +106,7 @@ actualizar los logotipos en los dos lados.**
 
 ## Dominio (heredado de Fase 2, ver `referencia/nexo-pilates.html`)
 
-Colecciones del estado global `db`: `clientes`, `profesores`, `clases` (con `reservas[]` y `listaEspera[]`), `compras` (con `pagos[]`), `catalogo` (paquetes), `productos`, `ventas`, `egresos`, `cupones`, `cuponUsos`, `salas`, `invitados`, `noticias`, `categorias`, `tiposClase`, `config`, `seq`. Ids correlativos en cliente; `clases.instructor` referencia al profesor por nombre. En Fase 3 todo esto pasa a las 23 tablas de `supabase/01-schema.sql` con UUIDs y FKs.
+Colecciones del estado global `db`: `clientes`, `profesores`, `clases` (con `reservas[]` y `listaEspera[]`), `compras` (con `pagos[]`), `catalogo` (paquetes), `productos`, `ventas`, `egresos`, `cupones`, `cuponUsos`, `salas`, `invitados`, `noticias`, `categorias`, `tiposClase`, `config`, `seq`. Ids correlativos en cliente; `clases.instructor` referencia al profesor por nombre. En Fase 3 todo esto pasa a las 24 tablas de `supabase/01-schema.sql` con UUIDs y FKs.
 
 Roles Fase 2: `admin` (PIN), `alumno` (`vPortal`), `profesor` (`vPortalProfe`), `modoCliente` (kiosko). Roles Fase 3: `admin`, `instructor`, `alumno` (enum `rol_usuario`, tabla `perfiles` uid → rol).
 
@@ -147,4 +147,5 @@ Decisiones abiertas: WhatsApp manual asistido vs API; edición de perfil por ins
 - No editar datos directamente en Supabase; siempre desde la app.
 - **Color**: el escritorio tiene seis temas, uno por tono del manual. El admin elige el lienzo en *Respaldo → Colores del escritorio* y el resto se deriva en `src/datos/tema.js` con el contraste calculado; se guarda en `config.tema` y vale para toda la app. Nunca escribir un color a mano en un JSX: sale de un token o de `parInstructor()`. Correr `npm run prueba:temas` al tocar la paleta o la derivación.
 - **Credencial y llegada**: cada alumna tiene `clientes.qr_token`, que es lo que lleva el QR (no el `codigo`, que es corto y adivinable). Recepción escanea en *Personas → Recepción* y la llegada queda en `reservas.llegada_ts` + `llegada_via` (`qr` | `codigo` | `manual`). El escaneo vive en `src/lectorqr.js` y tiene dos motores: `BarcodeDetector` donde existe (Chrome y Edge) y `jsqr` donde no (Safari y Firefox). `jsqr` es la **única dependencia de interfaz** del repo y entra con `import()` dinámico para que quede en su propio trozo: solo lo descarga recepción al encender la cámara. Si la cámara no se puede usar, la pantalla lo dice y la llegada se registra por código o desde la lista. El generador de QR es propio (`src/qr.js`), sin dependencias: al tocarlo hay que correr `npm run prueba:qr` y, si se cambia la codificación, volver a verificar con un lector real. El alta de una alumna abre su perfil directo en *Credencial*, y `guardarCredencial()` la entrega como imagen: dibuja la tarjeta en un lienzo con los tokens del tema vigente y en celular abre la hoja de compartir —el camino hasta `share()` es síncrono a propósito, porque iOS solo la permite dentro del gesto del usuario—. **La credencial en la wallet del teléfono quedó diferida por costo**; los requisitos están en `docs/PENDIENTES.md`.
+- **Mapa del cuerpo**: las lesiones, dolores y cirugías se marcan sobre una figura en *Alta/edición → Historia clínica* y se leen en la ficha del alumno. Cada marca es una fila de `clientes_zonas` (zona + lado + tipo + nota + desde), con la **misma política RLS que el expediente**: el instructor no entra, se queda con la bandera de `clientes_alerta_salud`. **Izquierda y derecha son las del cuerpo de la alumna, no las del dibujo**: de frente, su lado derecho se ve a la izquierda de la pantalla. Los campos de texto `lesiones` y `operaciones` **se quedan**: el mapa dice dónde, el texto dice cuándo y cómo.
 - Diseño minimalista. La identidad vigente es el manual `docs/IDENTIDAD NEXO.pdf` (20-nov-2026): Alabastro #FAF5EF, Blush Ballet #E8C1C5, Luz Champagne #F8D1AA, Madera Miel #AA794D, Ciruela Cacao #3B1C24 y Ónix Mate #241F20, con Cormorant para display y Montserrat para cuerpo. Todo el color entra por los tokens de `src/estilos.css`; el detalle y las excepciones están en `DESIGN.md`.

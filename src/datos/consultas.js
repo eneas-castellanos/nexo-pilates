@@ -143,6 +143,10 @@ export function notificacionesMes(t) {
 /* ---- Alumnos: ficha, clínico, historial ---- */
 export const clinicoDe = (t, clienteId) => t.clientes_clinico.find(x => x.cliente_id === clienteId) || null;
 export const alertaSaludDe = (t, clienteId) => t.clientes_alerta_salud.find(x => x.cliente_id === clienteId) || null;
+/** Zonas marcadas en el mapa del cuerpo, las cirugías al final porque son historia, no estado. */
+export const zonasDe = (t, clienteId) => t.clientes_zonas
+  .filter(x => x.cliente_id === clienteId)
+  .sort((a, b) => (a.tipo === "cirugia") - (b.tipo === "cirugia") || a.zona.localeCompare(b.zona));
 export const invitadosDe = (t, clienteId) => t.invitados.filter(i => i.alumno_id === clienteId);
 export function historialDe(t, clienteId) {
   const porClase = new Map(t.clases.map(c => [c.id, c]));

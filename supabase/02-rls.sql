@@ -68,7 +68,7 @@ do $$
 declare t text;
 begin
   foreach t in array array[
-    'clientes','clientes_clinico','clientes_alerta_salud','profesores','perfiles',
+    'clientes','clientes_clinico','clientes_zonas','clientes_alerta_salud','profesores','perfiles',
     'salas','categorias','tipos_clase','clases','reservas','lista_espera',
     'paquetes','compras','pagos','productos','ventas','egresos',
     'cupones','cupon_usos','invitados','avisos','config','notificaciones_log'
@@ -124,6 +124,19 @@ create policy clinico_alumno on clientes_clinico
   for select to authenticated using (cliente_id = mi_cliente_id());
 create policy clinico_alumno_edita on clientes_clinico
   for update to authenticated
+  using (cliente_id = mi_cliente_id()) with check (cliente_id = mi_cliente_id());
+
+-- El mapa del cuerpo es tan sensible como el expediente —de hecho dice
+-- más, porque es el diagnóstico hecho visible—, así que lleva la misma
+-- política: admin y la propia alumna. El instructor tampoco entra aquí.
+create policy zonas_admin on clientes_zonas
+  for all to authenticated using (es_admin()) with check (es_admin());
+-- Una sola política `for all` y no un select aparte: dos políticas que se
+-- solapan se suman con OR y es justo así como se abre una tabla sin que
+-- nada avise. La alumna sí necesita insertar y borrar, no solo editar,
+-- porque marcar una zona es crear una fila.
+create policy zonas_alumno on clientes_zonas
+  for all to authenticated
   using (cliente_id = mi_cliente_id()) with check (cliente_id = mi_cliente_id());
 
 -- Bandera sin diagnóstico: esto SÍ lo ve el instructor de la clase.

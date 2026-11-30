@@ -6,7 +6,7 @@ import { semilla } from "./semilla.js";
 import { salasFijas } from "./estudio.js";
 
 export const TABLAS = [
-  "clientes", "clientes_clinico", "clientes_alerta_salud", "profesores", "perfiles",
+  "clientes", "clientes_clinico", "clientes_zonas", "clientes_alerta_salud", "profesores", "perfiles",
   "salas", "categorias", "tipos_clase", "clases", "reservas", "lista_espera",
   "paquetes", "compras", "pagos", "productos", "ventas", "egresos",
   "cupones", "cupon_usos", "invitados", "avisos", "config", "notificaciones_log",

@@ -7,6 +7,7 @@ import { useAccion } from "../../ui/useAccion.js";
 import { useModal } from "../../ui/Modal.jsx";
 import Avatar from "../../ui/Avatar.jsx";
 import Credencial, { imprimirCredencial, guardarCredencial } from "../../ui/Credencial.jsx";
+import MapaCuerpo, { ListaZonas } from "../../ui/MapaCuerpo.jsx";
 import ModalCliente from "./ModalCliente.jsx";
 import ModalVenta from "./ModalVenta.jsx";
 import { ModalPago, ModalCompra, ModalDatosAlta } from "./ModalesCompra.jsx";
@@ -33,7 +34,10 @@ export default function ModalPerfil({ clienteId, pestana = "perfil" }) {
   const hist = q.historialDe(t, clienteId);
   const nAsis = hist.filter(x => x.r.estado === "asistio").length, nCanc = hist.filter(x => x.r.estado === "cancelada").length, nFaltas = hist.filter(x => x.r.estado === "falta").length;
   const invs = q.invitadosDe(t, clienteId);
-  const hayClinico = cl && (cl.tipo_sangre || cl.alergias || cl.lesiones || cl.operaciones || cl.permiso_path);
+  const zonas = q.zonasDe(t, clienteId);
+  // Una alumna puede tener marcado el mapa sin nada escrito, así que el
+  // recuadro clínico también aparece por las zonas.
+  const hayClinico = !!zonas.length || !!(cl && (cl.tipo_sangre || cl.alergias || cl.lesiones || cl.operaciones || cl.permiso_path));
   const fila = ({ cl: k, r }, conInst) => (
     <div className="alerta-item" key={r.id}><div className="txt"><b>{q.nombreTipo(t, k)}</b><span>{fmtFecha(k.fecha)} {hm(k.hora)}{conInst && q.nombreInstructor(t, k) ? " · " + q.nombreInstructor(t, k) : ""}{r.estado === "cancelada" ? " · canceló el " + fmtTs(r.cancelada_ts) + (r.cancelada_por ? " (" + r.cancelada_por + ")" : "") : ""}</span></div>{CHIPS[r.estado]}</div>);
 
@@ -60,11 +64,15 @@ export default function ModalPerfil({ clienteId, pestana = "perfil" }) {
       {tab === "perfil" && <div>
         {c.notas && <p style={{ fontSize: 13, background: "var(--arena)", padding: "8px 10px", borderRadius: 8, marginBottom: 10 }}>📝 {c.notas}</p>}
         {hayClinico && <div style={{ fontSize: 13, background: "var(--azul-bg)", padding: "10px 12px", borderRadius: 10, marginBottom: 10 }}>
-          <b>🩺 Historia clínica</b>{cl.tipo_sangre && <span className="chip rojo" style={{ marginLeft: 8 }}>🩸 {cl.tipo_sangre}</span>}
-          {cl.alergias && <div style={{ marginTop: 4 }}><b>⚠️ Alergias:</b> {cl.alergias}</div>}
-          {cl.lesiones && <div style={{ marginTop: 4 }}><b>Lesiones actuales:</b> {cl.lesiones}</div>}
-          {cl.operaciones && <div style={{ marginTop: 4 }}><b>Operaciones:</b> {cl.operaciones}</div>}
-          <div style={{ marginTop: 6 }}>{cl.permiso_path ? <><span className="chip ok">📎 Permiso médico: {cl.permiso_nombre} ({fmtFecha(cl.permiso_fecha)})</span> <button className="btn mini sec" onClick={() => descargar(cl.permiso_path, cl.permiso_nombre)}>Descargar</button></> : <span className="chip ambar">Sin permiso médico adjunto</span>}</div>
+          <b>🩺 Historia clínica</b>{cl?.tipo_sangre && <span className="chip rojo" style={{ marginLeft: 8 }}>🩸 {cl.tipo_sangre}</span>}
+          {cl?.alergias && <div style={{ marginTop: 4 }}><b>⚠️ Alergias:</b> {cl.alergias}</div>}
+          {cl?.lesiones && <div style={{ marginTop: 4 }}><b>Lesiones actuales:</b> {cl.lesiones}</div>}
+          {cl?.operaciones && <div style={{ marginTop: 4 }}><b>Operaciones:</b> {cl.operaciones}</div>}
+          {!!zonas.length && <div className="zonas-ficha">
+            <MapaCuerpo zonas={zonas} alto={210} />
+            <ListaZonas zonas={zonas} />
+          </div>}
+          <div style={{ marginTop: 6 }}>{cl?.permiso_path ? <><span className="chip ok">📎 Permiso médico: {cl.permiso_nombre} ({fmtFecha(cl.permiso_fecha)})</span> <button className="btn mini sec" onClick={() => descargar(cl.permiso_path, cl.permiso_nombre)}>Descargar</button></> : <span className="chip ambar">Sin permiso médico adjunto</span>}</div>
         </div>}
         {al && al.tiene_restriccion && <p className="chip ambar" style={{ marginBottom: 10 }}>⚠️ Bandera para instructores: {al.nota_breve || "restricción física"}</p>}
         {nFaltas >= 3 && <p className="chip rojo" style={{ marginBottom: 10 }}>🚨 {nFaltas} faltas acumuladas</p>}

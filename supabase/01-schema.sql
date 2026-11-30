@@ -72,6 +72,33 @@ create table if not exists clientes_clinico (
   actualizado_en timestamptz not null default now()
 );
 
+-- Mapa del cuerpo: una fila por zona marcada. Es la misma información
+-- que `clientes_clinico.lesiones` / `.operaciones` pero codificada, para
+-- verla de un vistazo y poder preguntarla ("cuántas alumnas con lumbar").
+-- NO las reemplaza: el texto libre guarda el matiz ("molestia al
+-- flexionar") que un código de zona no puede decir.
+--
+-- Va en tabla aparte y no en un jsonb dentro de clientes_clinico porque
+-- toda la Fase 3 existe para no volver a tener blobs. Es tan sensible
+-- como el bloque clínico y lleva exactamente su misma política.
+create table if not exists clientes_zonas (
+  id         uuid primary key default gen_random_uuid(),
+  cliente_id uuid not null references clientes(id) on delete cascade,
+  zona       text not null check (zona in (
+               'cuello','hombro','codo','muñeca','mano','pecho','abdomen',
+               'dorsal','lumbar','cadera','cuadriceps','isquios','rodilla',
+               'gemelo','tobillo','pie')),
+  -- El lado es del cuerpo de la alumna, no del dibujo: de frente, su
+  -- lado derecho se ve a la izquierda de la pantalla.
+  lado       text not null default 'centro' check (lado in ('izq','der','centro')),
+  tipo       text not null check (tipo in ('lesion','dolor','cirugia')),
+  nota       text,
+  desde      date,
+  creado_en  timestamptz not null default now(),
+  unique (cliente_id, zona, lado)
+);
+create index if not exists idx_zonas_cliente on clientes_zonas (cliente_id);
+
 -- Bandera no sensible derivada del bloque clínico, para que el
 -- instructor sepa que debe consultar sin ver el diagnóstico.
 create table if not exists clientes_alerta_salud (

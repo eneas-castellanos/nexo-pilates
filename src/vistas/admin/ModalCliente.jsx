@@ -6,6 +6,7 @@ import { leerArchivo } from "../../datos/archivos.js";
 import { useAccion } from "../../ui/useAccion.js";
 import { useModal } from "../../ui/Modal.jsx";
 import CampoFoto from "../../ui/CampoFoto.jsx";
+import { EditorZonas } from "../../ui/MapaCuerpo.jsx";
 import ModalPerfil from "./ModalPerfil.jsx";
 import { hoyStr } from "../../utiles.js";
 
@@ -31,6 +32,7 @@ export default function ModalCliente({ clienteId, alTerminar }) {
   const [k, setK] = useState(() => ({ tipo_sangre: cl?.tipo_sangre || "", alergias: cl?.alergias || "", lesiones: cl?.lesiones || "", operaciones: cl?.operaciones || "",
     permiso_path: cl?.permiso_path || null, permiso_nombre: cl?.permiso_nombre || null, permiso_fecha: cl?.permiso_fecha || null }));
   const [a, setA] = useState(() => ({ tiene_restriccion: !!al?.tiene_restriccion, nota_breve: al?.nota_breve || "" }));
+  const [z, setZ] = useState(() => (clienteId ? q.zonasDe(t, clienteId) : []));
   const sd = (key, v) => setD(x => ({ ...x, [key]: v }));
   const sk = (key, v) => setK(x => ({ ...x, [key]: v }));
 
@@ -45,7 +47,7 @@ export default function ModalCliente({ clienteId, alTerminar }) {
       if (r.ok) { cerrar(); if (alTerminar) alTerminar("invitados"); }
       return;
     }
-    const r = await ejecutar(api.guardarCliente, clienteId || null, d, k, a);
+    const r = await ejecutar(api.guardarCliente, clienteId || null, d, k, a, z);
     if (!r.ok) return;
     // Al dar de alta se abre el perfil en la credencial, que es lo que hay que
     // entregarle a la alumna en ese momento: imprimirla o mandarle la imagen.
@@ -91,6 +93,9 @@ export default function ModalCliente({ clienteId, alTerminar }) {
           <div><label>Alergias</label><input value={k.alergias} onChange={e => sk("alergias", e.target.value)} placeholder="Ej. penicilina, látex, polen…" /></div></div>
         <div className="fila uno"><div><label>Lesiones actuales</label><textarea rows={3} value={k.lesiones} onChange={e => sk("lesiones", e.target.value)} placeholder="Ej. molestia lumbar al flexionar; tendinitis hombro derecho…" /></div></div>
         <div className="fila uno"><div><label>Operaciones / cirugías previas</label><textarea rows={3} value={k.operaciones} onChange={e => sk("operaciones", e.target.value)} placeholder="Ej. rodilla izquierda (2022), cesárea (2020)…" /></div></div>
+        <div className="fila uno"><div><label>Mapa del cuerpo</label>
+          <EditorZonas zonas={z} onChange={setZ} />
+          <p style={{ fontSize: 12, color: "var(--gris)", marginTop: 6 }}>El mapa dice <b>dónde</b>; los dos campos de arriba, cuándo y cómo. Se guardan los dos.</p></div></div>
         <div className="fila uno"><div><label>Permiso médico (PDF o imagen, máx. 3 MB)</label>
           <input type="file" accept=".pdf,image/*" onChange={cargarPermiso} />
           <div style={{ marginTop: 8 }}>{k.permiso_path ? <><span className="chip ok">📎 {k.permiso_nombre}</span> <button type="button" className="btn mini ghost" onClick={() => setK(x => ({ ...x, permiso_path: null, permiso_nombre: null, permiso_fecha: null }))}>✕ Quitar</button></> : <span className="chip gris">Sin archivo adjunto</span>}</div></div></div>

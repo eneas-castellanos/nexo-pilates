@@ -7,6 +7,7 @@ const id = (p, n) => `00000000-0000-4000-8000-${p}${String(n).padStart(8, "0")}`
 export const ID = {
   cat: n => id("0ca7", n), tipo: n => id("71d0", n), paq: n => id("0a90", n),
   prof: n => id("0f0f", n), cli: n => id("c11e", n), clase: n => id("c1a5", n), res: n => id("4e5e", n),
+  zona: n => id("20a5", n),
   compra: n => id("c0a0", n), pago: n => id("0a60", n), prod: n => id("0d0d", n), egr: n => id("e6e6", n),
   aviso: n => id("a1a1", n), cupon: n => id("c090", n), inv: n => id("1a1a", n), esp: n => id("e5e5", n), venta: n => id("0e7a", n),
 };
@@ -63,6 +64,12 @@ export function semilla() {
   const clientes_clinico = [
     { cliente_id: ID.cli(1), tipo_sangre: "O+", alergias: "Ninguna", lesiones: "Hernia L4-L5 (2024)", operaciones: null, permiso_path: null, permiso_nombre: null, permiso_fecha: null, actualizado_en: hoy },
     { cliente_id: ID.cli(3), tipo_sangre: "A-", alergias: "Penicilina", lesiones: null, operaciones: "Rodilla derecha 2022", permiso_path: null, permiso_nombre: null, permiso_fecha: null, actualizado_en: hoy },
+  ];
+  // Mapa del cuerpo: las mismas lesiones de arriba, pero codificadas.
+  const clientes_zonas = [
+    { id: ID.zona(1), cliente_id: ID.cli(1), zona: "lumbar", lado: "centro", tipo: "lesion", nota: "Hernia L4-L5", desde: sumarDias(hoy, -700), creado_en: hoy },
+    { id: ID.zona(2), cliente_id: ID.cli(1), zona: "isquios", lado: "der", tipo: "dolor", nota: "Tira al estirar", desde: sumarDias(hoy, -40), creado_en: hoy },
+    { id: ID.zona(3), cliente_id: ID.cli(3), zona: "rodilla", lado: "der", tipo: "cirugia", nota: "Menisco", desde: sumarDias(hoy, -1400), creado_en: hoy },
   ];
   const clientes_alerta_salud = [
     { cliente_id: ID.cli(1), tiene_restriccion: true, nota_breve: "Evitar carga en columna lumbar" },
@@ -186,5 +193,5 @@ export function semilla() {
 • Uso de calcetas antiderrapantes obligatorio en Reformer.`,
   }];
 
-  return { categorias, tipos_clase, paquetes, salas, profesores, clientes, clientes_clinico, clientes_alerta_salud, compras, pagos, clases, reservas, lista_espera, productos, ventas, egresos, cupones, cupon_usos: [], invitados, avisos, config, perfiles: [], notificaciones_log: [] };
+  return { categorias, tipos_clase, paquetes, salas, profesores, clientes, clientes_clinico, clientes_zonas, clientes_alerta_salud, compras, pagos, clases, reservas, lista_espera, productos, ventas, egresos, cupones, cupon_usos: [], invitados, avisos, config, perfiles: [], notificaciones_log: [] };
 }
