@@ -215,3 +215,41 @@ export function cancelacionesMes(t, mes) {
     .sort((a, b) => (b.r.cancelada_ts || "").localeCompare(a.r.cancelada_ts || ""));
 }
 export function clasesImpartidasMes(t, profesorId, mes) { return t.clases.filter(c => c.profesor_id === profesorId && c.fecha.slice(0, 7) === mes && claseYaPaso(c)).length; }
+
+/* ---- Credencial y llegada al estudio ---- */
+// Lo que lleva impreso el QR: el prefijo distingue una credencial de Nexo de
+// cualquier otro código que alguien ponga delante de la cámara.
+export const PREFIJO_QR = "NEXO:";
+export const textoCredencial = cl => PREFIJO_QR + (cl.qr_token || "");
+
+/** Resuelve lo escaneado o tecleado a una alumna: primero por token, luego por código. */
+export function porCredencial(t, valor) {
+  const v = String(valor || "").trim();
+  if (!v) return null;
+  const token = v.toUpperCase().startsWith(PREFIJO_QR) ? v.slice(PREFIJO_QR.length) : v;
+  if (!token) return null;
+  return t.clientes.find(c => c.qr_token && c.qr_token === token)
+      || t.clientes.find(c => c.codigo === token)
+      || null;
+}
+
+/** La clase de hoy a la que corresponde la llegada: la más cercana a esta hora. */
+export function reservaDeHoy(t, clienteId) {
+  const hoy = hoyStr();
+  const cand = t.reservas
+    .filter(r => r.cliente_id === clienteId && r.estado !== "cancelada")
+    .map(r => ({ r, c: t.clases.find(x => x.id === r.clase_id) }))
+    .filter(x => x.c && !x.c.cancelada && x.c.fecha === hoy);
+  if (!cand.length) return null;
+  return cand.sort((a, b) => Math.abs(minsPara(a.c)) - Math.abs(minsPara(b.c)))[0];
+}
+
+/** Las reservas de hoy, en orden de clase, con quién es y si ya llegó. */
+export function llegadasDeHoy(t) {
+  const hoy = hoyStr();
+  return t.clases
+    .filter(c => c.fecha === hoy && !c.cancelada)
+    .flatMap(c => t.reservas.filter(r => r.clase_id === c.id && r.estado !== "cancelada").map(r => ({ r, c, persona: personaDeReserva(t, r) })))
+    .filter(x => x.persona)
+    .sort((a, b) => (a.c.hora || "").localeCompare(b.c.hora || "") || a.persona.nombre.localeCompare(b.persona.nombre));
+}

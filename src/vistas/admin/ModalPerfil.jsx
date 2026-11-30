@@ -6,10 +6,11 @@ import { descargar } from "../../datos/archivos.js";
 import { useAccion } from "../../ui/useAccion.js";
 import { useModal } from "../../ui/Modal.jsx";
 import Avatar from "../../ui/Avatar.jsx";
+import Credencial, { imprimirCredencial } from "../../ui/Credencial.jsx";
 import ModalCliente from "./ModalCliente.jsx";
 import ModalVenta from "./ModalVenta.jsx";
 import { ModalPago, ModalCompra, ModalDatosAlta } from "./ModalesCompra.jsx";
-import { fmtFecha, fmtDinero, fmtTs, esCumple, hm } from "../../utiles.js";
+import { fmtFecha, fmtDinero, fmtTs, esCumple, hm, waLink } from "../../utiles.js";
 
 const CHIPS = { prereg: <span className="chip azul">Pre-registro</span>, reservada: <span className="chip ok">Confirmada</span>, asistio: <span className="chip ok">Asistió</span>, falta: <span className="chip rojo">Faltó</span>, cancelada: <span className="chip gris">Cancelada</span> };
 const p13 = { color: "var(--gris)", fontSize: 13 };
@@ -49,7 +50,8 @@ export default function ModalPerfil({ clienteId }) {
         {(c.lugar_nac || c.curp || c.rfc || c.cp || c.requiere_factura) && <p style={p13}>{c.lugar_nac ? "📍 " + c.lugar_nac : ""}{c.cp ? " · CP " + c.cp : ""}{c.curp && <> · CURP: <b>{c.curp}</b></>}{c.rfc && <> · RFC: <b>{c.rfc}</b></>}{c.requiere_factura && <> · <span className="chip azul">🧾 Requiere factura</span></>}</p>}
       </div></div>
       <div className="mini-tabs" style={{ marginTop: 4 }}><button type="button" className={tab === "perfil" ? "activo" : ""} onClick={() => setTab("perfil")}>📋 Perfil y agenda</button>
-        <button type="button" className={tab === "hist" ? "activo" : ""} onClick={() => setTab("hist")}>🗓️ Tomadas / Canceladas</button></div>
+        <button type="button" className={tab === "hist" ? "activo" : ""} onClick={() => setTab("hist")}>🗓️ Tomadas / Canceladas</button>
+        <button type="button" className={tab === "cred" ? "activo" : ""} onClick={() => setTab("cred")}>🎫 Credencial</button></div>
 
       {tab === "perfil" && <div>
         {c.notas && <p style={{ fontSize: 13, background: "var(--arena)", padding: "8px 10px", borderRadius: 8, marginBottom: 10 }}>📝 {c.notas}</p>}
@@ -77,6 +79,17 @@ export default function ModalPerfil({ clienteId }) {
         <div className="seccion-titulo" style={{ marginTop: 12 }}>Últimas clases</div>
         {!hist.length && <div className="vacio">Sin historial</div>}
         {hist.slice(0, 8).map(x => fila(x, false))}
+      </div>}
+
+      {tab === "cred" && <div>
+        <p style={{ ...p13, marginBottom: 12 }}>Recepción escanea este código al llegar la alumna y su asistencia queda con la hora exacta. Si no hay cámara, basta con teclear el código <b>{c.codigo}</b>.</p>
+        <Credencial cliente={c} px={168} />
+        <div className="pie" style={{ marginTop: 14 }}>
+          <button className="btn sec" onClick={() => ejecutar(api.rotarCredencial, c.id)}>Generar una nueva</button>
+          {c.telefono && <a className="btn sec" href={waLink(c.telefono, `Hola ${c.nombre}, tu código de alumna en Nexo Pilates es ${c.codigo}. Muéstralo al llegar al estudio.`)} target="_blank" rel="noreferrer">Enviar código por WhatsApp</a>}
+          <button className="btn" onClick={() => imprimirCredencial(c)}>Imprimir</button>
+        </div>
+        <p style={{ ...p13, marginTop: 10 }}>Al generar una credencial nueva, la anterior deja de funcionar: sirve si la alumna perdió la impresa o alguien más se quedó con ella.</p>
       </div>}
 
       {tab === "hist" && <div>

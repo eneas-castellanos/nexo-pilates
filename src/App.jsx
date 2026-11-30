@@ -10,6 +10,7 @@ import Layout from "./vistas/admin/Layout.jsx";
 import Inicio from "./vistas/admin/Inicio.jsx";
 import Agenda from "./vistas/admin/Agenda.jsx";
 import Clientes from "./vistas/admin/Clientes.jsx";
+import Recepcion from "./vistas/admin/Recepcion.jsx";
 import POS from "./vistas/admin/POS.jsx";
 import Pagos from "./vistas/admin/Pagos.jsx";
 import Invitados from "./vistas/admin/Invitados.jsx";
@@ -41,6 +42,7 @@ function Admin() {
       {vista === "inicio" && <Inicio alertas={alertas} irA={irA} />}
       {vista === "agenda" && <Agenda />}
       {vista === "clientes" && <Clientes params={params} irA={irA} />}
+      {vista === "recepcion" && <Recepcion />}
       {vista === "pos" && <POS />}
       {vista === "pagos" && <Pagos alertas={alertas} />}
       {vista === "invitados" && <Invitados irA={irA} />}

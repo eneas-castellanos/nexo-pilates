@@ -6,6 +6,7 @@ import * as api from "../datos/api.js";
 import { useAccion } from "../ui/useAccion.js";
 import { useModal } from "../ui/Modal.jsx";
 import Avatar from "../ui/Avatar.jsx";
+import Credencial from "../ui/Credencial.jsx";
 import { CardAvisos, CardPoliticas, HeroPortal } from "../ui/CardsEstudio.jsx";
 import { SelectorLugar } from "./admin/MapaSala.jsx";
 import { hoyStr, fechaStr, fmtFecha, fmtDinero, fmtTs, esCumple, claseYaPaso, ahoraHM, hm } from "../utiles.js";
@@ -69,6 +70,11 @@ export default function PortalAlumno() {
         <p style={{ fontSize: 13.5, marginTop: 4 }}>Tus clases pagadas ({cr.pagadas}) ya fueron utilizadas o tu paquete venció. Realiza tu pago en recepción para poder reservar de nuevo.</p></div>
         : cr.vence ? <div className="card" style={{ padding: "12px 20px", fontSize: 13.5 }}>🎟️ Tu paquete vence el <b>{fmtFecha(cr.vence)}</b>{cr.pendientes ? ` · 🕓 tienes ${cr.pendientes} paquete(s) más que se activarán al usarlos` : ""}{cr.saldo > 0 && <> · <span style={{ color: "var(--rojo)" }}>tienes un saldo pendiente de <b>{fmtDinero(cr.saldo)}</b></span></>}</div>
         : cr.pendientes ? <div className="card" style={{ padding: "12px 20px", fontSize: 13.5 }}>🕓 Tienes un paquete <b>pendiente de activar</b>: su vigencia empezará a correr con tu primera reserva.</div> : null}
+
+      <div className="card"><div className="seccion-titulo">🎫 Mi credencial</div>
+        <p style={{ fontSize: 13.5, color: "var(--gris)", marginBottom: 12 }}>Muestra este código al llegar al estudio y tu asistencia queda registrada con la hora.</p>
+        <Credencial cliente={c} px={150} />
+      </div>
 
       <div className="card"><div className="seccion-titulo">📌 Mis próximas clases</div>
         {!mias.length && <div className="vacio">No tienes clases reservadas</div>}

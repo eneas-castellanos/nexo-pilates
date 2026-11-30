@@ -51,6 +51,9 @@ export function semilla() {
     fecha_nac: `${1985 + i}-0${(i % 9) + 1}-${String(3 + i * 2).padStart(2, "0")}`,
     lugar_nac: "CDMX", curp: null, rfc: null, cp: "06600", requiere_factura: i % 4 === 0,
     emer_nombre: "Contacto " + nombre.split(" ")[0], emer_tel: "5215500000000", notas: "", foto_path: null, activo: true,
+    // Token de la credencial. En la semilla es fijo para que el QR de una
+    // alumna no cambie en cada recarga y se pueda probar imprimiéndolo.
+    qr_token: "semilla" + String(i + 1).padStart(2, "0") + "0000000000",
     creado_en: sumarDias(hoy, -90 + i * 7), actualizado_en: hoy,
   }));
   // Ana cumple hoy (para probar la comunicación de cumpleaños)

@@ -49,6 +49,10 @@ create table if not exists clientes (
   emer_tel      text,
   notas         text,
   foto_path     text,            -- Storage: bucket 'fotos'
+  -- Credencial de la alumna: lo que lleva el QR. Es un token propio y no el
+  -- `codigo`, que es corto y correlativo: quien adivine un código no debe
+  -- poder registrar la llegada de otra. Se puede rotar sin tocar el código.
+  qr_token      text unique,
   activo        boolean not null default true,
   creado_en     timestamptz not null default now(),
   actualizado_en timestamptz not null default now()
@@ -163,6 +167,10 @@ create table if not exists reservas (
   estado        estado_reserva not null default 'prereg',
   lugar         text,
   confirmada_ts timestamptz,
+  -- Llegada al estudio, con la hora exacta y por dónde entró: 'qr' (se escaneó
+  -- la credencial), 'codigo' (se tecleó) o 'manual' (recepción la marcó).
+  llegada_ts    timestamptz,
+  llegada_via   text check (llegada_via in ('qr', 'codigo', 'manual')),
   cancelada_ts  timestamptz,
   cancelada_por text,
   creado_en     timestamptz not null default now(),

@@ -15,10 +15,25 @@ const CLAVE = "nexoPilatesSandboxV2";
 
 function vacio() { const t = {}; TABLAS.forEach(n => { t[n] = []; }); return t; }
 
+/* Los datos guardados antes de que existiera la credencial no traen `qr_token`.
+   Se les pone uno al cargar, para que el QR de recepción sirva sin reiniciar
+   la demostración ni perder lo que el usuario ya tenga capturado. */
+function alDia(t) {
+  const sinToken = (t.clientes || []).some(c => !c.qr_token);
+  if (!sinToken) return t;
+  const token = () => {
+    const b = new Uint8Array(10);
+    if (globalThis.crypto && crypto.getRandomValues) crypto.getRandomValues(b);
+    else for (let i = 0; i < b.length; i++) b[i] = Math.floor(Math.random() * 256);
+    return Array.from(b, x => x.toString(16).padStart(2, "0")).join("");
+  };
+  return { ...t, clientes: t.clientes.map(c => (c.qr_token ? c : { ...c, qr_token: token() })) };
+}
+
 function cargar() {
   try {
     const d = JSON.parse(localStorage.getItem(CLAVE));
-    if (d && d.tablas && d.tablas.clientes) return { ...vacio(), ...d.tablas, salas: salasFijas() };
+    if (d && d.tablas && d.tablas.clientes) return alDia({ ...vacio(), ...d.tablas, salas: salasFijas() });
   } catch { /* sin datos previos */ }
   const t = { ...vacio(), ...semilla() };
   return t;
@@ -54,7 +69,7 @@ export const almacen = {
   eliminarDonde(n, pred) { tablas = { ...tablas, [n]: (tablas[n] || []).filter(f => !pred(f)) }; notificar(); },
   reiniciar() { localStorage.removeItem(CLAVE); tablas = { ...vacio(), ...semilla() }; notificar(); },
   exportar() { return JSON.stringify({ tablas, exportado: new Date().toISOString() }, null, 1); },
-  importar(json) { const d = JSON.parse(json); if (!d.tablas || !d.tablas.clientes) throw new Error("Archivo no válido"); tablas = { ...vacio(), ...d.tablas, salas: salasFijas() }; notificar(); },
+  importar(json) { const d = JSON.parse(json); if (!d.tablas || !d.tablas.clientes) throw new Error("Archivo no válido"); tablas = alDia({ ...vacio(), ...d.tablas, salas: salasFijas() }); notificar(); },
   suscribir(fn) { oyentes.add(fn); return () => oyentes.delete(fn); },
 };
 

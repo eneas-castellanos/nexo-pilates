@@ -3,14 +3,14 @@
 // Cada función devuelve { ok, mensaje } o { ok:false, error }.
 import { almacen } from "./almacen.js";
 import * as q from "./consultas.js";
-import { uuid, hoyStr, sumarDias, fmtFecha, claseDT, minsPara } from "../utiles.js";
+import { uuid, hoyStr, sumarDias, fmtFecha, claseDT, minsPara, horaDe, primerNombre } from "../utiles.js";
 import { LIENZOS } from "./tema.js";
 const ff = fmtFecha;
 
 const t = () => almacen.get();
 const ahora = () => new Date().toISOString();
 const ok = (mensaje, extra) => ({ ok: true, mensaje, ...extra });
-const err = error => ({ ok: false, error });
+const err = (error, extra) => ({ ok: false, error, ...extra });
 
 /* ---- Paquetes: consumo de clase (activa el paquete pendiente al primer uso) ---- */
 function consumirClase(clienteId) {
@@ -156,6 +156,55 @@ export function elegirLugar(reservaId, lugar) {
   return ok("Lugar " + lugar + " asignado");
 }
 
+/* ---- Llegada al estudio (recepción) ---- */
+/** Registra la llegada desde la credencial: `valor` es lo escaneado o tecleado. */
+export function checkInCredencial(valor, via = "qr") {
+  const tb = t();
+  const cl = q.porCredencial(tb, valor);
+  if (!cl) return err("Credencial no reconocida");
+  if (!cl.activo) return err(cl.nombre + " está dada de baja");
+  const par = q.reservaDeHoy(tb, cl.id);
+  if (!par) return err(cl.nombre + " no tiene clase reservada hoy", { cliente: cl });
+  if (par.r.llegada_ts) return err(primerNombre(cl.nombre) + " ya había registrado su llegada a las " + horaDe(par.r.llegada_ts), { cliente: cl });
+  return registrarLlegada(par.r.id, via);
+}
+
+/** Registra la llegada de una reserva concreta (recepción la marca en la lista). */
+export function checkInReserva(reservaId, via = "manual") {
+  const r = almacen.buscar("reservas", reservaId);
+  if (!r) return err("Reserva no encontrada");
+  if (r.llegada_ts) return err("Esa llegada ya estaba registrada a las " + horaDe(r.llegada_ts));
+  return registrarLlegada(reservaId, via);
+}
+
+function registrarLlegada(reservaId, via) {
+  const r = almacen.buscar("reservas", reservaId);
+  const cl = r.cliente_id ? q.cliente(t(), r.cliente_id) : q.invitado(t(), r.invitado_id);
+  const clase = almacen.buscar("clases", r.clase_id);
+  const ts = ahora();
+  // La clase ya se descontó del paquete al reservar; aquí solo se marca que llegó.
+  almacen.actualizar("reservas", reservaId, { estado: "asistio", llegada_ts: ts, llegada_via: via });
+  const tarde = clase && minsPara(clase) < -5 ? " · llegó tarde" : "";
+  return ok("¡Hola, " + primerNombre(cl ? cl.nombre : "") + "! Llegada registrada a las " + horaDe(ts) + tarde,
+    { cliente: cl, clase, hora: horaDe(ts) });
+}
+
+/** Deshace una llegada mal registrada. */
+export function deshacerLlegada(reservaId) {
+  const r = almacen.buscar("reservas", reservaId);
+  if (!r || !r.llegada_ts) return err("Esa reserva no tiene llegada registrada");
+  almacen.actualizar("reservas", reservaId, { estado: "reservada", llegada_ts: null, llegada_via: null });
+  return ok("Llegada deshecha");
+}
+
+/** Cambia el token de la credencial: la anterior deja de servir. */
+export function rotarCredencial(clienteId) {
+  const cl = q.cliente(t(), clienteId);
+  if (!cl) return err("Alumno no encontrado");
+  almacen.actualizar("clientes", clienteId, { qr_token: nuevoToken(), actualizado_en: ahora() });
+  return ok("Credencial nueva — la anterior ya no sirve");
+}
+
 /* ---- Respaldo (sandbox) ---- */
 export const exportarRespaldo = () => almacen.exportar();
 export const importarRespaldo = json => { almacen.importar(json); return ok("Respaldo restaurado"); };
@@ -167,6 +216,17 @@ function nuevoCodigo() {
   do { cod = String(Math.floor(1000 + Math.random() * 9000)); }
   while (tb.clientes.some(c => c.codigo === cod) || tb.profesores.some(p => p.codigo === cod));
   return cod;
+}
+/* Token de la credencial: 20 caracteres al azar, no adivinable y rotable. */
+function nuevoToken() {
+  const tb = t(); let tok;
+  do {
+    const b = new Uint8Array(10);
+    if (globalThis.crypto && crypto.getRandomValues) crypto.getRandomValues(b);
+    else for (let i = 0; i < b.length; i++) b[i] = Math.floor(Math.random() * 256);
+    tok = Array.from(b, x => x.toString(16).padStart(2, "0")).join("");
+  } while (tb.clientes.some(c => c.qr_token === tok));
+  return tok;
 }
 const limpio = v => { const s = (v ?? "").toString().trim(); return s === "" ? null : s; };
 
@@ -181,7 +241,7 @@ export function guardarCliente(id, datos, clinico, alerta) {
   };
   let cid = id, mensaje;
   if (id) { almacen.actualizar("clientes", id, fila); mensaje = "Alumno guardado"; }
-  else { cid = uuid(); const codigo = nuevoCodigo(); almacen.insertar("clientes", { id: cid, codigo, activo: true, creado_en: ahora(), ...fila }); mensaje = "Alumno dado de alta — código " + codigo; }
+  else { cid = uuid(); const codigo = nuevoCodigo(); almacen.insertar("clientes", { id: cid, codigo, qr_token: nuevoToken(), activo: true, creado_en: ahora(), ...fila }); mensaje = "Alumno dado de alta — código " + codigo; }
   if (clinico) {
     const cl = { tipo_sangre: limpio(clinico.tipo_sangre), alergias: limpio(clinico.alergias), lesiones: limpio(clinico.lesiones), operaciones: limpio(clinico.operaciones),
       permiso_path: clinico.permiso_path || null, permiso_nombre: clinico.permiso_nombre || null, permiso_fecha: clinico.permiso_fecha || null, actualizado_en: ahora() };

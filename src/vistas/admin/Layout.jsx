@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useSesion } from "../../auth/sesion.jsx";
 
 export const GRUPOS = [
-  { g: "personas", titulo: "Personas", items: [["clientes", "👥 Alumnos"], ["invitados", "🤝 Invitados"], ["profesores", "🧘 Profesores"]] },
+  { g: "personas", titulo: "Personas", items: [["recepcion", "🎫 Recepción"], ["clientes", "👥 Alumnos"], ["invitados", "🤝 Invitados"], ["profesores", "🧘 Profesores"]] },
   { g: "estudio", titulo: "Estudio", items: [["catalogoClases", "📚 Catálogo clases"], ["paquetes", "🎟️ Paquetes de Clases"], ["salas", "🛋️ Áreas del estudio"], ["avisos", "📣 Avisos"]] },
   { g: "ventas", titulo: "Ventas", items: [["pos", "🛒 Punto de venta"], ["productos", "🛍️ Productos"], ["cupones", "🎫 Cupones"], ["pagos", "💳 Pagos"]] },
   { g: "finanzas", titulo: "Finanzas", items: [["egresos", "📉 Egresos"], ["reportes", "📊 Reportes"]] },

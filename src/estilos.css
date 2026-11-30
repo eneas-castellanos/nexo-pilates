@@ -341,3 +341,40 @@ body.modo-cliente .main{max-width:920px;margin:0 auto;padding-top:30px}
   .hero-cliente img{width:min(220px,60%)}
   body.modo-cliente .main{padding-top:14px}
 }
+
+/* Recepción: escaneo de credencial y lista de llegadas */
+.recepcion{display:grid;grid-template-columns:minmax(280px,380px) 1fr;gap:16px;align-items:start}
+.recepcion-escaner{display:flex;flex-direction:column;gap:12px}
+.recepcion-video{background:var(--arena);border:1px solid var(--linea);border-radius:14px;overflow:hidden;min-height:190px;display:flex;align-items:center;justify-content:center}
+.recepcion-video video{width:100%;max-height:300px;object-fit:cover;display:block}
+.recepcion-nota{font-size:13px;color:var(--gris);line-height:1.5;text-align:center;margin:0;padding:12px 6px}
+.recepcion-nota.alerta{color:var(--ambar);background:var(--ambar-bg);border-radius:10px;padding:9px 12px}
+.recepcion-resultado{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:22px 16px;border-radius:14px;font-size:15px;line-height:1.45}
+.recepcion-resultado.bien{background:var(--ok-bg);color:var(--ok)}
+.recepcion-resultado.mal{background:var(--rojo-bg);color:var(--rojo)}
+.recepcion-codigo{display:flex;flex-direction:column;gap:7px;border-top:1px solid var(--linea);padding-top:13px}
+.recepcion-codigo label{font-size:12.5px;color:var(--gris)}
+.recepcion-codigo .fila{display:flex;gap:8px}
+.recepcion-codigo .fila input{flex:1;min-width:0}
+.recepcion-filtro{width:100%;margin-bottom:10px}
+.lista-fila{display:flex;align-items:center;gap:11px;padding:9px 2px;border-bottom:1px solid var(--linea)}
+.lista-fila:last-child{border-bottom:none}
+.lista-fila .txt{flex:1;min-width:0}
+.lista-fila .txt b{display:block;font-size:14px;font-weight:600}
+.lista-fila .txt span{font-size:12.5px;color:var(--gris)}
+
+/* Credencial de la alumna (el QR siempre en blanco y negro: un lector necesita contraste real) */
+.credencial{display:flex;gap:16px;align-items:center;justify-content:space-between;background:var(--blanco);border:1px solid var(--linea-fuerte);border-radius:16px;padding:16px;flex-wrap:wrap}
+.credencial-datos{display:flex;flex-direction:column;gap:11px;min-width:0}
+.credencial-estudio{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gris)}
+.credencial-persona{display:flex;align-items:center;gap:11px}
+.credencial-persona b{display:block;font-size:15.5px;font-weight:600}
+.credencial-persona span{font-size:12.5px;color:var(--gris)}
+.credencial-pie{font-size:12px;color:var(--gris)}
+.credencial-qr{background:#fff;padding:9px;border-radius:12px;border:1px solid var(--linea);flex-shrink:0}
+
+@media (max-width:860px){
+  .recepcion{grid-template-columns:1fr}
+  .credencial{justify-content:center;text-align:center}
+  .credencial-datos{align-items:center}
+}

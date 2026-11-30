@@ -52,6 +52,7 @@ src/
   App.jsx            enruta por rol de sesión: Login / Admin (Layout) / PortalAlumno / PortalProfesor / Kiosko
   estilos.css        CSS del monolito de Fase 2, sin cambios (la UI se conserva)
   utiles.js          fechas, dinero, helpers de clase (claseYaPaso, minsPara…)
+  qr.js              generador de códigos QR sin dependencias (versión 3, nivel M) para la credencial
   auth/sesion.jsx    contexto de sesión; sandbox = usuarios de acceso-local.json; Etapa 4 = Supabase Auth
   datos/
     tema.js          paleta del manual y derivación de los 6 temas de color (ver DESIGN.md)
@@ -62,10 +63,10 @@ src/
     archivos.js      fotos y permisos médicos: sandbox = data URL en *_path; Etapa 7 = Storage privado
     acceso-local.json  usuarios de desarrollo
   services/supabase.js   cliente Supabase (se usará en el adaptador de la Etapa 5)
-  ui/                Modal, Toast, Avatar, CampoFoto, CardsEstudio (avisos, políticas, hero), NavMeses, useAccion (ejecuta api + toast)
+  ui/                Modal, Toast, Avatar, CampoFoto, CardsEstudio (avisos, políticas, hero), NavMeses, Credencial (QR de la alumna), useAccion (ejecuta api + toast)
   vistas/
     Login.jsx · PortalAlumno.jsx (créditos, reservar con lugar, confirmar, cancelar, historial) · PortalProfesor.jsx (check-in, pase de lista con bandera de salud) · Kiosko.jsx (horario, equipo, productos)
-    admin/Layout.jsx (sidebar con grupos plegables) · Inicio.jsx · Agenda.jsx (día/semana/mes/año/ocupación)
+    admin/Layout.jsx (sidebar con grupos plegables) · Inicio.jsx · Agenda.jsx (día/semana/mes/año/ocupación) · Recepcion.jsx (llegadas: escaneo de credencial y registro manual)
     admin/ModalClase.jsx (pase de lista, espera, invitados) · ModalClaseForm.jsx (alta/edición) · MapaSala.jsx
     admin/ModalTema.jsx (colores del escritorio; se abre desde Respaldo)
     admin/Invitados · Profesores · CatalogoClases · Paquetes · Salas (editor de posiciones) · Avisos (+ políticas) · Productos · Cupones (+ analítica) · Egresos · Reportes (P&L, histórico, cartera, nómina, ventas, cancelaciones) · Respaldo (reglas del estudio, exportar/importar, demo)
@@ -76,6 +77,7 @@ supabase/
   02-rls.sql         políticas RLS por rol (44), helpers security definer, grants por columna
 pruebas/
   contraste-temas.mjs  `npm run prueba:temas`: falla si algún tema de color baja del contraste objetivo
+  qr.mjs               `npm run prueba:qr`: estructura y huella del generador de QR
 docs/
   PLAN-FASE3.md      plan por etapas, arquitectura destino, decisiones abiertas
   PENDIENTES.md      lista viva de pendientes (backend, diseño, decisiones de negocio, higiene) — revisar al iniciar sesión
@@ -143,4 +145,5 @@ Decisiones abiertas: WhatsApp manual asistido vs API; edición de perfil por ins
 - **RLS se valida con pruebas.** Un `or` de más en una política abre todo sin dar señal.
 - No editar datos directamente en Supabase; siempre desde la app.
 - **Color**: el escritorio tiene seis temas, uno por tono del manual. El admin elige el lienzo en *Respaldo → Colores del escritorio* y el resto se deriva en `src/datos/tema.js` con el contraste calculado; se guarda en `config.tema` y vale para toda la app. Nunca escribir un color a mano en un JSX: sale de un token o de `parInstructor()`. Correr `npm run prueba:temas` al tocar la paleta o la derivación.
+- **Credencial y llegada**: cada alumna tiene `clientes.qr_token`, que es lo que lleva el QR (no el `codigo`, que es corto y adivinable). Recepción escanea en *Personas → Recepción* y la llegada queda en `reservas.llegada_ts` + `llegada_via` (`qr` | `codigo` | `manual`). El escaneo usa `BarcodeDetector`, que hoy solo existe en Chrome y Edge; donde no está, la pantalla lo dice y se registra por código o desde la lista. El generador de QR es propio (`src/qr.js`), sin dependencias: al tocarlo hay que correr `npm run prueba:qr` y, si se cambia la codificación, volver a verificar con un lector real.
 - Diseño minimalista. La identidad vigente es el manual `docs/IDENTIDAD NEXO.pdf` (20-nov-2026): Alabastro #FAF5EF, Blush Ballet #E8C1C5, Luz Champagne #F8D1AA, Madera Miel #AA794D, Ciruela Cacao #3B1C24 y Ónix Mate #241F20, con Cormorant para display y Montserrat para cuerpo. Todo el color entra por los tokens de `src/estilos.css`; el detalle y las excepciones están en `DESIGN.md`.
