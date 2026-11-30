@@ -47,6 +47,18 @@ Lista viva. Se actualiza al cerrar cada punto (fecha entre paréntesis = cuándo
 - [ ] **Cuándo ingestar**: la propuesta es amarrarlo al lote que se publica —antes de cada push a `main` se ingesta lo que el push se lleva— en lugar de un calendario, que o llega vacío o llega tarde. Sin decidir. (20-nov-2026)
 - [ ] **Este corte debería vivir también en la bóveda** (archivo de proyecto `nexo-pilates`), no solo aquí: el `PENDIENTES.md` de la versión 1 es otro archivo y ya divergió, así que si la próxima ingesta la arranca ese chat, no verá estos hashes. Tocar la bóveda exige el protocolo completo (Fase A → aprobación → Fase B), así que queda pendiente de que Eneas lo pida. (20-nov-2026)
 
+## Funcionalidad por evaluar — análisis de competencia (30-nov-2026)
+
+Eneas compartió el promocional de **Pilates Reformer 360°** (Quadri Editores), software de administración para estudios de pilates que se renta en **$499 al mes**. El video no está en el repo: es `WhatsApp Video 2026-11-30 at 08.18.43.mp4`, 2:18 min, en las descargas de Eneas. Son diez módulos —Inicio, Agenda, Clientas, Salud, Horario, Paquetes, Caja, Instructoras, Portal clientas, Mi estudio y Roles y usuarios— y casi todos tienen equivalente en Nexo. Es una PWA y la pantalla de roles dice «Modo local · este equipo» con un solo usuario, así que lo que filmaron parece correr con los datos en el dispositivo, como el sandbox de Nexo hoy. Lo que sí es hueco:
+
+- [ ] **Credencial con QR y check-in escaneando.** Cada clienta recibe una credencial con QR; en recepción se escanea con la cámara y la asistencia queda con hora exacta. Hoy no hay una sola mención de QR en `src/` ni en el esquema, y el check-in lo hace el instructor desde su portal. Es el hueco más grande y **no depende del backend**: se puede construir y verificar en el sandbox. (30-nov-2026)
+- [ ] **Mapa del cuerpo para el bloque clínico.** Marcan lesiones, dolores y cirugías sobre un cuerpo en cuatro vistas (frente, espalda, derecho, izquierdo). `clientes_clinico.lesiones` y `.operaciones` son texto libre: es la misma información con una interfaz que se lee de un vistazo, y encaja con la separación que ya existe entre el expediente y `clientes_alerta_salud`. Tocaría el esquema (zonas codificadas en vez de texto), así que **conviene decidirlo antes de correr la Etapa 2**. (30-nov-2026)
+- [ ] **Tipo de paquete.** Ellos venden paquetes, membresías, privadas, clase suelta y cargos; su producto más vendido del mes en la demo fue «Ilimitado mensual». La tabla `paquetes` es clases + precio + vigencia + congelamiento, sin columna de tipo, así que hoy **una membresía ilimitada no se puede representar**. Es decisión de negocio antes que técnica: preguntar a Juan Antonio si quiere venderla. (30-nov-2026)
+
+Menores, anotados sin compromiso: nivel de la clienta (Activa / Intermedio) en la ficha; plantillas de mensajes de WhatsApp en `config` en vez de en el código (`waLink()` de `src/utiles.js` ya existe); y una ficha pública del estudio para mandar por WhatsApp, distinta del kiosko, que es para adentro.
+
+**Descartado a propósito**: su matriz de permisos editable (5 roles × 7 áreas, «ver y editar» / «sólo ver»). Para un estudio con un dueño, tres roles bien hechos valen más que una pantalla de permisos que alguien configure mal. Además sus permisos son por **área** y los de Nexo serán por **renglón** vía RLS, que es lo que corresponde con datos clínicos bajo la LFPDPPP.
+
 ## Decisiones abiertas del negocio (requieren al dueño, Juan Antonio González Plata)
 - [ ] Plazo de retención del permiso médico (LFPDPPP exige plazo definido). (01-sep-2026)
 - [ ] Aviso de privacidad publicado en la app (obligatorio al capturar CURP y datos clínicos). (01-sep-2026)
