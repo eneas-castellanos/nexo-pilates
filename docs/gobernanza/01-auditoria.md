@@ -3,6 +3,8 @@
 Agente auditado: **Claude Code operando la Fase 3 de Nexo Pilates** (Lectura B), según `docs/gobernanza/00-blueprint.md` v1 del 2026-09-20.
 Método: `Code/Blueprint a SO`, Prompt 01. Auditor: sesión de Claude Code en el rol de auditor, 2026-09-20. Solicitante: Eneas.
 
+> **Corrección del 30-nov-2026** · El esquema pasó de 23 a 24 tablas al agregarse `clientes_zonas` (mapa del cuerpo, decidido antes de correr la Etapa 2 para que su política RLS se pruebe junto con las demás). Se actualizó el conteo donde aparecía; el criterio es el mismo, solo cambia el número. Todo lo demás queda como se escribió el 2026-09-20.
+
 Regla aplicada: no se rediseña el agente ni se proponen herramientas nuevas. Lo que el blueprint no dice, aquí se declara como faltante; no se completa con inferencias. Cada hallazgo cita la sección del blueprint (§) o el archivo del repo que lo sustenta.
 
 ---
@@ -89,7 +91,7 @@ Nada de lo anterior requiere abrir un proyecto nuevo ni rediseñar el agente: so
 - **READY** para una prueba controlada de **alcance local** hoy mismo.
 - **BLOCKED** para cualquier corrida sobre el backend real hasta que Eneas resuelva **B1** (proyecto Supabase) y confirme **B2** (vía de ejecución del SQL). B3 y B4 se resuelven en el mismo movimiento y no cuestan una sesión aparte.
 
-Caso de uso único elegido para la prueba controlada (cierre del Prompt 01): **Etapa 2 — aplicar `supabase/01-schema.sql` al proyecto Supabase decidido y leer de vuelta las 23 tablas, FKs e índices.** Razones, todas del propio blueprint y del método: es la primera acción sobre el backend real y el motivo por el que este método se aplica a Nexo Pilates antes de tocarlo (`Code/Blueprint a SO/CLAUDE.md`); su entrada es la más pequeña (B1 + B2); su salida es la más verificable (`information_schema.tables` = 23); y su riesgo está contenido porque la base es demo y la ejecución es humana. Si Eneas prefiere no esperar B1, el caso alterno es una corrida de alcance local, que hoy está READY; la elección es suya (`[PENDIENTE · Eneas]`).
+Caso de uso único elegido para la prueba controlada (cierre del Prompt 01): **Etapa 2 — aplicar `supabase/01-schema.sql` al proyecto Supabase decidido y leer de vuelta las 24 tablas, FKs e índices.** Razones, todas del propio blueprint y del método: es la primera acción sobre el backend real y el motivo por el que este método se aplica a Nexo Pilates antes de tocarlo (`Code/Blueprint a SO/CLAUDE.md`); su entrada es la más pequeña (B1 + B2); su salida es la más verificable (`information_schema.tables` = 24); y su riesgo está contenido porque la base es demo y la ejecución es humana. Si Eneas prefiere no esperar B1, el caso alterno es una corrida de alcance local, que hoy está READY; la elección es suya (`[PENDIENTE · Eneas]`).
 
 Mínimo a corregir antes de la corrida elegida (no se abre proyecto nuevo):
 1. Eneas decide B1 y lo anota en `docs/PENDIENTES.md` (el pendiente ya existe con fecha 20-sep-2026).

@@ -17,7 +17,7 @@ flowchart TD
     G2 -- sí --> C7["7a · Preparar SQL o configuración<br/>archivo · proyecto destino · efecto · consulta de verificación"]:::claude
     C7 --> R1{{"REVIEW · esperar aprobación"}}:::paro
     R1 --> E1["7b · Eneas aplica en el dashboard de Supabase<br/>y pega el resultado"]:::humano
-    E1 --> C8["8 · Leer de vuelta<br/>contar las 23 tablas · suite RLS por rol y tabla"]:::claude
+    E1 --> C8["8 · Leer de vuelta<br/>contar las 24 tablas · suite RLS por rol y tabla"]:::claude
     C8 --> G3{"¿La evidencia cumple<br/>el criterio de éxito?"}:::paro
     G3 -- no --> STOP
     G3 -- sí --> C9["9 · Commit local, mensaje en español<br/>nunca amend"]:::claude
