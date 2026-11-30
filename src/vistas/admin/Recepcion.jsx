@@ -4,6 +4,7 @@ import * as q from "../../datos/consultas.js";
 import * as api from "../../datos/api.js";
 import { useAccion } from "../../ui/useAccion.js";
 import Avatar from "../../ui/Avatar.jsx";
+import { crearLector, puedeEscanear } from "../../lectorqr.js";
 import { hm, horaDe } from "../../utiles.js";
 
 /* Dos segundos y medio de resultado en pantalla antes de volver a escanear:
@@ -13,8 +14,7 @@ const PAUSA = 2500;
 /** Por qué no se puede escanear, dicho en una frase que sirva a quien está en el mostrador. */
 function diagnosticoCamara() {
   if (!window.isSecureContext) return "El navegador solo deja usar la cámara en sitios seguros (https) o en localhost.";
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return "Este navegador no da acceso a la cámara.";
-  if (!("BarcodeDetector" in window)) return "Este navegador no sabe leer códigos QR. Funciona en Chrome y en Edge; en Safari y Firefox hay que usar el código.";
+  if (!puedeEscanear()) return "Este navegador no da acceso a la cámara.";
   return "";
 }
 
@@ -50,17 +50,19 @@ export default function Recepcion() {
     if (!escaneando) return;
     // Se guardan en variables del efecto, no en refs: la limpieza tiene que
     // apagar *esta* cámara, no la que haya en el ref cuando le toque correr.
-    let vivo = true, timer = null, detector = null, flujo = null;
+    let vivo = true, timer = null, lector = null, flujo = null;
     const pantalla = video.current;
     (async () => {
       try {
-        detector = new window.BarcodeDetector({ formats: ["qr_code"] });
+        lector = await crearLector();
+        if (!vivo) return;
         const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
         if (!vivo) { stream.getTracks().forEach(p => p.stop()); return; }
         flujo = stream;
         if (pantalla) { pantalla.srcObject = stream; await pantalla.play(); }
       } catch (e) {
-        setAviso(e && e.name === "NotAllowedError" ? "No se dio permiso para usar la cámara." : "No se pudo abrir la cámara: " + (e && e.message));
+        if (!lector) setAviso("No se pudo preparar el lector de códigos. Revisa la conexión o registra la llegada por código.");
+        else setAviso(e && e.name === "NotAllowedError" ? "No se dio permiso para usar la cámara." : "No se pudo abrir la cámara: " + (e && e.message));
         setEscaneando(false);
         return;
       }
@@ -68,14 +70,11 @@ export default function Recepcion() {
         if (!vivo) return;
         try {
           if (!ocupado.current && pantalla && pantalla.readyState >= 2) {
-            const codigos = await detector.detect(pantalla);
-            if (codigos.length) {
-              const v = codigos[0].rawValue;
-              const ahora = Date.now();
-              if (!(v === ultimo.current.valor && ahora - ultimo.current.ts < PAUSA * 2)) {
-                ultimo.current = { valor: v, ts: ahora };
-                await registrar(v, "qr");
-              }
+            const v = await lector.leer(pantalla);
+            const ahora = Date.now();
+            if (v && !(v === ultimo.current.valor && ahora - ultimo.current.ts < PAUSA * 2)) {
+              ultimo.current = { valor: v, ts: ahora };
+              await registrar(v, "qr");
             }
           }
         } catch { /* un cuadro ilegible no es un error: se intenta con el siguiente */ }
