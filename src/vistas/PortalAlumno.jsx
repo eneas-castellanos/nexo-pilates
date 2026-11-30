@@ -6,7 +6,7 @@ import * as api from "../datos/api.js";
 import { useAccion } from "../ui/useAccion.js";
 import { useModal } from "../ui/Modal.jsx";
 import Avatar from "../ui/Avatar.jsx";
-import Credencial from "../ui/Credencial.jsx";
+import Credencial, { guardarCredencial } from "../ui/Credencial.jsx";
 import { CardAvisos, CardPoliticas, HeroPortal } from "../ui/CardsEstudio.jsx";
 import { SelectorLugar } from "./admin/MapaSala.jsx";
 import { hoyStr, fechaStr, fmtFecha, fmtDinero, fmtTs, esCumple, claseYaPaso, ahoraHM, hm } from "../utiles.js";
@@ -74,6 +74,10 @@ export default function PortalAlumno() {
       <div className="card"><div className="seccion-titulo">🎫 Mi credencial</div>
         <p style={{ fontSize: 13.5, color: "var(--gris)", marginBottom: 12 }}>Muestra este código al llegar al estudio y tu asistencia queda registrada con la hora.</p>
         <Credencial cliente={c} px={150} />
+        <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center", marginTop: 12 }}>
+          <button className="btn" onClick={() => guardarCredencial(c)}>Guardar imagen</button>
+          <span style={{ fontSize: 12.5, color: "var(--gris)" }}>Guárdala en tus fotos y funciona aunque no tengas señal en el estudio.</span>
+        </div>
       </div>
 
       <div className="card"><div className="seccion-titulo">📌 Mis próximas clases</div>

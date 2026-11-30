@@ -47,7 +47,9 @@ export default function ModalCliente({ clienteId, alTerminar }) {
     }
     const r = await ejecutar(api.guardarCliente, clienteId || null, d, k, a);
     if (!r.ok) return;
-    if (c) cerrar(); else abrir(<ModalPerfil clienteId={r.id} />);
+    // Al dar de alta se abre el perfil en la credencial, que es lo que hay que
+    // entregarle a la alumna en ese momento: imprimirla o mandarle la imagen.
+    if (c) cerrar(); else abrir(<ModalPerfil clienteId={r.id} pestana="cred" />);
   }
   function borrar() {
     if (!confirm("¿Eliminar a " + c.nombre + "? Se borrarán sus paquetes, reservas y accesos. Esta acción no se puede deshacer.")) return;

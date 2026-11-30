@@ -6,7 +6,7 @@ import { descargar } from "../../datos/archivos.js";
 import { useAccion } from "../../ui/useAccion.js";
 import { useModal } from "../../ui/Modal.jsx";
 import Avatar from "../../ui/Avatar.jsx";
-import Credencial, { imprimirCredencial } from "../../ui/Credencial.jsx";
+import Credencial, { imprimirCredencial, guardarCredencial } from "../../ui/Credencial.jsx";
 import ModalCliente from "./ModalCliente.jsx";
 import ModalVenta from "./ModalVenta.jsx";
 import { ModalPago, ModalCompra, ModalDatosAlta } from "./ModalesCompra.jsx";
@@ -15,12 +15,16 @@ import { fmtFecha, fmtDinero, fmtTs, esCumple, hm, waLink } from "../../utiles.j
 const CHIPS = { prereg: <span className="chip azul">Pre-registro</span>, reservada: <span className="chip ok">Confirmada</span>, asistio: <span className="chip ok">Asistió</span>, falta: <span className="chip rojo">Faltó</span>, cancelada: <span className="chip gris">Cancelada</span> };
 const p13 = { color: "var(--gris)", fontSize: 13 };
 
-/** Perfil del alumno: datos, historia clínica, paquetes, historial de clases. */
-export default function ModalPerfil({ clienteId }) {
+/**
+ * Perfil del alumno: datos, historia clínica, paquetes, historial de clases.
+ * `pestana` permite abrirlo directo en una sección: el alta de un alumno nuevo
+ * cae en «Credencial», que es lo que hay que entregarle en ese momento.
+ */
+export default function ModalPerfil({ clienteId, pestana = "perfil" }) {
   const t = useAlmacen();
   const ejecutar = useAccion();
   const { abrir, cerrar } = useModal();
-  const [tab, setTab] = useState("perfil");
+  const [tab, setTab] = useState(pestana);
   const [filtro, setFiltro] = useState("todas");
   const c = q.cliente(t, clienteId);
   if (!c) return <><h3>Alumno no encontrado</h3><div className="pie"><button className="btn sec" onClick={cerrar}>Cerrar</button></div></>;
@@ -87,6 +91,7 @@ export default function ModalPerfil({ clienteId }) {
         <div className="pie" style={{ marginTop: 14 }}>
           <button className="btn sec" onClick={() => ejecutar(api.rotarCredencial, c.id)}>Generar una nueva</button>
           {c.telefono && <a className="btn sec" href={waLink(c.telefono, `Hola ${c.nombre}, tu código de alumna en Nexo Pilates es ${c.codigo}. Muéstralo al llegar al estudio.`)} target="_blank" rel="noreferrer">Enviar código por WhatsApp</a>}
+          <button className="btn sec" onClick={() => guardarCredencial(c)}>Guardar imagen</button>
           <button className="btn" onClick={() => imprimirCredencial(c)}>Imprimir</button>
         </div>
         <p style={{ ...p13, marginTop: 10 }}>Al generar una credencial nueva, la anterior deja de funcionar: sirve si la alumna perdió la impresa o alguien más se quedó con ella.</p>
