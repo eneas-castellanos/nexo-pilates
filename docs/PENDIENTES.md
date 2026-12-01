@@ -58,6 +58,22 @@ Eneas compartió el promocional de **Pilates Reformer 360°** (Quadri Editores),
 
 - [x] **El conteo de tablas en los entregables de gobernanza.** **Hecho (30-nov-2026).** Con `clientes_zonas` son 24. Se corrigieron los 13 conteos de `00-blueprint.md`, `01-auditoria.md`, `02-test-pack.md` y `diagrama-proceso.mmd`, y los tres documentos en prosa llevan una nota fechada que dice qué cambió y que lo demás queda como se escribió el 20-sep-2026.
 
+## Huecos que destapó FitCo LATAM (1-dic-2026)
+
+Demo comercial de **FitCo** (`fitcoapp.net`, v6.0.0): 11 años, +1,400 centros en Latam, de **999 a 6,999 MXN al mes** más impuesto, facturado trimestralmente. El análisis completo, módulo por módulo, está en [`docs/competencia/fitco-latam.md`](competencia/fitco-latam.md); el material fuente en `A Evaluar/FitCo LATAM/`. Lo accionable:
+
+- [ ] **Decidir el modelo de consumo del paquete.** Hoy `paquetes.clases` es un entero y `consumirClase()` descuenta 1 por reserva sin mirar qué clase es. FitCo reparte las sesiones del plan **por disciplina** («10 sesiones, de las cuales 2 de reformer»); Eneas, en la llamada, describió otra cosa: **costo en créditos por tipo de clase** (22 créditos el pilates, menos el funcional). Son modelos distintos y ninguno se puede representar hoy. **Antes hay que saber si eso es una necesidad real del estudio de Juan Antonio o fue el contexto de la llamada de ventas.** Toca el esquema: decidir antes de la Etapa 2. (1-dic-2026)
+- [ ] **Clase de prueba.** FitCo marca el plan como «Prueba», la cuenta en el tablero y reporta la conversión a membresía. Nexo no tiene el concepto, y hoy el estudio vive de clases de muestra traídas por Instagram: no hay forma de medir cuántas convierten. Toca el esquema; va junto con el tipo de paquete. (1-dic-2026)
+- [ ] **Origen del cliente** (referido · redes sociales · referencia). FitCo lo lleva por cliente y tiene reporte de prospectos; `clientes` no tiene nada. Una columna y un selector. Con la captación saliendo toda de redes, es lo único que diría qué publicación trae alumnas. (1-dic-2026)
+- [ ] **Banderas en el pase de lista.** FitCo muestra ocho por renglón; Nexo solo la de salud. Las seis que faltan se calculan con lo que ya hay en la base: cumpleaños, deuda, alumna nueva, clase de prueba, **sesiones agotadas** y **doble reserva a la misma hora**. Las dos últimas evitan un problema en recepción. No toca el esquema. (1-dic-2026)
+- [ ] **Calendario público embebible.** El portal de la alumna exige sesión y no hay horario público; FitCo da sitio hospedado y un `<div id="fitcoCalendar">` para incrustar en el sitio del estudio. Mientras el horario se escriba a mano en la web va a seguir estando mal, que es justo el problema que Eneas mencionó. (1-dic-2026)
+- [ ] **Venta y cobro en línea.** Nexo cobra solo en el estudio. FitCo vende planes por internet con tarjeta o con «pago presencial» con instrucciones, y bloquea la reserva hasta que entre el pago. El cobro con tarjeta vía STP que Eneas quiere en la web hoy no tiene dónde aterrizar. (1-dic-2026)
+- [ ] **Cargo por no-show.** La política vigente ya castiga —la clase se descuenta al reservar, así que faltar cuesta la clase—, pero no hay cargo en dinero ni distinción entre cancelar a tiempo y no presentarse, que es lo que Eneas pidió. (1-dic-2026)
+- [ ] **Ampliar el alcance de la Etapa 8.** Dice «notificaciones»; lo que FitCo usa en la práctica es un editor de correo con campos combinados y recordatorios encadenados. (1-dic-2026)
+
+**Descartado a propósito**: videoteca on-demand, CRM con agentes de IA, multiestablecimiento, tours guiados con NPS dentro del producto (eso es herramienta de un SaaS multicliente, no de un estudio) y la pantalla de composición corporal y cargas máximas, que es de gimnasio de fuerza.
+
+
 ## Credencial en la wallet del celular — pedido de Eneas (30-nov-2026)
 
 Eneas pidió un apartado que, al dar de alta a una alumna, genere su tarjeta digital con QR y que esa tarjeta se pueda **guardar en la wallet del celular**, en iOS y en Android.
