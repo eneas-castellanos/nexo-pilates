@@ -233,8 +233,14 @@ punto 2 deja de ser una pregunta abierta y pasa a ser el primer cambio de esquem
 
 Lo accionable, en el orden en que yo lo haría:
 
-1. **Créditos por tipo de clase.** Ya decidido; falta construirlo y falta un dato: cuánto cuesta
-   una clase del área funcional. Es el único de la lista que obliga a tocar el esquema.
+1. ~~**Créditos por tipo de clase.**~~ **Construido el mismo 1-dic-2026** (commit `e723e63`): la
+   columna `tipos_clase.costo_creditos` se edita desde *Catálogo de clases* y arranca en 1, que es
+   el comportamiento de siempre. Los números son dato, no código: se cargan cuando el estudio los
+   cierre. Nota para quien lea esto después — la pregunta «¿los créditos son necesidad real?» que
+   aparece más arriba **ya estaba contestada en el repo**: la entrada *Modelo de créditos* de
+   `docs/PENDIENTES.md`, del 24-nov-2026, lo confirma y trae equivalencias provisionales de la
+   versión de prueba de `nexopfhub.com` (Reformer 2 créditos; Mat, Funcional y Danza 1). No la vi
+   porque leí solo la sección de competencia del archivo, y por eso pregunté de más.
 2. Tipo de plan y clase de prueba, que van en el mismo cambio de esquema.
 3. Origen del cliente: una columna y un selector, media hora.
 4. Las ocho banderas del pase de lista: se calculan con lo que ya hay.
