@@ -147,8 +147,10 @@ resuelve la salud con una «alerta en el perfil» genérica.
 
 1. **Tipo de plan y membresía ilimitada.** Ya estaba anotado desde el análisis de Pilates Reformer
    360°; FitCo lo confirma y lo amplía. `paquetes` es clases + precio + vigencia + congelamiento.
-   No hay forma de representar un ilimitado, ni un plan de suscripción con cobro mensual, ni una
-   clase suelta distinguible de un paquete.
+   El ilimitado **sí se puede representar** —con el centinela `clases >= 999`, que ya se usa en
+   seis lugares y tiene su paquete en la semilla; lo corrijo aquí porque el pendiente del 30-nov
+   decía lo contrario—. Lo que falta es una columna de tipo en vez de un número mágico, el plan de
+   suscripción con cobro recurrente y la clase suelta distinguible de un paquete.
 
 2. **Sesiones por disciplina dentro de un plan.** Hoy `paquetes.clases` es un entero plano y
    `consumirClase()` descuenta exactamente 1 por reserva, sin mirar qué clase es. No se puede
@@ -159,8 +161,9 @@ resuelve la salud con una «alerta en el perfil» genérica.
    - *Costo en créditos por clase* (lo que Eneas describió en la llamada: 22 créditos el pilates,
      menos el funcional): el plan trae N créditos y cada tipo de clase cuesta lo suyo.
    El segundo es más flexible y más barato de implementar: una columna de costo en `tipos_clase` y
-   que `compras` lleve créditos en vez de clases. **Cuál de los dos quiere el estudio es decisión de
-   negocio, y hay que tomarla antes de tocar el esquema.**
+   que `compras` lleve créditos en vez de clases. **Decidido el 1-dic-2026: el estudio quiere
+   créditos por tipo de clase**, y Eneas confirmó que es necesidad real, no contexto de la llamada
+   de ventas. El diseño propuesto y lo que falta están en `docs/PENDIENTES.md`.
 
 3. **Clase de prueba.** FitCo marca el plan como «Prueba», lo cuenta en el dashboard y reporta la
    conversión de prueba a membresía. Nexo no tiene el concepto. Para un estudio que hoy vive de
@@ -220,9 +223,9 @@ para forzar el uso del área funcional, 22 créditos la clase de pilates, menos 
 estudio recién abierto por Insurgentes con cinco instructores y área de reformer más zona funcional
 con cuerdas y escalera.
 
-Ese perfil no es el que Nexo tiene modelado hoy. Antes de mover el esquema por los créditos hay que
-saber **si esa es una necesidad real del estudio de Juan Antonio o fue el contexto de la llamada**.
-De la respuesta depende si el punto 2 de arriba es prioridad uno o no es prioridad.
+Ese perfil no es el que Nexo tenía modelado. **Eneas confirmó el 1-dic-2026 que el esquema de
+créditos es necesidad real del estudio**, no contexto armado para la llamada de ventas. Con eso, el
+punto 2 deja de ser una pregunta abierta y pasa a ser el primer cambio de esquema pendiente.
 
 ---
 
@@ -230,9 +233,9 @@ De la respuesta depende si el punto 2 de arriba es prioridad uno o no es priorid
 
 Lo accionable, en el orden en que yo lo haría:
 
-1. Resolver la pregunta de arriba y, con ella, decidir entre cuota por disciplina y costo en
-   créditos. Es lo único que obliga a tocar el esquema.
-2. Decidir tipo de plan y clase de prueba, que van en el mismo cambio de esquema.
+1. **Créditos por tipo de clase.** Ya decidido; falta construirlo y falta un dato: cuánto cuesta
+   una clase del área funcional. Es el único de la lista que obliga a tocar el esquema.
+2. Tipo de plan y clase de prueba, que van en el mismo cambio de esquema.
 3. Origen del cliente: una columna y un selector, media hora.
 4. Las ocho banderas del pase de lista: se calculan con lo que ya hay.
 5. Calendario público embebible, que es la respuesta al problema de la web.
