@@ -421,3 +421,9 @@ body.modo-cliente .main{max-width:920px;margin:0 auto;padding-top:30px}
 @media (max-width:860px){
   .zonas-editor{grid-template-columns:1fr}
 }
+
+/* Créditos por clase: campo de configuración dentro del chip de la subcategoría */
+.costo-cr{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:700;letter-spacing:.3px;opacity:.9}
+.costo-cr input{width:42px;padding:1px 3px;font-family:inherit;font-size:11.5px;font-weight:700;text-align:center;color:var(--tinta);background:var(--blanco);border:1px solid var(--linea-fuerte);border-radius:7px;appearance:textfield}
+.costo-cr input:focus{border-color:var(--tinta);box-shadow:none;outline:none}
+.costo-cr input::-webkit-outer-spin-button,.costo-cr input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
