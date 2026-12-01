@@ -78,6 +78,29 @@ Demo comercial de **FitCo** (`fitcoapp.net`, v6.0.0): 11 años, +1,400 centros e
 **Descartado a propósito**: videoteca on-demand, CRM con agentes de IA, multiestablecimiento, tours guiados con NPS dentro del producto (eso es herramienta de un SaaS multicliente, no de un estudio) y la pantalla de composición corporal y cargas máximas, que es de gimnasio de fuerza.
 
 
+## Huecos que destapó SpazioFit (1-dic-2026)
+
+Demo grabada de **SpazioFit** (30 min, estudio de cycling RITMO Studio). **No hay transcripción**, así que todo salió de mirar la pantalla: no sé qué se dijo, solo qué se enseñó, y el precio no se vio. El análisis está en [`docs/competencia/spaziofit.md`](competencia/spaziofit.md); el material en `A Evaluar/SpazioFit/`.
+
+Como producto es más chico que Nexo —no tiene expediente clínico, ni egresos, ni P&L, ni nómina, ni invitados, ni avisos, ni inventario—, pero su **formulario de paquete** es el mejor diseñado de las tres herramientas vistas y ahí Nexo va atrás. Lo accionable, en orden:
+
+- [ ] **Plazo mínimo para cancelar, configurable.** SpazioFit lo pone por paquete: «los usuarios cuentan con N horas antes de la clase para cancelar», y vacío significa hasta que empiece. Hoy Nexo deja cancelar siempre y descuenta la clase al reservar; el plazo es política del estudio y debería teclearse, no estar implícito. No toca el esquema si vive en `config`; por paquete sí lo toca. (1-dic-2026)
+- [ ] **Mapa de calor de demanda por día y hora.** Un `group by` sobre las reservas que ya existen. Contesta a qué hora abrir una clase nueva, que es la decisión que un estudio recién abierto toma cada mes. No toca el esquema. (1-dic-2026)
+- [ ] **Ocupación media por tipo de clase, y rankings de alumnas por asistencias y por cancelaciones.** Mismo caso: cálculo sobre lo que ya se guarda. El ranking de cancelaciones se traslapa con `calcAlertas()`, que ya detecta reincidentes. (1-dic-2026)
+- [ ] **Restringir un paquete a ciertos tipos de clase.** Una casilla por tipo, o «todas». No sustituye a los créditos: los complementa. Los créditos encarecen la clase cara; esto permite el paquete que sencillamente no da acceso al reformer, sin inventar un número. Toca el esquema. (1-dic-2026)
+- [ ] **La vigencia arranca en la primera reserva, no en la compra.** Una casilla en el paquete. Quita el reclamo de «compré en diciembre y me fui de vacaciones». Toca el esquema (`compras` necesita saber si ya arrancó). (1-dic-2026)
+- [ ] **Topes de reserva: por día, por semana y activas a la vez.** Contra la alumna que aparta cinco clases y va a dos. Toca el esquema. (1-dic-2026)
+- [ ] **Limitar el paquete por días de la semana y por horas.** El paquete de horario valle: más barato si vienes a las 11 de la mañana. Es herramienta de precio para llenar horas muertas; depende de que el estudio la quiera. Toca el esquema. (1-dic-2026)
+- [ ] **Multa en dinero por falta, aplicada al acumular N.** SpazioFit la lleva por paquete, con monto. Se junta con el «cargo por no-show» que ya estaba anotado desde FitCo; lo que agrega es el disparo por acumulación en vez de por falta suelta. **Decisión de negocio antes que de código**: hay que preguntarle a Juan Antonio si quiere cobrarla. (1-dic-2026)
+- [ ] **Ventana de apertura de la reserva** (desde cuántos minutos antes se puede reservar, y hasta cuántos después de empezada). SpazioFit la pone por clase. (1-dic-2026)
+
+**Ya anotado desde FitCo, y SpazioFit confirma**: plan de prueba, columna de tipo de plan, suscripción con cobro recurrente y navegar entre clases sin salir del pase de lista. Que dos herramientas independientes lo traigan sube su prioridad.
+
+**Descartado**: sucursales (un estudio) e inscripción obligatoria (ya se decidió que no se cobra).
+
+**Sin saber**: el precio, si valida empalmes al repetir, si hay lista de espera o congelamiento, si la cancelación devuelve el crédito, y si el costo en créditos cambia por tipo de clase o todas cuestan lo mismo. Si aparece la transcripción, eso es lo primero que contesta.
+
+
 ## Credencial en la wallet del celular — pedido de Eneas (30-nov-2026)
 
 Eneas pidió un apartado que, al dar de alta a una alumna, genere su tarjeta digital con QR y que esa tarjeta se pueda **guardar en la wallet del celular**, en iOS y en Android.
