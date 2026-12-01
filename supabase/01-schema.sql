@@ -166,7 +166,11 @@ create table if not exists categorias (
 create table if not exists tipos_clase (
   id           uuid primary key default gen_random_uuid(),
   categoria_id uuid references categorias(id) on delete set null,
-  nombre       text not null
+  nombre       text not null,
+  -- Créditos que cuesta una clase de este tipo. Con todos en 1 un crédito es
+  -- una clase y el paquete se comporta como siempre; el estudio enciende los
+  -- créditos poniendo costos distintos para empujar la ocupación de un área.
+  costo_creditos int not null default 1 check (costo_creditos >= 1)
 );
 
 create table if not exists clases (
@@ -233,6 +237,8 @@ create table if not exists compras (
   cliente_id         uuid not null references clientes(id) on delete cascade,
   paquete_id         uuid references paquetes(id) on delete set null,
   nombre_paquete     text not null,
+  -- Contadores en créditos: con todos los tipos de clase en costo 1, un crédito
+  -- es una clase. 999 o más sigue siendo el centinela del paquete ilimitado.
   clases_total       int not null,
   clases_usadas      int not null default 0,
   fecha_compra       date not null default current_date,

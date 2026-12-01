@@ -37,7 +37,7 @@ export default function ModalVenta({ clienteId }) {
   return (
     <>
       <h3>Vender paquete a {c.nombre}</h3>
-      {actual && <p style={{ fontSize: 12.5, background: "var(--azul-bg)", borderRadius: 8, padding: "8px 10px", marginBottom: 12 }}>ℹ️ Aún tiene <b>{restantes} clase(s)</b> {q.esPendiente(actual) ? "pendientes de activar" : "vigentes hasta " + fmtFecha(actual.fecha_vence)} de su {actual.nombre_paquete}. Sugerencia: vende el nuevo con inicio <b>"Al primer uso"</b> para que su vigencia no corra en vano.</p>}
+      {actual && <p style={{ fontSize: 12.5, background: "var(--azul-bg)", borderRadius: 8, padding: "8px 10px", marginBottom: 12 }}>ℹ️ Aún tiene <b>{restantes} {q.unidad(t, Number(restantes) || 2)}</b> {q.esPendiente(actual) ? "pendientes de activar" : "vigentes hasta " + fmtFecha(actual.fecha_vence)} de su {actual.nombre_paquete}. Sugerencia: vende el nuevo con inicio <b>"Al primer uso"</b> para que su vigencia no corra en vano.</p>}
       <div className="fila">
         <div><label>Paquete</label><select value={f.paquete_id} onChange={e => { set("paquete_id", e.target.value); setCuponInfo(null); }}>{paquetes.map(x => <option key={x.id} value={x.id}>{x.nombre} — {fmtDinero(x.precio)}</option>)}</select></div>
         <div><label>Inicio de vigencia</label><select value={f.tipoInicio} onChange={e => set("tipoInicio", e.target.value)}>

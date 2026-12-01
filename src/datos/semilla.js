@@ -22,13 +22,15 @@ export function semilla() {
     { id: ID.cat(1), nombre: "Pilates Reformer", cupo: 10 },
     { id: ID.cat(2), nombre: "Funcional", cupo: 10 },
   ];
+  // `costo_creditos` en 1 = un crédito es una clase, como siempre. El estudio
+  // pone costos distintos desde el catálogo cuando quiera abaratar un área.
   const tipos_clase = [
-    { id: ID.tipo(1), categoria_id: ID.cat(1), nombre: "Full Body" },
-    { id: ID.tipo(2), categoria_id: ID.cat(1), nombre: "Abdomen" },
-    { id: ID.tipo(3), categoria_id: ID.cat(1), nombre: "Piernas y Glúteo" },
-    { id: ID.tipo(4), categoria_id: ID.cat(1), nombre: "Espalda/Pecho y Brazos" },
-    { id: ID.tipo(5), categoria_id: ID.cat(2), nombre: "KettleBell Full Body" },
-    { id: ID.tipo(6), categoria_id: ID.cat(2), nombre: "TRX" },
+    { id: ID.tipo(1), categoria_id: ID.cat(1), nombre: "Full Body", costo_creditos: 1 },
+    { id: ID.tipo(2), categoria_id: ID.cat(1), nombre: "Abdomen", costo_creditos: 1 },
+    { id: ID.tipo(3), categoria_id: ID.cat(1), nombre: "Piernas y Glúteo", costo_creditos: 1 },
+    { id: ID.tipo(4), categoria_id: ID.cat(1), nombre: "Espalda/Pecho y Brazos", costo_creditos: 1 },
+    { id: ID.tipo(5), categoria_id: ID.cat(2), nombre: "KettleBell Full Body", costo_creditos: 1 },
+    { id: ID.tipo(6), categoria_id: ID.cat(2), nombre: "TRX", costo_creditos: 1 },
   ];
   const paquetes = [
     { id: ID.paq(1), nombre: "Clase suelta", clases: 1, precio: 250, vigencia_dias: 15, congelamiento_dias: 0, activo: true },

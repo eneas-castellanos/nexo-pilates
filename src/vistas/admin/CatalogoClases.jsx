@@ -15,8 +15,14 @@ export default function CatalogoClases() {
     ejecutar(api.editarCategoria, cg.id, nombre, cupo);
   }
   function renombrar(x) { const n = prompt("Nuevo nombre para la subcategoría:", x.nombre); if (n === null || !n.trim() || n.trim() === x.nombre) return; ejecutar(api.renombrarTipoClase, x.id, n); }
+  function costo(x) {
+    const v = prompt("¿Cuántos créditos cuesta una clase de " + x.nombre + "?\n\n1 = una clase, como se vende hoy. Si pones costos distintos, los paquetes se venden en créditos y una clase cara consume más que una barata.", q.costoDeTipo(t, x.id));
+    if (v === null) return; ejecutar(api.fijarCostoTipo, x.id, v);
+  }
   return (<>
-    <div className="page-title">Catálogo de clases</div><div className="page-sub">Categorías (con su cupo máximo) y subcategorías. De aquí se eligen las especialidades de cada instructor y el tipo al programar una clase.</div>
+    <div className="page-title">Catálogo de clases</div><div className="page-sub">Categorías (con su cupo máximo) y subcategorías. De aquí se eligen las especialidades de cada instructor y el tipo al programar una clase. El 🎟️ de cada subcategoría fija los <b>créditos</b> que cuesta una clase de ese tipo.</div>
+    {q.usaCreditos(t) && <div className="card" style={{ borderLeft: "5px solid var(--azul)", background: "var(--azul-bg)", padding: "12px 20px", fontSize: 13.5 }}>
+      🎟️ <b>Los paquetes se venden en créditos.</b> Al reservar se descuentan los créditos del tipo de clase, y una clase se paga de un solo paquete: los créditos de dos paquetes no se juntan.</div>}
     <div className="card">
       {t.categorias.map((cg, ix) => { const tipos = q.tiposDe(t, cg.id); return (
         <div key={cg.id} style={{ marginBottom: 14, paddingBottom: 10, borderBottom: "1px solid var(--linea)" }}>
@@ -24,7 +30,7 @@ export default function CatalogoClases() {
           <button className="btn mini ghost" onClick={() => editar(cg)}>✏️</button>
           <button className="btn mini ghost" onClick={() => { if (confirm(`¿Eliminar la categoría "${cg.nombre}" y sus subcategorías del catálogo? Las clases ya programadas no se borran.`)) ejecutar(api.borrarCategoria, cg.id); }}>🗑️</button>
           <div className="leyenda" style={{ margin: "6px 0 4px" }}>
-            {tipos.map(x => <span key={x.id} className={"chip " + (ix % 2 === 0 ? "azul" : "ok")}>{x.nombre} <button className="btn ghost" style={{ padding: "0 2px", fontSize: 12 }} title="Renombrar" onClick={() => renombrar(x)}>✏️</button><button className="btn ghost" style={{ padding: "0 2px", fontSize: 12 }} onClick={() => { if (confirm(`¿Eliminar "${x.nombre}" del catálogo? Las clases ya programadas la conservan; se quitará de las especialidades de los instructores.`)) ejecutar(api.borrarTipoClase, x.id); }}>✕</button></span>)}
+            {tipos.map(x => <span key={x.id} className={"chip " + (ix % 2 === 0 ? "azul" : "ok")}>{x.nombre}{q.costoDeTipo(t, x.id) !== 1 ? " · " + q.costoDeTipo(t, x.id) + " cr" : ""} <button className="btn ghost" style={{ padding: "0 2px", fontSize: 12 }} title="Créditos que cuesta una clase de este tipo" onClick={() => costo(x)}>🎟️</button><button className="btn ghost" style={{ padding: "0 2px", fontSize: 12 }} title="Renombrar" onClick={() => renombrar(x)}>✏️</button><button className="btn ghost" style={{ padding: "0 2px", fontSize: 12 }} onClick={() => { if (confirm(`¿Eliminar "${x.nombre}" del catálogo? Las clases ya programadas la conservan; se quitará de las especialidades de los instructores.`)) ejecutar(api.borrarTipoClase, x.id); }}>✕</button></span>)}
             {!tipos.length && <span className="chip gris">Sin subcategorías aún</span>}
           </div>
           <form style={{ display: "flex", gap: 6, maxWidth: 340 }} onSubmit={e => { e.preventDefault(); agregarTipo(cg); }}>

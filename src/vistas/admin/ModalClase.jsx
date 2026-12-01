@@ -84,7 +84,7 @@ export default function ModalClase({ claseId }) {
   return (
     <>
       <h3>{tipo} — {fmtFecha(c.fecha)} {hm(c.hora)}</h3>
-      <p style={{ color: "var(--gris)", fontSize: 13, marginBottom: 10 }}><span className="chip gris">{q.nombreCategoria(t, c)} · máx {c.capacidad}</span> Cupo {res.length}/{c.capacidad}{espera.length ? ` · ${espera.length} en espera` : ""} {paso && <>· <b style={{ color: "var(--ambar)" }}>Clase pasada — pasa lista</b></>}</p>
+      <p style={{ color: "var(--gris)", fontSize: 13, marginBottom: 10 }}><span className="chip gris">{q.nombreCategoria(t, c)} · máx {c.capacidad}</span>{q.usaCreditos(t) && <span className="chip azul">🎟️ {q.costoDeClase(t, c)} {q.unidad(t, q.costoDeClase(t, c))} por alumna</span>} Cupo {res.length}/{c.capacidad}{espera.length ? ` · ${espera.length} en espera` : ""} {paso && <>· <b style={{ color: "var(--ambar)" }}>Clase pasada — pasa lista</b></>}</p>
       <div className="alerta-item" style={{ background: "var(--crema)", borderRadius: 10, padding: "10px 12px", borderBottom: "none", marginBottom: 12 }}>
         <div className="alerta-ico" style={{ background: q.colorInst(t, c) + "22" }}>🧑‍🏫</div>
         <div className="txt"><b>{instructor || "Sin instructor"}</b>{chipInst}</div>

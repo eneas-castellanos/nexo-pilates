@@ -46,8 +46,8 @@ export function ModalCompra({ compraId }) {
     {q.esPendiente(co) && <p style={{ fontSize: 12.5, background: "var(--azul-bg)", borderRadius: 8, padding: "8px 10px", marginBottom: 12 }}>🕓 Este paquete está <b>pendiente de activar</b> (inicia al primer uso). Si capturas fechas de inicio y vencimiento, quedará activado manualmente.</p>}
     <div className="fila"><div><label>Fecha de inicio</label><input type="date" value={f.fecha_inicio} onChange={e => set("fecha_inicio", e.target.value)} /></div>
       <div><label>Vence</label><input type="date" value={f.fecha_vence} onChange={e => set("fecha_vence", e.target.value)} /></div></div>
-    <div className="fila"><div><label>Clases totales (999 = ilimitado)</label><input type="number" min={1} value={f.clases_total} onChange={e => set("clases_total", e.target.value)} /></div>
-      <div><label>Clases usadas</label><input type="number" min={0} value={f.clases_usadas} onChange={e => set("clases_usadas", e.target.value)} /></div></div>
+    <div className="fila"><div><label>{q.Unidad(t)} totales (999 = ilimitado)</label><input type="number" min={1} value={f.clases_total} onChange={e => set("clases_total", e.target.value)} /></div>
+      <div><label>{q.usaCreditos(t) ? "Créditos usados" : "Clases usadas"}</label><input type="number" min={0} value={f.clases_usadas} onChange={e => set("clases_usadas", e.target.value)} /></div></div>
     <div className="fila uno"><div><label>Precio</label><input type="number" min={0} value={f.precio} onChange={e => set("precio", e.target.value)} /></div></div>
     <div className="seccion-titulo">Pagos</div>
     {!q.pagosDe(t, compraId).length && <div className="vacio">Sin pagos registrados</div>}

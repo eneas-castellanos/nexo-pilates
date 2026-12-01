@@ -46,7 +46,7 @@ export default function ModalClaseForm({ fecha, claseId }) {
       <div className="fila"><div><label>Fecha</label><input type="date" value={f.fecha} onChange={e => set("fecha", e.target.value)} /></div><div><label>Hora</label><input type="time" value={f.hora} onChange={e => set("hora", e.target.value)} /></div></div>
       <div className="fila">
         <div><label>Categoría</label><select value={f.categoria_id} onChange={e => cambiarCategoria(e.target.value)}>{t.categorias.map(cg => <option key={cg.id} value={cg.id}>{cg.nombre} (cupo {cg.cupo})</option>)}</select></div>
-        <div><label>Tipo de clase (catálogo)</label><select value={f.tipo_id} onChange={e => set("tipo_id", e.target.value)}>{tipos.length ? tipos.map(x => <option key={x.id} value={x.id}>{x.nombre}</option>) : <option value="">— agrega tipos en Catálogo clases —</option>}</select></div>
+        <div><label>Tipo de clase (catálogo)</label><select value={f.tipo_id} onChange={e => set("tipo_id", e.target.value)}>{tipos.length ? tipos.map(x => <option key={x.id} value={x.id}>{x.nombre}{q.costoDeTipo(t, x.id) !== 1 ? " · " + q.costoDeTipo(t, x.id) + " créditos" : ""}</option>) : <option value="">— agrega tipos en Catálogo clases —</option>}</select></div>
       </div>
       <div className="fila">
         <div><label>Instructor(a) — con esa especialidad</label><select value={f.profesor_id} onChange={e => set("profesor_id", e.target.value)}><option value="">Sin asignar</option>{calificados.map(p => <option key={p.id} value={p.id}>{p.nombre}</option>)}</select></div>

@@ -23,7 +23,7 @@ export default function Clientes({ params, irA }) {
       <div className="page-title">Alumnos</div><div className="page-sub">{t.clientes.length} registrados</div>
       <div className="toolbar"><input type="search" placeholder="Buscar por nombre, teléfono o código…" value={filtro} onChange={e => setFiltro(e.target.value)} />
         <div className="esp" /><button className="btn" onClick={() => abrir(<ModalCliente alTerminar={irA} />)}>+ Nuevo alumno</button></div>
-      <div className="card"><table><thead><tr><th>Nombre</th><th>Teléfono</th><th>Paquete activo</th><th>Clases</th><th>Vence</th><th></th></tr></thead><tbody>
+      <div className="card"><table><thead><tr><th>Nombre</th><th>Teléfono</th><th>Paquete activo</th><th>{q.Unidad(t)}</th><th>Vence</th><th></th></tr></thead><tbody>
         {!lista.length && <tr><td colSpan={6} className="vacio">{t.clientes.length ? "Sin resultados" : "Sin alumnos aún. Agrega el primero."}</td></tr>}
         {lista.map(c => { const ca = q.compraActiva(t, c.id); const al = q.alertaSaludDe(t, c.id); return (
           <tr key={c.id}><td style={{ whiteSpace: "nowrap" }}><Avatar persona={c} /><b>{c.nombre}</b>{al && al.tiene_restriccion && <span title={al.nota_breve || "Restricción física"}> ⚠️</span>}</td><td>{c.telefono || "—"}</td>

@@ -66,7 +66,7 @@ export default function POS() {
           {tab === "paquetes" && t.paquetes.filter(p => p.activo !== false).map(p => { const ec = enCarrito("paquete", p.id); return (
             <div key={p.id} className="pos-item" onClick={() => agregar("paquete", p.id)}>
               <b>{p.nombre}</b><span className="pos-precio">{fmtDinero(p.precio)}</span>
-              <span className="pos-stock">{p.clases >= 999 ? "Ilimitado" : p.clases + " clases"} · {p.vigencia_dias} días{ec ? " · 🛒" + ec.cantidad : ""}</span></div>); })}
+              <span className="pos-stock">{p.clases >= 999 ? "Ilimitado" : p.clases + " " + q.unidad(t, p.clases)} · {p.vigencia_dias} días{ec ? " · 🛒" + ec.cantidad : ""}</span></div>); })}
         </div>
       </div>
       <div className="pos-ticket card"><div className="seccion-titulo">🧾 Ticket</div>

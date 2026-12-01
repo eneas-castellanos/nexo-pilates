@@ -94,8 +94,8 @@ export default function Inicio({ alertas: a, irA }) {
         <div className="card"><div className="seccion-titulo">🎟️ Paquetes por vencer / agotarse</div>
           {!a.porVencer.length && <div className="vacio">Ninguno próximo a vencer</div>}
           {a.porVencer.slice(0, 8).map(({ c, restantes }) => { const cl = q.cliente(t, c.cliente_id); return cl && (
-            <Item key={c.id} ico="🎟️" bg="var(--ambar-bg)" titulo={`${cl.nombre} — ${c.nombre_paquete}`} sub={`${restantes} clase(s) restante(s) · vence ${fmtFecha(c.fecha_vence)}`}>
-              <div className="acciones"><Wa sec tel={cl.telefono} texto={`Hola ${cl.nombre}, tu ${c.nombre_paquete} en Nexo vence el ${fmtFecha(c.fecha_vence)} y te quedan ${restantes} clase(s). ¿Renovamos para que no pierdas tu ritmo? 🧘`} /><button className="btn mini sec" onClick={() => abrirVenta(c.cliente_id)}>Renovar</button></div></Item>); })}
+            <Item key={c.id} ico="🎟️" bg="var(--ambar-bg)" titulo={`${cl.nombre} — ${c.nombre_paquete}`} sub={`${restantes} ${q.unidad(t, restantes)} ${restantes === 1 ? "restante" : "restantes"} · vence ${fmtFecha(c.fecha_vence)}`}>
+              <div className="acciones"><Wa sec tel={cl.telefono} texto={`Hola ${cl.nombre}, tu ${c.nombre_paquete} en Nexo vence el ${fmtFecha(c.fecha_vence)} y te quedan ${restantes} ${q.unidad(t, restantes)}. ¿Renovamos para que no pierdas tu ritmo? 🧘`} /><button className="btn mini sec" onClick={() => abrirVenta(c.cliente_id)}>Renovar</button></div></Item>); })}
         </div>
 
         <div className="card"><div className="seccion-titulo">💬 Comunicaciones de hoy</div>

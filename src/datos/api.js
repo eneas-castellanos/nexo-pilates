@@ -12,9 +12,11 @@ const ahora = () => new Date().toISOString();
 const ok = (mensaje, extra) => ({ ok: true, mensaje, ...extra });
 const err = (error, extra) => ({ ok: false, error, ...extra });
 
-/* ---- Paquetes: consumo de clase (activa el paquete pendiente al primer uso) ---- */
-function consumirClase(clienteId) {
-  const ca = q.compraActiva(t(), clienteId);
+/* ---- Paquetes: consumo de clase (activa el paquete pendiente al primer uso) ----
+   `costo` son los créditos que cuesta esa clase según su tipo: con todos los
+   tipos en 1 esto descuenta uno, como siempre. */
+function consumirClase(clienteId, costo = 1) {
+  const ca = q.compraActiva(t(), clienteId, costo);
   if (!ca) return null;
   const cambios = {};
   let aviso = "";
@@ -23,14 +25,14 @@ function consumirClase(clienteId) {
     cambios.fecha_vence = sumarDias(hoyStr(), ca.vigencia_dias || 30);
     aviso = " · 🎟️ " + ca.nombre_paquete + " activado al primer uso, vence " + fmtFecha(cambios.fecha_vence);
   }
-  if (ca.clases_total < 999) cambios.clases_usadas = ca.clases_usadas + 1;
+  if (ca.clases_total < 999) cambios.clases_usadas = ca.clases_usadas + costo;
   const nueva = almacen.actualizar("compras", ca.id, cambios);
   return { compra: nueva, aviso };
 }
-function devolverClase(compraId) {
+function devolverClase(compraId, costo = 1) {
   if (!compraId) return;
   const c = almacen.buscar("compras", compraId);
-  if (c && c.clases_usadas > 0 && c.clases_total < 999) almacen.actualizar("compras", c.id, { clases_usadas: c.clases_usadas - 1 });
+  if (c && c.clases_usadas > 0 && c.clases_total < 999) almacen.actualizar("compras", c.id, { clases_usadas: Math.max(0, c.clases_usadas - costo) });
 }
 
 /* ---- Clases ---- */
@@ -68,12 +70,25 @@ export function editarClase(id, { fecha, hora, tipo_id, categoria_id, profesor_i
   const conf = q.conflictosDe(tb, fecha, hora, profesor_id, sala_id, id);
   if (conf.length) return err("⛔ Empalme: " + (profesor_id && conf[0].profesor_id === profesor_id ? q.nombreInstructor(tb, conf[0]) + " ya tiene " + q.nombreTipo(tb, conf[0]) : "la sala está ocupada por " + q.nombreTipo(tb, conf[0])) + " a las " + conf[0].hora + " ese día.");
   const cambioSala = (cl.sala_id || null) !== (sala_id || null);
+  // Cambiar el tipo cambia lo que cuesta la clase: a quien ya reservó se le
+  // cobra o se le devuelve la diferencia, o su paquete queda mal contado.
+  const dif = q.costoDeTipo(tb, tipo_id) - q.costoDeTipo(tb, cl.tipo_id);
   almacen.actualizar("clases", id, { fecha, hora, tipo_id, categoria_id, profesor_id: profesor_id || null, sala_id: sala_id || null, capacidad: cap });
+  let ajustadas = 0;
+  if (dif !== 0) q.activos(tb, id).forEach(r => {
+    const co = r.compra_id ? almacen.buscar("compras", r.compra_id) : null;
+    if (!co || co.clases_total >= 999) return;
+    almacen.actualizar("compras", co.id, { clases_usadas: Math.max(0, co.clases_usadas + dif) });
+    ajustadas++;
+  });
   if (cambioSala) q.activos(tb, id).forEach(r => almacen.actualizar("reservas", r.id, { lugar: null }));
-  return ok(cambioSala ? "Clase actualizada — al cambiar de sala, los lugares se liberaron para reasignar" : "Clase actualizada ✓");
+  const nota = ajustadas ? " · se ajustaron los créditos de " + ajustadas + " reserva(s) por el cambio de tipo" : "";
+  return ok((cambioSala ? "Clase actualizada — al cambiar de sala, los lugares se liberaron para reasignar" : "Clase actualizada ✓") + nota);
 }
 export function borrarClase(id) {
-  q.reservasDe(t(), id).forEach(r => { if (r.estado === "reservada" || r.estado === "prereg") devolverClase(r.compra_id); });
+  const tb = t();
+  const costo = q.costoDeClase(tb, almacen.buscar("clases", id));
+  q.reservasDe(tb, id).forEach(r => { if (r.estado === "reservada" || r.estado === "prereg") devolverClase(r.compra_id, costo); });
   almacen.eliminarDonde("reservas", r => r.clase_id === id);
   almacen.eliminarDonde("lista_espera", e => e.clase_id === id);
   almacen.eliminar("clases", id);
@@ -95,11 +110,16 @@ export function preRegistrar(claseId, clienteId, lugar = null) {
   if (q.activos(tb, claseId).length >= cl.capacidad) return anotarEspera(claseId, clienteId);
   const ex = q.reservasDe(tb, claseId).find(r => r.cliente_id === clienteId);
   if (ex && ex.estado !== "cancelada") return err("Ya está en la clase");
-  const cons = consumirClase(clienteId);
+  const costo = q.costoDeClase(tb, cl);
+  const cons = consumirClase(clienteId, costo);
   const compraId = cons ? cons.compra.id : null;
   if (ex) almacen.actualizar("reservas", ex.id, { estado: "prereg", compra_id: compraId, lugar, cancelada_ts: null, cancelada_por: null });
   else almacen.insertar("reservas", { id: uuid(), clase_id: claseId, cliente_id: clienteId, invitado_id: null, compra_id: compraId, estado: "prereg", lugar, confirmada_ts: null, cancelada_ts: null, cancelada_por: null, creado_en: ahora() });
-  return ok((lugar ? "Lugar " + lugar + " reservado" : "Pre-registro listo") + " — confirmar hasta " + q.config(tb).min_confirma + " min antes" + (cons ? cons.aviso : " · ⚠️ sin paquete activo"));
+  // Recepción puede agendar sin paquete (lo hace hoy); el aviso dice por qué.
+  const aviso = cons ? cons.aviso
+    : q.comprasDe(tb, clienteId).some(q.esVigenteCompra) ? " · ⚠️ su paquete no alcanza para esta clase (" + costo + " " + q.unidad(tb, costo) + ")"
+      : " · ⚠️ sin paquete activo";
+  return ok((lugar ? "Lugar " + lugar + " reservado" : "Pre-registro listo") + " — confirmar hasta " + q.config(tb).min_confirma + " min antes" + aviso);
 }
 export function agendarInvitado(claseId, invitadoId, lugar = null) {
   const tb = t(); const inv = q.invitado(tb, invitadoId); if (!inv) return err("Invitado no encontrado");
@@ -122,7 +142,7 @@ export function subirDeEspera(claseId, clienteId) {
   const tb = t(); const cl = almacen.buscar("clases", claseId);
   if (q.activos(tb, claseId).length >= cl.capacidad) return err("La clase sigue llena");
   almacen.eliminarDonde("lista_espera", e => e.clase_id === claseId && e.cliente_id === clienteId);
-  const cons = consumirClase(clienteId);
+  const cons = consumirClase(clienteId, q.costoDeClase(tb, cl));
   const lug = q.primerLugarLibre(t(), cl);
   const ex = q.reservasDe(tb, claseId).find(r => r.cliente_id === clienteId);
   const datos = { estado: "reservada", compra_id: cons ? cons.compra.id : null, confirmada_ts: ahora(), lugar: lug };
@@ -403,7 +423,11 @@ export function borrarVenta(ventaId) {
 /* ---- Portal del alumno ---- */
 export function reservarComoAlumno(claseId, clienteId, lugar = null) {
   const tb = t(); const c = almacen.buscar("clases", claseId); if (!c) return err("La clase no existe");
-  if (q.creditosDe(tb, clienteId).restantes <= 0) return err("⚠️ Sin créditos: realiza tu pago en recepción");
+  const costo = q.costoDeClase(tb, c);
+  const cr = q.creditosDe(tb, clienteId);
+  if (cr.restantes <= 0) return err("⚠️ Sin créditos: realiza tu pago en recepción");
+  // Una clase se paga de un solo paquete: no se juntan los créditos de dos.
+  if (cr.porPaquete < costo) return err("⚠️ Esta clase cuesta " + costo + " créditos y tu paquete con más saldo tiene " + cr.porPaquete + ". Pasa a recepción para completarlo.");
   if (minsPara(c) <= 0) return err("Esta clase ya comenzó");
   if (q.activos(tb, claseId).some(r => r.cliente_id === clienteId)) return err("Ya estás en esta clase");
   if (q.esperaDe(tb, claseId).some(e => e.cliente_id === clienteId)) return err("Ya estás en la lista de espera");
@@ -426,7 +450,7 @@ export function cancelarComoAlumno(reservaId) {
   const sig = q.esperaDe(t(), c.id)[0];
   if (sig) {
     almacen.eliminarDonde("lista_espera", e => e.id === sig.id);
-    const cons = consumirClase(sig.cliente_id);
+    const cons = consumirClase(sig.cliente_id, q.costoDeClase(t(), c));
     almacen.insertar("reservas", { id: uuid(), clase_id: c.id, cliente_id: sig.cliente_id, invitado_id: null, compra_id: cons ? cons.compra.id : null, estado: "prereg", lugar: q.primerLugarLibre(t(), c), confirmada_ts: null, cancelada_ts: null, cancelada_por: null, creado_en: ahora() });
   }
   return ok("Clase cancelada — se descontó de tu paquete");
@@ -485,7 +509,15 @@ export function borrarCategoria(id) {
 export function agregarTipoClase(categoriaId, nombre) {
   if (!limpio(nombre)) return err("Escribe el nombre");
   if (t().tipos_clase.some(x => x.categoria_id === categoriaId && x.nombre.toLowerCase() === nombre.trim().toLowerCase())) return err("Ya existe esa subcategoría");
-  almacen.insertar("tipos_clase", { id: uuid(), categoria_id: categoriaId, nombre: nombre.trim() }); return ok("Agregada: " + nombre.trim());
+  almacen.insertar("tipos_clase", { id: uuid(), categoria_id: categoriaId, nombre: nombre.trim(), costo_creditos: 1 }); return ok("Agregada: " + nombre.trim());
+}
+/** Créditos que cuesta una clase de este tipo. 1 = una clase, como siempre. */
+export function fijarCostoTipo(id, costo) {
+  const x = almacen.buscar("tipos_clase", id); if (!x) return err("Subcategoría no encontrada");
+  const n = parseInt(costo);
+  if (!n || n < 1) return err("El costo debe ser un número de 1 o más");
+  almacen.actualizar("tipos_clase", id, { costo_creditos: n });
+  return ok(x.nombre + ": " + n + " crédito" + (n === 1 ? "" : "s") + " por clase");
 }
 export function renombrarTipoClase(id, nombre) {
   const x = almacen.buscar("tipos_clase", id); if (!x || !limpio(nombre)) return err("Nombre inválido");

@@ -12,6 +12,28 @@ export const tiposDe = (t, categoriaId) => t.tipos_clase.filter(x => x.categoria
 export const cupoDe = (t, categoriaId) => { const c = categoria(t, categoriaId); return c ? c.cupo : 10; };
 
 export const nombreTipo = (t, c) => { const x = tipoClase(t, c.tipo_id); return x ? x.nombre : "Clase"; };
+
+/* ---- Créditos por tipo de clase ----
+   El paquete se compra en créditos (`compras.clases_total`) y cada tipo de clase
+   cuesta los suyos. Con todos los tipos en 1 un crédito es una clase y todo se
+   comporta como siempre; el estudio los enciende poniendo costos distintos. */
+const costoBruto = x => Math.max(1, parseInt(x && x.costo_creditos) || 1);
+/** Lo que cuesta una clase de ese tipo. Un tipo sin costo fijado vale 1. */
+export const costoDeTipo = (t, tipoId) => costoBruto(tipoClase(t, tipoId));
+export const costoDeClase = (t, cl) => (cl ? costoDeTipo(t, cl.tipo_id) : 1);
+/** Si todos los tipos valen 1, en pantalla se sigue hablando de clases. */
+export const usaCreditos = t => t.tipos_clase.some(x => costoBruto(x) !== 1);
+/** La clase más barata del catálogo: con menos que eso, el saldo ya no alcanza para nada. */
+export function costoMinimo(t) {
+  const m = t.tipos_clase.reduce((min, x) => Math.min(min, costoBruto(x)), Infinity);
+  return Number.isFinite(m) ? m : 1;
+}
+/** «crédito(s)» o «clase(s)» según el modo, para no escribir el texto en cada vista. */
+export const unidad = (t, n = 2) => (usaCreditos(t)
+  ? (Math.abs(n) === 1 ? "crédito" : "créditos")
+  : (Math.abs(n) === 1 ? "clase" : "clases"));
+/** La misma palabra con mayúscula inicial, para etiquetas y encabezados. */
+export const Unidad = (t, n = 2) => { const u = unidad(t, n); return u[0].toUpperCase() + u.slice(1); };
 export const nombreCategoria = (t, c) => { const x = categoria(t, c.categoria_id); return x ? x.nombre : "Pilates"; };
 export const instructorDe = (t, c) => profesor(t, c.profesor_id);
 export const nombreInstructor = (t, c) => { const p = instructorDe(t, c); return p ? p.nombre : ""; };
@@ -56,12 +78,20 @@ export const pagadoDe = (t, compraId) => pagosDe(t, compraId).reduce((s, p) => s
 export const saldoDe = (t, compra) => Number(compra.precio) - pagadoDe(t, compra.id);
 export const comprasDe = (t, clienteId) => t.compras.filter(c => c.cliente_id === clienteId);
 export const esPendiente = c => !c.fecha_inicio; // se activa al primer uso
-export function compraActiva(t, clienteId) {
+/** Un paquete alcanza si le quedan al menos `costo` créditos (el ilimitado siempre). */
+export const alcanzaPara = (c, costo = 1) => (c.clases_total >= 999
+  ? c.clases_usadas < c.clases_total
+  : c.clases_total - c.clases_usadas >= costo);
+/**
+ * El paquete con el que se paga la clase. Una clase se paga de UN paquete: los
+ * créditos no se parten entre dos, así que aquí se pide uno que alcance solo.
+ */
+export function compraActiva(t, clienteId, costo = 1) {
   const hoy = hoyStr();
-  const activas = comprasDe(t, clienteId).filter(c => !esPendiente(c) && c.fecha_vence >= hoy && c.clases_usadas < c.clases_total)
+  const activas = comprasDe(t, clienteId).filter(c => !esPendiente(c) && c.fecha_vence >= hoy && alcanzaPara(c, costo))
     .sort((a, b) => a.fecha_vence.localeCompare(b.fecha_vence));
   if (activas.length) return activas[0];
-  return comprasDe(t, clienteId).filter(c => esPendiente(c) && c.clases_usadas < c.clases_total)
+  return comprasDe(t, clienteId).filter(c => esPendiente(c) && alcanzaPara(c, costo))
     .sort((a, b) => (a.fecha_compra || "").localeCompare(b.fecha_compra || ""))[0] || null;
 }
 export function clasesDeInvitado(t, invId) { return t.reservas.filter(r => r.invitado_id === invId && r.estado !== "cancelada").length; }
@@ -83,9 +113,10 @@ export function calcAlertas(t) {
     });
   });
   const lim = sumarDias(hoy, 7);
+  const minimo = costoMinimo(t); // con créditos, «le queda una» es «ya no alcanza para la más barata»
   t.compras.forEach(c => {
     const restantes = c.clases_total - c.clases_usadas;
-    if (restantes > 0 && c.fecha_vence && c.fecha_vence >= hoy && (c.fecha_vence <= lim || restantes === 1)) porVencer.push({ c, restantes });
+    if (restantes > 0 && c.fecha_vence && c.fecha_vence >= hoy && (c.fecha_vence <= lim || restantes <= minimo)) porVencer.push({ c, restantes });
     const saldo = saldoDe(t, c);
     if (saldo > 0) pagosPend.push({ c, saldo });
   });
@@ -192,7 +223,10 @@ export function creditosDe(t, cid) {
   const saldo = todas.reduce((s, x) => s + Math.max(0, saldoDe(t, x)), 0);
   const conVence = vigentes.filter(x => !esPendiente(x) && x.fecha_vence);
   const vence = conVence.length ? conVence.map(x => x.fecha_vence).sort()[0] : null;
-  return { vigentes, ilimitado, restantes, pagadas, usadas, saldo, vence, pendientes };
+  // Lo más caro que puede pagar: una clase se paga de un solo paquete, así que
+  // no es la suma de todos, es el mejor de ellos.
+  const porPaquete = ilimitado ? Infinity : vigentes.reduce((m, x) => Math.max(m, x.clases_total - x.clases_usadas), 0);
+  return { vigentes, ilimitado, restantes, porPaquete, pagadas, usadas, saldo, vence, pendientes };
 }
 export const avisosActivos = t => t.avisos.filter(a => a.activo !== false).sort((a, b) => (b.fecha || "").localeCompare(a.fecha || ""));
 export const clasesDeProfesor = (t, profesorId) => t.clases.filter(c => c.profesor_id === profesorId);

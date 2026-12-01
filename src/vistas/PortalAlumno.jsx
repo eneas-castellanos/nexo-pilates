@@ -59,15 +59,15 @@ export default function PortalAlumno() {
           <div style={{ color: "var(--gris)", fontSize: 13 }}>Código de alumno: <b>{c.codigo || "—"}</b></div></div>
         <button className="btn sec mini" onClick={salir}>Salir</button></div>
       <div className="grid grid-4" style={{ marginBottom: 16 }}>
-        <div className={"stat " + (sinCreditos ? "warn" : "ok")}><div className="num">{cr.ilimitado ? "∞" : cr.restantes}</div><div className="lbl">Clases disponibles</div></div>
-        <div className="stat"><div className="num">{cr.pagadas}{cr.ilimitado ? "+∞" : ""}</div><div className="lbl">Clases pagadas</div></div>
-        <div className="stat"><div className="num">{cr.usadas}</div><div className="lbl">Clases usadas</div></div>
+        <div className={"stat " + (sinCreditos ? "warn" : "ok")}><div className="num">{cr.ilimitado ? "∞" : cr.restantes}</div><div className="lbl">{q.Unidad(t)} disponibles</div></div>
+        <div className="stat"><div className="num">{cr.pagadas}{cr.ilimitado ? "+∞" : ""}</div><div className="lbl">{q.usaCreditos(t) ? "Créditos pagados" : "Clases pagadas"}</div></div>
+        <div className="stat"><div className="num">{cr.usadas}</div><div className="lbl">{q.usaCreditos(t) ? "Créditos usados" : "Clases usadas"}</div></div>
         <div className={"stat" + (cr.saldo > 0 ? " warn" : "")}><div className="num">{fmtDinero(cr.saldo)}</div><div className="lbl">Saldo pendiente</div></div>
       </div>
       <CardAvisos />
       <CardPoliticas />
       {sinCreditos ? <div className="card" style={{ borderLeft: "5px solid var(--rojo)", background: "var(--rojo-bg)" }}><b style={{ color: "var(--rojo)" }}>⚠️ No tienes créditos disponibles</b>
-        <p style={{ fontSize: 13.5, marginTop: 4 }}>Tus clases pagadas ({cr.pagadas}) ya fueron utilizadas o tu paquete venció. Realiza tu pago en recepción para poder reservar de nuevo.</p></div>
+        <p style={{ fontSize: 13.5, marginTop: 4 }}>Tus {q.unidad(t)} pagad{q.usaCreditos(t) ? "os" : "as"} ({cr.pagadas}) ya fueron utilizad{q.usaCreditos(t) ? "os" : "as"} o tu paquete venció. Realiza tu pago en recepción para poder reservar de nuevo.</p></div>
         : cr.vence ? <div className="card" style={{ padding: "12px 20px", fontSize: 13.5 }}>🎟️ Tu paquete vence el <b>{fmtFecha(cr.vence)}</b>{cr.pendientes ? ` · 🕓 tienes ${cr.pendientes} paquete(s) más que se activarán al usarlos` : ""}{cr.saldo > 0 && <> · <span style={{ color: "var(--rojo)" }}>tienes un saldo pendiente de <b>{fmtDinero(cr.saldo)}</b></span></>}</div>
         : cr.pendientes ? <div className="card" style={{ padding: "12px 20px", fontSize: 13.5 }}>🕓 Tienes un paquete <b>pendiente de activar</b>: su vigencia empezará a correr con tu primera reserva.</div> : null}
 
@@ -96,13 +96,16 @@ export default function PortalAlumno() {
         {!dias.length && <div className="vacio">Aún no hay clases publicadas</div>}
         {dias.map(({ i, fs, clases }) => (<div key={fs}>
           <div style={{ fontWeight: 700, fontSize: 13, margin: "12px 0 4px", color: "var(--gris)", textTransform: "uppercase", letterSpacing: 1 }}>{i === 0 ? "Hoy" : i === 1 ? "Mañana" : fmtFecha(fs)}</div>
-          {clases.map(cl => { const col = q.colorInst(t, cl); const res = q.activos(t, cl.id); const lugares = cl.capacidad - res.length; const mia = res.find(x => x.cliente_id === c.id); const enEspera = q.esperaDe(t, cl.id).some(e => e.cliente_id === c.id); return (
+          {clases.map(cl => { const col = q.colorInst(t, cl); const res = q.activos(t, cl.id); const lugares = cl.capacidad - res.length; const mia = res.find(x => x.cliente_id === c.id); const enEspera = q.esperaDe(t, cl.id).some(e => e.cliente_id === c.id);
+            // Una clase se paga de un solo paquete: alcanza si el mejor de ellos la cubre.
+            const costo = q.costoDeClase(t, cl); const alcanza = cr.ilimitado || cr.porPaquete >= costo; return (
             <div className="alerta-item" key={cl.id} style={{ background: `linear-gradient(90deg,${col}40 0%,transparent 80%)`, borderRadius: 10, borderLeft: `4px solid ${col}`, paddingLeft: 12, borderBottom: "none", marginBottom: 5 }}>
               <div className="alerta-ico" style={{ background: "#ffffffcc", color: col, fontWeight: 800, fontSize: 13 }}>{hm(cl.hora)}</div>
-              <div className="txt"><b>{q.nombreTipo(t, cl)} {chipCat(q.nombreCategoria(t, cl))}</b><span>{q.nombreInstructor(t, cl)} · {lugares > 0 ? lugares + " lugares" : "llena"}</span></div>
+              <div className="txt"><b>{q.nombreTipo(t, cl)} {chipCat(q.nombreCategoria(t, cl))}</b><span>{q.nombreInstructor(t, cl)} · {lugares > 0 ? lugares + " lugares" : "llena"}{q.usaCreditos(t) ? " · " + costo + " " + q.unidad(t, costo) : ""}</span></div>
               {mia ? <span className={"chip " + (mia.estado === "reservada" ? "ok" : "azul")}>{mia.estado === "reservada" ? "Confirmada ✓" : "Pre-registrado"}</span>
                 : enEspera ? <span className="chip ambar">En espera</span>
                 : sinCreditos ? <span className="chip rojo" title="Paga en recepción">Sin créditos — paga para reservar</span>
+                : !alcanza ? <span className="chip rojo" title={"Esta clase cuesta " + costo + " créditos y tu paquete con más saldo tiene " + cr.porPaquete}>Te faltan créditos ({costo})</span>
                 : lugares <= 0 ? <button className="btn mini sec" onClick={() => reservar(cl)}>Lista de espera</button>
                 : <button className="btn mini" onClick={() => reservar(cl)}>Reservar</button>}
             </div>); })}
