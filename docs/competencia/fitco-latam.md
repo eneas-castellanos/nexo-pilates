@@ -1,5 +1,8 @@
 # FitCo LATAM — análisis de la demo del 1-dic-2026
 
+**La lista de funcionalidades candidatas, con veredicto y esfuerzo, está en
+[`candidatas-fitco.md`](candidatas-fitco.md).** Este documento es el análisis del que salió.
+
 Material: `A Evaluar/FitCo LATAM/` (dos transcripciones de Plaud y la grabación de pantalla de 42:08).
 Vendedor: Pablo César Bolaños Pichardo, equipo comercial. La demo corrió sobre una cuenta real,
 `becomingfit.fitcoapp.net`, versión **6.0.0**, «Copyright Fitco © 2015-2026».
