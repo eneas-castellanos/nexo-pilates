@@ -101,6 +101,11 @@ Menores, anotados sin compromiso: nivel de la clienta (Activa / Intermedio) en l
 - [ ] WhatsApp: manual asistido ahora; evaluar API de negocio cuando crezca el volumen. (01-sep-2026)
 - [ ] **Cuántos créditos cuesta cada tipo de clase, y de cuántos créditos es cada paquete.** La capacidad ya está construida y todos los tipos arrancan en 1, que es el comportamiento de hoy. De la llamada se rescató «22 créditos» el pilates reformer; el número del área funcional quedó ininteligible y los créditos del paquete deben quedar **nones** a propósito. Son dos listas de números que **Eneas carga desde la app** —*Catálogo de clases* y *Catálogo de paquetes*—, no desde el código ni desde la semilla: así se cambian cuando el estudio mueva precios, sin pedir un despliegue. (1-dic-2026)
 
+## Decisiones de negocio ya cerradas
+
+- **No se cobra inscripción ni matrícula.** (Eneas, 1-dic-2026.) FitCo la trata como producto obligatorio en la primera compra y se había anotado como candidata; queda descartada, no pendiente.
+- **El estudio opera por créditos**, con costo distinto por tipo de clase. (Eneas, 24-nov-2026, confirmado el 1-dic-2026.) Construido el 1-dic; los números se cargan desde *Catálogo de clases*.
+
 ## Higiene del repo
 - [ ] Mover `Dos varios /` (contiene el .docx del token de GitHub) fuera del repo; ya está en `.gitignore`. (20-sep-2026)
 - [ ] Publicar en lote cuando Eneas lo decida: push a `main` → Netlify `nexo-pilates-react`. Antes: `/code-review` y `/security-review`. (20-sep-2026)

@@ -42,7 +42,7 @@ estas es una migración.
 | B3 | **Suscripción con cobro recurrente** y, como pide la entrada del 24-nov, **plan mensual con descuento por domiciliación**. | No existe el concepto. Distinto de un paquete: se renueva solo, no se agota. Depende de pasarela para el cobro real (C2), pero el modelo se puede dejar listo antes. | L |
 | B4 | **Vigencia mensual del paquete** (vence el día del mes, no a los N días). | Pendiente desde el 24-nov, va con el modelo de créditos ya construido. | S |
 | B5 | **Origen del cliente**: referido · redes sociales · referencia, más una vista de **prospectos** (contactos que todavía no son alumnas). | `clientes` no tiene nada de esto. Con la captación saliendo toda de Instagram, es lo único que diría qué publicación trae gente. Lo de prospectos es un CRM mínimo; el campo de origen solo, es una columna. | S / M |
-| B6 | **Matrícula o inscripción como cargo obligatorio.** FitCo la trata como un producto que se cobra en la primera compra. | Decisión de negocio antes que técnica: ¿el estudio cobra inscripción? | S |
+| ~~B6~~ | ~~**Matrícula o inscripción obligatoria.**~~ | **Descartada el 1-dic-2026: el estudio no cobra inscripción.** | — |
 | B7 | **Impuesto por plan** (tratamiento tributario y tasa). | `clientes.requiere_factura` ya existe pero los precios no separan impuesto. Pega en POS y en el P&L. Preguntar a la contadora antes de modelarlo. | M |
 | B8 | **Tipo de venta por producto y por paquete** (presencial / en línea / ambos). | Nexo vende solo en el estudio; esto solo cobra sentido con C1 y C2. | S |
 
@@ -92,7 +92,7 @@ Tres paquetes de trabajo, en el orden que yo propondría:
 
 1. **La tarde barata**: A1, A2, A3, A4, A5. Son cinco cosas chicas que se notan todos los días en
    recepción y en el pase de lista, y ninguna toca el esquema.
-2. **Antes de la Etapa 2**: B1, B2, B4 y el campo de origen de B5, que es una columna. Después de
+2. **Antes de la Etapa 2**: B1, B2, B4 y el campo de origen de B5, que es una columna. (B6 ya no: no hay inscripción.) Después de
    correr el esquema, cada una se vuelve migración.
 3. **El salto de valor**: C1 y C3 juntos — calendario público donde la alumna aparta, con pago
    presencial e instrucciones. Resuelve el problema del calendario de la web, no necesita pasarela
