@@ -75,7 +75,9 @@ Demo comercial de **FitCo** (`fitcoapp.net`, v6.0.0): 11 años, +1,400 centros e
 - [ ] **Cargo por no-show.** La política vigente ya castiga —la clase se descuenta al reservar, así que faltar cuesta la clase—, pero no hay cargo en dinero ni distinción entre cancelar a tiempo y no presentarse, que es lo que Eneas pidió. (1-dic-2026)
 - [ ] **Ampliar el alcance de la Etapa 8.** Dice «notificaciones»; lo que FitCo usa en la práctica es un editor de correo con campos combinados y recordatorios encadenados. (1-dic-2026)
 
-**Descartado a propósito**: videoteca on-demand, CRM con agentes de IA, multiestablecimiento, tours guiados con NPS dentro del producto (eso es herramienta de un SaaS multicliente, no de un estudio) y la pantalla de composición corporal y cargas máximas, que es de gimnasio de fuerza.
+**Descartado a propósito**: CRM con agentes de IA, multiestablecimiento, tours guiados con NPS dentro del producto (eso es herramienta de un SaaS multicliente, no de un estudio) y la pantalla de composición corporal y cargas máximas, que es de gimnasio de fuerza.
+
+**Corregido el 1-dic-2026**: la **videoteca on-demand** estaba en esta lista de descartes, por considerarla ajena al negocio. Eneas la pidió él mismo en la llamada con Fitune —videos de tabatas para el área funcional, y un paquete híbrido de asistencia más contenido—, así que **queda reabierta** y se anota abajo.
 
 
 ## Huecos que destapó SpazioFit (1-dic-2026)
@@ -101,6 +103,28 @@ Como producto es más chico que Nexo —no tiene expediente clínico, ni egresos
 **Sin saber**: el precio, si valida empalmes al repetir, si hay lista de espera o congelamiento, si la cancelación devuelve el crédito, y si el costo en créditos cambia por tipo de clase o todas cuestan lo mismo. Si aparece la transcripción, eso es lo primero que contesta.
 
 
+## Huecos que destapó Fitune (1-dic-2026)
+
+Demo de 57 minutos **con transcripción y grabación** de **Fitune** (`fitune.io`, británica, más de ocho años, seis o siete en México). Planes de **1,299 / 2,499 / 3,999 MXN al mes + IVA**; el plan chico cobra además **2% de plataforma** sobre lo vendido, y la pasarela (FitunePay, sobre Stripe) cobra **2.97% + $3 + IVA** por transacción. El análisis está en [`docs/competencia/fitune.md`](competencia/fitune.md); el material en `A Evaluar/FitTune/`.
+
+Fitune mira hacia afuera —sitio web, app de marca, pasarela, campañas, prospectos, rachas— y su operación interna es la más floja de las tres: **no lleva inventario**, **no tiene credencial con QR** (el coach marca la asistencia a mano; Eneas lo preguntó y se lo dijeron) y no se le vio expediente clínico. Lo accionable:
+
+- [ ] **Tasa de asistencia del estudio, y su costo en dinero.** Fitune la muestra como cifra —318 reservas, 258 asistencias, 81.13%— y el vendedor hizo la cuenta que convence a un socio: 60 faltas × $420 = **$25,000 al mes que no se cobraron**. Nexo ya guarda cada reserva y cada falta y tiene el % por alumna; falta el del estudio y la traducción a pesos. No toca el esquema. (1-dic-2026)
+- [ ] **Gamificación: racha semanal y ranking visibles para la alumna.** **Lo pidió Eneas por su cuenta**, antes de que se lo enseñaran: «generar ahí como comunidades, que puedan estar concursando entre ellos». Fitune lleva racha actual, racha promedio y top 5. **Es excluyente del cargo por no-show**: son dos respuestas opuestas al mismo problema y no conviene construir las dos. Decisión de Juan Antonio y los socios. (1-dic-2026)
+- [ ] **Membresía promocional activa pero oculta de la vitrina.** Se vende mientras dura la promoción; al terminar se oculta y quien compró conserva su precio; se puede volver a encender. Útil para el Buen Fin y para el enero que el estudio espera. Solo cobra sentido con vitrina pública. (1-dic-2026)
+- [ ] **Enlace compartible con vista previa para la biografía de Instagram.** Va pegado al calendario público y casi no cuesta aparte. Es por donde entra toda la captación hoy. (1-dic-2026)
+- [ ] **Reserva desde Google Maps** (conectando Google Business). Para un local de calle frente a Galerías Insurgentes corta el camino: ni Instagram ni sitio web de por medio. (1-dic-2026)
+- [ ] **Reportes personalizados con filtros** (servicio, entrenador, fecha, forma de pago). Nexo exporta CSV pero no deja armar el reporte. (1-dic-2026)
+- [ ] **Contenido bajo demanda — reabierto.** Videos por categoría para las tabatas del área funcional, y un **paquete híbrido** de asistencia más contenido. Se había descartado al analizar FitCo; **Eneas lo pidió él mismo aquí**, así que vuelve a la mesa. Depende del backend y de dónde se alojen los videos; el internet del estudio «está medio malo», lo que descarta transmitir en vivo. (1-dic-2026)
+- [ ] **Registro de la fuente del contacto con gráfica** (walk-in, Google, sitio web, teléfono). Refuerza la candidata de «origen del cliente» que ya venía de FitCo: dos herramientas de tres la traen. (1-dic-2026)
+
+**Ya anotado, y Fitune confirma**: calendario público y reserva desde la web, cobro con tarjeta, suscripción con cobro recurrente y domiciliación, correo con plantillas y campañas a prospectos, app instalable (PWA), lista de espera. La suscripción recurrente y la PWA las traen **las tres** herramientas evaluadas a fondo.
+
+**Descartado**: el constructor de sitios web con plantillas e IA (Nexo no va a ser un constructor de páginas; lo que hay que resolver es el calendario público) y los pases corporativos Total Pass / Wellhub / Fitpass (es decisión de negocio sobre abrir ese canal, no software; si se toma, basta marcar el origen de la reserva).
+
+**Sin saber**: si el costo en créditos cambia por tipo de clase —Eneas describió su esquema 2/1 y el vendedor contestó en general, sin mostrarlo—, si valida empalmes, si hay congelamiento o plazo de cancelación, y si la cancelación devuelve el crédito.
+
+
 ## Credencial en la wallet del celular — pedido de Eneas (30-nov-2026)
 
 Eneas pidió un apartado que, al dar de alta a una alumna, genere su tarjeta digital con QR y que esa tarjeta se pueda **guardar en la wallet del celular**, en iOS y en Android.
@@ -122,12 +146,13 @@ Menores, anotados sin compromiso: nivel de la clienta (Activa / Intermedio) en l
 - [ ] Aviso de privacidad publicado en la app (obligatorio al capturar CURP y datos clínicos). (01-sep-2026)
 - [ ] ¿Los instructores editan su propio perfil y bio, o solo admin? (01-sep-2026)
 - [ ] WhatsApp: manual asistido ahora; evaluar API de negocio cuando crezca el volumen. (01-sep-2026)
-- [ ] **Cuántos créditos cuesta cada tipo de clase, y de cuántos créditos es cada paquete.** La capacidad ya está construida y todos los tipos arrancan en 1, que es el comportamiento de hoy. De la llamada se rescató «22 créditos» el pilates reformer; el número del área funcional quedó ininteligible y los créditos del paquete deben quedar **nones** a propósito. Son dos listas de números que **Eneas carga desde la app** —*Catálogo de clases* y *Catálogo de paquetes*—, no desde el código ni desde la semilla: así se cambian cuando el estudio mueva precios, sin pedir un despliegue. (1-dic-2026)
+- [ ] **De cuántos créditos es cada paquete, más allá del de 5.** Los costos por tipo de clase **ya no están abiertos**: ver la corrección de abajo. Lo que falta es la lista de paquetes. Son números que **Eneas carga desde la app** —*Catálogo de clases* y *Catálogo de paquetes*—, no desde el código ni desde la semilla: así se cambian cuando el estudio mueva precios, sin pedir un despliegue. (1-dic-2026)
 
 ## Decisiones de negocio ya cerradas
 
 - **No se cobra inscripción ni matrícula.** (Eneas, 1-dic-2026.) FitCo la trata como producto obligatorio en la primera compra y se había anotado como candidata; queda descartada, no pendiente.
 - **El estudio opera por créditos**, con costo distinto por tipo de clase. (Eneas, 24-nov-2026, confirmado el 1-dic-2026.) Construido el 1-dic; los números se cargan desde *Catálogo de clases*.
+- **Los números de los créditos, corregidos (1-dic-2026).** Aquí decía «22 créditos» la clase de pilates, tomado de la transcripción de la llamada con FitCo, con el número del funcional marcado como ininteligible. **Estaba mal transcrito.** En la llamada con Fitune, Eneas lo explica dos veces y la aritmética cierra: «una clase de pilates te cuesta **2 créditos** y la clase de funcional te cuesta **un crédito** […] tienes **5 créditos**, de los cuales 4 se van a pilates, **2 y 2**, y uno se va para la parte funcional». El «22» era «2, 2». Entonces: **reformer 2 · funcional 1 · paquete mensual de 5, nones a propósito · clase suelta $420**. Con 5 créditos nadie puede gastarlos todos en reformer, que es exactamente el efecto buscado.
 
 ## Higiene del repo
 - [ ] Mover `Dos varios /` (contiene el .docx del token de GitHub) fuera del repo; ya está en `.gitignore`. (20-sep-2026)

@@ -17,8 +17,16 @@ producto del trabajo es el documento.
 |---|---|---|
 | FitCo LATAM | 1-dic-2026 | [`docs/competencia/fitco-latam.md`](../docs/competencia/fitco-latam.md) |
 | SpazioFit | 1-dic-2026 | [`docs/competencia/spaziofit.md`](../docs/competencia/spaziofit.md) — **solo video, sin transcripción** |
+| Fitune (carpeta `FitTune`) | 1-dic-2026 | [`docs/competencia/fitune.md`](../docs/competencia/fitune.md) — transcripción **y** video |
 | Pilates Reformer 360° | 30-nov-2026 | Sin documento propio; los hallazgos están en `docs/PENDIENTES.md`. El promocional nunca estuvo en el repo. |
 
 **El comparativo de todas**, capacidad por capacidad y con una columna por herramienta, está en
 [`docs/competencia/comparativo.md`](../docs/competencia/comparativo.md). Es el documento que
 acumula: el análisis de cada herramienta se lee una vez, el comparativo se consulta siempre.
+
+**Lo que conviene traerse**, ya priorizado y con esfuerzo estimado, está en
+[`docs/competencia/que-incorporar.md`](../docs/competencia/que-incorporar.md). Ese es el documento
+que se lleva a la junta; los demás son el respaldo.
+
+**La carpeta dice `FitTune` pero el producto se llama `Fitune`.** La transcripción lo escribe de
+seis maneras; el nombre bueno es el del logo y la URL, `fitune.io`. La carpeta se dejó como venía.
