@@ -29,3 +29,9 @@ Dos varios /
 .env.*.local
 *.mov
 *.mp4
+
+# Entregables generados del analisis de competencia (Word y Excel).
+# Se regeneran con docs/competencia/entregables/; el markdown es la fuente de verdad.
+docs/competencia/entregables/*.docx
+docs/competencia/entregables/*.xlsx
+docs/competencia/entregables/*.pdf
