@@ -125,6 +125,32 @@ Fitune mira hacia afuera —sitio web, app de marca, pasarela, campañas, prospe
 **Sin saber**: si el costo en créditos cambia por tipo de clase —Eneas describió su esquema 2/1 y el vendedor contestó en general, sin mostrarlo—, si valida empalmes, si hay congelamiento o plazo de cancelación, y si la cancelación devuelve el crédito.
 
 
+## Huecos que destapó CoreAccess (2-dic-2026)
+
+Demo de 46 minutos **con transcripción y grabación** de **CoreAccess** (`coreaccess.fit`, mexicana, arrancó en marzo de 2026, dice tener ~70 estudios activos). Planes de **599 / 1,299 / 2,499 MXN al mes**, con **2% / 1% / 0% de comisión de plataforma** según el plan —la vendedora dijo en la llamada que sería 0% para todos desde enero, pero su propia página de precios, abierta en esa misma llamada, cobra 2% y 1%: **pedirlo por escrito**—. El análisis está en [`docs/competencia/coreaccess.md`](competencia/coreaccess.md); el material en `A Evaluar/CoreAccess/`.
+
+**Es la más completa de las cuatro y la única que compite con Nexo en la operación interna.** Y aun así la pieza que el estudio necesita —el costo en créditos por tipo de clase— **no la tiene**: preguntada de frente, la vendedora contestó que ningún estudio lo usa, que «creo que sí podríamos implementarlo» y que una función nueva les toma «2, máximo 3 semanas», sin comprometer ni el desarrollo ni el plazo. Nexo lo terminó el 1 de diciembre. Lo accionable:
+
+- [ ] **Política del estudio con excepción por paquete, y la línea que dice cuál quedó.** CoreAccess resuelve cada regla con tres botones —Heredar · Ilimitado · Personalizado— y debajo una frase: «Resultado: usa la política del estudio». **Es el patrón con el que deberían entrar todas las reglas de paquete** que ya están anotadas (plazo de cancelación, topes, horarios), en vez de un campo suelto en cada una. Es diseño, no función. (2-dic-2026)
+- [ ] **Apertura de reservas distinta por plan.** El plan caro abre las reservas antes que el resto; vacío = usa la apertura del estudio. La mejor idea comercial de las cuatro demos: premia al que paga más sin quitarle el lugar a nadie y no cuesta nada operarlo. Toca el esquema. (2-dic-2026)
+- [ ] **Nómina con modelos que se suman y bonos automáticos.** Hoy Nexo paga por clase **o** fijo (`profesores.pago_tipo`). CoreAccess suma cuatro —tarifa por clase, monto por asistente, **% del ingreso de la clase**, sueldo fijo— más bono por clase llena y bono por número de clases en el corte, con las reglas finas escritas en pantalla (el % se calcula sobre los lugares con asistencia confirmada; los pases de cortesía no cuentan). Toca el esquema. (2-dic-2026)
+- [ ] **Frecuencia de visita** (visitas por alumna en el periodo). Una cifra que dice si las alumnas vienen o solo pagan. Cálculo sobre lo que ya se guarda. (2-dic-2026)
+- [ ] **Regalo de cumpleaños automático.** El día de su cumpleaños cada socia recibe un código solo para ella, con descuento en % o en pesos y N días para usarlo, válido para membresías, eventos o productos. Nexo ya sabe quién cumple años y ya tiene cupones: falta unirlos. (2-dic-2026)
+- [ ] **Plan con fecha de inicio fija para todos** (arranque en grupo). Preventa, plan fundador, reto de enero: todos empiezan el día 4 aunque compren en diciembre, y el primer cargo cae ese día. (2-dic-2026)
+- [ ] **Eventos como objeto del sistema.** El estudio ya organiza experiencias sociales —la del café— y hoy no hay dónde registrarlas, cobrarlas ni saber quién fue. CoreAccess les da módulo propio. (2-dic-2026)
+- [ ] **Calificación de la clase por la alumna** (estrellas, comentario y fotos). Con cinco instructoras nuevas, es la única señal de calidad que no depende de que alguien se queje. (2-dic-2026)
+- [ ] **Insignias y reconocimiento para los instructores.** Va pegado a la gamificación y lo venden como medida contra la rotación. (2-dic-2026)
+- [ ] **Pedidos de tienda para recoger después de clase.** Nexo ya tiene inventario y POS; es un estado más en la venta. (2-dic-2026)
+
+**Ya anotado, y CoreAccess confirma**: mapa de calor de demanda (tercera herramienta que lo trae), tasa de no-show en el tablero, ocupación por tipo de clase con la más llena y la más vacía, plazo de cancelación, clase de prueba como casilla del plan, columna de tipo de plan, origen del contacto y prospectos, restringir el paquete a ciertos tipos de clase, vigencia desde la primera reserva, topes de reserva, horario valle, membresía oculta de la vitrina, calendario público, pago presencial con reserva bloqueada, suscripción recurrente y PWA. La suscripción recurrente y la PWA las traen **las cuatro**.
+
+**La regla de cancelación actual, revisada a la luz de esto**: hoy Nexo descuenta la clase al reservar y cancelar no la devuelve, avise la alumna con dos días o no llegue —`cancelarReserva` y `cancelarComoAlumno` lo dicen en el mensaje—. Es **más duro que la multa de $50 de SpazioFit** y no distingue a quien avisa de quien no. El plazo mínimo para cancelar deja de ser una mejora y pasa a ser la corrección de una regla injusta.
+
+**Descartado**: nutrición (ningún estudio lo usa, ni siquiera ellos lo tienen probado), asistente virtual con IA (no se vio funcionando; un estudio con tres salones lee sus números en una pantalla), multisucursal y la cuota de inscripción.
+
+**Sin saber**: si «pagos manuales ampliados (10/mes)» del plan de $599 es un tope —si lo es, para un estudio que cobra en efectivo el plan de entrada no alcanza—, si la comisión queda en 0% como se dijo o en 2%/1% como dice su página, si la terminal de Mercado Pago del cuñado se integra, y si hay lista de espera, corte de caja o cartera por cobrar.
+
+
 ## Credencial en la wallet del celular — pedido de Eneas (30-nov-2026)
 
 Eneas pidió un apartado que, al dar de alta a una alumna, genere su tarjeta digital con QR y que esa tarjeta se pueda **guardar en la wallet del celular**, en iOS y en Android.
@@ -146,6 +172,7 @@ Menores, anotados sin compromiso: nivel de la clienta (Activa / Intermedio) en l
 - [ ] Aviso de privacidad publicado en la app (obligatorio al capturar CURP y datos clínicos). (01-sep-2026)
 - [ ] ¿Los instructores editan su propio perfil y bio, o solo admin? (01-sep-2026)
 - [ ] WhatsApp: manual asistido ahora; evaluar API de negocio cuando crezca el volumen. (01-sep-2026)
+- [ ] **¿Se premia la asistencia o se castiga la falta?** Racha y ranking (Fitune, CoreAccess) contra multa o cargo por cancelación tardía (SpazioFit, CoreAccess). **No conviene construir las dos.** Eneas se inclinó por premiar, pero también pidió el cargo por no-show. Hay que saber de dónde se parte: hoy la clase se descuenta al reservar y cancelar no la devuelve, avise la alumna o no, así que **la regla vigente ya es más dura que la multa de $50 de SpazioFit**. Independientemente de lo que se decida, el **plazo mínimo para cancelar** va de todos modos. (2-dic-2026)
 - [ ] **De cuántos créditos es cada paquete, más allá del de 5.** Los costos por tipo de clase **ya no están abiertos**: ver la corrección de abajo. Lo que falta es la lista de paquetes. Son números que **Eneas carga desde la app** —*Catálogo de clases* y *Catálogo de paquetes*—, no desde el código ni desde la semilla: así se cambian cuando el estudio mueva precios, sin pedir un despliegue. (1-dic-2026)
 
 ## Decisiones de negocio ya cerradas
