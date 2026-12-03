@@ -1,16 +1,28 @@
-# Qué incorporar a Nexo — lo mejor de las cuatro herramientas
+# Qué incorporar a Nexo — nuevas funciones y mejoras
 
-Lista única y priorizada de lo que conviene traerse de **FitCo LATAM**, **SpazioFit**, **Fitune** y
-**CoreAccess**. Sustituye a `candidatas-fitco.md`, que cubría una sola herramienta; el inventario
-completo capacidad por capacidad está en [`comparativo.md`](comparativo.md) y el análisis de cada
-una en su propio documento.
+Listado único de lo que conviene traerse de **FitCo LATAM**, **SpazioFit**, **Fitune** y
+**CoreAccess**, contrastado contra lo que Nexo ya hace. Son **42 incorporaciones: 23 funciones
+nuevas y 19 mejoras** a cosas que la app ya hace y se quedan cortas.
 
-**Cómo leer la columna «Coincide».** En cuántas de las cuatro herramientas aparece la función. No
-es una votación, pero sí una señal: que varios productos independientes, con dueños y precios
-distintos, hayan construido lo mismo quiere decir que el problema es real y no una ocurrencia del
-vendedor.
+Sustituye a `candidatas-fitco.md`, que cubría una sola herramienta. El inventario completo
+capacidad por capacidad está en [`comparativo.md`](comparativo.md), el catálogo por área de la app
+en [`catalogo-funcionalidades.md`](catalogo-funcionalidades.md), y el análisis de cada herramienta
+en su propio documento.
 
-**Esfuerzo**: **S** = una sesión de trabajo · **M** = uno o dos días · **L** = varios días o
+**Nueva o mejora.** *Nueva* = Nexo no tiene nada que haga eso y hay que construir la capacidad.
+*Mejora* = Nexo ya lo hace y se queda corto; se extiende lo que existe. La distinción importa
+porque una mejora casi siempre cuesta menos y se nota antes: la pantalla ya está, el dato ya se
+guarda, y lo que falta es el campo, la cifra o la regla.
+
+**Coincide.** En cuántas de las cuatro herramientas aparece. No es una votación, pero sí una
+señal: que varios productos independientes, con dueños y precios distintos, hayan construido lo
+mismo quiere decir que el problema es real y no una ocurrencia del vendedor.
+
+**Depende de.** `—` no toca nada: se calcula o se guarda con lo que ya existe · `esquema` conviene
+decidirlo **antes** de correr `01-schema.sql` en Supabase, porque después es una migración ·
+`backend` necesita Supabase, pasarela o un tercero.
+
+**Esfuerzo.** **S** = una sesión de trabajo · **M** = uno o dos días · **L** = varios días o
 depende de terceros.
 
 ---
@@ -19,78 +31,99 @@ depende de terceros.
 
 Si hubiera que escoger seis y dejar el resto para después, estas, y en este orden:
 
-| | Función | Por qué estas |
-|---|---|---|
-| 1 | **Horario público y reserva desde la web** | El estudio abrió hace una semana, no tiene clientes y toda la captación sale de Instagram. Hoy el calendario de la web se escribe a mano y está mal. Es el único hueco que cuesta clientes todos los días. Lo traen tres de las cuatro. |
-| 2 | **Tasa de asistencia y su costo en dinero** | Nexo ya guarda cada reserva y cada falta. Falta la cifra. «60 faltas × $420 = $25,000 al mes» es el número que hace actuar a un socio; CoreAccess la pone como cuarta cifra de su tablero. |
-| 3 | **Mapa de calor de demanda por día y hora** | **Tres de las cuatro lo traen.** Un `group by` sobre lo que ya existe. Contesta a qué hora abrir clase y cuándo el área funcional se queda vacía, que es el miedo declarado de los socios. |
-| 4 | **Origen del contacto y vista de prospectos** | Tres de las cuatro. Sin esto no hay forma de saber qué publicación de Instagram trae alumnas, que es justo en lo que se está gastando el dinero. |
-| 5 | **Clase de prueba como concepto** | Tres de las cuatro, y en dos es una simple casilla del plan. El estudio vive hoy de clases de muestra; sin marcarlas no se puede medir la conversión, que es **el** número de un negocio recién abierto. |
-| 6 | **Gamificación: racha y ranking** | Lo pidió Eneas por su cuenta antes de que se lo enseñaran, y las dos últimas herramientas lo traen. Es la respuesta opuesta a la multa por falta, y hay que escoger una (ver la nota al final). |
+| | Qué | Nueva o mejora | Por qué estas |
+|---|---|---|---|
+| 1 | **Horario público y reserva desde la web** (#34) | Nueva | El estudio abrió hace poco, no tiene clientes y toda la captación sale de Instagram. Hoy el calendario de la web se escribe a mano y está mal. Es el único hueco que cuesta clientes todos los días. Lo traen tres de las cuatro. |
+| 2 | **Tasa de asistencia y su costo en dinero** (#1) | Mejora | Nexo ya guarda cada reserva y cada falta. Falta la cifra. «60 faltas × $420 = $25,000 al mes» es el número que hace actuar a un socio; CoreAccess la pone como cuarta cifra de su tablero. |
+| 3 | **Mapa de calor de demanda por día y hora** (#2) | Nueva | **Tres de las cuatro lo traen.** Un `group by` sobre lo que ya existe. Contesta a qué hora abrir clase y cuándo el área funcional se queda vacía, que es el miedo declarado de los socios. |
+| 4 | **Origen del contacto y vista de prospectos** (#14) | Nueva | Tres de las cuatro. Sin esto no hay forma de saber qué publicación de Instagram trae alumnas, que es justo en lo que se está gastando el dinero. |
+| 5 | **Clase de prueba como concepto** (#15) | Nueva | Tres de las cuatro, y en dos es una simple casilla del plan. El estudio vive hoy de clases de muestra; sin marcarlas no se puede medir la conversión, que es **el** número de un negocio recién abierto. |
+| 6 | **Plazo mínimo para cancelar** (#7) | Mejora | Va de todos modos, se decida premiar la racha o cobrar la falta, y arregla una injusticia que ya existe: hoy cancelar con tres días cuesta lo mismo que no llegar. **Ya traspasado al chat de la versión 2.** |
+
+La sexta era la gamificación (#18) y bajó de la lista: está **bloqueada por una decisión de
+negocio** que no es del código. Ver la última sección.
 
 ---
 
-## Bloque 1 · Se puede hacer ya — no toca el esquema
+## A · Funciones nuevas — Nexo no tiene nada equivalente
 
-Todo esto se calcula o se guarda con lo que ya existe en la base.
+| # | Función | De dónde | Coincide | Qué resuelve | Depende de | Esf. |
+|---|---|---|:--:|---|:--:|:--:|
+| 2 | **Mapa de calor de demanda por día y hora** | SpazioFit, Fitune, CoreAccess | **3** | A qué hora abrir una clase nueva, y cuándo el área funcional se queda vacía. Es la decisión que un estudio recién abierto toma cada mes. | — | S |
+| 4 | **Frecuencia de visita** (visitas por alumna en el periodo) | CoreAccess | 1 | Una sola cifra que dice si las alumnas vienen o solo pagan. Sale de las reservas que ya existen. | — | S |
+| 8 | **Regalo de cumpleaños automático** | CoreAccess | 1 | Nexo ya sabe quién cumple años y ya tiene cupones, pero nada los une: falta el código personal con descuento y N días para usarlo. De las que se notan y casi no cuestan. | — | S |
+| 10 | **Notas libres por clase** | FitCo | 1 | `ModalClase` no tiene dónde escribir «se rompió el muelle del reformer 3». Una columna y un `textarea`. | — | S |
+| 14 | **Origen del contacto y vista de prospectos** | FitCo, Fitune, CoreAccess | **3** | `clientes` no guarda de dónde llegó nadie, y los prospectos —quien dejó datos y no compró— simplemente no existen en el sistema. | esquema | S / M |
+| 15 | **Clase de prueba, contada y reportada aparte** | FitCo, SpazioFit, CoreAccess | **3** | No existe el concepto, y es de lo que vive el estudio ahora mismo. En CoreAccess es una casilla del plan: «es una clase de prueba (uso único)». Habilita el reporte de conversión. | esquema | M |
+| 18 | **Gamificación: racha y ranking visibles para la alumna** | Fitune, CoreAccess | 2 | **Pedido de Eneas.** Premiar la asistencia en vez de castigar la falta. Hay que guardar la racha; el ranking ya se calcula. CoreAccess además **congela** la racha, que es la salida amable para quien se enferma. **Bloqueada por decisión.** | esquema | M |
+| 19 | **Restringir un paquete a ciertos tipos de clase** | SpazioFit, CoreAccess | 2 | Complementa los créditos, no los sustituye: permite el paquete que simplemente no da acceso al reformer. | esquema | M |
+| 21 | **Topes de reserva: por día, por semana y activas a la vez** | SpazioFit, CoreAccess | 2 | Contra la alumna que aparta cinco clases y va a dos. Hoy no hay ningún tope. | esquema | M |
+| 22 | **Limitar el paquete por días de la semana y por horas** | SpazioFit, CoreAccess | 2 | El paquete de horario valle: más barato a las 11 de la mañana. CoreAccess lo da con preajustes hechos —Mañana · Tarde · Noche · Hora valle—, que es la mitad del trabajo. | esquema | M |
+| 23 | **Apertura de reservas distinta por plan** | CoreAccess | 1 | El plan caro abre las reservas antes que el resto. **La mejor idea comercial que salió en cuatro demos**: premia al que paga más sin quitarle el lugar a nadie, y no cuesta nada operarlo. | esquema | M |
+| 27 | **Suscripción con cobro recurrente y domiciliación** | las cuatro | **4** | **Las cuatro lo traen.** Distinto de un paquete: se renueva solo, no se agota. El modelo se puede dejar listo antes de tener pasarela. | esquema | L |
+| 28 | **Multa por falta, aplicada al acumular N** | SpazioFit, CoreAccess | 2 | **Alternativa excluyente de la #18. Bloqueada por la misma decisión.** | esquema | S |
+| 30 | **Insignias y reconocimiento para los instructores** | CoreAccess | 1 | Va pegado a la #18 y lo venden como medida contra la rotación, que es un problema real de los estudios. | esquema | S |
+| 31 | **Calificación de la clase por la alumna** (estrellas, comentario, fotos) | CoreAccess | 1 | Es la única señal de calidad que no depende de que alguien se queje. Con cinco instructoras nuevas, dice cuál funciona antes de que se note en las bajas. | esquema | M |
+| 32 | **Eventos como objeto del sistema** | CoreAccess | 1 | El estudio ya organiza experiencias sociales —la del café— y hoy no hay dónde registrarlas, cobrarlas ni saber quién fue. | esquema | L |
+| 34 | **Horario público y reserva desde la web, sin sesión** | FitCo, Fitune, CoreAccess | **3** | El portal exige sesión y no hay horario público. Mientras el calendario de la web se escriba a mano va a seguir estando mal. **La de más valor de toda la lista.** | backend | L |
+| 35 | **Enlace compartible con vista previa**, para la biografía de Instagram | Fitune | 1 | Va pegado a la #34 y casi no cuesta aparte. Es por donde entra toda la captación hoy. | backend | S |
+| 36 | **Pago presencial con la reserva bloqueada hasta que entre el pago** | FitCo, CoreAccess | 2 | **No necesita pasarela.** La alumna declara desde la app que pagará en el estudio, el administrador recibe el aviso y libera el paquete al confirmar. Da buena parte del beneficio de cobrar en línea por una fracción del costo. | backend | M |
+| 37 | **Cobro con tarjeta en línea** | FitCo, Fitune, CoreAccess | **3** | Lo que Eneas quiere resolver con STP. Ojo con el costo real: la pasarela cobra por transacción y, encima, las plataformas cobran lo suyo (Fitune 2%, CoreAccess 2% o 1% según el plan). | backend | L |
+| 39 | **Reserva desde Google Maps** (Google Business) | Fitune | 1 | Para un local de calle frente al Liverpool de Insurgentes, corta el camino: ni Instagram ni sitio web de por medio. | backend | M |
+| 40 | **App instalable (PWA)** | FitCo, Fitune, CoreAccess, PR360 | **4** | **Las cuatro lo traen**, y la de CoreAccess —que es la que más presume de app— también es una web app instalable, no una app de las tiendas. Nexo no tiene manifiesto. | backend | M |
+| 41 | **Contenido bajo demanda** (videos por colección) | Fitune, CoreAccess | 2 | **Reabierto.** Se había descartado con FitCo por ajeno al negocio, pero Eneas lo pidió él mismo, dos veces, para las tabatas del área funcional. | backend | L |
 
-| # | Función | De dónde | Coincide | Qué resuelve en Nexo | Esf. |
-|---|---|---|:--:|---|:--:|
-| 1 | **Tasa de asistencia global y su equivalente en dinero** | Fitune, CoreAccess | 2 | Nexo ya tiene el % por alumna y la ocupación; falta la cifra del estudio y traducirla a pesos perdidos. | S |
-| 2 | **Mapa de calor de demanda por día y hora** | SpazioFit, Fitune, CoreAccess | **3** | Nada equivalente. Decide a qué hora abrir clase. | S |
-| 3 | **Ocupación media por tipo de clase, con la más llena y la más vacía** | SpazioFit, CoreAccess | 2 | Nexo tiene ocupación del periodo, no por tipo. Mide directamente si el área funcional se está llenando. | S |
-| 4 | **Frecuencia de visita** (visitas por alumna en el periodo) | CoreAccess | 1 | Una sola cifra que dice si las alumnas vienen o solo pagan. Se calcula con las reservas que ya existen. | S |
-| 5 | **Banderas en el pase de lista** | FitCo, SpazioFit, CoreAccess | **3** | Nexo solo muestra la de salud. Faltan seis que ya se pueden calcular: cumpleaños, deuda, alumna nueva, clase de prueba, créditos agotados y **doble reserva a la misma hora**. Las dos últimas evitan un error en recepción. | S |
-| 6 | **Navegar entre clases sin salir del pase de lista** | FitCo, SpazioFit | 2 | Hoy hay que cerrar y volver a la agenda. Se nota cuando se pasa lista cinco veces seguidas. | S |
-| 7 | **Plazo mínimo para cancelar, configurable** | SpazioFit, CoreAccess | 2 | Hoy se puede cancelar siempre y la clase se descuenta al reservar. El plazo es política del estudio; va en `config`. | S |
-| 8 | **Regalo de cumpleaños automático** | CoreAccess | 1 | Nexo ya sabe quién cumple años y ya tiene cupones: falta unirlos. Un código personal, con descuento y N días para usarlo. De las que se notan y casi no cuestan. | S |
-| 9 | **Meta mensual con avance** | FitCo | 1 | Nexo muestra ingresos del mes, pero no contra qué. | S |
-| 10 | **Notas libres por clase** | FitCo | 1 | `ModalClase` no tiene nada. Una columna y un textarea. | S |
-| 11 | **Tipo y folio de comprobante en egresos** | FitCo | 1 | Para conciliar con la contadora. | S |
-| 12 | **Periodo comparado con % de crecimiento** | FitCo, CoreAccess | 2 | Reportes tiene histórico; falta la comparación que contesta «¿vamos mejor que el mes pasado?». CoreAccess la pone junto a cada cifra del tablero. | M |
-| 13 | **Reportes con filtros** | Fitune | 1 | Nexo exporta CSV pero no deja armar el reporte. Fitune filtra por servicio, entrenador, fecha, forma de pago. | M |
+## B · Mejoras — Nexo ya lo hace y se queda corto
 
-## Bloque 2 · Decidir antes de correr el esquema en Supabase
+| # | Mejora | De dónde | Coincide | Qué hace Nexo hoy | Qué le falta | Depende de | Esf. |
+|---|---|---|:--:|---|---|:--:|:--:|
+| 1 | **Tasa de asistencia del estudio, y en pesos** | Fitune, CoreAccess | 2 | Porcentaje de asistencia por alumna y ocupación del periodo. | La cifra del estudio completo y su traducción a pesos perdidos. | — | S |
+| 3 | **Ocupación por tipo de clase** | SpazioFit, CoreAccess | 2 | Ocupación del periodo, en global. | Partirla por tipo, con la más llena y la más vacía. Mide si el área funcional se está llenando. | — | S |
+| 5 | **Banderas en el pase de lista** | FitCo, SpazioFit, CoreAccess | **3** | Una sola bandera: la de salud. | Seis que ya se pueden calcular: cumpleaños, deuda, alumna nueva, clase de prueba, créditos agotados y **doble reserva a la misma hora**. Las dos últimas evitan un error en recepción. | — | S |
+| 6 | **Navegar entre clases sin salir del pase de lista** | FitCo, SpazioFit | 2 | El pase de lista se abre desde la agenda y hay que cerrarlo para ir a otra clase. | Pasar a la siguiente desde dentro. Se nota cuando se pasa lista cinco veces seguidas. | — | S |
+| 7 | **Plazo mínimo para cancelar, configurable** | SpazioFit, CoreAccess | 2 | Se puede cancelar siempre, y la clase se descuenta al reservar sin devolverse nunca. | El plazo, en minutos, como política del estudio: cancelar a tiempo devuelve el crédito. Hoy la regla castiga igual a quien avisa y a quien no. **Traspasado al chat de la versión 2.** | — | S |
+| 9 | **Meta mensual con avance** | FitCo | 1 | Ingresos del mes. | Contra qué. La meta y la barra de avance. | — | S |
+| 11 | **Tipo y folio de comprobante en egresos** | FitCo | 1 | Egresos con categoría, monto y fecha. | Los dos campos que la contadora necesita para conciliar. | — | S |
+| 12 | **Periodo comparado, con % de crecimiento** | FitCo, CoreAccess | 2 | Histórico mes por mes en Reportes. | La comparación que contesta «¿vamos mejor que el mes pasado?». CoreAccess la pone junto a cada cifra del tablero. | — | M |
+| 13 | **Reportes con filtros** | Fitune | 1 | Exporta CSV del P&L y del histórico. | Armar el reporte antes de exportarlo: por tipo de clase, instructora, fecha y forma de pago. | — | M |
+| 16 | **Tipo de plan explícito, en vez del centinela** | FitCo, SpazioFit, CoreAccess | **3** | El ilimitado se expresa con `clases_total >= 999`. | Una columna de tipo. Quita el número mágico y habilita la clase de prueba y la suscripción. | esquema | M |
+| 17 | **Política del estudio con excepción por paquete** | CoreAccess | 1 | Cada regla nueva entraría como un campo suelto en el formulario del paquete. | **Es un patrón de diseño, no una función.** CoreAccess resuelve cada regla con tres botones —Heredar · Ilimitado · Personalizado— y debajo una frase: «Resultado: usa la política del estudio». Es la forma en que deberían entrar las reglas #7, #19 a #23 y #26, en vez de siete campos sueltos. | esquema | S |
+| 20 | **Vigencia que arranca en la primera reserva, como propiedad del paquete** | SpazioFit, CoreAccess | 2 | Ya se ofrece **al vender**: *Al primer uso · Hoy · Fecha específica*, y recomienda el primero cuando la alumna todavía tiene clases. | Que sea del paquete y no una decisión de cada venta, para que no dependa de que quien vende se acuerde. | esquema | S |
+| 24 | **Membresía activa pero oculta de la vitrina** | Fitune, CoreAccess | 2 | `paquetes.activo` lo esconde y además deja de venderse. | Distinguir «ya no se vende» de «ya no vale»: para el Buen Fin, el *friends and family* que Eneas preguntó y el enero que el estudio espera, quien compró conserva el precio. | esquema | S |
+| 25 | **Fecha de inicio fija para todos, como propiedad del plan** | CoreAccess | 1 | La *Fecha específica* existe al vender, una venta a la vez. | Que el plan la traiga: preventa, plan fundador, reto de enero. Todos empiezan el día 4 aunque hayan comprado en diciembre. | esquema | S |
+| 26 | **Vigencia mensual** (vence el día del mes, no a los N días) | FitCo, CoreAccess | 2 | `vigencia_dias`, siempre contados. | El vencimiento por día del mes. Pendiente desde el 24-nov. | esquema | S |
+| 29 | **Nómina con modelos que se suman y bonos** | CoreAccess | 1 | Paga por clase **o** fijo, uno de los dos (`profesores.pago_tipo`). | Que se sumen cuatro —tarifa por clase, monto por asistente, **% del ingreso de la clase**, sueldo fijo— más bono por clase llena y por número de clases en el corte. Con cinco instructoras, el % del ingreso es el esquema que alinea al instructor con la ocupación. | esquema | M |
+| 33 | **Pedidos de tienda para recoger después de clase** | CoreAccess | 1 | Punto de venta con inventario, en el mostrador. | Un estado más en la venta: pedido hecho desde la app, entregado al salir. | esquema | M |
+| 38 | **Correo y avisos con plantillas y segmentos** | FitCo, Fitune, CoreAccess | **3** | Avisos en la app, y la Etapa 8 planeada como «notificaciones». | Lo que de verdad se usa: editor con campos combinados, etiquetas y un segmento de «creó perfil y no compró». Conviene **ampliar el alcance de la Etapa 8**, no abrir otra. | backend | M |
+| 42 | **Registro de salida del personal** | FitCo | 1 | Check-in del instructor, 30 minutos antes de su clase. | La salida. Pega directo en el reporte de nómina. | backend | S |
 
-Mientras `01-schema.sql` no se haya aplicado, cambiarlo es gratis. Después, cada una es una
-migración.
+---
 
-| # | Función | De dónde | Coincide | Qué resuelve en Nexo | Esf. |
-|---|---|---|:--:|---|:--:|
-| 14 | **Origen del contacto** (referido · redes · Google · walk-in) **y vista de prospectos** | FitCo, Fitune, CoreAccess | **3** | `clientes` no tiene nada. Los prospectos son quienes dejaron datos y no compraron: hoy no existen en el sistema. | S / M |
-| 15 | **Clase de prueba, contada y reportada aparte** | FitCo, SpazioFit, CoreAccess | **3** | No existe el concepto y es de lo que vive el estudio ahora mismo. En CoreAccess es una casilla del plan: «es una clase de prueba (uso único)». Habilita el reporte de conversión. | M |
-| 16 | **Columna de tipo de plan** | FitCo, SpazioFit, CoreAccess | **3** | Hoy el ilimitado se expresa con el centinela `clases_total >= 999`. Un tipo explícito quita el número mágico y habilita las dos de arriba. | M |
-| 17 | **Política del estudio con excepción por paquete, y la línea que dice cuál quedó** | CoreAccess | 1 | **Esto es diseño, no una función.** CoreAccess resuelve cada regla con tres botones —Heredar · Ilimitado · Personalizado— y debajo una frase: «Resultado: usa la política del estudio». Es el patrón con el que deberían entrar las reglas #19 a #24, en vez de un campo suelto por paquete. | S |
-| 18 | **Gamificación: racha y ranking visibles para la alumna** | Fitune, CoreAccess | 2 | **Pedido de Eneas.** Premiar la asistencia en vez de castigar la falta. Necesita guardar la racha; el ranking ya se calcula. CoreAccess además **congela** la racha, que es la salida amable para quien se enferma. | M |
-| 19 | **Restringir un paquete a ciertos tipos de clase** | SpazioFit, CoreAccess | 2 | Complementa los créditos, no los sustituye: permite el paquete que simplemente no da acceso al reformer. | M |
-| 20 | **La vigencia arranca en la primera reserva** | SpazioFit, CoreAccess | 2 | Quita el reclamo de «compré en diciembre y me fui de vacaciones». | S |
-| 21 | **Topes de reserva: por día, por semana y activas a la vez** | SpazioFit, CoreAccess | 2 | Contra la alumna que aparta cinco clases y va a dos. | M |
-| 22 | **Limitar el paquete por días de la semana y por horas** | SpazioFit, CoreAccess | 2 | El paquete de horario valle: más barato a las 11 de la mañana. CoreAccess lo da con preajustes hechos —Mañana · Tarde · Noche · Hora valle—, que es la mitad del trabajo. | M |
-| 23 | **Apertura de reservas distinta por plan** | CoreAccess | 1 | El plan caro abre las reservas antes que el resto. **La mejor idea comercial que salió en cuatro demos**: premia al que paga más sin quitarle el lugar a nadie, y no cuesta nada operarlo. | M |
-| 24 | **Membresía promocional activa pero oculta de la vitrina** | Fitune, CoreAccess | 2 | Para el Buen Fin, el *friends and family* que Eneas preguntó, y el enero que el estudio espera: se vende mientras dura, se oculta al terminar, y quien compró conserva el precio. | S |
-| 25 | **Plan con fecha de inicio fija para todos** (arranque en grupo) | CoreAccess | 1 | Preventa, plan fundador, reto de enero: todos empiezan el día 4 aunque hayan comprado en diciembre, y el primer cargo cae ese día. | S |
-| 26 | **Vigencia mensual** (vence el día del mes, no a los N días) | FitCo, CoreAccess | 2 | Pendiente desde el 24-nov. | S |
-| 27 | **Suscripción con cobro recurrente y domiciliación** | las cuatro | **4** | **Las cuatro lo traen.** Distinto de un paquete: se renueva solo, no se agota. El modelo se puede dejar listo antes de tener pasarela. | L |
-| 28 | **Multa por falta, aplicada al acumular N** | SpazioFit, CoreAccess | 2 | **Alternativa excluyente de la #18.** Decisión de negocio antes que de código. | S |
-| 29 | **Nómina con modelos que se suman y bonos automáticos** | CoreAccess | 1 | Hoy Nexo paga por clase **o** fijo, uno de los dos. CoreAccess suma cuatro —por clase, por asistente, % del ingreso de la clase, sueldo fijo— más bono por clase llena y bono por número de clases en el corte. Con cinco instructoras y un funcional, el % del ingreso es el esquema que alinea al instructor con la ocupación. | M |
-| 30 | **Insignias y reconocimiento para los instructores** | CoreAccess | 1 | Va pegado a la #18 y lo venden como medida contra la rotación, que es un problema real de los estudios. | S |
-| 31 | **Calificación de la clase por la alumna** (estrellas, comentario, fotos) | CoreAccess | 1 | Es la única señal de calidad que no depende de que alguien se queje. Con cinco instructoras nuevas, dice cuál funciona antes de que se note en las bajas. | M |
-| 32 | **Eventos como objeto del sistema** | CoreAccess | 1 | El estudio ya organiza experiencias sociales —la del café— y hoy no hay dónde registrarlas, cobrarlas ni saber quién fue. CoreAccess les da módulo propio y los deja comprar con cupón. | L |
-| 33 | **Pedidos de tienda para recoger después de clase** | CoreAccess | 1 | Nexo ya tiene inventario y punto de venta; esto es un estado más en la venta. | M |
+## Orden propuesto
 
-## Bloque 3 · Depende del backend, de pasarela o de terceros
+**Ola 1 — se puede hoy, no toca el esquema.** Trece incorporaciones, casi todas de una sesión, y
+se sienten de inmediato porque son las pantallas que el estudio mira todos los días: #2 mapa de
+calor · #1 tasa de asistencia en pesos · #3 ocupación por tipo · #5 banderas del pase de lista ·
+#7 plazo de cancelación *(ya en el chat de la versión 2)* · #8 cumpleaños automático · #6 navegar
+entre clases · #4 frecuencia de visita · #9 meta mensual · #10 notas por clase · #11 folio en
+egresos · #12 periodo comparado · #13 reportes con filtros.
 
-| # | Función | De dónde | Coincide | Qué resuelve en Nexo | Esf. |
-|---|---|---|:--:|---|:--:|
-| 34 | **Horario público y reserva desde la web, sin sesión** | FitCo, Fitune, CoreAccess | **3** | El portal exige sesión y no hay horario público. Mientras el calendario de la web se escriba a mano va a seguir estando mal. **La de más valor de toda la lista.** | L |
-| 35 | **Enlace compartible con vista previa**, para la biografía de Instagram | Fitune | 1 | Va pegado a la #34 y casi no cuesta aparte. Es por donde entra toda la captación hoy. | S |
-| 36 | **Pago presencial con la reserva bloqueada hasta que entre el pago** | FitCo, CoreAccess | 2 | **No necesita pasarela.** En CoreAccess la alumna declara desde la app que pagará en el estudio, el administrador recibe el aviso y libera el paquete al confirmar. Da buena parte del beneficio de cobrar en línea por una fracción del costo. | M |
-| 37 | **Cobro con tarjeta en línea** | FitCo, Fitune, CoreAccess | **3** | Lo que Eneas quiere resolver con STP. Ojo con el costo real: la pasarela cobra por transacción y, encima, las plataformas cobran lo suyo (Fitune 2%, CoreAccess 2% o 1% según el plan). | L |
-| 38 | **Correo y avisos con plantillas y segmentos** | FitCo, Fitune, CoreAccess | **3** | La Etapa 8 dice «notificaciones»; lo que de verdad se usa es un editor con campos combinados, etiquetas y un segmento de «creó perfil y no compró». Conviene ampliar el alcance de la etapa, no abrir otra. | M |
-| 39 | **Reserva desde Google Maps** (Google Business) | Fitune | 1 | Para un local de calle frente al Liverpool de Insurgentes, corta el camino: ni Instagram ni sitio web de por medio. | M |
-| 40 | **App instalable (PWA)** | FitCo, Fitune, CoreAccess, PR360 | **4** | **Las cuatro lo traen**, y la de CoreAccess —que es la que más presume de app— también es una web app instalable, no una app de las tiendas. Nexo no tiene manifiesto. | M |
-| 41 | **Contenido bajo demanda** (videos por colección) | Fitune, CoreAccess | 2 | **Reabierto.** Se había descartado con FitCo por ajeno al negocio, pero Eneas lo pidió él mismo, dos veces, para las tabatas del área funcional. | L |
-| 42 | **Registro de salida del personal** | FitCo | 1 | Nexo tiene check-in del instructor, no salida. Pega en el reporte de nómina. | S |
+**Ola 2 — decidir antes de correr `01-schema.sql` en Supabase.** Mientras el esquema no se haya
+aplicado, cambiarlo es gratis; después, cada una es una migración. Van primero las dos que
+habilitan al resto: **#16 tipo de plan** —quita el centinela `999`— y **#17 el patrón de
+Heredar · Ilimitado · Personalizado**, porque define cómo entran siete reglas en vez de siete
+campos sueltos. Luego #14 origen y prospectos · #15 clase de prueba · #19 a #26 las reglas de
+paquete · #29 nómina · #33 pedidos de tienda · #30 a #32 lo demás.
+
+**Ola 3 — cuando haya backend, pasarela o terceros.** Empieza por la que más vale de todo el
+listado: **#34 horario público con reserva**, y pegado **#35 el enlace para Instagram**. Después
+#36 pago presencial bloqueado —que no necesita pasarela y da buena parte del beneficio—, #38
+correo con plantillas dentro de la Etapa 8, #40 PWA, #37 cobro con tarjeta, #39 Google Maps, #41
+contenido bajo demanda y #42 salida del personal.
+
+**Bloqueadas por una decisión de negocio**: #18 racha y ranking, #28 multa por falta, y #30
+insignias, que va pegada a la #18. No se programa ninguna hasta que Juan Antonio y los socios
+decidan. Ver la última sección.
 
 ---
 
@@ -134,11 +167,13 @@ Y va **por delante de las cuatro** en esto:
 ## La decisión que hay que tomar antes de programar
 
 **#18 (racha y premio) y #28 (multa por falta) son la misma pregunta con dos respuestas
-opuestas**, y no conviene construir las dos. SpazioFit cobra $50 al acumular N faltas y CoreAccess
-vende «cargo por cancelación anticipada» desde su plan más barato; Fitune y CoreAccess llevan
-rachas y premian al que viene. Eneas se inclinó por premiar antes de que se lo enseñaran —«en
-lugar de penalizar, premiar»—, pero también pidió el cargo por no-show en la llamada con FitCo. Es
-decisión de Juan Antonio y de los socios, no del código.
+opuestas**, y no conviene construir las dos: una app que te felicita por tu racha y en la misma
+pantalla te cobra $50 por un día malo no se siente generosa ni firme, se siente arbitraria.
+SpazioFit cobra $50 al acumular N faltas y CoreAccess vende «cargo por cancelación anticipada»
+desde su plan más barato; Fitune y CoreAccess llevan rachas y premian al que viene. Eneas se
+inclinó por premiar antes de que se lo enseñaran —«en lugar de penalizar, premiar»—, pero también
+pidió el cargo por no-show en la llamada con FitCo. Es decisión de Juan Antonio y de los socios,
+no del código.
 
 Conviene saber de dónde se parte: **hoy Nexo ya castiga la falta al 100%**. La clase se descuenta
 al reservar y cancelar no la devuelve (`cancelarReserva` y `cancelarComoAlumno` lo dicen en el
@@ -148,4 +183,5 @@ más duro que la multa de $50 de SpazioFit, y además no distingue a quien avisa
 Por eso lo que **va de todos modos, gane la racha o la multa, es el plazo mínimo para cancelar**
 (#7): con un plazo, cancelar a tiempo devuelve el crédito y la falta pasa a costar lo que el
 estudio decida. Sin plazo, ni el premio ni la multa tienen de dónde agarrarse, y la regla actual
-castiga por igual a la alumna cumplida y a la que no avisa.
+castiga por igual a la alumna cumplida y a la que no avisa. Esa pieza ya está traspasada al chat
+de la versión 2.

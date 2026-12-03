@@ -31,9 +31,11 @@ cambia es dónde se decide y dónde se escribe el código.
 [`docs/competencia/comparativo.md`](../docs/competencia/comparativo.md). Es el documento que
 acumula: el análisis de cada herramienta se lee una vez, el comparativo se consulta siempre.
 
-**Lo que conviene traerse**, ya priorizado y con esfuerzo estimado, está en
-[`docs/competencia/que-incorporar.md`](../docs/competencia/que-incorporar.md). Ese es el documento
-que se lleva a la junta; los demás son el respaldo.
+**Lo que conviene traerse** —el listado de incorporación— está en
+[`docs/competencia/que-incorporar.md`](../docs/competencia/que-incorporar.md): **23 funciones
+nuevas y 19 mejoras** a lo que Nexo ya hace, cada una con de dónde sale, de qué depende, cuánto
+cuesta y en cuál de las tres olas va. Ese es el documento que se lleva a la junta; los demás son el
+respaldo.
 
 **Qué hace cada funcionalidad**, por área de trabajo y con la mejora propuesta para Nexo al lado,
 está en [`docs/competencia/catalogo-funcionalidades.md`](../docs/competencia/catalogo-funcionalidades.md).

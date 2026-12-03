@@ -9,7 +9,7 @@ Tres documentos y para qué sirve cada uno, para no buscar dos veces:
 | Documento | Para qué |
 |---|---|
 | **Este** | Entender qué es cada cosa y dónde estamos parados. Es el catálogo. |
-| [`que-incorporar.md`](que-incorporar.md) | Decidir qué hacer primero: 42 funciones con esfuerzo y orden. |
+| [`que-incorporar.md`](que-incorporar.md) | Decidir qué hacer primero: **el listado de incorporación** —23 funciones nuevas y 19 mejoras—, con origen, esfuerzo y las tres olas. |
 | [`comparativo.md`](comparativo.md) | Comparar herramienta contra herramienta, 138 capacidades con palomita. |
 
 **Dónde no hay mejora** el renglón dice «—»: Nexo ya lo resuelve igual o mejor, y está en la tabla
