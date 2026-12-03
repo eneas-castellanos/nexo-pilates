@@ -6,6 +6,7 @@ import { useAccion } from "../../ui/useAccion.js";
 import Avatar from "../../ui/Avatar.jsx";
 import { crearLector, puedeEscanear } from "../../lectorqr.js";
 import { hm, horaDe } from "../../utiles.js";
+import Icono from "../../ui/Icono.jsx";
 
 /* Dos segundos y medio de resultado en pantalla antes de volver a escanear:
    lo suficiente para que la alumna lo lea y para no registrar dos veces. */
@@ -99,7 +100,7 @@ export default function Recepcion() {
 
   return (
     <section>
-      <h2 className="page-title">🎫 Recepción · llegadas de hoy</h2>
+      <h2 className="page-title">Recepción · llegadas de hoy</h2>
       <p className="page-sub">Escanea la credencial de la alumna o regístrala a mano. La hora queda guardada tal cual.</p>
 
       <div className="recepcion">
@@ -110,12 +111,12 @@ export default function Recepcion() {
           {resultado && (
             <div className={"recepcion-resultado " + (resultado.ok ? "bien" : "mal")}>
               {resultado.persona && <Avatar persona={resultado.persona} px={56} />}
-              <b>{resultado.ok ? "✓" : "✕"} {resultado.texto}</b>
+              <b><Icono n={resultado.ok ? "palomita" : "cerrar"} t={16} /> {resultado.texto}</b>
             </div>
           )}
 
           {!resultado && (impedimento
-            ? <p className="recepcion-nota">📷 {impedimento}<br />Usa el código de la alumna o márcala en la lista: la llegada queda igual, con su hora.</p>
+            ? <p className="recepcion-nota"><Icono n="camara" /> {impedimento}<br />Usa el código de la alumna o márcala en la lista: la llegada queda igual, con su hora.</p>
             : <div className="recepcion-video">
                 <video ref={video} playsInline muted style={{ display: escaneando ? "block" : "none" }} />
                 {!escaneando && <p className="recepcion-nota">La cámara está apagada.</p>}

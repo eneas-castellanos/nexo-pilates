@@ -12,6 +12,7 @@ import ModalCliente from "./ModalCliente.jsx";
 import ModalVenta from "./ModalVenta.jsx";
 import { ModalPago, ModalCompra, ModalDatosAlta } from "./ModalesCompra.jsx";
 import { fmtFecha, fmtDinero, fmtTs, esCumple, hm, waLink } from "../../utiles.js";
+import Icono from "../../ui/Icono.jsx";
 
 const CHIPS = { prereg: <span className="chip azul">Pre-registro</span>, reservada: <span className="chip ok">Confirmada</span>, asistio: <span className="chip ok">Asistió</span>, falta: <span className="chip rojo">Faltó</span>, cancelada: <span className="chip gris">Cancelada</span> };
 const p13 = { color: "var(--gris)", fontSize: 13 };
@@ -52,41 +53,41 @@ export default function ModalPerfil({ clienteId, pestana = "perfil" }) {
       <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 8 }}><Avatar persona={c} px={52} /><div>
         <h3 style={{ marginBottom: 2 }}>{c.nombre}</h3>
         <p style={p13}>{c.telefono || "Sin teléfono"} · {c.email || "Sin email"}</p>
-        <p style={p13}>Código de acceso: <b>{c.codigo || "—"}</b> <button className="btn mini sec" onClick={() => abrir(<ModalDatosAlta clienteId={clienteId} />)}>📧 Enviar datos de alta</button></p>
-        <p style={p13}>{c.fecha_nac ? "🎂 " + fmtFecha(c.fecha_nac) + " " + c.fecha_nac.slice(0, 4) : ""}{esCumple(c.fecha_nac) && <> · <b style={{ color: "var(--terra)" }}>¡Hoy es su cumpleaños!</b></>}</p>
-        {(c.emer_nombre || c.emer_tel) && <p style={p13}>🚑 Emergencia: <b>{c.emer_nombre || ""}</b> {c.emer_tel || ""}</p>}
-        {(c.lugar_nac || c.curp || c.rfc || c.cp || c.requiere_factura) && <p style={p13}>{c.lugar_nac ? "📍 " + c.lugar_nac : ""}{c.cp ? " · CP " + c.cp : ""}{c.curp && <> · CURP: <b>{c.curp}</b></>}{c.rfc && <> · RFC: <b>{c.rfc}</b></>}{c.requiere_factura && <> · <span className="chip azul">🧾 Requiere factura</span></>}</p>}
+        <p style={p13}>Código de acceso: <b>{c.codigo || "—"}</b> <button className="btn mini sec" onClick={() => abrir(<ModalDatosAlta clienteId={clienteId} />)}><Icono n="correo" /> Enviar datos de alta</button></p>
+        <p style={p13}>{c.fecha_nac ? <><Icono n="cumple" t={13} /> {fmtFecha(c.fecha_nac) + " " + c.fecha_nac.slice(0, 4)}</> : ""}{esCumple(c.fecha_nac) && <> · <b style={{ color: "var(--terra)" }}>¡Hoy es su cumpleaños!</b></>}</p>
+        {(c.emer_nombre || c.emer_tel) && <p style={p13}><Icono n="emergencia" /> Emergencia: <b>{c.emer_nombre || ""}</b> {c.emer_tel || ""}</p>}
+        {(c.lugar_nac || c.curp || c.rfc || c.cp || c.requiere_factura) && <p style={p13}>{c.lugar_nac ? c.lugar_nac : ""}{c.cp ? " · CP " + c.cp : ""}{c.curp && <> · CURP: <b>{c.curp}</b></>}{c.rfc && <> · RFC: <b>{c.rfc}</b></>}{c.requiere_factura && <> · <span className="chip azul"><Icono n="ticket" /> Requiere factura</span></>}</p>}
       </div></div>
-      <div className="mini-tabs" style={{ marginTop: 4 }}><button type="button" className={tab === "perfil" ? "activo" : ""} onClick={() => setTab("perfil")}>📋 Perfil y agenda</button>
-        <button type="button" className={tab === "hist" ? "activo" : ""} onClick={() => setTab("hist")}>🗓️ Tomadas / Canceladas</button>
-        <button type="button" className={tab === "cred" ? "activo" : ""} onClick={() => setTab("cred")}>🎫 Credencial</button></div>
+      <div className="mini-tabs" style={{ marginTop: 4 }}><button type="button" className={tab === "perfil" ? "activo" : ""} onClick={() => setTab("perfil")}><Icono n="lista" /> Perfil y agenda</button>
+        <button type="button" className={tab === "hist" ? "activo" : ""} onClick={() => setTab("hist")}><Icono n="agenda" /> Tomadas / Canceladas</button>
+        <button type="button" className={tab === "cred" ? "activo" : ""} onClick={() => setTab("cred")}><Icono n="credencial" /> Credencial</button></div>
 
       {tab === "perfil" && <div>
-        {c.notas && <p style={{ fontSize: 13, background: "var(--arena)", padding: "8px 10px", borderRadius: 8, marginBottom: 10 }}>📝 {c.notas}</p>}
+        {c.notas && <p style={{ fontSize: 13, background: "var(--arena)", padding: "8px 10px", borderRadius: 8, marginBottom: 10 }}><Icono n="nota" /> {c.notas}</p>}
         {hayClinico && <div style={{ fontSize: 13, background: "var(--azul-bg)", padding: "10px 12px", borderRadius: 10, marginBottom: 10 }}>
-          <b>🩺 Historia clínica</b>{cl?.tipo_sangre && <span className="chip rojo" style={{ marginLeft: 8 }}>🩸 {cl.tipo_sangre}</span>}
-          {cl?.alergias && <div style={{ marginTop: 4 }}><b>⚠️ Alergias:</b> {cl.alergias}</div>}
+          <b><Icono n="clinico" /> Historia clínica</b>{cl?.tipo_sangre && <span className="chip rojo" style={{ marginLeft: 8 }}><Icono n="sangre" /> {cl.tipo_sangre}</span>}
+          {cl?.alergias && <div style={{ marginTop: 4 }}><b><Icono n="alerta" /> Alergias:</b> {cl.alergias}</div>}
           {cl?.lesiones && <div style={{ marginTop: 4 }}><b>Lesiones actuales:</b> {cl.lesiones}</div>}
           {cl?.operaciones && <div style={{ marginTop: 4 }}><b>Operaciones:</b> {cl.operaciones}</div>}
           {!!zonas.length && <div className="zonas-ficha">
             <MapaCuerpo zonas={zonas} alto={210} />
             <ListaZonas zonas={zonas} />
           </div>}
-          <div style={{ marginTop: 6 }}>{cl?.permiso_path ? <><span className="chip ok">📎 Permiso médico: {cl.permiso_nombre} ({fmtFecha(cl.permiso_fecha)})</span> <button className="btn mini sec" onClick={() => descargar(cl.permiso_path, cl.permiso_nombre)}>Descargar</button></> : <span className="chip ambar">Sin permiso médico adjunto</span>}</div>
+          <div style={{ marginTop: 6 }}>{cl?.permiso_path ? <><span className="chip ok"><Icono n="archivo" /> Permiso médico: {cl.permiso_nombre} ({fmtFecha(cl.permiso_fecha)})</span> <button className="btn mini sec" onClick={() => descargar(cl.permiso_path, cl.permiso_nombre)}>Descargar</button></> : <span className="chip ambar">Sin permiso médico adjunto</span>}</div>
         </div>}
-        {al && al.tiene_restriccion && <p className="chip ambar" style={{ marginBottom: 10 }}>⚠️ Bandera para instructores: {al.nota_breve || "restricción física"}</p>}
-        {nFaltas >= 3 && <p className="chip rojo" style={{ marginBottom: 10 }}>🚨 {nFaltas} faltas acumuladas</p>}
-        {invs.length > 0 && <p style={{ fontSize: 13, marginBottom: 10 }}>🤝 Invitados: {invs.map(i => <span key={i.id} className="chip azul" style={{ marginRight: 4 }}>{i.nombre} · {q.clasesDeInvitado(t, i.id)} clase(s)</span>)}</p>}
+        {al && al.tiene_restriccion && <p className="chip ambar" style={{ marginBottom: 10 }}><Icono n="alerta" /> Bandera para instructores: {al.nota_breve || "restricción física"}</p>}
+        {nFaltas >= 3 && <p className="chip rojo" style={{ marginBottom: 10 }}><Icono n="urgente" /> {nFaltas} faltas acumuladas</p>}
+        {invs.length > 0 && <p style={{ fontSize: 13, marginBottom: 10 }}><Icono n="invitados" /> Invitados: {invs.map(i => <span key={i.id} className="chip azul" style={{ marginRight: 4 }}>{i.nombre} · {q.clasesDeInvitado(t, i.id)} clase(s)</span>)}</p>}
         <div className="seccion-titulo">Paquetes</div>
         {!compras.length && <div className="vacio">Sin paquetes comprados</div>}
         {compras.slice(0, 5).map(co => {
           const saldo = q.saldoDe(t, co), pend = q.esPendiente(co), vig = q.esVigenteCompra(co);
           const congU = q.diasCongelados(co), congD = (co.congelamiento_dias || 0) - congU;
-          return (<div className="alerta-item" key={co.id}><div className="txt"><b>{co.nombre_paquete} {pend ? <span className="chip azul">🕓 Pendiente — activa al 1er uso</span> : vig ? <span className="chip ok">Vigente</span> : <span className="chip gris">Terminado</span>}{saldo > 0 && <> <span className="chip rojo">Debe {fmtDinero(saldo)}</span></>}</b>
-            <span>{co.clases_total >= 999 ? "Ilimitado" : co.clases_usadas + "/" + co.clases_total + (q.usaCreditos(t) ? " créditos usados" : " usadas")} · {pend ? "vigencia de " + (co.vigencia_dias || 30) + " días desde su primer uso" : "vence " + fmtFecha(co.fecha_vence)}{co.congelamiento_dias ? ` · ❄️ ${congU}/${co.congelamiento_dias} días congelados` : ""}</span></div>
-            <div className="acciones">{vig && !pend && congD > 0 && <button className="btn mini sec" onClick={() => congelar(co, congD)}>❄️ Congelar</button>}
+          return (<div className="alerta-item" key={co.id}><div className="txt"><b>{co.nombre_paquete} {pend ? <span className="chip azul"><Icono n="reloj" /> Pendiente — activa al 1er uso</span> : vig ? <span className="chip ok">Vigente</span> : <span className="chip gris">Terminado</span>}{saldo > 0 && <> <span className="chip rojo">Debe {fmtDinero(saldo)}</span></>}</b>
+            <span>{co.clases_total >= 999 ? "Ilimitado" : co.clases_usadas + "/" + co.clases_total + (q.usaCreditos(t) ? " créditos usados" : " usadas")} · {pend ? "vigencia de " + (co.vigencia_dias || 30) + " días desde su primer uso" : "vence " + fmtFecha(co.fecha_vence)}{co.congelamiento_dias ? ` · congelado ${congU}/${co.congelamiento_dias} días congelados` : ""}</span></div>
+            <div className="acciones">{vig && !pend && congD > 0 && <button className="btn mini sec" onClick={() => congelar(co, congD)}><Icono n="congelar" /> Congelar</button>}
               {saldo > 0 && <button className="btn mini" onClick={() => abrir(<ModalPago compraId={co.id} volver={<ModalPerfil clienteId={clienteId} />} />)}>Cobrar</button>}
-              <button className="btn mini ghost" title="Editar paquete" onClick={() => abrir(<ModalCompra compraId={co.id} />)}>✏️</button></div></div>);
+              <button className="btn mini ghost" title="Editar paquete" onClick={() => abrir(<ModalCompra compraId={co.id} />)}><Icono n="editar" t={15} /></button></div></div>);
         })}
         <div className="seccion-titulo" style={{ marginTop: 12 }}>Últimas clases</div>
         {!hist.length && <div className="vacio">Sin historial</div>}
@@ -116,7 +117,7 @@ export default function ModalPerfil({ clienteId, pestana = "perfil" }) {
         {hist.filter(x => filtro === "todas" || x.r.estado === filtro).map(x => fila(x, true))}
       </div>}
 
-      <div className="pie"><button className="btn ghost" onClick={() => abrir(<ModalCliente clienteId={clienteId} />)}>✏️ Editar datos</button><div style={{ flex: 1 }} />
+      <div className="pie"><button className="btn ghost" onClick={() => abrir(<ModalCliente clienteId={clienteId} />)}><Icono n="editar" /> Editar datos</button><div style={{ flex: 1 }} />
         <button className="btn sec" onClick={() => abrir(<ModalVenta clienteId={clienteId} />)}>Vender paquete</button><button className="btn sec" onClick={cerrar}>Cerrar</button></div>
     </>
   );

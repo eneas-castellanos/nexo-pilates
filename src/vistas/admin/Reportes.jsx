@@ -6,6 +6,7 @@ import { useAccion } from "../../ui/useAccion.js";
 import { useToast } from "../../ui/Toast.jsx";
 import NavMeses, { mesLabel } from "../../ui/NavMeses.jsx";
 import { hoyStr, fmtFecha, fmtDinero, fmtTs, claseYaPaso, hm, METODOS, MESES } from "../../utiles.js";
+import Icono from "../../ui/Icono.jsx";
 
 const der = { textAlign: "right" };
 const rojo = { textAlign: "right", color: "var(--rojo)" };
@@ -63,7 +64,7 @@ function PyL({ t, mes, p, toast }) {
     filas.push(["Total egresos operativos", -p.totE], ["UTILIDAD NETA", p.utilidad]);
     csv(filas, "nexo-PyL-" + mes + ".csv"); toast("P&L descargado");
   }
-  return (<div className="card"><div className="seccion-titulo">💼 Estado de resultados (P&L)</div>
+  return (<div className="card"><div className="seccion-titulo"><Icono n="pyl" /> Estado de resultados (P&L)</div>
     <p style={{ fontSize: 12, color: "var(--gris)", marginBottom: 8 }}>Toca el <b>+</b> de cualquier concepto para desplegar su detalle.</p>
     <table><tbody>
       <tr><td><Desplegable id="ingc" abiertos={ab} setAbiertos={setAb} /> <b>Ingresos por clases y paquetes</b></td><td style={der}>{fmtDinero(p.ingC)}</td></tr>
@@ -79,13 +80,13 @@ function PyL({ t, mes, p, toast }) {
       <tr><td style={der}><b>Total egresos operativos</b></td><td style={rojo}><b>−{fmtDinero(p.totE)}</b></td></tr>
       <tr><td style={{ ...der, fontSize: 15 }}><b>Utilidad neta</b></td><td style={der}><b style={{ color: p.utilidad >= 0 ? "var(--ok)" : "var(--rojo)", fontFamily: "var(--display)", fontSize: 20 }}>{p.utilidad < 0 ? "−" : ""}{fmtDinero(Math.abs(p.utilidad))}</b></td></tr>
     </tbody></table>
-    <div style={{ marginTop: 14 }}><button className="btn sec" onClick={exportar}>⬇ Descargar P&L (CSV)</button></div></div>);
+    <div style={{ marginTop: 14 }}><button className="btn sec" onClick={exportar}><Icono n="abajo" /> Descargar P&L (CSV)</button></div></div>);
 }
 
 function Historico({ t, mes, setMes }) {
   const datos = q.mesesConActividad(t).slice(-12).reverse().map(mm => ({ m: mm, ...q.datosPyL(t, mm) }));
   const max = Math.max(...datos.map(d => Math.max(d.ingresos, d.totE + d.cogs)), 1);
-  return (<div className="card"><div className="seccion-titulo">📅 Histórico mensual — cierre por mes</div>
+  return (<div className="card"><div className="seccion-titulo"><Icono n="agenda" /> Histórico mensual — cierre por mes</div>
     <p style={{ fontSize: 12, color: "var(--gris)", marginBottom: 8 }}>Toca cualquier mes para consultar su reporte completo. Barra superior: ingresos · barra inferior: gastos.</p>
     <table><thead><tr><th>Mes</th><th style={der}>Ingresos</th><th style={der}>Gastos</th><th style={der}>Utilidad</th><th></th></tr></thead><tbody>
       {datos.map(d => { const g = d.totE + d.cogs; return <tr key={d.m} style={{ cursor: "pointer", background: d.m === mes ? "var(--verde-tinte)" : undefined }} onClick={() => setMes(d.m)}>
@@ -104,7 +105,7 @@ function Cartera({ t, mes }) {
   const recuperadas = vencidas.filter(c => t.compras.some(x => x.cliente_id === c.cliente_id && fc(x) > c.fecha_vence && fc(x) <= mes + "-31")).length;
   const ret = vencidas.length ? Math.round(recuperadas / vencidas.length * 100) : null;
   const activos = t.clientes.filter(c => q.compraActiva(t, c.id)).length;
-  return (<div className="card"><div className="seccion-titulo">👥 Cartera y retención</div><div className="grid grid-4">
+  return (<div className="card"><div className="seccion-titulo"><Icono n="alumnos" /> Cartera y retención</div><div className="grid grid-4">
     <div className="stat ok"><div className="num">{nuevos}</div><div className="lbl">Membresías nuevas</div></div>
     <div className="stat ok"><div className="num">{renov}</div><div className="lbl">Renovaciones</div></div>
     <div className={"stat" + (ret !== null && ret < 50 ? " warn" : "")}><div className="num">{ret === null ? "—" : ret + "%"}</div><div className="lbl">Retención (vencieron y renovaron)</div></div>
@@ -114,11 +115,11 @@ function Cartera({ t, mes }) {
 function PagoPersonal({ t, mes, ejecutar }) {
   const filas = t.profesores.map(p => { const n = q.clasesImpartidasMes(t, p.id, mes); const pago = p.pago_tipo === "clase" ? n * Number(p.pago_monto || 0) : p.pago_tipo === "mensual" ? Number(p.pago_monto || 0) : 0; const ya = t.egresos.some(e => e.categoria === "Nómina" && e.concepto === "Pago " + p.nombre + " " + mes); return { p, n, pago, ya }; });
   const tot = filas.reduce((s, f) => s + f.pago, 0);
-  return (<div className="card"><div className="seccion-titulo">💵 Pago al personal — {MESES[Number(mes.slice(5, 7)) - 1]}</div>
+  return (<div className="card"><div className="seccion-titulo"><Icono n="dinero" /> Pago al personal — {MESES[Number(mes.slice(5, 7)) - 1]}</div>
     <table><thead><tr><th>Instructor</th><th>Esquema</th><th>Clases impartidas</th><th>A pagar</th><th></th></tr></thead><tbody>
       {!filas.length && <tr><td colSpan={5} className="vacio">Registra profesores con su esquema de pago</td></tr>}
       {filas.map(({ p, n, pago, ya }) => <tr key={p.id}><td><b>{p.nombre}</b></td><td>{p.pago_tipo === "clase" ? fmtDinero(p.pago_monto || 0) + " / clase" : p.pago_tipo === "mensual" ? "Salario fijo" : <span className="chip gris">Sin definir</span>}</td><td>{n}</td><td><b>{fmtDinero(pago)}</b></td>
-        <td>{pago > 0 && (ya ? <span className="chip ok">En egresos ✓</span> : <button className="btn mini sec" onClick={() => ejecutar(api.registrarNomina, p.id, mes, pago)}>Registrar egreso</button>)}</td></tr>)}
+        <td>{pago > 0 && (ya ? <span className="chip ok">En egresos</span> : <button className="btn mini sec" onClick={() => ejecutar(api.registrarNomina, p.id, mes, pago)}>Registrar egreso</button>)}</td></tr>)}
       {filas.length > 0 && <tr><td colSpan={3} style={der}><b>Total nómina</b></td><td colSpan={2}><b>{fmtDinero(tot)}</b></td></tr>}
     </tbody></table></div>);
 }
@@ -142,19 +143,19 @@ function Ventas({ t, mes, toast }) {
     csv([["Fecha", "Tipo", "Concepto", "Cliente", "Método de pago", "Cantidad", "Monto"], ...todo.map(mo => [mo.fecha, mo.tipo, mo.concepto, mo.cliente, mo.metodo, mo.cantidad, mo.monto])], "nexo-ventas-" + mes + ".csv"); toast("CSV descargado");
   }
   return (<>
-    <div className="card"><div className="seccion-titulo">🎟️ Venta de clases y paquetes</div><table><thead><tr><th>Paquete</th><th>Vendidos</th><th>Importe vendido</th><th>Cobrado en el mes</th></tr></thead><tbody>
+    <div className="card"><div className="seccion-titulo"><Icono n="paquetes" /> Venta de clases y paquetes</div><table><thead><tr><th>Paquete</th><th>Vendidos</th><th>Importe vendido</th><th>Cobrado en el mes</th></tr></thead><tbody>
       {!kp.length && <tr><td colSpan={4} className="vacio">Sin ventas de paquetes este mes</td></tr>}
       {kp.map(k => <tr key={k}><td><b>{k}</b></td><td>{porPaquete[k].n}</td><td>{fmtDinero(porPaquete[k].vendido)}</td><td>{fmtDinero(porPaquete[k].cobrado)}</td></tr>)}
       {kp.length > 0 && <tr><td colSpan={3} style={der}><b>Total cobrado</b></td><td><b>{fmtDinero(totC)}</b></td></tr>}</tbody></table></div>
-    <div className="card"><div className="seccion-titulo">🛍️ Venta de productos</div><table><thead><tr><th>Producto</th><th>Unidades</th><th>Ingresos</th><th>Costo</th><th>Utilidad</th><th>Margen</th></tr></thead><tbody>
+    <div className="card"><div className="seccion-titulo"><Icono n="productos" /> Venta de productos</div><table><thead><tr><th>Producto</th><th>Unidades</th><th>Ingresos</th><th>Costo</th><th>Utilidad</th><th>Margen</th></tr></thead><tbody>
       {!kd.length && <tr><td colSpan={6} className="vacio">Sin ventas de productos este mes</td></tr>}
       {kd.map(k => { const x = porProducto[k], ut = x.total - x.costo; return <tr key={k}><td><b>{k}</b></td><td>{x.u}</td><td>{fmtDinero(x.total)}</td><td>{fmtDinero(x.costo)}</td><td><b style={{ color: ut >= 0 ? "var(--ok)" : "var(--rojo)" }}>{fmtDinero(ut)}</b></td><td>{x.total > 0 ? Math.round(ut / x.total * 100) : 0}%</td></tr>; })}
       {kd.length > 0 && <tr><td colSpan={2} style={der}><b>Total</b></td><td><b>{fmtDinero(totP)}</b></td><td><b>{fmtDinero(totCosto)}</b></td><td><b style={{ color: totUtil >= 0 ? "var(--ok)" : "var(--rojo)" }}>{fmtDinero(totUtil)}</b></td><td><b>{totP > 0 ? Math.round(totUtil / totP * 100) : 0}%</b></td></tr>}</tbody></table></div>
-    <div className="card"><div className="seccion-titulo">💳 Ingresos por método de pago</div><table><thead><tr><th>Método</th><th>Clases/Paquetes</th><th>Productos</th><th>Total</th></tr></thead><tbody>
+    <div className="card"><div className="seccion-titulo"><Icono n="pagos" /> Ingresos por método de pago</div><table><thead><tr><th>Método</th><th>Clases/Paquetes</th><th>Productos</th><th>Total</th></tr></thead><tbody>
       {!km.length && <tr><td colSpan={4} className="vacio">Sin movimientos este mes</td></tr>}
       {km.map(mm => <tr key={mm}><td><b>{mm}</b></td><td>{fmtDinero(porMetodo[mm].clases)}</td><td>{fmtDinero(porMetodo[mm].productos)}</td><td><b>{fmtDinero(porMetodo[mm].clases + porMetodo[mm].productos)}</b></td></tr>)}
       {km.length > 0 && <tr><td style={der}><b>Total</b></td><td><b>{fmtDinero(totC)}</b></td><td><b>{fmtDinero(totP)}</b></td><td><b>{fmtDinero(totC + totP)}</b></td></tr>}</tbody></table>
-      <div style={{ marginTop: 14 }}><button className="btn sec" onClick={exportarCSV}>⬇ Descargar detalle CSV (para tu P&L en Excel)</button></div></div>
+      <div style={{ marginTop: 14 }}><button className="btn sec" onClick={exportarCSV}><Icono n="abajo" /> Descargar detalle CSV (para tu P&L en Excel)</button></div></div>
   </>);
 }
 
@@ -162,7 +163,7 @@ function Cancelaciones({ t, mes }) {
   const dets = q.cancelacionesMes(t, mes);
   const porAlumno = {}; dets.forEach(({ r }) => { porAlumno[r.cliente_id] = (porAlumno[r.cliente_id] || 0) + 1; });
   const resumen = Object.entries(porAlumno).map(([id, n]) => ({ c: q.cliente(t, id), n })).filter(x => x.c).sort((a, b) => b.n - a.n);
-  return (<div className="card"><div className="seccion-titulo">🚫 Clases canceladas por alumno</div>
+  return (<div className="card"><div className="seccion-titulo"><Icono n="prohibido" /> Clases canceladas por alumno</div>
     <p style={{ fontSize: 12.5, color: "var(--gris)", marginBottom: 10 }}>Política: la clase cancelada se descuenta del paquete del alumno, sin reposición.</p>
     {!dets.length ? <div className="vacio">Sin cancelaciones este mes</div> : <>
       <div className="leyenda" style={{ marginBottom: 12 }}>{resumen.map(x => <span key={x.c.id} className={"chip " + (x.n >= 3 ? "rojo" : "gris")}>{x.c.nombre}: {x.n}</span>)}</div>

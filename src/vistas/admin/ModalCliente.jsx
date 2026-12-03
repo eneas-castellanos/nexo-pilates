@@ -9,6 +9,7 @@ import CampoFoto from "../../ui/CampoFoto.jsx";
 import { EditorZonas } from "../../ui/MapaCuerpo.jsx";
 import ModalPerfil from "./ModalPerfil.jsx";
 import { hoyStr } from "../../utiles.js";
+import Icono from "../../ui/Icono.jsx";
 
 const SANGRE = ["", "O+", "O-", "A+", "A-", "B+", "B-", "AB+", "AB-"];
 const chk = { display: "flex", alignItems: "center", gap: 9, textTransform: "none", letterSpacing: 0, fontSize: 13.5, fontWeight: 600, color: "var(--tinta)", margin: 0, cursor: "pointer" };
@@ -63,11 +64,11 @@ export default function ModalCliente({ clienteId, alTerminar }) {
     <>
       <h3>{c ? "Editar alumno" : "Nuevo alumno"}</h3>
       <div className="mini-tabs"><button type="button" className={tab === "gen" ? "activo" : ""} onClick={() => setTab("gen")}>Información general</button>
-        <button type="button" className={tab === "clin" ? "activo" : ""} onClick={() => setTab("clin")}>🩺 Historia clínica</button></div>
+        <button type="button" className={tab === "clin" ? "activo" : ""} onClick={() => setTab("clin")}><Icono n="clinico" /> Historia clínica</button></div>
       {tab === "gen" && <div>
         <div className="fila uno"><div><label>Nombre completo</label><input value={d.nombre} onChange={e => sd("nombre", e.target.value)} /></div></div>
         {!c && <div style={{ background: "var(--azul-bg)", borderRadius: 10, padding: "10px 12px", marginBottom: 14 }}>
-          <label style={chk}><input type="checkbox" style={{ width: 18, height: 18 }} checked={esInvitado} onChange={e => setEsInvitado(e.target.checked)} /> 🤝 Es INVITADO (no alumno) — se registrará en el catálogo de invitados</label>
+          <label style={chk}><input type="checkbox" style={{ width: 18, height: 18 }} checked={esInvitado} onChange={e => setEsInvitado(e.target.checked)} /> <Icono n="invitados" t={14} /> Es INVITADO (no alumno) — se registrará en el catálogo de invitados</label>
           {esInvitado && <div style={{ marginTop: 10 }}><label>Alumno que lo invita</label>
             <select value={invitadoDe} onChange={e => setInvitadoDe(e.target.value)}><option value="">— Sin vincular —</option>{otros.map(x => <option key={x.id} value={x.id}>{x.nombre}</option>)}</select>
             <p style={{ fontSize: 12, color: "var(--gris)", marginTop: 6 }}>Solo se guardarán nombre, teléfono, email, fecha de nacimiento y notas. Sin código de acceso ni paquetes.</p></div>}
@@ -81,7 +82,7 @@ export default function ModalCliente({ clienteId, alTerminar }) {
           <div className="fila"><div><label>CURP</label><input value={d.curp} maxLength={18} style={{ textTransform: "uppercase" }} onChange={e => sd("curp", e.target.value)} placeholder="18 caracteres" /></div>
             <div><label>RFC</label><input value={d.rfc} maxLength={13} style={{ textTransform: "uppercase" }} onChange={e => sd("rfc", e.target.value)} placeholder="Con homoclave" /></div></div>
           <div className="fila"><div><label>Código postal</label><input value={d.cp} maxLength={5} onChange={e => sd("cp", e.target.value)} placeholder="76000" /></div>
-            <div style={{ display: "flex", alignItems: "flex-end", paddingBottom: 8 }}><label style={chk}><input type="checkbox" style={{ width: 18, height: 18 }} checked={d.requiere_factura} onChange={e => sd("requiere_factura", e.target.checked)} /> 🧾 El cliente requerirá facturas</label></div></div>
+            <div style={{ display: "flex", alignItems: "flex-end", paddingBottom: 8 }}><label style={chk}><input type="checkbox" style={{ width: 18, height: 18 }} checked={d.requiere_factura} onChange={e => sd("requiere_factura", e.target.checked)} /> <Icono n="ticket" t={14} /> El cliente requerirá facturas</label></div></div>
           <div className="fila"><div><label>Contacto de emergencia</label><input value={d.emer_nombre} onChange={e => sd("emer_nombre", e.target.value)} placeholder="Nombre" /></div>
             <div><label>Teléfono de emergencia</label><input value={d.emer_tel} onChange={e => sd("emer_tel", e.target.value)} /></div></div>
         </>}
@@ -98,9 +99,9 @@ export default function ModalCliente({ clienteId, alTerminar }) {
           <p style={{ fontSize: 12, color: "var(--gris)", marginTop: 6 }}>El mapa dice <b>dónde</b>; los dos campos de arriba, cuándo y cómo. Se guardan los dos.</p></div></div>
         <div className="fila uno"><div><label>Permiso médico (PDF o imagen, máx. 3 MB)</label>
           <input type="file" accept=".pdf,image/*" onChange={cargarPermiso} />
-          <div style={{ marginTop: 8 }}>{k.permiso_path ? <><span className="chip ok">📎 {k.permiso_nombre}</span> <button type="button" className="btn mini ghost" onClick={() => setK(x => ({ ...x, permiso_path: null, permiso_nombre: null, permiso_fecha: null }))}>✕ Quitar</button></> : <span className="chip gris">Sin archivo adjunto</span>}</div></div></div>
+          <div style={{ marginTop: 8 }}>{k.permiso_path ? <><span className="chip ok"><Icono n="archivo" /> {k.permiso_nombre}</span> <button type="button" className="btn mini ghost" onClick={() => setK(x => ({ ...x, permiso_path: null, permiso_nombre: null, permiso_fecha: null }))}><Icono n="cerrar" /> Quitar</button></> : <span className="chip gris">Sin archivo adjunto</span>}</div></div></div>
         <div style={{ background: "var(--ambar-bg)", borderRadius: 10, padding: "10px 12px", marginBottom: 14 }}>
-          <label style={chk}><input type="checkbox" style={{ width: 18, height: 18 }} checked={a.tiene_restriccion} onChange={e => setA(x => ({ ...x, tiene_restriccion: e.target.checked }))} /> ⚠️ Bandera para instructores: tiene una restricción física</label>
+          <label style={chk}><input type="checkbox" style={{ width: 18, height: 18 }} checked={a.tiene_restriccion} onChange={e => setA(x => ({ ...x, tiene_restriccion: e.target.checked }))} /> <Icono n="alerta" t={14} /> Bandera para instructores: tiene una restricción física</label>
           {a.tiene_restriccion && <div style={{ marginTop: 10 }}><label>Nota breve (lo único que verá el instructor — sin diagnóstico)</label><input value={a.nota_breve} onChange={e => setA(x => ({ ...x, nota_breve: e.target.value }))} placeholder="Ej. evitar carga en columna lumbar" /></div>}
           <p style={{ fontSize: 12, color: "var(--gris)", marginTop: 6 }}>El expediente clínico completo solo lo ve administración.</p>
         </div>

@@ -3,6 +3,7 @@ import { useModal } from "../../ui/Modal.jsx";
 import { useAccion } from "../../ui/useAccion.js";
 import * as api from "../../datos/api.js";
 import { LIENZOS, LIENZO_POR_DEFECTO, derivarTema, aplicarTema, lienzoPorId } from "../../datos/tema.js";
+import Icono from "../../ui/Icono.jsx";
 
 /* Muestrario de un lienzo: el fondo, una tarjeta encima, el acento y el botón.
    Se pinta con los valores derivados, así que es el tema de verdad, no un dibujo. */
@@ -61,7 +62,7 @@ export default function ModalTema({ temaGuardado }) {
   }
 
   return (<>
-    <h3>🎨 Colores del escritorio</h3>
+    <h3><Icono n="colores" /> Colores del escritorio</h3>
     <p style={{ fontSize: 13.5, color: "var(--gris)", marginBottom: 16, lineHeight: 1.5 }}>
       Elige el <b>lienzo</b>, que es el fondo de la aplicación. Todo lo demás —tarjetas, tinta,
       acento, botones y los colores de estado— se calcula a partir de él, con el contraste

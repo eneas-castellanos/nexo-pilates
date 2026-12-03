@@ -7,6 +7,7 @@ import { useModal } from "../../ui/Modal.jsx";
 import CampoFoto from "../../ui/CampoFoto.jsx";
 import { ImgProducto } from "./POS.jsx";
 import { hoyStr, fmtFecha, fmtDinero, METODOS } from "../../utiles.js";
+import Icono from "../../ui/Icono.jsx";
 
 export default function Productos() {
   const t = useAlmacen(); const ejecutar = useAccion(); const { abrir } = useModal();
@@ -29,9 +30,9 @@ export default function Productos() {
           <td><b style={{ color: ut >= 0 ? "var(--ok)" : "var(--rojo)" }}>{fmtDinero(ut)}</b> <small style={{ color: "var(--gris)" }}>{pct}%</small></td>
           <td>{p.stock <= 0 ? <span className="chip rojo">Agotado</span> : p.stock <= 3 ? <span className="chip ambar">{p.stock}</span> : p.stock}</td>
           <td><div className="acciones"><button className="btn mini" disabled={p.stock <= 0} style={{ opacity: p.stock <= 0 ? 0.4 : 1 }} onClick={() => abrir(<ModalVentaProducto productoId={p.id} />)}>Vender</button>
-            <button className="btn mini ghost" onClick={() => abrir(<ModalProducto productoId={p.id} />)}>✏️</button><button className="btn mini ghost" onClick={() => { if (confirm("¿Eliminar producto del catálogo?")) ejecutar(api.borrarProducto, p.id); }}>🗑️</button></div></td></tr>); })}
+            <button className="btn mini ghost" onClick={() => abrir(<ModalProducto productoId={p.id} />)}><Icono n="editar" t={15} /></button><button className="btn mini ghost" onClick={() => { if (confirm("¿Eliminar producto del catálogo?")) ejecutar(api.borrarProducto, p.id); }}><Icono n="borrar" t={15} /></button></div></td></tr>); })}
     </tbody></table></div>
-    <div className="card"><div className="seccion-titulo">🧾 Últimas ventas</div><table><thead><tr><th>Fecha</th><th>Producto</th><th>Cant.</th><th>Alumno</th><th>Método</th><th>Total</th></tr></thead><tbody>
+    <div className="card"><div className="seccion-titulo"><Icono n="ticket" /> Últimas ventas</div><table><thead><tr><th>Fecha</th><th>Producto</th><th>Cant.</th><th>Alumno</th><th>Método</th><th>Total</th></tr></thead><tbody>
       {!ult.length && <tr><td colSpan={6} className="vacio">Sin ventas registradas</td></tr>}
       {ult.map(v => { const cl = v.cliente_id ? q.cliente(t, v.cliente_id) : null; return <tr key={v.id}><td>{fmtFecha(v.fecha)}</td><td><b>{v.nombre_producto}</b></td><td>{v.cantidad}</td><td>{cl ? cl.nombre : "Público"}</td><td>{v.metodo}</td><td>{fmtDinero(v.monto)}</td></tr>; })}
     </tbody></table></div>

@@ -6,6 +6,7 @@ import { useModal } from "../../ui/Modal.jsx";
 import ModalClase from "./ModalClase.jsx";
 import ModalClaseForm from "./ModalClaseForm.jsx";
 import { DIAS, MESES, hoyStr, fechaStr, deStr, fmtFecha, claseYaPaso, hm } from "../../utiles.js";
+import Icono from "../../ui/Icono.jsx";
 
 const lunesDe = f => { const ini = new Date(f); ini.setDate(ini.getDate() - ((ini.getDay() + 6) % 7)); ini.setHours(0, 0, 0, 0); return ini; };
 
@@ -50,8 +51,8 @@ export default function Agenda() {
     <>
       <div className="page-title">Agenda</div><div className="page-sub">Haz clic en una clase para pasar lista · el color identifica al instructor</div>
       <div className="semana-nav">
-        <div className="mini-tabs" style={{ margin: 0 }}>{[["dia", "Día"], ["semana", "Semana"], ["mes", "Mes"], ["anio", "Año"], ["ocupacion", "📈 Ocupación"]].map(([v, tx]) => <button key={v} className={modo === v ? "activo" : ""} onClick={() => setModo(v)}>{tx}</button>)}</div>
-        <button className="btn sec mini" onClick={() => mover(-1)}>◀</button><h3>{titulo}</h3><button className="btn sec mini" onClick={() => mover(1)}>▶</button>
+        <div className="mini-tabs" style={{ margin: 0 }}>{[["dia", "Día"], ["semana", "Semana"], ["mes", "Mes"], ["anio", "Año"], ["ocupacion", "Ocupación"]].map(([v, tx]) => <button key={v} className={modo === v ? "activo" : ""} onClick={() => setModo(v)}>{tx}</button>)}</div>
+        <button className="btn sec mini" onClick={() => mover(-1)} aria-label="Anterior"><Icono n="derecha" t={14} style={{ transform: "rotate(180deg)" }} /></button><h3>{titulo}</h3><button className="btn sec mini" onClick={() => mover(1)} aria-label="Siguiente"><Icono n="derecha" t={14} /></button>
         <button className="btn sec mini" onClick={() => setBase(new Date())}>Hoy</button>
         <div className="esp" style={{ flex: 1 }} /><button className="btn" onClick={() => nuevaClase(fechaStr(base))}>+ Nueva clase</button>
       </div>
@@ -63,7 +64,7 @@ export default function Agenda() {
       </div>
       <div className="leyenda">
         {t.profesores.map(p => <span key={p.id} className="chip" style={parInstructor(p.color || "#6E6159")}>{p.nombre}</span>)}
-        <span className="chip gris">✔ instructor registrado</span><span className="chip ambar">⏳ pasar lista</span><span className="chip rojo">🔴 llena</span><span className="chip azul">+N esp. = lista de espera</span>
+        <span className="chip gris"><Icono n="palomita" /> instructor registrado</span><span className="chip ambar"><Icono n="reloj" /> pasar lista</span><span className="chip rojo"><Icono n="urgente" /> llena</span><span className="chip azul">+N esp. = lista de espera</span>
       </div>
       {modo === "dia" && <Dia t={t} clases={clasesDe(fechaStr(base))} abrirClase={abrirClase} />}
       {modo === "semana" && <Semana t={t} ini={ini} clasesDe={clasesDe} abrirClase={abrirClase} nuevaClase={nuevaClase} irDia={irDia} />}
@@ -78,10 +79,10 @@ function TarjetaClase({ t, c, onClick }) {
   const res = q.activos(t, c.id), esp = q.esperaDe(t, c.id).length;
   const paso = claseYaPaso(c), pend = paso && q.reservasDe(t, c.id).some(r => r.estado === "reservada");
   const col = q.colorInst(t, c), llena = res.length >= c.capacidad;
-  const instFlag = c.instructor_checkin ? " ✔" : (q.estadoInstructor(t, c) === "alerta" ? " 🚨" : "");
+  const instFlag = c.instructor_checkin ? <Icono n="palomita" t={13} /> : (q.estadoInstructor(t, c) === "alerta" ? <Icono n="urgente" t={13} /> : null);
   return (
     <div className={"clase-card" + (llena ? " llena" : "") + (paso ? " pasada" : "") + (pend ? " pendiente" : "")} style={{ borderLeftColor: col, background: `linear-gradient(90deg,${col}80 0%,${col}33 55%,${col}0f 100%)` }} onClick={onClick}>
-      <div className="hora">{hm(c.hora)}{instFlag} {pend ? "⏳" : ""}{llena ? " 🔴" : ""}</div>{q.nombreTipo(t, c)}
+      <div className="hora">{hm(c.hora)} {instFlag} {pend && <Icono n="reloj" t={13} />} {llena && <Icono n="urgente" t={13} />}</div>{q.nombreTipo(t, c)}
       <div className="cupo"><b>{res.length}/{c.capacidad}</b> · {llena ? "llena" : "quedan " + (c.capacidad - res.length)}{esp ? " +" + esp + " esp." : ""}</div>
       <div className="cupo">{q.nombreInstructor(t, c)}</div>
     </div>
@@ -173,18 +174,18 @@ function Ocupacion({ t, ini, pasaFiltro, abrirClase }) {
       <div className="stat"><div className="num">{prom}%</div><div className="lbl">Ocupación promedio</div></div>
       <div className="stat"><div className="num">{totAl}</div><div className="lbl">Alumnos inscritos</div></div>
     </div>
-    <div className="card"><div className="seccion-titulo">📊 Ocupación por clase</div>
+    <div className="card"><div className="seccion-titulo"><Icono n="reportes" /> Ocupación por clase</div>
       <div className="chart-oc">{conSep.map(x => { return (
         <div key={x.c.id} className={"bar-oc" + (x.nuevoDia ? " sep" : "")} onClick={() => abrirClase(x.c.id)} title={`${q.nombreTipo(t, x.c)} · ${x.n}/${x.c.capacidad} (${x.pct}%)`}>
           <span className="bar-num">{x.n}</span>
           <div className="bar-col"><div className="bar-fill" style={{ height: Math.max(x.pct, 3) + "%", background: colorDe(x) }} /></div>
           <span className="bar-lbl">{DIAS[deStr(x.c.fecha).getDay()]}<br />{hm(x.c.hora)}</span></div>); })}</div>
       <div className="leyenda" style={{ marginTop: 10 }}><span className="chip gris">Vacía</span><span className="chip ambar">&lt;50%</span><span className="chip" style={{ color: "#5C6E44", background: "var(--ok-bg)" }}>50–99%</span><span className="chip ok">Llena</span> <span style={{ fontSize: 12, color: "var(--gris)" }}>· toca una barra para abrir la clase</span></div></div>
-    <div className="card"><div className="seccion-titulo">📈 Distribución de llenado</div><table><tbody>
+    <div className="card"><div className="seccion-titulo"><Icono n="sube" /> Distribución de llenado</div><table><tbody>
       {buckets.map(([lbl, fn]) => { const n = datos.filter(fn).length; return <tr key={lbl}><td style={{ width: 120 }}><b>{lbl}</b></td><td><div className="barra" style={{ maxWidth: 420 }}><i style={{ width: Math.round(n / maxB * 100) + "%" }} /></div></td><td style={{ width: 90 }}>{n} clase(s)</td></tr>; })}
     </tbody></table></div>
-    {vaciasProx.length > 0 && <div className="card"><div className="seccion-titulo">🫥 Clases vacías próximas — promuévelas o ajústalas</div>
-      {vaciasProx.slice(0, 8).map(x => <div key={x.c.id} className="alerta-item" style={{ cursor: "pointer" }} onClick={() => abrirClase(x.c.id)}><div className="alerta-ico" style={{ background: "var(--arena)" }}>🫥</div>
+    {vaciasProx.length > 0 && <div className="card"><div className="seccion-titulo"><Icono n="vacio" /> Clases vacías próximas — promuévelas o ajústalas</div>
+      {vaciasProx.slice(0, 8).map(x => <div key={x.c.id} className="alerta-item" style={{ cursor: "pointer" }} onClick={() => abrirClase(x.c.id)}><div className="alerta-ico" style={{ background: "var(--arena)" }}><Icono n="vacio" t={15} /></div>
         <div className="txt"><b>{q.nombreTipo(t, x.c)}</b><span>{fmtFecha(x.c.fecha)} {hm(x.c.hora)} · {q.nombreInstructor(t, x.c)} · 0/{x.c.capacidad}</span></div><span className="chip gris">Sin alumnos</span></div>)}</div>}
   </>);
 }

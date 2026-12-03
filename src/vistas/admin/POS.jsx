@@ -6,11 +6,12 @@ import { urlDe } from "../../datos/archivos.js";
 import { useAccion } from "../../ui/useAccion.js";
 import { useToast } from "../../ui/Toast.jsx";
 import { fmtDinero, METODOS } from "../../utiles.js";
+import Icono from "../../ui/Icono.jsx";
 
 export function ImgProducto({ p, px = 44 }) {
   const url = urlDe(p && p.foto_path);
   if (url) return <img src={url} alt="" style={{ width: px, height: px, objectFit: "cover", borderRadius: 10, flexShrink: 0 }} />;
-  return <span style={{ width: px, height: px, borderRadius: 10, background: "var(--arena)", display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: Math.round(px * 0.45), flexShrink: 0 }}>🛍️</span>;
+  return <span style={{ width: px, height: px, borderRadius: 10, background: "var(--arena)", display: "inline-flex", alignItems: "center", justifyContent: "center", fontSize: Math.round(px * 0.45), flexShrink: 0 }}><Icono n="productos" t={15} /></span>;
 }
 
 /** Punto de venta: productos y paquetes al ticket, cupón, cliente y método de pago. */
@@ -43,8 +44,8 @@ export default function POS() {
   }
   function aplicarCupon() {
     const r = q.cuponPorCodigo(t, cuponInp, clienteId || null);
-    if (r.err) return toast("⛔ " + r.err);
-    setCupon(r.cu.codigo); setCuponInp(r.cu.codigo); toast("Cupón " + r.cu.codigo + " aplicado ✓");
+    if (r.err) return toast(r.err);
+    setCupon(r.cu.codigo); setCuponInp(r.cu.codigo); toast("Cupón " + r.cu.codigo + " aplicado");
   }
   async function cobrar() {
     const r = await ejecutar(api.cobrarPOS, { carrito, cliente_id: clienteId || null, metodo, cupon });
@@ -56,20 +57,20 @@ export default function POS() {
     <>
       <div className="page-title">Punto de venta</div><div className="page-sub">Toca un artículo para agregarlo al ticket</div>
       <div className="pos"><div>
-        <div className="mini-tabs">{[["productos", "🛍️ Productos"], ["paquetes", "🎟️ Paquetes de clases"]].map(([v, tx]) => <button key={v} className={tab === v ? "activo" : ""} onClick={() => setTab(v)}>{tx}</button>)}</div>
+        <div className="mini-tabs">{[["productos", "Productos", "productos"], ["paquetes", "Paquetes de clases", "paquetes"]].map(([v, tx, ic]) => <button key={v} className={tab === v ? "activo" : ""} onClick={() => setTab(v)}><Icono n={ic} t={15} /> {tx}</button>)}</div>
         <div className="pos-grid">
           {tab === "productos" && !t.productos.length && <div className="card"><div className="vacio">Agrega productos en el módulo Productos</div></div>}
           {tab === "productos" && t.productos.filter(p => p.activo !== false).map(p => { const ec = enCarrito("producto", p.id); const agotado = p.stock <= (ec ? ec.cantidad : 0); return (
             <div key={p.id} className={"pos-item" + (agotado ? " agotado" : "")} onClick={() => !agotado && agregar("producto", p.id)}>
               <ImgProducto p={p} px={52} /><b>{p.nombre}</b><span className="pos-precio">{fmtDinero(p.precio)}</span>
-              <span className="pos-stock">{p.stock <= 0 ? "Agotado" : "Stock: " + p.stock}{ec ? " · 🛒" + ec.cantidad : ""}</span></div>); })}
+              <span className="pos-stock">{p.stock <= 0 ? "Agotado" : "Stock: " + p.stock}{ec ? " · " + ec.cantidad + " en el ticket" : ""}</span></div>); })}
           {tab === "paquetes" && t.paquetes.filter(p => p.activo !== false).map(p => { const ec = enCarrito("paquete", p.id); return (
             <div key={p.id} className="pos-item" onClick={() => agregar("paquete", p.id)}>
               <b>{p.nombre}</b><span className="pos-precio">{fmtDinero(p.precio)}</span>
-              <span className="pos-stock">{p.clases >= 999 ? "Ilimitado" : p.clases + " " + q.unidad(t, p.clases)} · {p.vigencia_dias} días{ec ? " · 🛒" + ec.cantidad : ""}</span></div>); })}
+              <span className="pos-stock">{p.clases >= 999 ? "Ilimitado" : p.clases + " " + q.unidad(t, p.clases)} · {p.vigencia_dias} días{ec ? " · " + ec.cantidad + " en el ticket" : ""}</span></div>); })}
         </div>
       </div>
-      <div className="pos-ticket card"><div className="seccion-titulo">🧾 Ticket</div>
+      <div className="pos-ticket card"><div className="seccion-titulo"><Icono n="ticket" /> Ticket</div>
         {!carrito.length && <div className="vacio">Ticket vacío</div>}
         {carrito.map((i, idx) => { const inf = info(i); return (
           <div className="pos-linea" key={i.tipo + i.id}><div style={{ flex: 1 }}><b>{inf.nombre}</b><div style={{ fontSize: 12, color: "var(--gris)" }}>{fmtDinero(inf.precio)} c/u</div></div>
@@ -78,7 +79,7 @@ export default function POS() {
         <form style={{ display: "flex", gap: 6, marginTop: 10 }} onSubmit={e => { e.preventDefault(); aplicarCupon(); }}>
           <input placeholder="Código de cupón" value={cuponInp} style={{ textTransform: "uppercase" }} onChange={e => { setCuponInp(e.target.value); if (cupon) setCupon(null); }} />
           <button type="submit" className="btn sec mini">Aplicar</button>
-          {cupon && <button type="button" className="btn ghost mini" onClick={() => { setCupon(null); setCuponInp(""); }}>✕</button>}
+          {cupon && <button type="button" className="btn ghost mini" onClick={() => { setCupon(null); setCuponInp(""); }}><Icono n="cerrar" t={15} /></button>}
         </form>
         {desc > 0 && <><div className="pos-total" style={{ paddingBottom: 0 }}><span>Subtotal</span><span>{fmtDinero(subtotal)}</span></div>
           <div className="pos-total" style={{ padding: "4px 0", color: "var(--ok)" }}><span>Cupón {cupon}</span><span>−{fmtDinero(desc)}</span></div></>}

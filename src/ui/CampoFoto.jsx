@@ -1,5 +1,6 @@
 import { reducirFoto, urlDe } from "../datos/archivos.js";
 import { useToast } from "./Toast.jsx";
+import Icono from "./Icono.jsx";
 
 /** Selector de foto de perfil (se reduce a 160 px). `valor` = foto_path, `onChange(path|null)`. */
 export default function CampoFoto({ valor, onChange }) {
@@ -14,7 +15,7 @@ export default function CampoFoto({ valor, onChange }) {
       <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
         {url && <img src={url} alt="" style={{ width: 48, height: 48, borderRadius: "50%", objectFit: "cover" }} />}
         <input type="file" accept="image/*" style={{ flex: 1 }} onChange={elegir} />
-        {url && <button type="button" className="btn mini ghost" onClick={() => { onChange(null); toast("Foto eliminada — se usará el avatar de iniciales"); }}>✕</button>}
+        {url && <button type="button" className="btn mini ghost" onClick={() => { onChange(null); toast("Foto eliminada — se usará el avatar de iniciales"); }}><Icono n="cerrar" t={15} /></button>}
       </div></div>
   );
 }

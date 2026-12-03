@@ -6,6 +6,7 @@ import { useAccion } from "../../ui/useAccion.js";
 import { useModal } from "../../ui/Modal.jsx";
 import NavMeses from "../../ui/NavMeses.jsx";
 import { hoyStr, fmtFecha, fmtDinero, METODOS, MESES } from "../../utiles.js";
+import Icono from "../../ui/Icono.jsx";
 
 export const CAT_EGRESOS = ["Renta", "Luz", "Agua", "Artículos de limpieza", "Papelería", "Nómina", "Mantenimiento", "Servicios", "Otro"];
 
@@ -26,7 +27,7 @@ export default function Egresos() {
     <div className="card"><table><thead><tr><th>Fecha</th><th>Categoría</th><th>Concepto</th><th>Método</th><th>Monto</th><th></th></tr></thead><tbody>
       {!lista.length && <tr><td colSpan={6} className="vacio">Sin gastos este mes</td></tr>}
       {lista.map(e => <tr key={e.id}><td>{fmtFecha(e.fecha)}</td><td><b>{e.categoria}</b></td><td>{e.concepto || "—"}</td><td>{e.metodo || "—"}</td><td><b style={{ color: "var(--rojo)" }}>{fmtDinero(e.monto)}</b></td>
-        <td><div className="acciones"><button className="btn mini ghost" onClick={() => abrirEgreso(e.id)}>✏️</button><button className="btn mini ghost" onClick={() => { if (confirm("¿Eliminar este gasto?")) ejecutar(api.borrarEgreso, e.id); }}>🗑️</button></div></td></tr>)}
+        <td><div className="acciones"><button className="btn mini ghost" onClick={() => abrirEgreso(e.id)}><Icono n="editar" t={15} /></button><button className="btn mini ghost" onClick={() => { if (confirm("¿Eliminar este gasto?")) ejecutar(api.borrarEgreso, e.id); }}><Icono n="borrar" t={15} /></button></div></td></tr>)}
     </tbody></table></div>
   </>);
 }

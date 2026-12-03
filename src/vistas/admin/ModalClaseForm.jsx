@@ -7,6 +7,7 @@ import { useModal } from "../../ui/Modal.jsx";
 import { useToast } from "../../ui/Toast.jsx";
 import ModalClase from "./ModalClase.jsx";
 import { hoyStr, hm } from "../../utiles.js";
+import Icono from "../../ui/Icono.jsx";
 
 /** Alta (con repetición semanal) o edición de una clase. */
 export default function ModalClaseForm({ fecha, claseId }) {
@@ -42,7 +43,7 @@ export default function ModalClaseForm({ fecha, claseId }) {
 
   return (
     <>
-      <h3>{ec ? "✏️ Editar clase" : "Nueva clase"}</h3>
+      <h3>{ec ? <><Icono n="editar" t={20} /> Editar clase</> : "Nueva clase"}</h3>
       <div className="fila"><div><label>Fecha</label><input type="date" value={f.fecha} onChange={e => set("fecha", e.target.value)} /></div><div><label>Hora</label><input type="time" value={f.hora} onChange={e => set("hora", e.target.value)} /></div></div>
       <div className="fila">
         <div><label>Categoría</label><select value={f.categoria_id} onChange={e => cambiarCategoria(e.target.value)}>{t.categorias.map(cg => <option key={cg.id} value={cg.id}>{cg.nombre} (cupo {cg.cupo})</option>)}</select></div>

@@ -160,7 +160,7 @@ No es una app de gimnasio (nada de negro con neón ni gamificación), no es un E
 - Color semántico siempre en par tinta + fondo pálido; nunca saturado, nunca de relleno grande.
 - Botones píldora; tarjetas y campos con esquinas de 10–16px; modales de 20px.
 - Profundidad ambiental: borde de 1px + sombra difusa; el hover la eleva, no la inventa.
-- Emojis como iconografía funcional en menú, secciones y chips: parte del sistema heredado, no decoración.
+- Iconografía de línea propia (`src/ui/Icono.jsx`) en menú, títulos de sección, chips y filas: trazo de 1.8, 24×24, sin color propio. Sustituyó a los emojis heredados el 2-dic-2026.
 
 ## Colors
 
@@ -349,6 +349,29 @@ Dos capas, y las dos tienen que pasar antes de tocar un tema:
 - `npm run prueba:temas` deriva los seis y mide cada token contra los fondos reales donde aparece. Falla con código distinto de cero.
 - Una auditoría sobre la página renderizada que recorre cada nodo de texto, compone las capas translúcidas hasta el primer fondo opaco y compara con 4.5:1 (3:1 para texto grande). Es la que encontró el badge y el chip de instructor; la derivación sola no los veía porque uno llevaba un color fijo en el CSS y el otro venía de datos.
 
+## Iconografía
+
+Un solo componente, `src/ui/Icono.jsx`, con 76 dibujos incrustados como SVG. No hay dependencia:
+la geometría es de **Lucide** (licencia ISC, atribuida en el encabezado del archivo), tomada de
+`lucide-static` 1.86.0 y pegada a mano, igual que se hizo con los logotipos del manual y con el
+generador de QR.
+
+- **24×24, trazo redondeado**, grosor 1.8 que se afina a 1.65 y 1.5 en los tamaños grandes, para
+  que el peso óptico no cambie al crecer.
+- **Sin color propio**: `stroke="currentColor"`. El icono toma el color del texto que acompaña, así
+  que funciona en los seis temas y sobre la barra oscura sin escribir un color en ningún JSX —que
+  es la regla del proyecto—.
+- **Tamaños de uso**: 13–14 en línea dentro de texto, 15 en botones y chips, 18 por defecto en
+  menú y títulos de sección, 19 en el icono cuadrado de las filas, 22 en estados vacíos.
+- **Es decorativo**: lleva `aria-hidden`. Cuando el icono es la única etiqueta de un botón, el
+  botón lleva su propio `aria-label` (menú, anterior, siguiente).
+- **Nombres en español**, por función y no por dibujo: `alumnos`, `paquetes`, `congelar`,
+  `clinico`. Agregar uno es pegar su SVG en el mapa del archivo.
+
+El icono cuadrado de las filas (`.alerta-ico`, 38px) toma su par semántico de una clase —`rojo`,
+`ambar`, `ok`, `azul`, `morado`— en vez del fondo en línea que usaba antes: el icono necesita
+heredar la tinta, no solo el fondo.
+
 ## Excepciones declaradas
 
 El detector mecánico marca estas cosas; en este proyecto son intencionales y así se quedan:
@@ -371,7 +394,8 @@ El detector mecánico marca estas cosas; en este proyecto son intencionales y as
 - **Do** comprobar que cualquier color nuevo de instructor dé ≥4.5:1 como texto sobre su propio tinte al 10 % antes de ofrecerlo en el selector.
 - **Do** mantener un solo botón primario de ciruela por tarjeta o modal; las demás acciones son secundarias, mini o fantasma.
 - **Do** confirmar acciones destructivas o con consecuencia de negocio (cancelar descuenta la clase) antes de ejecutarlas, y avisar el resultado con toast.
-- **Do** conservar la iconografía por emoji en menú, títulos de sección e iconos de fila: es parte del sistema heredado y lo reconocen las usuarias.
+- **Do** usar `<Icono n="…" />` para toda la iconografía de interfaz. Hereda `currentColor`, así que nunca se le escribe un color: el tono lo pone la clase semántica del contenedor (`.alerta-ico.rojo`, `.chip.ok`).
+- **Do** dejar el emoji donde el texto es **voz del estudio dirigida a la alumna** —mensajes de WhatsApp, el correo de alta, el aviso del mapa de sala—: ahí no es iconografía, es tono.
 
 ### Don't:
 - **Don't** pintar color a mano: todo entra por los tokens (`--ciruela`, `--miel`, `--onix`, `--alabastro`…). Para código nuevo, usar los alias con nombre de manual, no los históricos `--verde*`.
@@ -382,4 +406,5 @@ El detector mecánico marca estas cosas; en este proyecto son intencionales y as
 - **Don't** añadir sombras estructurales a tarjetas en reposo ni quitar el borde de 1px confiando en la sombra.
 - **Don't** usar bordes laterales gruesos de color fuera de la tarjeta de clase; en cualquier otra tarjeta el acento es la barra superior de 3px de las estadísticas o nada.
 - **Don't** usar easing elástico o con rebote; la curva del sistema es `cubic-bezier(.22,1,.36,1)`, que desacelera sin sobreimpulso.
-- **Don't** usar íconos vectoriales de una librería mezclados con los emojis heredados en la misma superficie; una migración de iconografía es una decisión de sistema, no de pantalla.
+- **Don't** volver a meter emojis en la interfaz —títulos, botones, chips, menú, estados vacíos—: cambian de dibujo en cada sistema operativo, meten color ajeno a la paleta y no respetan el tema elegido.
+- **Don't** poner un icono dentro de un `<option>` ni dentro de un atributo de texto (`title`, `alt`, `placeholder`): ahí va texto plano.

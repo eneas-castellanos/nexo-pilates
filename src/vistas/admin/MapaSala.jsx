@@ -1,6 +1,7 @@
 import { useAlmacen } from "../../datos/almacen.js";
 import * as q from "../../datos/consultas.js";
 import { fmtFecha, hm } from "../../utiles.js";
+import Icono from "../../ui/Icono.jsx";
 
 // El plano se dibuja a escala desde las medidas en metros de datos/estudio.js: cada lugar
 // se coloca por coordenada, no por casilla de rejilla, para que se vea como el estudio.
@@ -19,7 +20,7 @@ function Lugar({ t, forma, p, ocupanteId, onElegir, mini }) {
 
   if (p.inst) return (
     <div className={base + " instructor"} style={caja} title="Lugar del instructor — no cuenta en el aforo">
-      <span className="lugar-num">🧑‍🏫</span>{!compacto && <span className="lugar-nombre">Instructor</span>}
+      <span className="lugar-num"><Icono n="instructor" t={15} /></span>{!compacto && <span className="lugar-nombre">Instructor</span>}
     </div>);
 
   if (ocupanteId) {
@@ -31,7 +32,7 @@ function Lugar({ t, forma, p, ocupanteId, onElegir, mini }) {
       <div className={base + " ocupado"} style={caja}
         title={(per ? per.nombre : "Ocupado") + (inv ? " — Invitado de " + (anfitrion ? anfitrion.nombre : "—") : "")}>
         <span className="lugar-num">{p.n}</span>
-        {!compacto && <span className="lugar-nombre">{inv ? "🤝 " : ""}{nombreCorto(per) || "Ocupado"}</span>}
+        {!compacto && <span className="lugar-nombre">{inv && <Icono n="invitados" t={12} />}{inv ? " " : ""}{nombreCorto(per) || "Ocupado"}</span>}
       </div>);
   }
 

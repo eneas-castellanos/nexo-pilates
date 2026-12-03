@@ -7,6 +7,7 @@ import { useModal } from "../../ui/Modal.jsx";
 import { useToast } from "../../ui/Toast.jsx";
 import ModalPerfil from "./ModalPerfil.jsx";
 import { fmtDinero, METODOS, waLink, primerNombre } from "../../utiles.js";
+import Icono from "../../ui/Icono.jsx";
 
 /** Registrar pago a un paquete con saldo. `volver` = modal a reabrir al terminar (opcional). */
 export function ModalPago({ compraId, volver }) {
@@ -41,9 +42,9 @@ export function ModalCompra({ compraId }) {
   }
   function borrar() { if (!confirm("¿Eliminar este paquete y sus pagos del historial? Las reservas hechas con él se conservan.")) return; ejecutar(api.borrarCompra, compraId); volver(); }
   return (<>
-    <h3>✏️ Editar paquete de {c ? c.nombre : ""}</h3>
+    <h3><Icono n="editar" /> Editar paquete de {c ? c.nombre : ""}</h3>
     <p style={{ color: "var(--gris)", fontSize: 13, marginBottom: 12 }}>{co.nombre_paquete}{co.cupon_codigo ? ` · cupón ${co.cupon_codigo}` : ""}</p>
-    {q.esPendiente(co) && <p style={{ fontSize: 12.5, background: "var(--azul-bg)", borderRadius: 8, padding: "8px 10px", marginBottom: 12 }}>🕓 Este paquete está <b>pendiente de activar</b> (inicia al primer uso). Si capturas fechas de inicio y vencimiento, quedará activado manualmente.</p>}
+    {q.esPendiente(co) && <p style={{ fontSize: 12.5, background: "var(--azul-bg)", borderRadius: 8, padding: "8px 10px", marginBottom: 12 }}><Icono n="reloj" /> Este paquete está <b>pendiente de activar</b> (inicia al primer uso). Si capturas fechas de inicio y vencimiento, quedará activado manualmente.</p>}
     <div className="fila"><div><label>Fecha de inicio</label><input type="date" value={f.fecha_inicio} onChange={e => set("fecha_inicio", e.target.value)} /></div>
       <div><label>Vence</label><input type="date" value={f.fecha_vence} onChange={e => set("fecha_vence", e.target.value)} /></div></div>
     <div className="fila"><div><label>{q.Unidad(t)} totales (999 = ilimitado)</label><input type="number" min={1} value={f.clases_total} onChange={e => set("clases_total", e.target.value)} /></div>
@@ -67,12 +68,12 @@ function FilaPago({ pago }) {
       <input type="number" min={1} value={f.monto} onChange={e => setF({ ...f, monto: e.target.value })} style={{ maxWidth: 110 }} />
       <select value={f.metodo} onChange={e => setF({ ...f, metodo: e.target.value })} style={{ maxWidth: 150 }}>{METODOS.map(m => <option key={m}>{m}</option>)}</select>
       <button className="btn mini" onClick={async () => { const r = await ejecutar(api.editarPago, pago.id, f); if (r.ok) setEdit(false); }}>Guardar</button>
-      <button className="btn mini ghost" onClick={() => setEdit(false)}>✕</button>
+      <button className="btn mini ghost" onClick={() => setEdit(false)}><Icono n="cerrar" t={15} /></button>
     </div>);
   return (
     <div className="alerta-item"><div className="txt"><b>{fmtDinero(pago.monto)}</b><span>{pago.fecha} · {pago.metodo}</span></div>
-      <div className="acciones"><button className="btn mini ghost" title="Corregir pago" onClick={() => setEdit(true)}>✏️</button>
-        <button className="btn mini ghost" title="Eliminar pago" onClick={() => { if (confirm("¿Eliminar este pago de " + fmtDinero(pago.monto) + "? El saldo pendiente del paquete aumentará.")) ejecutar(api.borrarPago, pago.id); }}>🗑️</button></div></div>);
+      <div className="acciones"><button className="btn mini ghost" title="Corregir pago" onClick={() => setEdit(true)}><Icono n="editar" t={15} /></button>
+        <button className="btn mini ghost" title="Eliminar pago" onClick={() => { if (confirm("¿Eliminar este pago de " + fmtDinero(pago.monto) + "? El saldo pendiente del paquete aumentará.")) ejecutar(api.borrarPago, pago.id); }}><Icono n="borrar" t={15} /></button></div></div>);
 }
 
 /** Datos de alta para el alumno: en Fase 3 la invitación la manda Supabase Auth por correo; aquí se arma el mensaje para enviarlo a mano. */
@@ -98,15 +99,15 @@ Donde la tensión se convierte en placer 🧘
 
 — El equipo de Nexo`;
   const volver = () => abrir(<ModalPerfil clienteId={clienteId} />);
-  if (!c.email) return (<><h3>📧 Datos de alta — {c.nombre}</h3><p className="vacio">El alumno no tiene email registrado. Edítalo y agrega su correo primero.</p><div className="pie"><button className="btn sec" onClick={volver}>Cerrar</button></div></>);
+  if (!c.email) return (<><h3><Icono n="correo" /> Datos de alta — {c.nombre}</h3><p className="vacio">El alumno no tiene email registrado. Edítalo y agrega su correo primero.</p><div className="pie"><button className="btn sec" onClick={volver}>Cerrar</button></div></>);
   return (<>
-    <h3>📧 Datos de alta — {c.nombre}</h3>
+    <h3><Icono n="correo" /> Datos de alta — {c.nombre}</h3>
     <p style={{ fontSize: 12.5, color: "var(--gris)", marginBottom: 10 }}>El envío automático de correo llega con Supabase Auth (Etapa 4). Mientras, el botón de correo abre TU aplicación de correo con todo redactado — solo presiona enviar.</p>
     <div style={{ background: "var(--crema)", border: "1.5px solid var(--linea)", borderRadius: 10, padding: 12, fontSize: 12.5, whiteSpace: "pre-line", maxHeight: 220, overflow: "auto", marginBottom: 12 }}><b>Para:</b> {c.email}{"\n"}<b>Asunto:</b> {asunto}{"\n\n"}{cuerpo}</div>
     <div className="acciones">
-      <a className="btn" href={"mailto:" + encodeURIComponent(c.email) + "?subject=" + encodeURIComponent(asunto) + "&body=" + encodeURIComponent(cuerpo)}>📧 Abrir en mi correo</a>
-      <button className="btn sec" onClick={() => navigator.clipboard.writeText("Para: " + c.email + "\n\n" + cuerpo).then(() => toast("Mensaje copiado 📋 — pégalo donde quieras"))}>📋 Copiar mensaje</button>
-      {c.telefono && <a className="btn sec" target="_blank" rel="noreferrer" href={waLink(c.telefono, cuerpo)}>💬 Enviar por WhatsApp</a>}
+      <a className="btn" href={"mailto:" + encodeURIComponent(c.email) + "?subject=" + encodeURIComponent(asunto) + "&body=" + encodeURIComponent(cuerpo)}><Icono n="correo" /> Abrir en mi correo</a>
+      <button className="btn sec" onClick={() => navigator.clipboard.writeText("Para: " + c.email + "\n\n" + cuerpo).then(() => toast("Mensaje copiado 📋 — pégalo donde quieras"))}><Icono n="lista" /> Copiar mensaje</button>
+      {c.telefono && <a className="btn sec" target="_blank" rel="noreferrer" href={waLink(c.telefono, cuerpo)}><Icono n="mensajes" /> Enviar por WhatsApp</a>}
       <button className="btn ghost" onClick={volver}>Cerrar</button></div>
   </>);
 }

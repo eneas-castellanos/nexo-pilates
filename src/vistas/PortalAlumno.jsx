@@ -10,6 +10,7 @@ import Credencial, { guardarCredencial } from "../ui/Credencial.jsx";
 import { CardAvisos, CardPoliticas, HeroPortal } from "../ui/CardsEstudio.jsx";
 import { SelectorLugar } from "./admin/MapaSala.jsx";
 import { hoyStr, fechaStr, fmtFecha, fmtDinero, fmtTs, esCumple, claseYaPaso, ahoraHM, hm } from "../utiles.js";
+import Icono from "../ui/Icono.jsx";
 
 const chipCat = tx => <span className="chip gris" style={{ fontSize: 10, padding: "2px 8px" }}>{tx}</span>;
 
@@ -55,7 +56,7 @@ export default function PortalAlumno() {
     <>
       <HeroPortal />
       <div className="card" style={{ display: "flex", alignItems: "center", gap: 14 }}><Avatar persona={c} px={56} />
-        <div style={{ flex: 1 }}><b style={{ fontSize: 18, fontFamily: "var(--display)" }}>Hola, {c.nombre}{esCumple(c.fecha_nac) ? " 🎂" : ""}</b>
+        <div style={{ flex: 1 }}><b style={{ fontSize: 18, fontFamily: "var(--display)" }}>Hola, {c.nombre}{esCumple(c.fecha_nac) && <> <Icono n="cumple" t={16} /></>}</b>
           <div style={{ color: "var(--gris)", fontSize: 13 }}>Código de alumno: <b>{c.codigo || "—"}</b></div></div>
         <button className="btn sec mini" onClick={salir}>Salir</button></div>
       <div className="grid grid-4" style={{ marginBottom: 16 }}>
@@ -66,12 +67,12 @@ export default function PortalAlumno() {
       </div>
       <CardAvisos />
       <CardPoliticas />
-      {sinCreditos ? <div className="card" style={{ borderLeft: "5px solid var(--rojo)", background: "var(--rojo-bg)" }}><b style={{ color: "var(--rojo)" }}>⚠️ No tienes créditos disponibles</b>
+      {sinCreditos ? <div className="card" style={{ borderLeft: "5px solid var(--rojo)", background: "var(--rojo-bg)" }}><b style={{ color: "var(--rojo)" }}><Icono n="alerta" /> No tienes créditos disponibles</b>
         <p style={{ fontSize: 13.5, marginTop: 4 }}>Tus {q.unidad(t)} pagad{q.usaCreditos(t) ? "os" : "as"} ({cr.pagadas}) ya fueron utilizad{q.usaCreditos(t) ? "os" : "as"} o tu paquete venció. Realiza tu pago en recepción para poder reservar de nuevo.</p></div>
-        : cr.vence ? <div className="card" style={{ padding: "12px 20px", fontSize: 13.5 }}>🎟️ Tu paquete vence el <b>{fmtFecha(cr.vence)}</b>{cr.pendientes ? ` · 🕓 tienes ${cr.pendientes} paquete(s) más que se activarán al usarlos` : ""}{cr.saldo > 0 && <> · <span style={{ color: "var(--rojo)" }}>tienes un saldo pendiente de <b>{fmtDinero(cr.saldo)}</b></span></>}</div>
-        : cr.pendientes ? <div className="card" style={{ padding: "12px 20px", fontSize: 13.5 }}>🕓 Tienes un paquete <b>pendiente de activar</b>: su vigencia empezará a correr con tu primera reserva.</div> : null}
+        : cr.vence ? <div className="card" style={{ padding: "12px 20px", fontSize: 13.5 }}><Icono n="paquetes" /> Tu paquete vence el <b>{fmtFecha(cr.vence)}</b>{cr.pendientes ? ` · tienes ${cr.pendientes} paquete(s) más que se activarán al usarlos` : ""}{cr.saldo > 0 && <> · <span style={{ color: "var(--rojo)" }}>tienes un saldo pendiente de <b>{fmtDinero(cr.saldo)}</b></span></>}</div>
+        : cr.pendientes ? <div className="card" style={{ padding: "12px 20px", fontSize: 13.5 }}><Icono n="reloj" /> Tienes un paquete <b>pendiente de activar</b>: su vigencia empezará a correr con tu primera reserva.</div> : null}
 
-      <div className="card"><div className="seccion-titulo">🎫 Mi credencial</div>
+      <div className="card"><div className="seccion-titulo"><Icono n="credencial" /> Mi credencial</div>
         <p style={{ fontSize: 13.5, color: "var(--gris)", marginBottom: 12 }}>Muestra este código al llegar al estudio y tu asistencia queda registrada con la hora.</p>
         <Credencial cliente={c} px={150} />
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center", marginTop: 12 }}>
@@ -80,19 +81,19 @@ export default function PortalAlumno() {
         </div>
       </div>
 
-      <div className="card"><div className="seccion-titulo">📌 Mis próximas clases</div>
+      <div className="card"><div className="seccion-titulo"><Icono n="pin" /> Mis próximas clases</div>
         {!mias.length && <div className="vacio">No tienes clases reservadas</div>}
         {mias.map(({ cl, r, eIdx }) => { const col = q.colorInst(t, cl); return (
           <div className="alerta-item" key={cl.id}><div className="alerta-ico" style={{ ...parInstructor(col), fontWeight: 800, fontSize: 13 }}>{hm(cl.hora)}</div>
             <div className="txt"><b>{q.nombreTipo(t, cl)} {chipCat(q.nombreCategoria(t, cl))}{r && r.lugar ? ` · Lugar ${r.lugar}` : ""}</b><span>{fmtFecha(cl.fecha)} · {q.nombreInstructor(t, cl)}</span></div>
             <div className="acciones">
-              {r && r.estado === "prereg" && (q.preregVencida(t, cl, r) ? <span className="chip rojo">⏰ No confirmaste a tiempo</span> : <><span className="chip azul">Pre-registro</span><button className="btn mini" onClick={() => ejecutar(api.confirmarComoAlumno, r.id)}>Confirmar asistencia</button><button className="btn mini ghost" onClick={() => cancelar(r)}>Cancelar</button></>)}
-              {r && r.estado === "reservada" && <><span className="chip ok">Confirmada ✓</span><button className="btn mini ghost" onClick={() => cancelar(r)}>Cancelar</button></>}
+              {r && r.estado === "prereg" && (q.preregVencida(t, cl, r) ? <span className="chip rojo"><Icono n="reloj" /> No confirmaste a tiempo</span> : <><span className="chip azul">Pre-registro</span><button className="btn mini" onClick={() => ejecutar(api.confirmarComoAlumno, r.id)}>Confirmar asistencia</button><button className="btn mini ghost" onClick={() => cancelar(r)}>Cancelar</button></>)}
+              {r && r.estado === "reservada" && <><span className="chip ok">Confirmada</span><button className="btn mini ghost" onClick={() => cancelar(r)}>Cancelar</button></>}
               {!r && eIdx >= 0 && <><span className="chip ambar">Lista de espera · {eIdx + 1}º</span><button className="btn mini ghost" onClick={() => ejecutar(api.quitarEspera, cl.id, c.id)}>Salir</button></>}
             </div></div>); })}
       </div>
 
-      <div className="card"><div className="seccion-titulo">📅 Reservar clase</div>
+      <div className="card"><div className="seccion-titulo"><Icono n="agenda" /> Reservar clase</div>
         {!dias.length && <div className="vacio">Aún no hay clases publicadas</div>}
         {dias.map(({ i, fs, clases }) => (<div key={fs}>
           <div style={{ fontWeight: 700, fontSize: 13, margin: "12px 0 4px", color: "var(--gris)", textTransform: "uppercase", letterSpacing: 1 }}>{i === 0 ? "Hoy" : i === 1 ? "Mañana" : fmtFecha(fs)}</div>
@@ -102,7 +103,7 @@ export default function PortalAlumno() {
             <div className="alerta-item" key={cl.id} style={{ background: `linear-gradient(90deg,${col}40 0%,transparent 80%)`, borderRadius: 10, borderLeft: `4px solid ${col}`, paddingLeft: 12, borderBottom: "none", marginBottom: 5 }}>
               <div className="alerta-ico" style={{ background: "#ffffffcc", color: col, fontWeight: 800, fontSize: 13 }}>{hm(cl.hora)}</div>
               <div className="txt"><b>{q.nombreTipo(t, cl)} {chipCat(q.nombreCategoria(t, cl))}</b><span>{q.nombreInstructor(t, cl)} · {lugares > 0 ? lugares + " lugares" : "llena"}{q.usaCreditos(t) ? " · " + costo + " " + q.unidad(t, costo) : ""}</span></div>
-              {mia ? <span className={"chip " + (mia.estado === "reservada" ? "ok" : "azul")}>{mia.estado === "reservada" ? "Confirmada ✓" : "Pre-registrado"}</span>
+              {mia ? <span className={"chip " + (mia.estado === "reservada" ? "ok" : "azul")}>{mia.estado === "reservada" ? "Confirmada" : "Pre-registrado"}</span>
                 : enEspera ? <span className="chip ambar">En espera</span>
                 : sinCreditos ? <span className="chip rojo" title="Paga en recepción">Sin créditos — paga para reservar</span>
                 : !alcanza ? <span className="chip rojo" title={"Esta clase cuesta " + costo + " créditos y tu paquete con más saldo tiene " + cr.porPaquete}>Te faltan créditos ({costo})</span>
@@ -112,11 +113,11 @@ export default function PortalAlumno() {
         </div>))}
       </div>
 
-      {hist.length > 0 && <div className="card"><div className="seccion-titulo">🗂 Mi historial</div>
+      {hist.length > 0 && <div className="card"><div className="seccion-titulo"><Icono n="historial" /> Mi historial</div>
         {hist.slice(0, 6).map(({ cl, r }) => <div className="alerta-item" key={r.id}><div className="txt"><b>{q.nombreTipo(t, cl)}</b><span>{fmtFecha(cl.fecha)} {hm(cl.hora)}</span></div>{r.estado === "asistio" ? <span className="chip ok">Asistió</span> : <span className="chip rojo">Faltó</span>}</div>)}</div>}
-      {misVentas.length > 0 && <div className="card"><div className="seccion-titulo">🛍️ Mis compras</div>
+      {misVentas.length > 0 && <div className="card"><div className="seccion-titulo"><Icono n="productos" /> Mis compras</div>
         {misVentas.slice(0, 8).map(v => <div className="alerta-item" key={v.id}><div className="txt"><b>{v.nombre_producto} ×{v.cantidad}</b><span>{fmtFecha(v.fecha)} · {v.metodo}</span></div><b>{fmtDinero(v.monto)}</b></div>)}</div>}
-      {cancs.length > 0 && <div className="card"><div className="seccion-titulo">🚫 Mis clases canceladas</div>
+      {cancs.length > 0 && <div className="card"><div className="seccion-titulo"><Icono n="prohibido" /> Mis clases canceladas</div>
         <p style={{ fontSize: 12.5, color: "var(--gris)", marginBottom: 8 }}>Las clases canceladas se descuentan de tu paquete (política del estudio).</p>
         {cancs.slice(0, 10).map(({ cl, r }) => <div className="alerta-item" key={r.id}><div className="txt"><b>{q.nombreTipo(t, cl)} — {fmtFecha(cl.fecha)} {hm(cl.hora)}</b><span>Cancelaste el {fmtTs(r.cancelada_ts)}{r.cancelada_por === "recepción" ? " (por recepción)" : ""}</span></div><span className="chip gris">Descontada</span></div>)}</div>}
     </>

@@ -23,7 +23,7 @@ function consumirClase(clienteId, costo = 1) {
   if (q.esPendiente(ca)) {
     cambios.fecha_inicio = hoyStr();
     cambios.fecha_vence = sumarDias(hoyStr(), ca.vigencia_dias || 30);
-    aviso = " · 🎟️ " + ca.nombre_paquete + " activado al primer uso, vence " + fmtFecha(cambios.fecha_vence);
+    aviso = " · " + ca.nombre_paquete + " activado al primer uso, vence " + fmtFecha(cambios.fecha_vence);
   }
   if (ca.clases_total < 999) cambios.clases_usadas = ca.clases_usadas + costo;
   const nueva = almacen.actualizar("compras", ca.id, cambios);
@@ -51,7 +51,7 @@ export function crearClases({ fecha, hora, tipo_id, categoria_id, profesor_id, s
       problemas.push("• " + ff(f) + " " + hora + " — " + motivo + " a las " + c.hora);
     });
   }
-  if (problemas.length) return err("⛔ Empalme detectado — no se creó ninguna clase:\n\n" + problemas.slice(0, 8).join("\n") + (problemas.length > 8 ? "\n…y " + (problemas.length - 8) + " más" : "") + "\n\nCambia la hora, el instructor o la sala.");
+  if (problemas.length) return err("Empalme detectado — no se creó ninguna clase:\n\n" + problemas.slice(0, 8).join("\n") + (problemas.length > 8 ? "\n…y " + (problemas.length - 8) + " más" : "") + "\n\nCambia la hora, el instructor o la sala.");
   const filas = [];
   for (let i = 0; i < repetir; i++) filas.push({ id: uuid(), fecha: sumarDias(fecha, i * 7), hora, tipo_id, categoria_id, profesor_id: profesor_id || null, sala_id: sala_id || null, capacidad: cap, instructor_checkin: null, cancelada: false, creado_en: ahora() });
   almacen.insertarVarias("clases", filas);
@@ -68,7 +68,7 @@ export function editarClase(id, { fecha, hora, tipo_id, categoria_id, profesor_i
   if (s) { const lug = q.lugaresDeSala(s); if (cap > lug) cap = lug; if (cap < ocupados) return err("Esa sala tiene " + lug + " lugares y ya hay " + ocupados + " agendados. Elige otra sala."); }
   cap = Math.min(cap, q.cupoDe(tb, categoria_id));
   const conf = q.conflictosDe(tb, fecha, hora, profesor_id, sala_id, id);
-  if (conf.length) return err("⛔ Empalme: " + (profesor_id && conf[0].profesor_id === profesor_id ? q.nombreInstructor(tb, conf[0]) + " ya tiene " + q.nombreTipo(tb, conf[0]) : "la sala está ocupada por " + q.nombreTipo(tb, conf[0])) + " a las " + conf[0].hora + " ese día.");
+  if (conf.length) return err("Empalme: " + (profesor_id && conf[0].profesor_id === profesor_id ? q.nombreInstructor(tb, conf[0]) + " ya tiene " + q.nombreTipo(tb, conf[0]) : "la sala está ocupada por " + q.nombreTipo(tb, conf[0])) + " a las " + conf[0].hora + " ese día.");
   const cambioSala = (cl.sala_id || null) !== (sala_id || null);
   // Cambiar el tipo cambia lo que cuesta la clase: a quien ya reservó se le
   // cobra o se le devuelve la diferencia, o su paquete queda mal contado.
@@ -83,7 +83,7 @@ export function editarClase(id, { fecha, hora, tipo_id, categoria_id, profesor_i
   });
   if (cambioSala) q.activos(tb, id).forEach(r => almacen.actualizar("reservas", r.id, { lugar: null }));
   const nota = ajustadas ? " · se ajustaron los créditos de " + ajustadas + " reserva(s) por el cambio de tipo" : "";
-  return ok((cambioSala ? "Clase actualizada — al cambiar de sala, los lugares se liberaron para reasignar" : "Clase actualizada ✓") + nota);
+  return ok((cambioSala ? "Clase actualizada — al cambiar de sala, los lugares se liberaron para reasignar" : "Clase actualizada") + nota);
 }
 export function borrarClase(id) {
   const tb = t();
@@ -99,7 +99,7 @@ export function checkInInstructor(claseId) {
   const ts = Date.now();
   almacen.actualizar("clases", claseId, { instructor_checkin: new Date(ts).toISOString() });
   const minI = q.config(t()).min_instructor;
-  return ok(ts <= claseDT(c).getTime() - minI * 60000 ? "Instructor registrado — clase validada ✓" : "Instructor registrado (fuera del límite de " + minI + " min)");
+  return ok(ts <= claseDT(c).getTime() - minI * 60000 ? "Instructor registrado — clase validada" : "Instructor registrado (fuera del límite de " + minI + " min)");
 }
 
 /* ---- Reservas ---- */
@@ -117,8 +117,8 @@ export function preRegistrar(claseId, clienteId, lugar = null) {
   else almacen.insertar("reservas", { id: uuid(), clase_id: claseId, cliente_id: clienteId, invitado_id: null, compra_id: compraId, estado: "prereg", lugar, confirmada_ts: null, cancelada_ts: null, cancelada_por: null, creado_en: ahora() });
   // Recepción puede agendar sin paquete (lo hace hoy); el aviso dice por qué.
   const aviso = cons ? cons.aviso
-    : q.comprasDe(tb, clienteId).some(q.esVigenteCompra) ? " · ⚠️ su paquete no alcanza para esta clase (" + costo + " " + q.unidad(tb, costo) + ")"
-      : " · ⚠️ sin paquete activo";
+    : q.comprasDe(tb, clienteId).some(q.esVigenteCompra) ? " · su paquete no alcanza para esta clase (" + costo + " " + q.unidad(tb, costo) + ")"
+      : " · sin paquete activo";
   return ok((lugar ? "Lugar " + lugar + " reservado" : "Pre-registro listo") + " — confirmar hasta " + q.config(tb).min_confirma + " min antes" + aviso);
 }
 export function agendarInvitado(claseId, invitadoId, lugar = null) {
@@ -127,7 +127,7 @@ export function agendarInvitado(claseId, invitadoId, lugar = null) {
   if (q.clasesDeInvitado(tb, invitadoId) >= max) return err("Máximo " + max + " clases por invitado");
   if (lugar && q.lugaresOcupados(tb, claseId)[lugar]) return err("Ese lugar ya fue tomado, elige otro");
   almacen.insertar("reservas", { id: uuid(), clase_id: claseId, cliente_id: null, invitado_id: invitadoId, compra_id: null, estado: "reservada", lugar, confirmada_ts: ahora(), cancelada_ts: null, cancelada_por: null, creado_en: ahora() });
-  return ok("🤝 " + inv.nombre + " agendad@" + (lugar ? " · lugar " + lugar : "") + " — clase " + q.clasesDeInvitado(t(), invitadoId) + "/" + max);
+  return ok(inv.nombre + " agendad@" + (lugar ? " · lugar " + lugar : "") + " — clase " + q.clasesDeInvitado(t(), invitadoId) + "/" + max);
 }
 export function anotarEspera(claseId, clienteId) {
   if (q.esperaDe(t(), claseId).some(e => e.cliente_id === clienteId)) return err("Ya está en la lista de espera");
@@ -148,11 +148,11 @@ export function subirDeEspera(claseId, clienteId) {
   const datos = { estado: "reservada", compra_id: cons ? cons.compra.id : null, confirmada_ts: ahora(), lugar: lug };
   if (ex) almacen.actualizar("reservas", ex.id, datos);
   else almacen.insertar("reservas", { id: uuid(), clase_id: claseId, cliente_id: clienteId, invitado_id: null, cancelada_ts: null, cancelada_por: null, creado_en: ahora(), ...datos });
-  return ok("Alumno subido a la clase ✓" + (lug ? " Lugar " + lug : ""));
+  return ok("Alumno subido a la clase" + (lug ? " · lugar " + lug : ""));
 }
 export function confirmarReserva(reservaId) {
   almacen.actualizar("reservas", reservaId, { estado: "reservada", confirmada_ts: ahora() });
-  return ok("Asistencia confirmada ✓");
+  return ok("Asistencia confirmada");
 }
 export function liberarLugar(reservaId) {
   const r = almacen.buscar("reservas", reservaId); if (!r) return err("Reserva no encontrada");
@@ -167,7 +167,7 @@ export function cancelarReserva(reservaId, por = "recepción") {
 }
 export function marcar(reservaId, estado) {
   almacen.actualizar("reservas", reservaId, { estado });
-  return ok(estado === "asistio" ? "Asistencia registrada ✓" : estado === "falta" ? "Falta registrada" : "Estado actualizado");
+  return ok(estado === "asistio" ? "Asistencia registrada" : estado === "falta" ? "Falta registrada" : "Estado actualizado");
 }
 export function elegirLugar(reservaId, lugar) {
   const r = almacen.buscar("reservas", reservaId); if (!r) return err("Reserva no encontrada");
@@ -295,7 +295,7 @@ export function crearInvitado({ nombre, telefono, email, fecha_nac, alumno_id, n
   if (!limpio(nombre)) return err("El nombre es obligatorio");
   const fila = { id: uuid(), nombre: nombre.trim(), telefono: limpio(telefono), email: limpio(email), fecha_nac: limpio(fecha_nac), alumno_id: alumno_id || null, notas: limpio(notas), creado_en: ahora() };
   almacen.insertar("invitados", fila);
-  return ok("🤝 Registrado como INVITADO (no alumno)", { id: fila.id });
+  return ok("Registrado como INVITADO (no alumno)", { id: fila.id });
 }
 export function borrarCliente(id) {
   const c = almacen.buscar("clientes", id); if (!c) return err("Alumno no encontrado");
@@ -331,7 +331,7 @@ export function venderPaquete({ cliente_id, paquete_id, tipoInicio = "hoy", fech
   const pago = parseFloat(pagoInicial) || 0;
   if (pago > 0) almacen.insertar("pagos", { id: uuid(), compra_id: compra.id, fecha: hoyStr(), monto: Math.min(pago, precio), metodo, creado_en: ahora() });
   if (cu) registrarUsoCupon(cu, cliente_id, desc, "Venta paquete");
-  return ok("Paquete vendido ✓ " + p.nombre + (pendiente ? " · 🕓 se activará al primer uso" : "") + (desc > 0 ? " · cupón −$" + desc.toLocaleString("es-MX") : ""), { id: compra.id });
+  return ok("Paquete vendido " + p.nombre + (pendiente ? " · se activará al primer uso" : "") + (desc > 0 ? " · cupón −$" + desc.toLocaleString("es-MX") : ""), { id: compra.id });
 }
 export function registrarPago(compraId, monto, metodo) {
   const m = parseFloat(monto); if (!m || m <= 0) return err("Monto inválido");
@@ -343,7 +343,7 @@ export function editarPago(pagoId, { fecha, monto, metodo }) {
   const m = parseFloat(monto); if (!m || m <= 0) return err("Monto inválido");
   const p = almacen.buscar("pagos", pagoId); if (!p) return err("Pago no encontrado");
   almacen.actualizar("pagos", pagoId, { fecha: fecha || p.fecha, monto: m, metodo: metodo || p.metodo });
-  return ok("Pago corregido ✓");
+  return ok("Pago corregido");
 }
 export function borrarPago(pagoId) { almacen.eliminar("pagos", pagoId); return ok("Pago eliminado — saldo actualizado"); }
 export function editarCompra(compraId, { fecha_inicio, fecha_vence, clases_total, clases_usadas, precio }) {
@@ -352,7 +352,7 @@ export function editarCompra(compraId, { fecha_inicio, fecha_vence, clases_total
   if (usadas > tot && tot < 999) return err("Las clases usadas no pueden exceder el total");
   const nIni = fecha_inicio || co.fecha_inicio, nVen = fecha_vence || co.fecha_vence;
   almacen.actualizar("compras", compraId, { fecha_inicio: nIni, fecha_vence: nVen, clases_total: tot, clases_usadas: usadas, precio: parseFloat(precio) || 0 });
-  return ok("Paquete actualizado ✓");
+  return ok("Paquete actualizado");
 }
 export function borrarCompra(compraId) {
   t().reservas.filter(r => r.compra_id === compraId).forEach(r => almacen.actualizar("reservas", r.id, { compra_id: null }));
@@ -368,7 +368,7 @@ export function congelarCompra(compraId, dias) {
   if (!co.fecha_vence) return err("El paquete aún no está activo");
   const nueva = sumarDias(co.fecha_vence, d);
   almacen.actualizar("compras", compraId, { congelados: [...(co.congelados || []), { fecha: hoyStr(), dias: d }], fecha_vence: nueva });
-  return ok("❄️ Paquete congelado " + d + " día(s) — nueva vigencia " + fmtFecha(nueva));
+  return ok("Paquete congelado " + d + " día(s) — nueva vigencia " + fmtFecha(nueva));
 }
 
 /* ---- Punto de venta ---- */
@@ -385,7 +385,7 @@ export function cobrarPOS({ carrito, cliente_id, metodo, cupon }) {
   }
   const subtotal = carrito.reduce((s, i) => s + Number(info(i).precio) * i.cantidad, 0);
   let cu = null, desc = 0;
-  if (limpio(cupon)) { const r = q.cuponPorCodigo(tb, cupon, cliente_id || null); if (r.err) return err("⛔ Cupón " + cupon.toUpperCase() + ": " + r.err); cu = r.cu; desc = q.descuentoDe(cu, subtotal); }
+  if (limpio(cupon)) { const r = q.cuponPorCodigo(tb, cupon, cliente_id || null); if (r.err) return err("Cupón " + cupon.toUpperCase() + ": " + r.err); cu = r.cu; desc = q.descuentoDe(cu, subtotal); }
   const factor = subtotal > 0 ? (subtotal - desc) / subtotal : 1;
   // El redondeo por línea puede dejar centavos de diferencia: se ajustan en la última línea
   const netos = carrito.map(i => Math.round(Number(info(i).precio) * i.cantidad * factor * 100) / 100);
@@ -425,9 +425,9 @@ export function reservarComoAlumno(claseId, clienteId, lugar = null) {
   const tb = t(); const c = almacen.buscar("clases", claseId); if (!c) return err("La clase no existe");
   const costo = q.costoDeClase(tb, c);
   const cr = q.creditosDe(tb, clienteId);
-  if (cr.restantes <= 0) return err("⚠️ Sin créditos: realiza tu pago en recepción");
+  if (cr.restantes <= 0) return err("Sin créditos: realiza tu pago en recepción");
   // Una clase se paga de un solo paquete: no se juntan los créditos de dos.
-  if (cr.porPaquete < costo) return err("⚠️ Esta clase cuesta " + costo + " créditos y tu paquete con más saldo tiene " + cr.porPaquete + ". Pasa a recepción para completarlo.");
+  if (cr.porPaquete < costo) return err("Esta clase cuesta " + costo + " créditos y tu paquete con más saldo tiene " + cr.porPaquete + ". Pasa a recepción para completarlo.");
   if (minsPara(c) <= 0) return err("Esta clase ya comenzó");
   if (q.activos(tb, claseId).some(r => r.cliente_id === clienteId)) return err("Ya estás en esta clase");
   if (q.esperaDe(tb, claseId).some(e => e.cliente_id === clienteId)) return err("Ya estás en la lista de espera");
@@ -547,7 +547,7 @@ export function guardarAviso(id, d) {
   if (!limpio(d.titulo)) return err("Título obligatorio");
   const fila = { titulo: d.titulo.trim(), texto: limpio(d.texto) };
   if (id) almacen.actualizar("avisos", id, fila); else almacen.insertar("avisos", { id: uuid(), fecha: hoyStr(), activo: true, creado_en: ahora(), ...fila });
-  return ok("Aviso publicado 📣");
+  return ok("Aviso publicado");
 }
 export function alternarAviso(id) { const a = almacen.buscar("avisos", id); almacen.actualizar("avisos", id, { activo: !a.activo }); return ok(a.activo ? "Aviso oculto" : "Aviso publicado"); }
 export function borrarAviso(id) { almacen.eliminar("avisos", id); return ok("Aviso eliminado"); }
@@ -557,7 +557,7 @@ export function guardarConfig(cambios) { almacen.upsertPor("config", "id", 1, { 
 export function guardarTema(tema) {
   if (!LIENZOS.some(l => l.id === tema)) return err("Ese tema no existe");
   almacen.upsertPor("config", "id", 1, { tema, actualizado_en: ahora() });
-  return ok("Colores guardados 🎨");
+  return ok("Colores guardados");
 }
 
 /* ---- Productos ---- */
@@ -587,7 +587,7 @@ export function guardarEgreso(id, d) {
   if (!monto || monto <= 0) return err("Monto inválido — escribe solo números, ej. 350");
   const fila = { fecha: d.fecha || hoyStr(), categoria: d.categoria || "Otro", monto, metodo: d.metodo || null, concepto: limpio(d.concepto) };
   if (id) almacen.actualizar("egresos", id, fila); else almacen.insertar("egresos", { id: uuid(), creado_en: ahora(), ...fila });
-  return ok("Gasto registrado ✓ $" + monto.toLocaleString("es-MX") + " · " + fila.categoria + " · " + fmtFecha(fila.fecha), { mes: fila.fecha.slice(0, 7) });
+  return ok("Gasto registrado $" + monto.toLocaleString("es-MX") + " · " + fila.categoria + " · " + fmtFecha(fila.fecha), { mes: fila.fecha.slice(0, 7) });
 }
 export function borrarEgreso(id) { almacen.eliminar("egresos", id); return ok("Gasto eliminado"); }
 export function registrarNomina(profesorId, mes, monto) {

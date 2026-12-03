@@ -5,6 +5,7 @@ import * as api from "../../datos/api.js";
 import { useAccion } from "../../ui/useAccion.js";
 import { useModal } from "../../ui/Modal.jsx";
 import { fmtDinero } from "../../utiles.js";
+import Icono from "../../ui/Icono.jsx";
 
 export default function Paquetes() {
   const t = useAlmacen(); const ejecutar = useAccion(); const { abrir } = useModal();
@@ -12,8 +13,8 @@ export default function Paquetes() {
     <div className="page-title">Catálogo de paquetes</div><div className="page-sub">Define los paquetes que vendes en el estudio{q.usaCreditos(t) ? " · se venden en créditos, y cada tipo de clase cuesta los suyos (Catálogo de clases)" : ""}</div>
     <div className="toolbar"><div className="esp" /><button className="btn" onClick={() => abrir(<ModalPaquete />)}>+ Nuevo paquete</button></div>
     <div className="card"><table><thead><tr><th>Nombre</th><th>{q.usaCreditos(t) ? "Créditos" : "# Clases"}</th><th>Precio</th><th>Vigencia</th><th>Congelamiento</th><th></th></tr></thead><tbody>
-      {t.paquetes.map(p => <tr key={p.id}><td><b>{p.nombre}</b></td><td>{p.clases >= 999 ? "Ilimitado" : p.clases}</td><td>{fmtDinero(p.precio)}</td><td>{p.vigencia_dias} días</td><td>{p.congelamiento_dias ? `❄️ ${p.congelamiento_dias} día(s)` : "—"}</td>
-        <td><div className="acciones"><button className="btn mini ghost" onClick={() => abrir(<ModalPaquete paqueteId={p.id} />)}>✏️</button><button className="btn mini ghost" onClick={() => { if (confirm("¿Eliminar este paquete del catálogo? Las ventas ya hechas no se afectan.")) ejecutar(api.borrarPaquete, p.id); }}>🗑️</button></div></td></tr>)}
+      {t.paquetes.map(p => <tr key={p.id}><td><b>{p.nombre}</b></td><td>{p.clases >= 999 ? "Ilimitado" : p.clases}</td><td>{fmtDinero(p.precio)}</td><td>{p.vigencia_dias} días</td><td>{p.congelamiento_dias ? <><Icono n="congelar" t={13} /> {p.congelamiento_dias} día(s)</> : "—"}</td>
+        <td><div className="acciones"><button className="btn mini ghost" onClick={() => abrir(<ModalPaquete paqueteId={p.id} />)}><Icono n="editar" t={15} /></button><button className="btn mini ghost" onClick={() => { if (confirm("¿Eliminar este paquete del catálogo? Las ventas ya hechas no se afectan.")) ejecutar(api.borrarPaquete, p.id); }}><Icono n="borrar" t={15} /></button></div></td></tr>)}
     </tbody></table></div>
   </>);
 }

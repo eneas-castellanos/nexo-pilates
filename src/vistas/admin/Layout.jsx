@@ -1,11 +1,13 @@
 import { useState } from "react";
 import { useSesion } from "../../auth/sesion.jsx";
+import Icono from "../../ui/Icono.jsx";
 
+// [id de vista, etiqueta, icono de src/ui/Icono.jsx]
 export const GRUPOS = [
-  { g: "personas", titulo: "Personas", items: [["recepcion", "🎫 Recepción"], ["clientes", "👥 Alumnos"], ["invitados", "🤝 Invitados"], ["profesores", "🧘 Profesores"]] },
-  { g: "estudio", titulo: "Estudio", items: [["catalogoClases", "📚 Catálogo clases"], ["paquetes", "🎟️ Paquetes de Clases"], ["salas", "🛋️ Áreas del estudio"], ["avisos", "📣 Avisos"]] },
-  { g: "ventas", titulo: "Ventas", items: [["pos", "🛒 Punto de venta"], ["productos", "🛍️ Productos"], ["cupones", "🎫 Cupones"], ["pagos", "💳 Pagos"]] },
-  { g: "finanzas", titulo: "Finanzas", items: [["egresos", "📉 Egresos"], ["reportes", "📊 Reportes"]] },
+  { g: "personas", titulo: "Personas", items: [["recepcion", "Recepción", "recepcion"], ["clientes", "Alumnos", "alumnos"], ["invitados", "Invitados", "invitados"], ["profesores", "Profesores", "profesores"]] },
+  { g: "estudio", titulo: "Estudio", items: [["catalogoClases", "Catálogo clases", "catalogo"], ["paquetes", "Paquetes de Clases", "paquetes"], ["salas", "Áreas del estudio", "areas"], ["avisos", "Avisos", "avisos"]] },
+  { g: "ventas", titulo: "Ventas", items: [["pos", "Punto de venta", "pos"], ["productos", "Productos", "productos"], ["cupones", "Cupones", "cupones"], ["pagos", "Pagos", "pagos"]] },
+  { g: "finanzas", titulo: "Finanzas", items: [["egresos", "Egresos", "egresos"], ["reportes", "Reportes", "reportes"]] },
 ];
 
 function leerGrupos() { try { return JSON.parse(localStorage.getItem("nexoMenuGrupos") || "{}"); } catch { return {}; } }
@@ -26,6 +28,7 @@ export default function Layout({ vista, irA, totalAlertas, onVistaAlumnos, child
     setAbierto(false); irA(v);
   }
   const btn = (id, contenido) => <button key={id} className={"nav-btn" + (vista === id ? " active" : "")} onClick={() => nav(id)}>{contenido}</button>;
+  const nav2 = (id, tx, ico) => btn(id, <><Icono n={ico} /> {tx}</>);
 
   return (
     <div className="app">
@@ -34,27 +37,29 @@ export default function Layout({ vista, irA, totalAlertas, onVistaAlumnos, child
           <img className="logo-amplio" src="/logo-apilado-blanco.svg" alt="Nexo Pilates & Functional Hub" />
           <img className="logo-compacto" src="/isotipo-blanco.svg" alt="Nexo Pilates & Functional Hub" />
         </div>
-        <button className="hamb" aria-label="Menú" onClick={() => setAbierto(a => !a)}>☰</button>
+        <button className="hamb" aria-label="Menú" onClick={() => setAbierto(a => !a)}><Icono n="menu" t={22} /></button>
         <div className="lema">Donde la tensión se convierte en placer</div>
-        {btn("inicio", <>🏠 Inicio {totalAlertas ? <span className="badge">{totalAlertas}</span> : null}</>)}
-        {btn("agenda", "📅 Agenda")}
+        {btn("inicio", <><Icono n="inicio" /> Inicio {totalAlertas ? <span className="badge">{totalAlertas}</span> : null}</>)}
+        {nav2("agenda", "Agenda", "agenda")}
         {GRUPOS.map(gr => (
           <div className={"nav-grupo" + (plegados[gr.g] ? " plegado" : "")} key={gr.g}>
             <button className="nav-grupo-tit" type="button" onClick={() => togglePlegado(gr.g)}>{gr.titulo} <span className="flecha">▾</span></button>
-            <div className="nav-grupo-items">{gr.items.map(([id, tx]) => btn(id, tx))}</div>
+            <div className="nav-grupo-items">{gr.items.map(([id, tx, ico]) => nav2(id, tx, ico))}</div>
           </div>
         ))}
         <div className="nav-esp" style={{ flex: 1 }} />
         <div className={"nav-grupo" + (plegados.sistema ? " plegado" : "")}>
           <button className="nav-grupo-tit" type="button" onClick={() => togglePlegado("sistema")}>Sistema <span className="flecha">▾</span></button>
           <div className="nav-grupo-items">
-            <button className="nav-btn" onClick={() => { setAbierto(false); onVistaAlumnos(); }}>👁️ Vista alumnos</button>
-            {btn("ajustes", "⚙️ Respaldo")}
+            <button className="nav-btn" onClick={() => { setAbierto(false); onVistaAlumnos(); }}><Icono n="ojo" /> Vista alumnos</button>
+            {nav2("ajustes", "Respaldo", "ajustes")}
           </div>
         </div>
-        <button className="nav-btn" onClick={salir}>🚪 Cerrar sesión</button>
-        <div id="syncEstado" style={{ fontSize: 11, letterSpacing: ".8px", textAlign: "center", padding: "8px 4px 2px", color: "rgba(255,255,255,.55)" }}>
-          {import.meta.env.VITE_MODO === "local" || !import.meta.env.VITE_MODO ? "💾 sandbox local" : "☁️ Supabase"}
+        <button className="nav-btn" onClick={salir}><Icono n="salir" /> Cerrar sesión</button>
+        <div id="syncEstado" style={{ fontSize: 11, letterSpacing: ".8px", textAlign: "center", padding: "8px 4px 2px", color: "rgba(255,255,255,.55)", display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>
+          {import.meta.env.VITE_MODO === "local" || !import.meta.env.VITE_MODO
+            ? <><Icono n="local" t={13} /> sandbox local</>
+            : <><Icono n="nube" t={13} /> Supabase</>}
         </div>
       </nav>
       <main className="main">{children}</main>

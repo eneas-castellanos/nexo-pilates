@@ -1,6 +1,7 @@
 import { useAlmacen } from "../../datos/almacen.js";
 import * as q from "../../datos/consultas.js";
 import { PlanoSala } from "./MapaSala.jsx";
+import Icono from "../../ui/Icono.jsx";
 
 // Vista de consulta: el plano del estudio es una instalación fija (datos/estudio.js).
 // Las camas del reformer están fijas al piso, así que aquí no se edita nada.
@@ -29,7 +30,7 @@ export default function Salas() {
       </div>
       <div className="leyenda" style={{ marginTop: 14 }}>
         <span className="chip ok">Lugar disponible</span>
-        <span className="chip azul">🧑‍🏫 Lugar del instructor — no cuenta en el aforo</span>
+        <span className="chip azul"><Icono n="instructor" /> Lugar del instructor — no cuenta en el aforo</span>
         <span className="chip gris">Aforo del estudio: {total} alumnos</span>
       </div>
     </div>

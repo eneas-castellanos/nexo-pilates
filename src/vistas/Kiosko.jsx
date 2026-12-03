@@ -6,6 +6,7 @@ import Avatar from "../ui/Avatar.jsx";
 import { CardAvisos, CardPoliticas } from "../ui/CardsEstudio.jsx";
 import { ImgProducto } from "./admin/POS.jsx";
 import { hoyStr, fechaStr, fmtFecha, fmtDinero, ahoraHM, hm } from "../utiles.js";
+import Icono from "../ui/Icono.jsx";
 
 /** Vista de alumnos (kiosko de recepción): horario, equipo y productos. Solo datos públicos. */
 export default function Kiosko({ salir }) {
@@ -46,7 +47,7 @@ export default function Kiosko({ salir }) {
           <div style={{ fontSize: 12, color: "var(--gris)" }}>Adquiérelo en recepción</div></div>)}
       </div>}
       <CardPoliticas />
-      <div className="pie-cliente"><button onClick={salir}>⚙ Acceso administrador</button></div>
+      <div className="pie-cliente"><button onClick={salir}><Icono n="ajustes" /> Acceso administrador</button></div>
     </>
   );
 }

@@ -6,6 +6,7 @@ import { useAccion } from "../../ui/useAccion.js";
 import { useModal } from "../../ui/Modal.jsx";
 import Avatar from "../../ui/Avatar.jsx";
 import { fmtFecha, hm } from "../../utiles.js";
+import Icono from "../../ui/Icono.jsx";
 
 /** Invitados: personas que acompañan a un alumno, con tope de clases. Sus visitas son sus reservas. */
 export default function Invitados({ irA }) {
@@ -22,15 +23,15 @@ export default function Invitados({ irA }) {
     <div className="card"><table><thead><tr><th>Invitado</th><th>Teléfono</th><th>Vinculado a</th><th>Clases</th><th>Última clase</th><th></th></tr></thead><tbody>
       {!lista.length && <tr><td colSpan={6} className="vacio">Sin invitados registrados</td></tr>}
       {lista.map(i => { const al = q.cliente(t, i.alumno_id); const vis = t.reservas.filter(r => r.invitado_id === i.id && r.estado !== "cancelada").map(r => t.clases.find(c => c.id === r.clase_id)).filter(Boolean).sort((a, b) => b.fecha.localeCompare(a.fecha)); const n = vis.length; return (
-        <tr key={i.id}><td><b>{i.nombre}</b> <span className={"chip " + (n >= max ? "rojo" : "azul")} title={`Clases agendadas (máximo ${max})`}>🧘 {n}/{max} clases</span></td>
+        <tr key={i.id}><td><b>{i.nombre}</b> <span className={"chip " + (n >= max ? "rojo" : "azul")} title={`Clases agendadas (máximo ${max})`}><Icono n="clase" /> {n}/{max} clases</span></td>
           <td>{i.telefono || "—"}</td>
           <td>{al ? <><Avatar persona={al} px={26} /> <b>{al.nombre}</b></> : <span className="chip gris">Sin vincular</span>}</td>
           <td><span className={"chip " + (n >= max ? "ambar" : "azul")}>{n}</span></td>
           <td>{n ? fmtFecha(vis[0].fecha) : "—"}</td>
           <td><div className="acciones"><button className="btn mini sec" onClick={() => abrir(<ModalVisitas invitadoId={i.id} />)}>Historial</button>
             {n >= max && <button className="btn mini sec" onClick={() => convertir(i)}>Convertir en alumno</button>}
-            <button className="btn mini ghost" onClick={() => abrir(<ModalInvitado invitadoId={i.id} />)}>✏️</button>
-            <button className="btn mini ghost" onClick={() => { if (confirm("¿Eliminar invitado y su historial de visitas?")) ejecutar(api.borrarInvitado, i.id); }}>🗑️</button></div></td></tr>); })}
+            <button className="btn mini ghost" onClick={() => abrir(<ModalInvitado invitadoId={i.id} />)}><Icono n="editar" t={15} /></button>
+            <button className="btn mini ghost" onClick={() => { if (confirm("¿Eliminar invitado y su historial de visitas?")) ejecutar(api.borrarInvitado, i.id); }}><Icono n="borrar" t={15} /></button></div></td></tr>); })}
     </tbody></table></div>
     <p style={{ fontSize: 12.5, color: "var(--gris)" }}>Para agendar a un invitado en una clase, ábrela desde la Agenda y usa "Agendar invitado".</p>
   </>);
@@ -61,7 +62,7 @@ function ModalVisitas({ invitadoId }) {
     <h3>Visitas de {i.nombre}</h3>
     <p style={{ color: "var(--gris)", fontSize: 13, marginBottom: 12 }}>Vinculado a: <b>{al ? al.nombre : "—"}</b> · Total: <b>{vis.filter(x => x.r.estado !== "cancelada").length}</b> clase(s)</p>
     {!vis.length && <div className="vacio">Sin visitas registradas</div>}
-    {vis.map(({ r, cl }) => <div className="alerta-item" key={r.id}><div className="alerta-ico" style={{ background: "var(--azul-bg)" }}>🤝</div><div className="txt"><b>{fmtFecha(cl.fecha)} {hm(cl.hora)}</b><span>{q.nombreTipo(t, cl)} · {q.nombreInstructor(t, cl)}</span></div><span className={"chip " + (r.estado === "asistio" ? "ok" : r.estado === "falta" || r.estado === "cancelada" ? "rojo" : "azul")}>{r.estado}</span></div>)}
+    {vis.map(({ r, cl }) => <div className="alerta-item" key={r.id}><div className="alerta-ico" style={{ background: "var(--azul-bg)" }}><Icono n="invitados" t={15} /></div><div className="txt"><b>{fmtFecha(cl.fecha)} {hm(cl.hora)}</b><span>{q.nombreTipo(t, cl)} · {q.nombreInstructor(t, cl)}</span></div><span className={"chip " + (r.estado === "asistio" ? "ok" : r.estado === "falta" || r.estado === "cancelada" ? "rojo" : "azul")}>{r.estado}</span></div>)}
     <div className="pie"><button className="btn sec" onClick={cerrar}>Cerrar</button></div>
   </>);
 }

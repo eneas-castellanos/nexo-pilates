@@ -7,12 +7,13 @@ import { useModal } from "../../ui/Modal.jsx";
 import Avatar from "../../ui/Avatar.jsx";
 import CampoFoto from "../../ui/CampoFoto.jsx";
 import { hoyStr, esCumple } from "../../utiles.js";
+import Icono from "../../ui/Icono.jsx";
 
 export default function Profesores() {
   const t = useAlmacen(); const ejecutar = useAccion(); const { abrir } = useModal();
   const mes = hoyStr().slice(0, 7);
   return (<>
-    <div className="page-title">Profesores</div><div className="page-sub">El equipo del estudio — sus especialidades salen del 📚 Catálogo de clases</div>
+    <div className="page-title">Profesores</div><div className="page-sub">El equipo del estudio — sus especialidades salen del Catálogo de clases</div>
     <div className="toolbar"><div className="esp" /><button className="btn" onClick={() => abrir(<ModalProfesor />)}>+ Nuevo profesor</button></div>
     <div className="grid grid-2">
       {!t.profesores.length && <div className="card"><div className="vacio">Aún no registras profesores</div></div>}
@@ -21,8 +22,8 @@ export default function Profesores() {
           <div style={{ flex: 1 }}><b style={{ fontSize: 16 }}>{p.nombre}</b>
             <div style={{ margin: "4px 0" }}>{esp.length ? esp.map(n2 => <span key={n2} className="chip gris" style={{ marginRight: 4 }}>{n2}</span>) : <span className="chip ambar">Sin especialidades</span>}</div>
             <div style={{ color: "var(--gris)", fontSize: 13 }}>{p.bio || ""}</div>
-            <div style={{ color: "var(--gris)", fontSize: 12.5, marginTop: 6 }}>{p.telefono || ""} · {n} clase(s) este mes · Código: <b>{p.codigo || "—"}</b>{esCumple(p.fecha_nac) ? " · 🎂 ¡Hoy cumple!" : ""}</div></div>
-          <div className="acciones"><button className="btn mini ghost" onClick={() => abrir(<ModalProfesor profesorId={p.id} />)}>✏️</button><button className="btn mini ghost" onClick={() => { if (confirm("¿Eliminar profesor? Sus clases pasadas no se modifican.")) ejecutar(api.borrarProfesor, p.id); }}>🗑️</button></div></div></div>); })}
+            <div style={{ color: "var(--gris)", fontSize: 12.5, marginTop: 6 }}>{p.telefono || ""} · {n} clase(s) este mes · Código: <b>{p.codigo || "—"}</b>{esCumple(p.fecha_nac) ? " · ¡Hoy cumple!" : ""}</div></div>
+          <div className="acciones"><button className="btn mini ghost" onClick={() => abrir(<ModalProfesor profesorId={p.id} />)}><Icono n="editar" t={15} /></button><button className="btn mini ghost" onClick={() => { if (confirm("¿Eliminar profesor? Sus clases pasadas no se modifican.")) ejecutar(api.borrarProfesor, p.id); }}><Icono n="borrar" t={15} /></button></div></div></div>); })}
     </div>
   </>);
 }
