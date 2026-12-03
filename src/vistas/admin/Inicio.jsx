@@ -5,6 +5,7 @@ import { useAccion } from "../../ui/useAccion.js";
 import { useModal } from "../../ui/Modal.jsx";
 import Avatar from "../../ui/Avatar.jsx";
 import Icono from "../../ui/Icono.jsx";
+import { Indice, Stat } from "../../ui/Indice.jsx";
 import ModalClase from "./ModalClase.jsx";
 import { DIAS, MESES, hoyStr, fmtFecha, fmtDinero, esCumple, primerNombre, waLink, sumarDias, deStr, hm } from "../../utiles.js";
 
@@ -48,21 +49,26 @@ export default function Inicio({ alertas: a, irA }) {
     <>
       <div className="page-title">Hola</div>
       <div className="page-sub">{DIAS[new Date().getDay()]} {new Date().getDate()} de {MESES[new Date().getMonth()]} — resumen del estudio</div>
+      <Indice n={1}>El día de hoy</Indice>
       <div className="grid grid-4" style={{ marginBottom: 18 }}>
-        <div className={"stat " + (a.faltasRecientes.length ? "warn" : "ok")}><div className="num">{a.faltasRecientes.length}</div><div className="lbl">Faltas últimos 7 días</div></div>
-        <div className={"stat " + (a.porMarcar.length ? "amber" : "ok")}><div className="num">{a.porMarcar.length}</div><div className="lbl">Asistencias por marcar</div></div>
-        <div className="stat"><div className="num">{clasesHoy.length}</div><div className="lbl">Clases hoy</div></div>
-        <div className={"stat " + (a.pagosPend.length ? "amber" : "ok")}><div className="num">{fmtDinero(a.pagosPend.reduce((s, x) => s + x.saldo, 0))}</div><div className="lbl">Por cobrar</div></div>
-      </div>
-      <div className="grid grid-4" style={{ marginBottom: 18 }}>
-        <div className="stat ok"><div className="num">{fmtDinero(p.ingresos)}</div><div className="lbl">Ingresos del mes</div></div>
-        <div className="stat"><div className="num">{fmtDinero(p.totE + p.cogs)}</div><div className="lbl">Egresos + costos</div></div>
-        <div className={"stat " + (p.utilidad >= 0 ? "ok" : "warn")}><div className="num">{p.utilidad < 0 ? "−" : ""}{fmtDinero(Math.abs(p.utilidad))}</div><div className="lbl">Utilidad del mes</div></div>
-        <div className="stat"><div className="num">{activos} / {t.clientes.length}</div><div className="lbl">Alumnos con paquete activo</div></div>
+        <Stat n={1} tono={a.faltasRecientes.length ? "warn" : "ok"} num={a.faltasRecientes.length} lbl="Faltas últimos 7 días" />
+        <Stat n={2} tono={a.porMarcar.length ? "amber" : "ok"} num={a.porMarcar.length} lbl="Asistencias por marcar" />
+        <Stat n={3} num={clasesHoy.length} lbl="Clases hoy" />
+        <Stat n={4} tono={a.pagosPend.length ? "amber" : "ok"} num={fmtDinero(a.pagosPend.reduce((s, x) => s + x.saldo, 0))} lbl="Por cobrar" />
       </div>
 
+      <Indice n={2}>El mes en números</Indice>
+      <div className="grid grid-4" style={{ marginBottom: 18 }}>
+        <Stat n={5} tono="ok" num={fmtDinero(p.ingresos)} lbl="Ingresos del mes" />
+        <Stat n={6} num={fmtDinero(p.totE + p.cogs)} lbl="Egresos + costos" />
+        <Stat n={7} tono={p.utilidad >= 0 ? "ok" : "warn"} num={<>{p.utilidad < 0 ? "−" : ""}{fmtDinero(Math.abs(p.utilidad))}</>} lbl="Utilidad del mes" />
+        <Stat n={8} num={activos + " / " + t.clientes.length} lbl="Alumnos con paquete activo" />
+      </div>
+
+      <Indice n={3}>Por comunicar este mes</Indice>
       <CardNotificaciones t={t} verCliente={verCliente} abrirVenta={abrirVenta} />
 
+      <Indice n={4}>Pendientes del estudio</Indice>
       <div className="grid grid-2">
         <div className="card"><div className="seccion-titulo"><Icono n="campana" /> Alertas de inasistencia</div>
           {!a.faltasRecientes.length && !reinc.length && <div className="vacio"><Icono n="palomita" t={22} />Sin faltas recientes</div>}
@@ -128,20 +134,22 @@ function CardNotificaciones({ t, verCliente, abrirVenta }) {
   const Hoy = () => <span className="chip" style={{ background: "var(--morado-bg)", color: "var(--morado)" }}>¡Hoy!</span>;
   return (
     <div className="card"><div className="seccion-titulo"><Icono n="campana" /> Notificaciones de {mesNombre}</div>
-      <p style={{ fontSize: 12, color: "var(--gris)", marginBottom: 8 }}><b><Icono n="cumple" t={14} /> Cumpleaños del mes</b> (alumnos vigentes){cupCumple && <> — recuérdales su cupón <span className="chip azul">{cupCumple.codigo}</span></>}</p>
+      <div className="sub-seccion primera"><Icono n="cumple" t={14} /> Cumpleaños del mes
+        <span className="extra">(alumnos vigentes){cupCumple && <> — recuérdales su cupón <span className="chip azul">{cupCumple.codigo}</span></>}</span></div>
       {!cumpleVig.length && <div className="vacio" style={{ padding: 6 }}>Sin cumpleañeros vigentes este mes</div>}
       {cumpleVig.map(({ c, dia, edad }) => (
         <div className="alerta-item" key={c.id}><div className={"alerta-ico ambar" + (dia === diaHoy ? " hoy-festejo" : "")}><Icono n="cumple" t={19} /></div>
           <div className="txt"><b>{c.nombre} {dia === diaHoy && <Hoy />}</b><span>Cumple el día {dia} · {edad} años</span></div>
           <Wa tel={c.telefono} texto={`¡Feliz cumpleaños, ${primerNombre(c.nombre)}! 🎂 Todo el equipo de Nexo te desea un mes increíble.${cupCumple ? " Este mes tienes tu cupón " + cupCumple.codigo + " con descuento especial de cumpleaños 🎁" : ""}`} /></div>))}
-      <p style={{ fontSize: 12, color: "var(--gris)", margin: "12px 0 8px" }}><b><Icono n="fiesta" t={14} /> Aniversarios en Nexo</b> (alumnos vigentes)</p>
+      <div className="sub-seccion"><Icono n="fiesta" t={14} /> Aniversarios en Nexo <span className="extra">(alumnos vigentes)</span></div>
       {!aniversarios.length && <div className="vacio" style={{ padding: 6 }}>Sin aniversarios este mes</div>}
       {aniversarios.map(({ c, anios, dia }) => (
         <div className="alerta-item" key={c.id}><div className={"alerta-ico ok" + (dia === diaHoy ? " hoy-festejo" : "")}><Icono n="fiesta" t={19} /></div>
           <div className="txt"><b>{c.nombre} {dia === diaHoy && <Hoy />}</b><span>{anios} año(s) en el estudio (desde el día {dia})</span></div>
           <Wa tel={c.telefono} texto={`¡${primerNombre(c.nombre)}, este mes cumples ${anios} año(s) con nosotros en Nexo! 🎉 Gracias por tu constancia — te esperamos en clase para celebrarlo.`} /></div>))}
       {cumpleNoVig.length > 0 && (<>
-        <p style={{ fontSize: 12, color: "var(--rojo)", margin: "12px 0 8px" }}><b><Icono n="dormido" t={14} /> Cumpleañeros NO vigentes</b> — no vienen a clase desde hace más de 60 días: búscalos y hazles una oferta</p>
+        <div className="sub-seccion alerta"><Icono n="dormido" t={14} /> Cumpleañeros no vigentes
+          <span className="extra">— no vienen a clase desde hace más de 60 días: búscalos y hazles una oferta</span></div>
         <table><thead><tr><th>Alumno</th><th>Cumple</th><th>Última asistencia</th><th></th></tr></thead><tbody>
           {cumpleNoVig.map(({ c, dia, edad, ultima }) => { const diasSin = ultima ? Math.floor((ahoraMs - deStr(ultima).getTime()) / 864e5) : null; return (
             <tr key={c.id}><td><Avatar persona={c} px={26} /> <b>{c.nombre}</b></td><td>Día {dia} ({edad} años)</td>

@@ -137,9 +137,20 @@ texto se lo manda a la alumna —WhatsApp, correo de alta, aviso del mapa de sal
 estudio, no iconografía. `DESIGN.md` pedía lo contrario y se corrigió, con una sección de
 *Iconografía* nueva.
 
-**Paso 3 — La estructura editorial (una o dos pantallas primero).**
-Índice numerado, filetes en vez de cajas, la tira de clases del día en el pase de lista. Esto sí
-toca los JSX, así que lo haría en **Inicio y Agenda primero**, se ve, y si convence se extiende.
+**Paso 3 — La estructura editorial — hecho en Inicio y Agenda (3-dic-2026).**
+`src/ui/Indice.jsx` trae las tres piezas del lenguaje: `Indice` (la línea numerada que encabeza un
+bloque, con su filete corriendo hasta el borde), `Seccion` (el título de tarjeta de siempre, con
+número opcional) y `Stat` (la cifra, con su número en la esquina). Los números se pasan a mano y no
+se cuentan solos: lo que se numera es lo que el estudio mira en orden, y ese orden es decisión de
+la vista. *Inicio* quedó en cuatro bloques —el día de hoy, el mes en números, por comunicar,
+pendientes— con sus ocho cifras numeradas, y las tres sub-secciones de la tarjeta de
+notificaciones pasaron de párrafo gris a filete, que es el «filetes dentro de las tarjetas, no
+cajas dentro de cajas». *Agenda* numeró las seis cifras de Ocupación, sus tres bloques y los doce
+meses de la vista de año.
+
+**Falta de este paso**: la tira de clases del día en el pase de lista, que es lo único de los tres
+puntos que añade contenido en vez de reordenar el que hay. Y extender el índice al resto de las
+vistas, si convence en estas dos.
 
 Los tres pasos caben en el lienzo de la marca y ninguno pelea con `npm run prueba:temas`, que
 seguiría validando el contraste de los seis temas.

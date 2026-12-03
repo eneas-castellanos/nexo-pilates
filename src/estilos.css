@@ -460,6 +460,25 @@ body.modo-cliente .main{max-width:920px;margin:0 auto;padding-top:30px}
   .zonas-editor{grid-template-columns:1fr}
 }
 
+/* ---- Índice editorial (src/ui/Indice.jsx) ----
+   La línea numerada que encabeza un bloque y el número en la esquina de cada
+   cifra. Todo en gris y a tamaño chico: numera sin competir con el dato. */
+.indice{display:flex;align-items:center;gap:9px;margin:34px 0 14px;font-size:10.5px;font-weight:600;letter-spacing:1.7px;text-transform:uppercase;color:var(--gris)}
+.indice:first-child{margin-top:0}
+.indice::after{content:"";flex:1;height:1px;background:var(--linea)}
+.indice-n{font-family:var(--display);font-size:13.5px;font-weight:600;letter-spacing:.4px;color:var(--verde);text-transform:none}
+.seccion-titulo .indice-n{font-size:15px;opacity:.85}
+.stat-n{position:absolute;top:13px;right:15px;font-family:var(--display);font-size:14px;font-weight:600;letter-spacing:.4px;color:var(--gris);opacity:.6}
+.stat-sub{font-size:12px;color:var(--gris);margin-top:7px}
+
+/* Filetes en vez de cajas: dentro de una tarjeta, las secciones se separan con
+   una línea y con aire, no metiendo una caja dentro de otra. */
+.sub-seccion{display:flex;align-items:center;flex-wrap:wrap;gap:7px;font-size:11.5px;font-weight:600;letter-spacing:.6px;color:var(--gris);padding-top:16px;margin:16px 0 10px;border-top:1px solid var(--linea)}
+.sub-seccion.primera{padding-top:0;margin-top:2px;border-top:none}
+.sub-seccion.alerta{color:var(--rojo)}
+.sub-seccion .ico-svg{opacity:.7}
+.sub-seccion .extra{font-weight:500;letter-spacing:0}
+
 /* Créditos por clase: campo de configuración dentro del chip de la subcategoría */
 .costo-cr{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:700;letter-spacing:.3px;opacity:.9}
 .costo-cr input{width:42px;padding:1px 3px;font-family:inherit;font-size:11.5px;font-weight:700;text-align:center;color:var(--tinta);background:var(--blanco);border:1px solid var(--linea-fuerte);border-radius:7px;appearance:textfield}

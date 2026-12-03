@@ -64,7 +64,7 @@ src/
     archivos.js      fotos y permisos médicos: sandbox = data URL en *_path; Etapa 7 = Storage privado
     acceso-local.json  usuarios de desarrollo
   services/supabase.js   cliente Supabase (se usará en el adaptador de la Etapa 5)
-  ui/                Modal, Toast, Avatar, CampoFoto, CardsEstudio (avisos, políticas, hero), NavMeses, Credencial (QR de la alumna), MapaCuerpo (zonas del bloque clínico), useAccion (ejecuta api + toast)
+  ui/                Modal, Toast, Avatar, CampoFoto, CardsEstudio (avisos, políticas, hero), NavMeses, Credencial (QR de la alumna), MapaCuerpo (zonas del bloque clínico), Icono (76 iconos de línea), Indice (índice editorial: Indice, Seccion, Stat), useAccion (ejecuta api + toast)
   vistas/
     Login.jsx · PortalAlumno.jsx (créditos, reservar con lugar, confirmar, cancelar, historial) · PortalProfesor.jsx (check-in, pase de lista con bandera de salud) · Kiosko.jsx (horario, equipo, productos)
     admin/Layout.jsx (sidebar con grupos plegables) · Inicio.jsx · Agenda.jsx (día/semana/mes/año/ocupación) · Recepcion.jsx (llegadas: escaneo de credencial y registro manual)

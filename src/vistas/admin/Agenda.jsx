@@ -7,6 +7,7 @@ import ModalClase from "./ModalClase.jsx";
 import ModalClaseForm from "./ModalClaseForm.jsx";
 import { DIAS, MESES, hoyStr, fechaStr, deStr, fmtFecha, claseYaPaso, hm } from "../../utiles.js";
 import Icono from "../../ui/Icono.jsx";
+import { Seccion, Stat } from "../../ui/Indice.jsx";
 
 const lunesDe = f => { const ini = new Date(f); ini.setDate(ini.getDate() - ((ini.getDay() + 6) % 7)); ini.setHours(0, 0, 0, 0); return ini; };
 
@@ -145,9 +146,8 @@ function Anio({ t, base, irMes }) {
         const clases = t.clases.filter(c => c.fecha.slice(0, 7) === pref);
         const ids = new Set(clases.map(c => c.id));
         let res = 0, asis = 0; t.reservas.forEach(r => { if (ids.has(r.clase_id)) { if (r.estado !== "cancelada") res++; if (r.estado === "asistio") asis++; } });
-        return (<div key={m} className={"stat" + (pref === actualPref ? " ok" : "")} style={{ cursor: "pointer" }} onClick={() => irMes(a, m)}>
-          <div className="num">{clases.length}</div><div className="lbl">{MESES[m]} — clases</div>
-          <div style={{ fontSize: 12, color: "var(--gris)", marginTop: 6 }}>{res} reservas · {asis} asistencias</div></div>);
+        return (<Stat key={m} n={m + 1} tono={pref === actualPref ? "ok" : undefined} onClick={() => irMes(a, m)}
+          num={clases.length} lbl={MESES[m] + " — clases"} sub={res + " reservas · " + asis + " asistencias"} />);
       })}
     </div>
   );
@@ -167,24 +167,24 @@ function Ocupacion({ t, ini, pasaFiltro, abrirClase }) {
   const conSep = datos.map((x, i) => ({ ...x, nuevoDia: i === 0 || datos[i - 1].c.fecha !== x.c.fecha }));
   return (<>
     <div className="grid grid-4" style={{ marginBottom: 16 }}>
-      <div className="stat"><div className="num">{datos.length}</div><div className="lbl">Clases en la semana</div></div>
-      <div className={"stat " + (vacias.length ? "warn" : "ok")}><div className="num">{vacias.length}</div><div className="lbl">Vacías (0 alumnos)</div></div>
-      <div className="stat amber"><div className="num">{parciales.length}</div><div className="lbl">Llenándose</div></div>
-      <div className="stat ok"><div className="num">{llenas.length}</div><div className="lbl">Llenas</div></div>
-      <div className="stat"><div className="num">{prom}%</div><div className="lbl">Ocupación promedio</div></div>
-      <div className="stat"><div className="num">{totAl}</div><div className="lbl">Alumnos inscritos</div></div>
+      <Stat n={1} num={datos.length} lbl="Clases en la semana" />
+      <Stat n={2} tono={vacias.length ? "warn" : "ok"} num={vacias.length} lbl="Vacías (0 alumnos)" />
+      <Stat n={3} tono="amber" num={parciales.length} lbl="Llenándose" />
+      <Stat n={4} tono="ok" num={llenas.length} lbl="Llenas" />
+      <Stat n={5} num={prom + "%"} lbl="Ocupación promedio" />
+      <Stat n={6} num={totAl} lbl="Alumnos inscritos" />
     </div>
-    <div className="card"><div className="seccion-titulo"><Icono n="reportes" /> Ocupación por clase</div>
+    <div className="card"><Seccion n={1} ico="reportes">Ocupación por clase</Seccion>
       <div className="chart-oc">{conSep.map(x => { return (
         <div key={x.c.id} className={"bar-oc" + (x.nuevoDia ? " sep" : "")} onClick={() => abrirClase(x.c.id)} title={`${q.nombreTipo(t, x.c)} · ${x.n}/${x.c.capacidad} (${x.pct}%)`}>
           <span className="bar-num">{x.n}</span>
           <div className="bar-col"><div className="bar-fill" style={{ height: Math.max(x.pct, 3) + "%", background: colorDe(x) }} /></div>
           <span className="bar-lbl">{DIAS[deStr(x.c.fecha).getDay()]}<br />{hm(x.c.hora)}</span></div>); })}</div>
-      <div className="leyenda" style={{ marginTop: 10 }}><span className="chip gris">Vacía</span><span className="chip ambar">&lt;50%</span><span className="chip" style={{ color: "#5C6E44", background: "var(--ok-bg)" }}>50–99%</span><span className="chip ok">Llena</span> <span style={{ fontSize: 12, color: "var(--gris)" }}>· toca una barra para abrir la clase</span></div></div>
-    <div className="card"><div className="seccion-titulo"><Icono n="sube" /> Distribución de llenado</div><table><tbody>
+      <div className="leyenda" style={{ marginTop: 10 }}><span className="chip gris">Vacía</span><span className="chip ambar">&lt;50%</span><span className="chip" style={{ color: "var(--ok)", background: "var(--ok-bg)" }}>50–99%</span><span className="chip ok">Llena</span> <span style={{ fontSize: 12, color: "var(--gris)" }}>· toca una barra para abrir la clase</span></div></div>
+    <div className="card"><Seccion n={2} ico="sube">Distribución de llenado</Seccion><table><tbody>
       {buckets.map(([lbl, fn]) => { const n = datos.filter(fn).length; return <tr key={lbl}><td style={{ width: 120 }}><b>{lbl}</b></td><td><div className="barra" style={{ maxWidth: 420 }}><i style={{ width: Math.round(n / maxB * 100) + "%" }} /></div></td><td style={{ width: 90 }}>{n} clase(s)</td></tr>; })}
     </tbody></table></div>
-    {vaciasProx.length > 0 && <div className="card"><div className="seccion-titulo"><Icono n="vacio" /> Clases vacías próximas — promuévelas o ajústalas</div>
+    {vaciasProx.length > 0 && <div className="card"><Seccion n={3} ico="vacio">Clases vacías próximas — promuévelas o ajústalas</Seccion>
       {vaciasProx.slice(0, 8).map(x => <div key={x.c.id} className="alerta-item" style={{ cursor: "pointer" }} onClick={() => abrirClase(x.c.id)}><div className="alerta-ico" style={{ background: "var(--arena)" }}><Icono n="vacio" t={15} /></div>
         <div className="txt"><b>{q.nombreTipo(t, x.c)}</b><span>{fmtFecha(x.c.fecha)} {hm(x.c.hora)} · {q.nombreInstructor(t, x.c)} · 0/{x.c.capacidad}</span></div><span className="chip gris">Sin alumnos</span></div>)}</div>}
   </>);

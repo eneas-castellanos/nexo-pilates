@@ -262,6 +262,26 @@ el manual `IDENTIDAD NEXO` y los seis temas no se tocaron, y `npm run prueba:tem
 Pendiente de este mismo frente: la **estructura editorial** (índice numerado, filetes en vez de
 cajas) y la **decisión de la barra lateral**, que es de Eneas.
 
+### Índice editorial
+
+Revisión del 3-dic-2026 (paso 3 de la estética CoreAccess). `src/ui/Indice.jsx`:
+
+- **`Indice`** — la línea numerada que encabeza un bloque de página: `(01) EL DÍA DE HOY`, en
+  versalitas de 10.5px con tracking de 1.7px, el número en Cormorant y en el acento, y un filete de
+  1px que corre hasta el borde derecho. Es el gesto que convierte una lista plana de tarjetas en
+  una página con capítulos, y no añade una sola palabra.
+- **`Seccion`** — el `.seccion-titulo` de siempre, con número opcional delante.
+- **`Stat`** — la cifra, con su número en la esquina superior derecha, en gris al 60 %: numera sin
+  competir con el dato, que es lo que se mira.
+
+**Los números se escriben a mano, no se cuentan solos.** Lo que se numera es lo que el estudio tiene
+que mirar en orden, y ese orden es una decisión de la vista. Un contador automático numeraría
+también lo que apareció por casualidad.
+
+**Filetes dentro de las tarjetas, no cajas dentro de cajas** (`.sub-seccion`): una tarjeta blanca
+agrupa de verdad; dentro de ella, las secciones se separan con una línea de 1px y con aire. La
+primera lleva `.primera` y va sin línea, porque arriba ya está la del título.
+
 ## Elevation & Depth
 
 Híbrido con predominio del borde: cada superficie blanca lleva un borde de 1px en color línea, y una sombra ambiental tan suave que solo se percibe como separación del alabastro. La sombra no construye jerarquía; el borde y el color de fondo lo hacen. En hover la sombra crece y la tarjeta de estadística sube 2px: la profundidad responde al cursor, no está impuesta.
