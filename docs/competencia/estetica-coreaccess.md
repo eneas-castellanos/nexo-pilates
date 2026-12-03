@@ -148,9 +148,14 @@ notificaciones pasaron de párrafo gris a filete, que es el «filetes dentro de 
 cajas dentro de cajas». *Agenda* numeró las seis cifras de Ocupación, sus tres bloques y los doce
 meses de la vista de año.
 
+**Extendido al resto el 3-dic-2026**, con la regla escrita en `DESIGN.md`: bloques entre paréntesis,
+cifras desnudas, y cada tanda de cifras reiniciando en 01. Lo llevan *Reportes* (9 bloques y dos
+tandas de cifras), *Respaldo*, *Colores*, y las cifras de *Productos*, *Cupones* y *Egresos*. Se
+dejaron fuera a propósito los portales de la alumna y del instructor —no leen un informe, buscan su
+clase—, los modales y las pantallas de una sola sección.
+
 **Falta de este paso**: la tira de clases del día en el pase de lista, que es lo único de los tres
-puntos que añade contenido en vez de reordenar el que hay. Y extender el índice al resto de las
-vistas, si convence en estas dos.
+puntos que añade contenido en vez de reordenar el que hay.
 
 Los tres pasos caben en el lienzo de la marca y ninguno pelea con `npm run prueba:temas`, que
 seguiría validando el contraste de los seis temas.

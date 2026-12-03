@@ -276,7 +276,23 @@ Revisión del 3-dic-2026 (paso 3 de la estética CoreAccess). `src/ui/Indice.jsx
 
 **Los números se escriben a mano, no se cuentan solos.** Lo que se numera es lo que el estudio tiene
 que mirar en orden, y ese orden es una decisión de la vista. Un contador automático numeraría
-también lo que apareció por casualidad.
+también lo que apareció por casualidad —y numeraría por orden de aparición en el archivo, que no es
+el orden en que se lee la página: en *Reportes*, «Asistencia por alumno» está escrita primero y se
+lee al final.
+
+**Las dos numeraciones conviven porque se distinguen.** Los bloques van entre paréntesis —`(01)`— y
+las cifras van desnudas —`01`—, que es como lo resuelve CoreAccess. Sin esa diferencia, una página
+con capítulos y cifras tendría dos cuentas iguales compitiendo.
+
+**Cada tanda de cifras reinicia en 01.** Una tanda es una fila de cifras bajo un mismo encabezado;
+las cuatro de *Cartera y retención* son 01–04 dentro de su bloque (03), no 09–12 de la página. Lo
+que numera el bloque es la página; lo que numera la cifra es su tanda.
+
+**Dónde se aplica y dónde no.** Lleva índice lo que se lee en orden: *Inicio* (4 bloques), *Agenda*
+en Ocupación y Año, *Reportes* (9 bloques), *Respaldo* (5), *Colores* (4), y las cifras de
+*Productos*, *Cupones* y *Egresos*. **No lo llevan** los portales de la alumna y del instructor —no
+están leyendo un informe, están buscando su clase—, los modales —ya son un contexto único—, ni una
+pantalla con una sola sección, donde un `(01)` solitario no indexa nada.
 
 **Filetes dentro de las tarjetas, no cajas dentro de cajas** (`.sub-seccion`): una tarjeta blanca
 agrupa de verdad; dentro de ella, las secciones se separan con una línea de 1px y con aire. La

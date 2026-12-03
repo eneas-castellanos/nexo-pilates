@@ -10,6 +10,7 @@ import os, sys
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
+from openpyxl.worksheet.properties import PageSetupProperties
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lectura as L
@@ -21,6 +22,28 @@ FILA_ENC = 5                      # las 4 primeras filas son de la banda de marc
 relleno_enc = PatternFill("solid", fgColor=AZUL)
 relleno_zebra = PatternFill("solid", fgColor=NIEBLA)
 borde = Border(*[Side(style="thin", color="D5DEE1")] * 4)
+
+
+def impresion(ws, *, apaisado=True, repetir=True):
+    """Deja la hoja lista para imprimir o exportar a PDF: una sola página de ancho
+    y el encabezado repetido arriba de cada hoja."""
+    ws.page_setup.orientation = "landscape" if apaisado else "portrait"
+    ws.page_setup.paperSize = ws.PAPERSIZE_LETTER
+    ws.sheet_properties.pageSetUpPr = PageSetupProperties(fitToPage=True)
+    ws.page_setup.fitToWidth = 1
+    ws.page_setup.fitToHeight = 0
+    ws.print_options.horizontalCentered = True
+    if repetir:
+        ws.print_title_rows = f"{FILA_ENC}:{FILA_ENC}"
+    ws.page_margins.left = ws.page_margins.right = 0.4
+    ws.page_margins.top = ws.page_margins.bottom = 0.5
+    ws.oddFooter.left.text = "Artica Digital - Confidencial"
+    ws.oddFooter.left.size = 8
+    ws.oddFooter.left.color = "6B7078"
+    ws.oddFooter.right.text = "&P / &N"
+    ws.oddFooter.right.size = 8
+    ws.oddFooter.right.color = "6B7078"
+    return ws
 
 
 def hoja(wb, nombre, encabezados, datos, anchos, *, primera=False, envolver=()):
@@ -48,6 +71,7 @@ def hoja(wb, nombre, encabezados, datos, anchos, *, primera=False, envolver=()):
     if datos:
         ws.auto_filter.ref = (f"A{FILA_ENC}:"
                               f"{get_column_letter(len(encabezados))}{FILA_ENC + len(datos)}")
+    impresion(ws)
     return ws
 
 
@@ -115,6 +139,7 @@ def construir(destino):
     nota = ws.cell(row=r, column=1,
         value="Las cifras de esta hoja son fórmulas sobre las demás hojas; Excel las recalcula al abrir el libro.")
     nota.font = Font(name=DATOS, size=9, italic=True, color=GRIS)
+    impresion(ws, apaisado=False, repetir=False)
 
     # ----------------------------------------------------- 2 · incorporaciones
     estado = {7: "En desarrollo",

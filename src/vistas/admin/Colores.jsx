@@ -7,7 +7,7 @@ import {
   LIENZOS, LIENZO_POR_DEFECTO, TONOS, esAuto,
   derivarTema, aplicarTema, lienzoPorId, barraEsClara,
 } from "../../datos/tema.js";
-import Icono from "../../ui/Icono.jsx";
+import { Seccion } from "../../ui/Indice.jsx";
 
 /* Módulo de colores del escritorio.
  *
@@ -151,7 +151,7 @@ export default function Colores() {
     </div>
 
     <div className="card">
-      <div className="seccion-titulo"><Icono n="colores" /> Lienzo</div>
+      <Seccion n={1} ico="colores">Lienzo</Seccion>
       <p style={{ marginBottom: 14, fontSize: 14, color: "var(--gris)", lineHeight: 1.5 }}>
         El fondo de la aplicación. Es la decisión que más pesa: de él salen las tarjetas, la tinta,
         los grises, las líneas y los colores de estado.
@@ -167,7 +167,7 @@ export default function Colores() {
     </div>
 
     <div className="card">
-      <div className="seccion-titulo"><Icono n="menu" /> Barra lateral</div>
+      <Seccion n={2} ico="menu">Barra lateral</Seccion>
       <p style={{ marginBottom: 14, fontSize: 14, color: "var(--gris)", lineHeight: 1.5 }}>
         Aquí se decide si la barra se ve <b>oscura o clara</b>: elige el tono y el resto va detrás.
         Sobre una barra clara, el texto pasa a tinta oscura y el logotipo cambia a su versión
@@ -195,7 +195,7 @@ export default function Colores() {
     </div>
 
     <div className="card">
-      <div className="seccion-titulo"><Icono n="editar" /> Acento</div>
+      <Seccion n={3} ico="editar">Acento</Seccion>
       <p style={{ marginBottom: 14, fontSize: 14, color: "var(--gris)", lineHeight: 1.5 }}>
         El color de los detalles: el filete del título de sección, el borde de la clase en la
         agenda, el anillo del campo enfocado y el halo del fondo. No es el color de los botones
@@ -215,7 +215,7 @@ export default function Colores() {
     </div>
 
     <div className="card">
-      <div className="seccion-titulo"><Icono n="ojo" /> Lo que se derivó</div>
+      <Seccion n={4} ico="ojo">Lo que se derivó</Seccion>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(170px,1fr))", gap: "9px 16px" }}>
         <Ficha nombre="Lienzo" hex={v["--crema"]} />
         <Ficha nombre="Tarjeta" hex={v["--blanco"]} />

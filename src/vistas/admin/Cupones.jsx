@@ -7,6 +7,7 @@ import { useModal } from "../../ui/Modal.jsx";
 import Avatar from "../../ui/Avatar.jsx";
 import { hoyStr, fechaStr, fmtFecha, fmtDinero } from "../../utiles.js";
 import Icono from "../../ui/Icono.jsx";
+import { Stat } from "../../ui/Indice.jsx";
 
 export default function Cupones() {
   const t = useAlmacen(); const ejecutar = useAccion(); const { abrir } = useModal();
@@ -34,9 +35,9 @@ export default function Cupones() {
     <div className="card"><div className="seccion-titulo"><Icono n="reportes" /> Analítica de cupones</div>
       <div className="mini-tabs">{[["dia", "Día"], ["semana", "Semana"], ["mes", "Mes"], ["anio", "Año"]].map(([v, tx]) => <button key={v} className={periodo === v ? "activo" : ""} onClick={() => setPeriodo(v)}>{tx}</button>)}</div>
       <div className="grid grid-4" style={{ marginBottom: 14 }}>
-        <div className="stat"><div className="num">{usos.length}</div><div className="lbl">Cupones dados {etiqueta}</div></div>
-        <div className="stat warn"><div className="num">{fmtDinero(totDesc)}</div><div className="lbl">Descuento otorgado</div></div>
-        <div className="stat"><div className="num">{alumnos}</div><div className="lbl">Alumnos beneficiados</div></div></div>
+        <Stat n={1} num={usos.length} lbl={"Cupones dados " + etiqueta} />
+        <Stat n={2} tono="warn" num={fmtDinero(totDesc)} lbl="Descuento otorgado" />
+        <Stat n={3} num={alumnos} lbl="Alumnos beneficiados" /></div>
       {Object.keys(porCupon).length > 0 && <div className="leyenda" style={{ marginBottom: 12 }}>{Object.entries(porCupon).sort((a, b) => b[1] - a[1]).map(([c, n]) => <span key={c} className="chip azul">{c}: {n}</span>)}</div>}
       <table><thead><tr><th>Fecha</th><th>Cupón</th><th>Se le dio a</th><th>Descuento</th><th>Origen</th></tr></thead><tbody>
         {!usos.length && <tr><td colSpan={5} className="vacio">Sin cupones aplicados {etiqueta}</td></tr>}

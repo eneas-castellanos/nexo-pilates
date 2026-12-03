@@ -7,6 +7,7 @@ import { useModal } from "../../ui/Modal.jsx";
 import NavMeses from "../../ui/NavMeses.jsx";
 import { hoyStr, fmtFecha, fmtDinero, METODOS, MESES } from "../../utiles.js";
 import Icono from "../../ui/Icono.jsx";
+import { Stat } from "../../ui/Indice.jsx";
 
 export const CAT_EGRESOS = ["Renta", "Luz", "Agua", "Artículos de limpieza", "Papelería", "Nómina", "Mantenimiento", "Servicios", "Otro"];
 
@@ -21,8 +22,8 @@ export default function Egresos() {
     <div className="page-title">Egresos</div><div className="page-sub">Gastos del estudio — renta, servicios, limpieza, papelería…</div>
     <NavMeses mes={mes} setMes={setMes} meses={q.mesesConActividad(t)} extra={<button className="btn" onClick={() => abrirEgreso(null)}>+ Registrar gasto</button>} />
     <div className="grid grid-4" style={{ marginBottom: 18 }}>
-      <div className="stat warn"><div className="num">{fmtDinero(total)}</div><div className="lbl">Egresos de {MESES[Number(mes.slice(5, 7)) - 1]}</div></div>
-      <div className="stat"><div className="num">{lista.length}</div><div className="lbl">Gastos registrados</div></div></div>
+      <Stat n={1} tono="warn" num={fmtDinero(total)} lbl={"Egresos de " + MESES[Number(mes.slice(5, 7)) - 1]} />
+      <Stat n={2} num={lista.length} lbl="Gastos registrados" /></div>
     {Object.keys(porCat).length > 0 && <div className="leyenda" style={{ marginBottom: 14 }}>{Object.entries(porCat).sort((a, b) => b[1] - a[1]).map(([c, m]) => <span key={c} className="chip gris">{c}: {fmtDinero(m)}</span>)}</div>}
     <div className="card"><table><thead><tr><th>Fecha</th><th>Categoría</th><th>Concepto</th><th>Método</th><th>Monto</th><th></th></tr></thead><tbody>
       {!lista.length && <tr><td colSpan={6} className="vacio">Sin gastos este mes</td></tr>}

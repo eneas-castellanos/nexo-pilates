@@ -59,10 +59,10 @@ export default function Inicio({ alertas: a, irA }) {
 
       <Indice n={2}>El mes en números</Indice>
       <div className="grid grid-4" style={{ marginBottom: 18 }}>
-        <Stat n={5} tono="ok" num={fmtDinero(p.ingresos)} lbl="Ingresos del mes" />
-        <Stat n={6} num={fmtDinero(p.totE + p.cogs)} lbl="Egresos + costos" />
-        <Stat n={7} tono={p.utilidad >= 0 ? "ok" : "warn"} num={<>{p.utilidad < 0 ? "−" : ""}{fmtDinero(Math.abs(p.utilidad))}</>} lbl="Utilidad del mes" />
-        <Stat n={8} num={activos + " / " + t.clientes.length} lbl="Alumnos con paquete activo" />
+        <Stat n={1} tono="ok" num={fmtDinero(p.ingresos)} lbl="Ingresos del mes" />
+        <Stat n={2} num={fmtDinero(p.totE + p.cogs)} lbl="Egresos + costos" />
+        <Stat n={3} tono={p.utilidad >= 0 ? "ok" : "warn"} num={<>{p.utilidad < 0 ? "−" : ""}{fmtDinero(Math.abs(p.utilidad))}</>} lbl="Utilidad del mes" />
+        <Stat n={4} num={activos + " / " + t.clientes.length} lbl="Alumnos con paquete activo" />
       </div>
 
       <Indice n={3}>Por comunicar este mes</Indice>

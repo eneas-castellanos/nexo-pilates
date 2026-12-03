@@ -6,7 +6,7 @@ import { useAccion } from "../../ui/useAccion.js";
 import { useToast } from "../../ui/Toast.jsx";
 import { esSandbox } from "../../auth/sesion.jsx";
 import { hoyStr, enPalabras } from "../../utiles.js";
-import Icono from "../../ui/Icono.jsx";
+import { Seccion } from "../../ui/Indice.jsx";
 
 /** Respaldo y configuración del estudio. En sandbox: exportar/importar/restablecer el almacén local. */
 export default function Respaldo() {
@@ -17,7 +17,7 @@ export default function Respaldo() {
   function importar(e) { const f = e.target.files && e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { ejecutar(api.importarRespaldo, r.result); } catch { alert("Archivo no válido"); } }; r.readAsText(f); e.target.value = ""; }
   return (<>
     <div className="page-title">Respaldo y configuración</div><div className="page-sub">{esSandbox ? "Sandbox: los datos viven en este navegador." : "Los datos viven en la base central (Supabase)."}</div>
-    <div className="card"><div className="seccion-titulo"><Icono n="ajustes" /> Reglas del estudio</div>
+    <div className="card"><Seccion n={1} ico="ajustes">Reglas del estudio</Seccion>
       <div className="fila" style={{ gridTemplateColumns: "1fr 1fr 1fr" }}>
         <div><label>Confirmar hasta (min antes)</label><input type="number" min={0} value={c.min_confirma} onChange={e => setC({ ...c, min_confirma: e.target.value })} /></div>
         <div><label>Check-in instructor (min antes)</label><input type="number" min={0} value={c.min_instructor} onChange={e => setC({ ...c, min_instructor: e.target.value })} /></div>
@@ -32,10 +32,10 @@ export default function Respaldo() {
         </p></div></div>
       <div className="fila uno"><div><label>Enlace de la aplicación (se incluye en el mensaje de alta de alumnos)</label><input value={c.app_url} placeholder="https://…" onChange={e => setC({ ...c, app_url: e.target.value })} /></div></div>
       <button className="btn" onClick={() => ejecutar(api.guardarConfig, { app_url: c.app_url.trim() || null, min_confirma: parseInt(c.min_confirma) || 0, min_instructor: parseInt(c.min_instructor) || 0, max_clases_invitado: parseInt(c.max_clases_invitado) || 1, min_cancela: Math.max(0, parseInt(c.min_cancela) || 0) })}>Guardar</button></div>
-    <div className="card"><div className="seccion-titulo"><Icono n="importar" /> Exportar</div><p style={{ marginBottom: 12, fontSize: 14, color: "var(--gris)" }}>Descarga un archivo con todos los datos (alumnos, clases, pagos).</p><button className="btn" onClick={exportar}>Descargar respaldo</button></div>
-    <div className="card"><div className="seccion-titulo"><Icono n="exportar" /> Restaurar</div><p style={{ marginBottom: 12, fontSize: 14, color: "var(--gris)" }}>Carga un respaldo previamente descargado. Reemplaza los datos actuales.</p><input type="file" accept=".json" onChange={importar} /></div>
-    <div className="card"><div className="seccion-titulo"><Icono n="candado" /> Accesos</div><p style={{ fontSize: 14, color: "var(--gris)" }}>Administración, instructores y alumnos entran con correo y contraseña. La recuperación de contraseña y las invitaciones se envían por correo (Supabase Auth, Etapa 4).{esSandbox && <> En el sandbox, los usuarios de prueba están en <code>src/datos/acceso-local.json</code>.</>}</p></div>
-    {esSandbox && <div className="card"><div className="seccion-titulo"><Icono n="demo" /> Datos de demostración</div><p style={{ marginBottom: 12, fontSize: 14, color: "var(--gris)" }}>Vuelve a los datos semilla del sandbox (clases de esta semana, alumnos de ejemplo). Se pierde lo capturado en este navegador.</p>
+    <div className="card"><Seccion n={2} ico="importar">Exportar</Seccion><p style={{ marginBottom: 12, fontSize: 14, color: "var(--gris)" }}>Descarga un archivo con todos los datos (alumnos, clases, pagos).</p><button className="btn" onClick={exportar}>Descargar respaldo</button></div>
+    <div className="card"><Seccion n={3} ico="exportar">Restaurar</Seccion><p style={{ marginBottom: 12, fontSize: 14, color: "var(--gris)" }}>Carga un respaldo previamente descargado. Reemplaza los datos actuales.</p><input type="file" accept=".json" onChange={importar} /></div>
+    <div className="card"><Seccion n={4} ico="candado">Accesos</Seccion><p style={{ fontSize: 14, color: "var(--gris)" }}>Administración, instructores y alumnos entran con correo y contraseña. La recuperación de contraseña y las invitaciones se envían por correo (Supabase Auth, Etapa 4).{esSandbox && <> En el sandbox, los usuarios de prueba están en <code>src/datos/acceso-local.json</code>.</>}</p></div>
+    {esSandbox && <div className="card"><Seccion n={5} ico="demo">Datos de demostración</Seccion><p style={{ marginBottom: 12, fontSize: 14, color: "var(--gris)" }}>Vuelve a los datos semilla del sandbox (clases de esta semana, alumnos de ejemplo). Se pierde lo capturado en este navegador.</p>
       <button className="btn peligro" onClick={() => { if (confirm("¿Restablecer los datos de demostración? Se borrará lo capturado en este navegador.")) ejecutar(api.reiniciarDemo); }}>Restablecer demo</button></div>}
   </>);
 }

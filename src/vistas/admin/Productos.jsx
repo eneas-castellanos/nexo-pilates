@@ -8,6 +8,7 @@ import CampoFoto from "../../ui/CampoFoto.jsx";
 import { ImgProducto } from "./POS.jsx";
 import { hoyStr, fmtFecha, fmtDinero, METODOS } from "../../utiles.js";
 import Icono from "../../ui/Icono.jsx";
+import { Stat } from "../../ui/Indice.jsx";
 
 export default function Productos() {
   const t = useAlmacen(); const ejecutar = useAccion(); const { abrir } = useModal();
@@ -17,10 +18,10 @@ export default function Productos() {
   return (<>
     <div className="page-title">Productos</div><div className="page-sub">Catálogo de venta — ropa, accesorios, bebidas…</div>
     <div className="grid grid-4" style={{ marginBottom: 18 }}>
-      <div className="stat ok"><div className="num">{fmtDinero(ventasMes.reduce((s, v) => s + Number(v.monto), 0))}</div><div className="lbl">Ventas este mes</div></div>
-      <div className="stat ok"><div className="num">{fmtDinero(ventasMes.reduce((s, v) => s + Number(v.monto) - Number(v.costo_total || 0), 0))}</div><div className="lbl">Utilidad del mes</div></div>
-      <div className="stat"><div className="num">{ventasMes.reduce((s, v) => s + v.cantidad, 0)}</div><div className="lbl">Unidades vendidas</div></div>
-      <div className={"stat" + (t.productos.some(p => p.stock <= 3) ? " amber" : "")}><div className="num">{t.productos.filter(p => p.stock <= 3).length}</div><div className="lbl">Con stock bajo</div></div>
+      <Stat n={1} tono="ok" num={fmtDinero(ventasMes.reduce((s, v) => s + Number(v.monto), 0))} lbl="Ventas este mes" />
+      <Stat n={2} tono="ok" num={fmtDinero(ventasMes.reduce((s, v) => s + Number(v.monto) - Number(v.costo_total || 0), 0))} lbl="Utilidad del mes" />
+      <Stat n={3} num={ventasMes.reduce((s, v) => s + v.cantidad, 0)} lbl="Unidades vendidas" />
+      <Stat n={4} tono={t.productos.some(p => p.stock <= 3) ? "amber" : undefined} num={t.productos.filter(p => p.stock <= 3).length} lbl="Con stock bajo" />
     </div>
     <div className="toolbar"><div className="esp" /><button className="btn" onClick={() => abrir(<ModalProducto />)}>+ Nuevo producto</button></div>
     <div className="card"><table><thead><tr><th>Producto</th><th>Categoría</th><th>Costo</th><th>Precio venta</th><th>Utilidad/u</th><th>Stock</th><th></th></tr></thead><tbody>
