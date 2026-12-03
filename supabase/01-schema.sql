@@ -365,8 +365,12 @@ create table if not exists config (
   min_confirma int not null default 5,
   min_instructor int not null default 30,
   max_clases_invitado int not null default 2,
-  -- Tema de color del escritorio: id de un lienzo de src/datos/tema.js.
-  tema      text not null default 'alabastro',
+  -- Colores del escritorio (Sistema → Colores). `tema` es el id de un lienzo
+  -- de src/datos/tema.js; los otros dos son ids de tono del manual y en null
+  -- significan «automático», que es la derivación de siempre.
+  tema         text not null default 'alabastro',
+  tema_acento  text,
+  tema_barra   text,
   actualizado_en timestamptz not null default now(),
   constraint config_fila_unica check (id = 1)
 );

@@ -26,7 +26,14 @@
      :root para que `src/datos/tema.js` pueda cambiarlos sin tocar el CSS.
      Los valores de aquí son el tema Alabastro, el de siempre. */
   --btn-txt:#FAF5EF;
+  /* La barra lateral se compone con tokens, no con blancos escritos a mano,
+     porque el estudio puede elegirla clara desde Sistema → Colores y entonces
+     el texto y la pleca son oscuros. Los valores de aquí son los del tema
+     Alabastro con la barra en automático; `src/datos/tema.js` los recalcula. */
   --barra-a:#3B1C24; --barra-b:#241F20; --barra-txt:#F0E5DA;
+  --barra-tenue:rgba(227,219,215,.55); --barra-hover:rgba(227,219,215,.08);
+  --barra-activo:rgba(227,219,215,.14); --barra-activo-borde:rgba(227,219,215,.09);
+  --barra-boton:rgba(227,219,215,.12); --barra-borde:#4F3339; --barra-marca:#EBE8E9;
   --toast-bg:#2A1319; --toast-txt:#FAF5EF;
   --foco:rgba(170,121,77,.32); --foco-fuerte:rgba(170,121,77,.38);
   --sombra-btn:rgba(59,28,36,.38); --sombra-btn-hover:rgba(59,28,36,.48);
@@ -62,16 +69,23 @@ label{font-size:11px;font-weight:500;color:var(--gris);display:block;margin-bott
 
 /* Layout */
 .app{display:flex;min-height:100vh;position:relative;z-index:1}
-.sidebar{width:236px;background:linear-gradient(170deg,var(--barra-a) 0%,var(--barra-b) 100%);color:#fff;padding:20px 16px 16px;flex-shrink:0;display:flex;flex-direction:column;gap:2px;position:sticky;top:0;height:100vh;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.25) transparent}
+.sidebar{width:236px;background:linear-gradient(170deg,var(--barra-a) 0%,var(--barra-b) 100%);color:var(--barra-txt);border-right:1px solid var(--barra-borde);padding:20px 16px 16px;flex-shrink:0;display:flex;flex-direction:column;gap:2px;position:sticky;top:0;height:100vh;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--barra-tenue) transparent}
 .sidebar::-webkit-scrollbar{width:6px}
-.sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,.22);border:none;border-radius:4px}
+.sidebar::-webkit-scrollbar-thumb{background:var(--barra-tenue);border:none;border-radius:4px}
 .sidebar::-webkit-scrollbar-track{background:transparent}
 .logo-box{padding:10px 10px 4px;margin-bottom:2px;flex-shrink:0;display:flex;justify-content:center}
+/* Las dos versiones del logotipo viven en el árbol y aquí se enseña la que toca.
+   `display:contents` deja que las reglas de abajo —amplio en escritorio, isotipo
+   en celular— sigan valiendo tal cual sobre las imágenes de adentro. */
+.logo-par{display:contents}
+.logo-box .logo-tinta{display:none}
+:root[data-barra="clara"] .logo-box .logo-blanco{display:none}
+:root[data-barra="clara"] .logo-box .logo-tinta{display:contents}
 .logo-box .logo-amplio{width:128px;max-width:100%;display:block}
 .logo-box .logo-compacto{display:none}
 .logo{font-family:var(--display);font-size:30px;font-weight:600;letter-spacing:3px;margin-bottom:4px;padding:0 12px;color:var(--barra-txt)}
 .logo small{display:block;font-family:"Montserrat",sans-serif;font-size:10px;font-weight:500;opacity:.55;letter-spacing:3.5px;text-transform:uppercase;margin-top:3px}
-.logo::after{content:"";display:block;width:28px;height:2px;background:#fff;margin:14px 0 10px;border-radius:2px;opacity:.5}
+.logo::after{content:"";display:block;width:28px;height:2px;background:var(--barra-marca);margin:14px 0 10px;border-radius:2px;opacity:.5}
 .lema{font-size:9.5px;letter-spacing:1.1px;text-transform:uppercase;opacity:.5;text-align:center;padding:0 6px;margin-bottom:10px;line-height:1.5;flex-shrink:0}
 .nav-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:none;color:var(--barra-txt);opacity:.68;padding:8px 13px;border-radius:10px;font-size:15.5px;font-weight:500;letter-spacing:.2px;margin-top:1px;transition:all .18s;position:relative;flex-shrink:0}
 .nav-grupo{display:flex;flex-direction:column;flex-shrink:0}
@@ -85,9 +99,9 @@ label{font-size:11px;font-weight:500;color:var(--gris);display:block;margin-bott
 /* Festejo HOY (cumpleaños/aniversario): icono morado parpadeante */
 @keyframes parpadeoMorado{0%,100%{background:var(--morado);box-shadow:0 0 0 0 var(--morado-halo)}50%{background:var(--morado-vivo);box-shadow:0 0 0 8px transparent}}
 .alerta-ico.hoy-festejo{background:var(--morado)!important;color:var(--morado-bg);animation:parpadeoMorado 1.1s ease-in-out infinite}
-.nav-btn:hover{opacity:1;background:rgba(255,255,255,.07);transform:translateX(2px)}
-.nav-btn.active{opacity:1;background:rgba(250,245,239,.14);font-weight:600;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
-.nav-btn.active::before{content:"";position:absolute;left:-16px;top:22%;height:56%;width:3.5px;background:#fff;border-radius:0 4px 4px 0}
+.nav-btn:hover{opacity:1;background:var(--barra-hover);transform:translateX(2px)}
+.nav-btn.active{opacity:1;background:var(--barra-activo);font-weight:600;box-shadow:inset 0 0 0 1px var(--barra-activo-borde)}
+.nav-btn.active::before{content:"";position:absolute;left:-16px;top:22%;height:56%;width:3.5px;background:var(--barra-marca);border-radius:0 4px 4px 0}
 /* El badge se pinta con el par semántico invertido —relleno en la tinta,
    texto en el fondo pálido—, no con blanco fijo: en los temas oscuros la tinta
    roja es clara y el blanco encima se perdía (2.4:1). Invertido conserva el
@@ -322,12 +336,12 @@ body.modo-cliente .main{max-width:920px;margin:0 auto;padding-top:30px}
 .chk-item input{width:16px;height:16px}
 @media(max-width:600px){.chk-grid{grid-template-columns:1fr}}
 /* ===== Responsive móvil ===== */
-.hamb{display:none;background:rgba(255,255,255,.12);border:none;color:#fff;font-size:20px;width:42px;height:38px;border-radius:10px;align-items:center;justify-content:center;flex-shrink:0}
-.hamb:active{background:rgba(255,255,255,.25)}
+.hamb{display:none;background:var(--barra-boton);border:none;color:var(--barra-txt);font-size:20px;width:42px;height:38px;border-radius:10px;align-items:center;justify-content:center;flex-shrink:0}
+.hamb:active{background:var(--barra-activo)}
 @media(max-width:900px){
   .app{flex-direction:column}
   /* Barra superior compacta y fija */
-  .sidebar{width:100%;height:auto;min-height:0;position:sticky;top:0;z-index:60;flex-direction:row;align-items:center;gap:10px;padding:8px 12px;overflow:visible;box-shadow:0 3px 14px rgba(0,0,0,.3)}
+  .sidebar{width:100%;height:auto;min-height:0;position:sticky;top:0;z-index:60;flex-direction:row;align-items:center;gap:10px;padding:8px 12px;overflow:visible;border-right:none;border-bottom:1px solid var(--barra-borde);box-shadow:0 3px 14px rgba(36,31,32,.14)}
   .logo-box{margin:0;padding:0;width:auto}
   .logo-box .logo-amplio{display:none}
   .logo-box .logo-compacto{display:block;width:34px}

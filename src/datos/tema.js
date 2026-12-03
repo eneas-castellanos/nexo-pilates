@@ -5,6 +5,14 @@
  * superficie de tarjeta, tinta, grises, líneas, acento, botón primario,
  * barra lateral y los cinco pares semánticos.
  *
+ * Sobre esa base puede además fijar dos piezas a mano, desde *Sistema →
+ * Colores* (3-dic-2026): el **tono de la barra lateral** —que es como se elige
+ * si la barra se quiere clara u oscura— y el **acento**. Las dos admiten
+ * «automático», que es la derivación de siempre, así que la combinación por
+ * omisión no cambió. Lo que el estudio elige es el tono del manual; si ese
+ * tono no puede cargar texto legible se ajusta solo, igual que el lienzo
+ * Madera Miel, que se usa al 55 % por la misma razón.
+ *
  * La derivación no es una tabla de colores escrita a mano: cada valor se
  * calcula mezclando sobre la superficie real y se corrige hasta alcanzar su
  * objetivo de contraste. Así, si mañana el estudio cambia un hex del manual,
@@ -50,6 +58,27 @@ export function asegurarContraste(color, fondo, objetivo) {
     const c = mezclar(destino, color, p), v = contraste(c, fondo);
     if (v > mejorC) { mejor = c; mejorC = v; }
     if (v >= objetivo) return c;
+  }
+  return mejor;
+}
+
+/**
+ * Lleva `base` hacia negro o blanco —según de qué lado esté— hasta que pueda
+ * cargar texto a `objetivo`. Es lo que permite ofrecer los seis tonos del
+ * manual como barra lateral: Madera Miel pleno solo llega a 3.4:1 con texto
+ * alabastro encima, así que se ahonda hasta que el texto se lee. El matiz no
+ * se toca; solo la profundidad.
+ */
+export function fondoLegible(base, objetivo = 4.5) {
+  const haciaOscuro = esOscuro(base);
+  const txt = haciaOscuro ? PALETA.alabastro.hex : PALETA.onix.hex;
+  let mejor = base, mejorC = contraste(txt, base);
+  if (mejorC >= objetivo) return base;
+  for (let p = 0.04; p <= 1.0001; p += 0.04) {
+    const f = mezclar(haciaOscuro ? "#000000" : "#FFFFFF", base, p);
+    const v = contraste(txt, f);
+    if (v > mejorC) { mejor = f; mejorC = v; }
+    if (v >= objetivo) return f;
   }
   return mejor;
 }
@@ -115,6 +144,14 @@ export const LIENZOS = [
 export const LIENZO_POR_DEFECTO = "alabastro";
 export const lienzoPorId = id => LIENZOS.find(l => l.id === id) || LIENZOS[0];
 
+/* Los seis tonos del manual, como opciones elegibles para la barra lateral y
+   para el acento. "auto" es la derivación de siempre y es lo que trae el
+   estudio por omisión: mientras los dos estén en automático, la combinación
+   es exactamente la de antes de que existiera este módulo. */
+export const TONOS = Object.entries(PALETA).map(([id, p]) => ({ id, ...p }));
+export const esAuto = v => !v || v === "auto";
+const tonoPorId = id => (PALETA[id] || PALETA.ciruela).hex;
+
 /* Bases de los cinco pares semánticos. Son señales de estado, no marca: se
  * conservan en todos los temas y solo se recalculan contra la superficie. */
 const SEMANTICOS = {
@@ -122,10 +159,60 @@ const SEMANTICOS = {
 };
 
 /**
+ * La barra lateral, con sus ocho tokens.
+ *
+ * En automático es la regla de siempre: un tono más hondo que el lienzo, para
+ * que el escritorio tenga un borde y no se funda con el contenido. Si el
+ * estudio fija un tono del manual, ese tono manda y de su luminancia sale
+ * todo lo demás —la tinta, el filete, el elemento activo y hasta qué versión
+ * del logotipo toca—, que es la regla del manual aplicada a la interfaz:
+ * sobre fondo claro el logo va oscuro y al revés.
+ */
+function derivarBarra(tonoBarra, lienzo, oscuroLienzo, acento) {
+  const auto = esAuto(tonoBarra);
+  const a = auto
+    ? (oscuroLienzo ? mezclar("#000000", lienzo, 0.3) : PALETA.ciruela.hex)
+    : fondoLegible(tonoBarra === "miel" ? PALETA.miel.hex : tonoPorId(tonoBarra));
+  const clara = !esOscuro(a);
+  const b = auto
+    ? (oscuroLienzo ? mezclar("#000000", lienzo, 0.55) : PALETA.onix.hex)
+    : mezclar("#000000", a, clara ? 0.05 : 0.26);
+
+  let txt = mezclar(clara ? PALETA.onix.hex : PALETA.alabastro.hex, a, clara ? 0.94 : 0.88);
+  for (const fondo of [a, b]) txt = asegurarContraste(txt, fondo, 4.5);
+
+  /* La marca —la pleca del elemento activo y la raya bajo el logotipo— es lo
+     único de la barra que lleva color propio: en una barra oscura es la tinta
+     clara; en una barra clara sería invisible, así que toma el acento, que ya
+     viene corregido a 3:1. */
+  const marca = clara ? asegurarContraste(acento, a, 3) : mezclar("#FFFFFF", a, 0.9);
+
+  return {
+    "--barra-a": a, "--barra-b": b, "--barra-txt": txt,
+    "--barra-tenue": rgba(txt, 0.55),
+    "--barra-hover": rgba(txt, clara ? 0.06 : 0.08),
+    "--barra-activo": rgba(txt, clara ? 0.1 : 0.14),
+    "--barra-activo-borde": rgba(txt, clara ? 0.14 : 0.09),
+    "--barra-boton": rgba(txt, 0.12),
+    "--barra-borde": mezclar(txt, a, clara ? 0.18 : 0.12),
+    "--barra-marca": marca,
+  };
+}
+
+/** ¿La barra quedó clara? Decide qué versión del logotipo pinta el escritorio. */
+export function barraEsClara(opciones = {}) {
+  if (esAuto(opciones.barra)) return false;
+  return !esOscuro(fondoLegible(tonoPorId(opciones.barra)));
+}
+
+/**
  * Devuelve el mapa completo de variables CSS para un lienzo.
  * Las claves son los nombres de token tal cual los usa `estilos.css`.
+ *
+ * `opciones` lleva lo que el estudio fijó a mano en *Sistema → Colores*:
+ * `{ acento, barra }`, cada uno el id de un tono del manual o "auto".
  */
-export function derivarTema(idLienzo) {
+export function derivarTema(idLienzo, opciones = {}) {
   const L = lienzoPorId(idLienzo);
   const sup = L.superficie, lienzo = L.tono, tinta = L.tinta;
   const oscuro = esOscuro(sup);
@@ -134,12 +221,17 @@ export function derivarTema(idLienzo) {
      tinta: mezclar el negro sobre el blanco da grises fríos que no son de esta
      marca. En lienzos claros el tono tibio es Madera Miel; en los oscuros es
      Luz Champagne, que es lo que levanta un fondo hondo sin enfriarlo. */
+  /* Acento elegido a mano, si lo hay. Entra antes que los tintes porque
+     `--verde-tinte`, el halo y el anillo de foco salen de él. */
+  const acentoBase = esAuto(opciones.acento) ? L.acento : tonoPorId(opciones.acento);
+  const acentoPropio = acentoBase !== L.acento;
+
   const tibio = oscuro ? PALETA.champagne.hex : PALETA.miel.hex;
   const linea = mezclar(tibio, sup, oscuro ? 0.22 : 0.26);
   const lineaFuerte = mezclar(tibio, sup, oscuro ? 0.4 : 0.48);
   const arena = mezclar(tibio, sup, oscuro ? 0.16 : 0.18);
   const arenaSutil = mezclar(tibio, sup, oscuro ? 0.07 : 0.05);
-  const tinte = mezclar(L.acento, sup, oscuro ? 0.2 : 0.16);
+  const tinte = mezclar(acentoBase, sup, oscuro ? 0.2 : 0.16);
 
   /* Gris: es el texto secundario y aparece sobre cuatro fondos distintos
      —superficie, lienzo, chip gris (--arena) y fila en hover (--arena-sutil)—.
@@ -150,8 +242,10 @@ export function derivarTema(idLienzo) {
   let terra = mezclar(tibio, gris, oscuro ? 0.3 : 0.22);
   for (const fondo of [sup, lienzo]) terra = asegurarContraste(terra, fondo, 4.5);
 
-  /* Acento: no es texto, así que le basta 3:1 contra la superficie. */
-  const acento = asegurarContraste(L.acento, sup, 3);
+  /* Acento: no es texto, así que le basta 3:1 contra la superficie. Se mide
+     también contra el lienzo, porque aparece sobre los dos fondos. */
+  let acento = asegurarContraste(acentoBase, sup, 3);
+  acento = asegurarContraste(acento, lienzo, 3);
 
   /* Acción primaria: el relleno y su texto, que sí es texto. */
   const principal = L.principal;
@@ -159,11 +253,7 @@ export function derivarTema(idLienzo) {
   const txtPrincipal = contraste(PALETA.alabastro.hex, principal) >= contraste(PALETA.onix.hex, principal)
     ? PALETA.alabastro.hex : PALETA.onix.hex;
 
-  /* Barra lateral: siempre más honda que el lienzo, para que el escritorio
-     tenga un borde y no se funda con el contenido. */
-  const barraA = oscuro ? mezclar("#000000", lienzo, 0.3) : PALETA.ciruela.hex;
-  const barraB = oscuro ? mezclar("#000000", lienzo, 0.55) : PALETA.onix.hex;
-  const barraTxt = mezclar(PALETA.alabastro.hex, barraA, 0.88);
+  const barra = derivarBarra(opciones.barra, lienzo, oscuro, acento);
 
   /* Semánticos: en claro, tinta oscura sobre fondo pálido; en oscuro, fondo
      teñido y tinta clara. En los dos casos se corrige hasta 4.5:1. */
@@ -185,13 +275,13 @@ export function derivarTema(idLienzo) {
     "--verde": acento, "--verde-osc": principal, "--verde-tinte": tinte, "--bosque": principalHover,
     "--btn-txt": txtPrincipal,
     /* Barra lateral */
-    "--barra-a": barraA, "--barra-b": barraB, "--barra-txt": barraTxt,
+    ...barra,
     /* El toast va siempre con los tonos de la barra: su fondo no puede ser
        `--bosque`, porque en los temas oscuros la acción primaria es un tono
        claro y el texto se perdería encima. */
-    "--toast-bg": barraA, "--toast-txt": barraTxt,
+    "--toast-bg": barra["--barra-a"], "--toast-txt": barra["--barra-txt"],
     /* Atmósfera, foco y sombras, derivados del acento */
-    "--halo-a": rgba(L.acento, oscuro ? 0.16 : 0.1),
+    "--halo-a": rgba(acentoBase, oscuro ? 0.16 : 0.1),
     "--halo-b": rgba(PALETA.blush.hex, oscuro ? 0.1 : 0.07),
     "--foco": rgba(acento, 0.32), "--foco-fuerte": rgba(acento, 0.38),
     "--sombra-btn": rgba(principal, 0.38), "--sombra-btn-hover": rgba(principal, 0.48),
@@ -205,9 +295,21 @@ export function derivarTema(idLienzo) {
     "--rojo-bg-hover": mezclar(sem.rojo, sem["rojo-bg"], 0.14),
     "--morado-vivo": oscuro ? mezclar("#FFFFFF", sem.morado, 0.18) : mezclar("#FFFFFF", sem.morado, 0.22),
     "--morado-halo": rgba(sem.morado, 0.5),
-    /* Tokens escritos a mano para este lienzo, si los tiene (ver Alabastro). */
-    ...(L.tokens || {}),
+    /* Tokens escritos a mano para este lienzo, si los tiene (ver Alabastro).
+       Los que dependen de una pieza que el estudio acaba de fijar a mano se
+       descartan: si el acento ya no es Madera Miel, el tinte de clase afinado
+       en miel desentona, y la barra elegida trae su propia tinta. */
+    ...tokensAfinados(L.tokens, acentoPropio, !esAuto(opciones.barra)),
   };
+}
+
+/** Quita de los tokens afinados a mano los que una elección del estudio invalida. */
+function tokensAfinados(tokens, acentoPropio, barraPropia) {
+  if (!tokens) return {};
+  const out = { ...tokens };
+  if (acentoPropio) delete out["--verde-tinte"];
+  if (barraPropia) { delete out["--barra-txt"]; delete out["--toast-bg"]; delete out["--toast-txt"]; }
+  return out;
 }
 
 /** La superficie del tema que está puesto ahora mismo, leída de :root. */
@@ -232,11 +334,12 @@ export function parInstructor(hex, superficie = superficieActual()) {
 }
 
 /** Escribe el tema en :root. Sin argumento, vuelve al lienzo por defecto. */
-export function aplicarTema(idLienzo) {
-  const vars = derivarTema(idLienzo);
+export function aplicarTema(idLienzo, opciones = {}) {
+  const vars = derivarTema(idLienzo, opciones);
   const raiz = document.documentElement;
   for (const [k, v] of Object.entries(vars)) raiz.style.setProperty(k, v);
   raiz.dataset.lienzo = lienzoPorId(idLienzo).id;
+  raiz.dataset.barra = barraEsClara(opciones) ? "clara" : "oscura";
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute("content", vars["--barra-a"]);
 }

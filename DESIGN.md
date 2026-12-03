@@ -345,7 +345,14 @@ Bordes: 1px línea en superficies; 1.5px en campos, botón secundario, chips de 
 
 ## Temas del escritorio
 
-Desde el 20-nov-2026 el lienzo es elegible. En *Respaldo → Colores del escritorio* el admin escoge uno de los seis tonos del manual como fondo de la aplicación, y el resto de la combinación —superficie de tarjeta, tinta, grises, líneas, acento, botón, barra lateral y los cinco pares semánticos— se **deriva** de él en `src/datos/tema.js`. La preferencia se guarda en `config.tema` y vale para los tres roles.
+Desde el 20-nov-2026 el lienzo es elegible. En *Sistema → Colores* el admin escoge uno de los seis tonos del manual como fondo de la aplicación, y el resto de la combinación —superficie de tarjeta, tinta, grises, líneas, acento, botón, barra lateral y los cinco pares semánticos— se **deriva** de él en `src/datos/tema.js`. La preferencia se guarda en `config.tema` y vale para los tres roles.
+
+Desde el 3-dic-2026 la misma pantalla deja fijar a mano otras dos piezas, y las dos traen «automático», que es la derivación de siempre:
+
+- **El tono de la barra lateral** (`config.tema_barra`). Es la forma de elegir si la barra se quiere **clara u oscura**: se escoge un tono del manual y de su luminancia sale todo lo demás —la tinta de la barra, el filete, el elemento activo y qué versión del logotipo se enseña—. Un tono que no pueda cargar texto a 4.5:1 se ahonda o se aclara solo hasta que lo cargue (`fondoLegible()`), igual que el lienzo Madera Miel; Madera Miel pleno, por ejemplo, se queda en 3.4:1 con texto encima.
+- **El acento** (`config.tema_acento`), que arrastra el tinte de la tarjeta de clase, el anillo de foco y el halo del lienzo.
+
+Mientras las dos estén en automático —que es como se entrega— la combinación es exactamente la de antes de que existiera el módulo.
 
 Lo que hace que esto no sea un rompecabezas de 23 colores por tema: cada lienzo declara solo cuatro cosas —qué tono es la superficie, cuál la tinta, cuál el acento y cuál la acción primaria— y todo lo demás se calcula mezclando sobre la superficie real y corrigiendo hasta alcanzar su objetivo de contraste. Si el estudio cambia un hex del manual, los seis temas se recalculan solos.
 
@@ -364,12 +371,13 @@ Lo que hace que esto no sea un rompecabezas de 23 colores por tema: cada lienzo 
 
 ### Named Rules
 **The Derived Palette Rule.** Un tema declara cuatro tonos; el resto se calcula. Nadie escribe a mano la lista completa de tokens de un tema, porque entonces nadie la vuelve a verificar.
+**The Chosen Tone Rule.** Lo que el estudio elige es siempre un tono del manual, nunca un color libre: no hay selector de color en el módulo. Un tono elegido que no pueda cargar texto se corrige hasta que pueda, en vez de rechazarse — el estudio pidió ese tono y lo que importa es que el resultado se lea.
 **The Free Colour Rule.** El color de un instructor lo elige el admin y puede ser cualquiera, así que nunca se pinta directo: pasa por `parInstructor()`, que le construye un fondo tenue sobre la superficie del tema y le corrige la tinta hasta 4.5:1. Sin eso, un color pensado para fondo claro se queda en 2.2:1 al cambiar a un tema oscuro.
 **The Inverted Pair Rule.** Cuando un color semántico tiene que ser relleno y no tinta —el badge de alertas del menú—, se invierte el par: relleno en la tinta, texto en el fondo pálido. Así conserva el contraste garantizado del par en todos los temas. El blanco fijo que llevaba antes se quedaba en 2.4:1 en los temas oscuros.
 
 ### Cómo se verifica
 Dos capas, y las dos tienen que pasar antes de tocar un tema:
-- `npm run prueba:temas` deriva los seis y mide cada token contra los fondos reales donde aparece. Falla con código distinto de cero.
+- `npm run prueba:temas` deriva los seis y mide cada token contra los fondos reales donde aparece, y además barre las 84 combinaciones que el módulo de colores deja elegir (6 lienzos × 7 tonos de barra, y 6 × 7 de acento). Falla con código distinto de cero. Sin ese barrido, el módulo dejaría elegir combinaciones ilegibles y nadie se enteraría hasta verlas en pantalla.
 - Una auditoría sobre la página renderizada que recorre cada nodo de texto, compone las capas translúcidas hasta el primer fondo opaco y compara con 4.5:1 (3:1 para texto grande). Es la que encontró el badge y el chip de instructor; la derivación sola no los veía porque uno llevaba un color fijo en el CSS y el otro venía de datos.
 
 ## Iconografía

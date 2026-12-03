@@ -33,9 +33,20 @@ export default function Layout({ vista, irA, totalAlertas, onVistaAlumnos, child
   return (
     <div className="app">
       <nav className={"sidebar" + (abierto ? " abierto" : "")}>
-        <div className="logo-box">
-          <img className="logo-amplio" src="/logo-apilado-blanco.svg" alt="Nexo Pilates & Functional Hub" />
-          <img className="logo-compacto" src="/isotipo-blanco.svg" alt="Nexo Pilates & Functional Hub" />
+        {/* Las dos versiones del logotipo van en el árbol y el CSS enseña la que
+            toca según `:root[data-barra]`, que `aplicarTema()` pone al día. Así la
+            vista previa de Sistema → Colores cambia el logotipo en el momento, sin
+            esperar a que se guarde. La regla es la del manual: sobre fondo claro el
+            logotipo va en tono oscuro y al revés. */}
+        <div className="logo-box" role="img" aria-label="Nexo Pilates & Functional Hub">
+          <span className="logo-par logo-blanco">
+            <img className="logo-amplio" src="/logo-apilado-blanco.svg" alt="" />
+            <img className="logo-compacto" src="/isotipo-blanco.svg" alt="" />
+          </span>
+          <span className="logo-par logo-tinta">
+            <img className="logo-amplio" src="/logo-apilado.svg" alt="" />
+            <img className="logo-compacto" src="/isotipo.svg" alt="" />
+          </span>
         </div>
         <button className="hamb" aria-label="Menú" onClick={() => setAbierto(a => !a)}><Icono n="menu" t={22} /></button>
         <div className="lema">Donde la tensión se convierte en placer</div>
@@ -52,11 +63,12 @@ export default function Layout({ vista, irA, totalAlertas, onVistaAlumnos, child
           <button className="nav-grupo-tit" type="button" onClick={() => togglePlegado("sistema")}>Sistema <span className="flecha">▾</span></button>
           <div className="nav-grupo-items">
             <button className="nav-btn" onClick={() => { setAbierto(false); onVistaAlumnos(); }}><Icono n="ojo" /> Vista alumnos</button>
+            {nav2("colores", "Colores", "colores")}
             {nav2("ajustes", "Respaldo", "ajustes")}
           </div>
         </div>
         <button className="nav-btn" onClick={salir}><Icono n="salir" /> Cerrar sesión</button>
-        <div id="syncEstado" style={{ fontSize: 11, letterSpacing: ".8px", textAlign: "center", padding: "8px 4px 2px", color: "rgba(255,255,255,.55)", display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>
+        <div id="syncEstado" style={{ fontSize: 11, letterSpacing: ".8px", textAlign: "center", padding: "8px 4px 2px", color: "var(--barra-tenue)", display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>
           {import.meta.env.VITE_MODO === "local" || !import.meta.env.VITE_MODO
             ? <><Icono n="local" t={13} /> sandbox local</>
             : <><Icono n="nube" t={13} /> Supabase</>}

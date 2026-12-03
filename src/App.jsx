@@ -3,7 +3,7 @@ import { ProveedorSesion, useSesion } from "./auth/sesion.jsx";
 import { ProveedorToast } from "./ui/Toast.jsx";
 import { ProveedorModal } from "./ui/Modal.jsx";
 import { useAlmacen } from "./datos/almacen.js";
-import { calcAlertas, config as leerConfig } from "./datos/consultas.js";
+import { calcAlertas, colores as leerColores } from "./datos/consultas.js";
 import { aplicarTema } from "./datos/tema.js";
 import Login from "./vistas/Login.jsx";
 import Layout from "./vistas/admin/Layout.jsx";
@@ -24,6 +24,7 @@ import Cupones from "./vistas/admin/Cupones.jsx";
 import Egresos from "./vistas/admin/Egresos.jsx";
 import Reportes from "./vistas/admin/Reportes.jsx";
 import Respaldo from "./vistas/admin/Respaldo.jsx";
+import Colores from "./vistas/admin/Colores.jsx";
 import PortalAlumno from "./vistas/PortalAlumno.jsx";
 import PortalProfesor from "./vistas/PortalProfesor.jsx";
 import Kiosko from "./vistas/Kiosko.jsx";
@@ -55,6 +56,7 @@ function Admin() {
       {vista === "cupones" && <Cupones />}
       {vista === "egresos" && <Egresos />}
       {vista === "reportes" && <Reportes />}
+      {vista === "colores" && <Colores />}
       {vista === "ajustes" && <Respaldo />}
     </Layout>
   );
@@ -64,10 +66,11 @@ function Raiz() {
   const { sesion } = useSesion();
   const t = useAlmacen();
   const esAdmin = sesion && sesion.rol === "admin";
-  // El tema es una preferencia del estudio (tabla `config`), no del navegador:
-  // se aplica en cuanto el almacén lo trae y vale para los tres roles.
-  const tema = leerConfig(t).tema;
-  useEffect(() => { aplicarTema(tema); }, [tema]);
+  // Los colores son una preferencia del estudio (tabla `config`), no del
+  // navegador: se aplican en cuanto el almacén los trae y valen para los tres
+  // roles. `acento` y `barra` en null son la derivación automática de siempre.
+  const { lienzo, acento, barra } = leerColores(t);
+  useEffect(() => { aplicarTema(lienzo, { acento, barra }); }, [lienzo, acento, barra]);
   useEffect(() => { document.body.classList.toggle("modo-cliente", !esAdmin); }, [esAdmin]);
   if (!sesion) return <main className="main"><Login /></main>;
   if (sesion.rol === "alumno") return <main className="main"><PortalAlumno /></main>;

@@ -1,6 +1,13 @@
-/* Verifica el contraste de los seis temas del escritorio.
+/* Verifica el contraste de las combinaciones de color del escritorio.
  *
  *   npm run prueba:temas
+ *
+ * Son tres pasadas. La primera mide a fondo los seis lienzos con la barra y el
+ * acento en automático, que es la combinación por omisión. Las otras dos
+ * barren lo que el estudio puede elegir a mano en *Sistema → Colores*: los
+ * siete tonos de barra y los siete de acento, contra cada lienzo. Sin esas dos
+ * pasadas, el módulo de colores dejaría elegir combinaciones ilegibles y nadie
+ * se enteraría hasta verlo en pantalla.
  *
  * Cada tema se deriva con `derivarTema()` y se mide contra los fondos reales
  * en los que cada token llega a aparecer. Objetivos WCAG 2.1:
@@ -14,10 +21,24 @@
  * producción (#D8C0A4 sobre blanco) está en 1.7:1, por debajo de lo que
  * derivan estos temas.
  */
-import { LIENZOS, derivarTema, contraste } from "../src/datos/tema.js";
+import { LIENZOS, TONOS, derivarTema, contraste } from "../src/datos/tema.js";
 
 const SEMANTICOS = ["rojo", "ambar", "ok", "azul", "morado"];
+/** Lo elegible en el módulo de colores: automático más los seis tonos del manual. */
+const ELEGIBLES = ["auto", ...TONOS.map(x => x.id)];
+const nombreTono = id => (id === "auto" ? "automático" : TONOS.find(x => x.id === id).nombre);
 let fallos = 0;
+
+/** Mide una lista de [nombre, color, fondo, objetivo] y reporta las que no llegan. */
+function medir(titulo, pruebas) {
+  const malas = pruebas.filter(([, a, b, objetivo]) => contraste(a, b) < objetivo);
+  if (!malas.length) return 0;
+  console.log(`   ${titulo}`);
+  for (const [nombre, a, b, objetivo] of malas) {
+    console.log(`     ✗ ${nombre.padEnd(34)} ${a} / ${b}  ${contraste(a, b).toFixed(2)} < ${objetivo}`);
+  }
+  return malas.length;
+}
 
 for (const L of LIENZOS) {
   const v = derivarTema(L.id);
@@ -67,5 +88,46 @@ for (const L of LIENZOS) {
   }
 }
 
+/* ---- Barras elegibles ----
+ * La barra lateral lleva texto, así que su tinta necesita 4.5:1 contra los dos
+ * extremos del degradado. La pleca del elemento activo es un componente de
+ * interfaz: 3:1 contra el fondo de la barra. El filete del borde no se mide,
+ * por lo mismo que `--linea-fuerte`: es estructura, no estado.
+ */
+console.log("\n── Barra lateral ──");
+let fallosBarra = 0;
+for (const L of LIENZOS) {
+  for (const barra of ELEGIBLES) {
+    const v = derivarTema(L.id, { barra });
+    fallosBarra += medir(`${L.nombre} · barra ${nombreTono(barra)}`, [
+      ["texto de la barra", v["--barra-txt"], v["--barra-a"], 4.5],
+      ["texto sobre el final del degradado", v["--barra-txt"], v["--barra-b"], 4.5],
+      ["pleca del elemento activo", v["--barra-marca"], v["--barra-a"], 3],
+    ]);
+  }
+}
+console.log(`   ${LIENZOS.length * ELEGIBLES.length} combinaciones → ${fallosBarra ? `${fallosBarra} por debajo` : "todas en objetivo"}`);
+fallos += fallosBarra;
+
+/* ---- Acentos elegibles ----
+ * El acento no es texto (3:1 contra las dos superficies), pero de él sale
+ * `--verde-tinte`, que es el fondo de la tarjeta de clase en la agenda y sí
+ * lleva texto encima.
+ */
+console.log("\n── Acento ──");
+let fallosAcento = 0;
+for (const L of LIENZOS) {
+  for (const acento of ELEGIBLES) {
+    const v = derivarTema(L.id, { acento });
+    fallosAcento += medir(`${L.nombre} · acento ${nombreTono(acento)}`, [
+      ["acento sobre superficie", v["--verde"], v["--blanco"], 3],
+      ["acento sobre lienzo", v["--verde"], v["--crema"], 3],
+      ["tinta sobre el tinte de clase", v["--tinta"], v["--verde-tinte"], 4.5],
+    ]);
+  }
+}
+console.log(`   ${LIENZOS.length * ELEGIBLES.length} combinaciones → ${fallosAcento ? `${fallosAcento} por debajo` : "todas en objetivo"}`);
+fallos += fallosAcento;
+
 if (fallos) { console.log(`\n${fallos} comprobaciones por debajo del objetivo.`); process.exit(1); }
-console.log(`\nLos ${LIENZOS.length} temas pasan todas las comprobaciones.`);
+console.log(`\nLos ${LIENZOS.length} temas y sus ${LIENZOS.length * ELEGIBLES.length * 2} combinaciones de barra y acento pasan todas las comprobaciones.`);

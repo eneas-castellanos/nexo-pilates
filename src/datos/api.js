@@ -4,7 +4,7 @@
 import { almacen } from "./almacen.js";
 import * as q from "./consultas.js";
 import { uuid, hoyStr, sumarDias, fmtFecha, claseDT, minsPara, horaDe, primerNombre } from "../utiles.js";
-import { LIENZOS } from "./tema.js";
+import { LIENZOS, TONOS, esAuto } from "./tema.js";
 const ff = fmtFecha;
 
 const t = () => almacen.get();
@@ -554,9 +554,19 @@ export function borrarAviso(id) { almacen.eliminar("avisos", id); return ok("Avi
 export function guardarConfig(cambios) { almacen.upsertPor("config", "id", 1, { ...cambios, actualizado_en: ahora() }); return ok("Configuración guardada"); }
 /** Tema del escritorio. Solo se acepta un id de `tema.js`: la columna alimenta
  *  el color de toda la app y no debe poder quedar en un valor inventado. */
-export function guardarTema(tema) {
-  if (!LIENZOS.some(l => l.id === tema)) return err("Ese tema no existe");
-  almacen.upsertPor("config", "id", 1, { tema, actualizado_en: ahora() });
+/**
+ * Los colores del escritorio: el lienzo y, opcionalmente, el tono de la barra
+ * lateral y el del acento. Los dos últimos en null significan «automático»,
+ * que es la derivación de siempre; por eso se guardan como null y no como la
+ * cadena "auto", para que la combinación de siempre no dependa de un valor
+ * escrito en la base.
+ */
+export function guardarColores({ tema, acento, barra }) {
+  if (!LIENZOS.some(l => l.id === tema)) return err("Ese lienzo no existe");
+  const tono = v => (esAuto(v) ? null : (TONOS.some(x => x.id === v) ? v : undefined));
+  const a = tono(acento), b = tono(barra);
+  if (a === undefined || b === undefined) return err("Ese tono no está en el manual de marca");
+  almacen.upsertPor("config", "id", 1, { tema, tema_acento: a, tema_barra: b, actualizado_en: ahora() });
   return ok("Colores guardados");
 }
 
