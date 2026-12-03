@@ -116,8 +116,9 @@ def construir(destino):
             ("Lo trae 1", f'=COUNTIF({rango("G")},1)'),
         ]),
         ("Estado", [
-            ("En desarrollo", f'=COUNTIF({rango("K")},"En desarrollo")'),
+            ("Construidas", f'=COUNTIF({rango("K")},"Hecho")'),
             ("Bloqueadas por decisión de negocio", f'=COUNTIF({rango("K")},"Bloqueada · decisión de negocio")'),
+            ("Por hacer", f'=COUNTIF({rango("K")},"Por hacer")'),
         ]),
     ]
     ws.column_dimensions["A"].width = 52
@@ -142,15 +143,11 @@ def construir(destino):
     impresion(ws, apaisado=False, repetir=False)
 
     # ----------------------------------------------------- 2 · incorporaciones
-    estado = {7: "En desarrollo",
-              18: "Bloqueada · decisión de negocio",
-              28: "Bloqueada · decisión de negocio",
-              30: "Depende de la decisión de la #18"}
     hoja(wb, "Incorporaciones",
          ["#", "Tipo", "Incorporación", "Ola", "Depende de", "Esfuerzo", "Coincide",
           "De dónde sale", "Qué hace Nexo hoy", "Qué le falta", "Estado"],
          [[x["num"], x["tipo"], x["nombre"], x["ola"], x["depende"], x["esfuerzo"], x["coincide"],
-           x["origen"], x["hoy"], x["falta"], estado.get(x["num"], "Por hacer")] for x in inc],
+           x["origen"], x["hoy"], x["falta"], x["estado"]] for x in inc],
          [5, 14, 44, 24, 12, 9, 9, 24, 48, 64, 26], envolver=(3, 8, 9, 10, 11))
 
     # -------------------------------------------------------- 3 · comparativo

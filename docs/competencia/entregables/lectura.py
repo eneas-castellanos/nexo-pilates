@@ -14,6 +14,7 @@ def limpiar(s):
     s = s.strip()
     s = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", s)   # enlaces → su texto
     s = s.replace("**", "").replace("`", "")
+    s = s.replace("~~", "")                          # tachado: el texto se conserva
     return re.sub(r"\s+", " ", s).strip()
 
 def filas(texto, columnas):
@@ -71,6 +72,20 @@ def capacidades():
 # ------------------------------------------------------------- incorporaciones
 OLA = {"—": "Ola 1 · se puede hoy", "esquema": "Ola 2 · antes del esquema",
        "backend": "Ola 3 · backend o terceros"}
+ESFUERZOS = ("S", "M", "L", "S / M")
+HECHO = ("✔", "✓")
+
+
+def _estado(esfuerzo, *textos):
+    """El estado sale del propio markdown, no de una lista escrita aparte.
+
+    La columna de esfuerzo deja de tener sentido cuando la incorporación ya se
+    construyó: el documento marca esas con una palomita."""
+    if esfuerzo in HECHO or any("Hecho (" in t for t in textos):
+        return "Hecho"
+    if any("Bloqueada" in t for t in textos):
+        return "Bloqueada · decisión de negocio"
+    return "Por hacer"
 
 def incorporaciones():
     """Las 42 incorporaciones, nuevas y mejoras, en una sola lista de dicts."""
@@ -81,13 +96,17 @@ def incorporaciones():
     mejoras = [x for x in mejoras if x[0] != "#"]
     out = []
     for n, func, origen, coincide, resuelve, dep, esf in nuevas:
+        est = _estado(esf, resuelve)
         out.append(dict(num=int(n), tipo="Función nueva", nombre=func, origen=origen,
                         coincide=int(coincide), hoy="Nexo no tiene nada equivalente",
-                        falta=resuelve, depende=dep, esfuerzo=esf, ola=OLA[dep]))
+                        falta=resuelve, depende=dep, ola=OLA[dep], estado=est,
+                        esfuerzo=esf if esf in ESFUERZOS else "—"))
     for n, func, origen, coincide, hoy, falta, dep, esf in mejoras:
+        est = _estado(esf, hoy, falta)
         out.append(dict(num=int(n), tipo="Mejora", nombre=func, origen=origen,
                         coincide=int(coincide), hoy=hoy, falta=falta,
-                        depende=dep, esfuerzo=esf, ola=OLA[dep]))
+                        depende=dep, ola=OLA[dep], estado=est,
+                        esfuerzo=esf if esf in ESFUERZOS else "—"))
     out.sort(key=lambda x: x["num"])
     return out
 
@@ -111,8 +130,10 @@ if __name__ == "__main__":
     print("incorporaciones", len(inc),
           "· nuevas", sum(1 for x in inc if x["tipo"] == "Función nueva"),
           "· mejoras", sum(1 for x in inc if x["tipo"] == "Mejora"))
-    for k, v in sorted({x["ola"]: 0 for x in inc}.items()):
+    for k in sorted({x["ola"] for x in inc}):
         print("  ", k, sum(1 for x in inc if x["ola"] == k))
+    for k in sorted({x["estado"] for x in inc}):
+        print("   estado", k, sum(1 for x in inc if x["estado"] == k))
     print("ventajas       ", len(ventajas()))
     print("descartes      ", len(descartes()))
     print("primeras       ", len(primeras()))

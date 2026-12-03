@@ -35,3 +35,5 @@ Dos varios /
 docs/competencia/entregables/*.docx
 docs/competencia/entregables/*.xlsx
 docs/competencia/entregables/*.pdf
+# Copias de los entregables que Eneas deja a la mano fuera de docs/.
+Funcionalidades a evaluar/

@@ -74,6 +74,14 @@ def titulo(doc, texto, nivel=1):
     return h
 
 
+def _repetir_encabezado(fila):
+    """Marca la fila como encabezado para que Word la repita en cada página."""
+    tr = fila._tr.get_or_add_trPr()
+    th = OxmlElement("w:tblHeader")
+    th.set(qn("w:val"), "true")
+    tr.append(th)
+
+
 def tabla(doc, encabezados, datos, anchos, pt=8.5):
     t = doc.add_table(rows=1, cols=len(encabezados))
     t.style = "Table Grid"
@@ -85,6 +93,7 @@ def tabla(doc, encabezados, datos, anchos, pt=8.5):
         _sombrear(c, AZUL)
         p = c.paragraphs[0]; p.paragraph_format.space_after = Pt(2); p.paragraph_format.space_before = Pt(2)
         _run(p, texto, negrita=True, pt=pt, color="FFFFFF", fuente=TITULO)
+    _repetir_encabezado(t.rows[0])
     for i, fila in enumerate(datos):
         celdas = t.add_row().cells
         for j, valor in enumerate(fila):
@@ -98,6 +107,15 @@ def tabla(doc, encabezados, datos, anchos, pt=8.5):
                     _run(p, trozo, negrita=(k % 2 == 1), pt=pt)
     doc.add_paragraph().paragraph_format.space_after = Pt(2)
     return t
+
+
+COLS_OLA = ["#", "Incorporación", "Tipo", "Origen", "Esf", "Estado"]
+ANCHOS_OLA = [0.9, 6.2, 2.3, 4.3, 1.0, 1.9]
+ETIQUETA = {"Hecho": "Hecho", "Bloqueada · decisión de negocio": "Bloqueada", "Por hacer": "—"}
+
+
+def fila_ola(x):
+    return [x["num"], x["nombre"], x["tipo"], x["origen"], x["esfuerzo"], ETIQUETA[x["estado"]]]
 
 
 def nota(doc, texto):
@@ -231,9 +249,7 @@ def construir(destino):
         "No modifican la base de datos: se calculan o se guardan con lo que ya existe. Casi todas "
         "son de una sesión de trabajo y se perciben de inmediato, porque afectan las pantallas que "
         "el estudio consulta a diario.")
-    tabla(doc, ["#", "Incorporación", "Tipo", "Origen", "Esf."],
-          [[x["num"], x["nombre"], x["tipo"], x["origen"], x["esfuerzo"]]
-           for x in olas["Ola 1 · se puede hoy"]], [0.9, 7.2, 2.4, 5.1, 1.0], pt=8)
+    tabla(doc, COLS_OLA, [fila_ola(x) for x in olas["Ola 1 · se puede hoy"]], ANCHOS_OLA, pt=8)
 
     titulo(doc, f"Ola 2 · {len(olas['Ola 2 · antes del esquema'])} incorporaciones a decidir antes "
                 "de aplicar el esquema en Supabase", 2)
@@ -247,9 +263,7 @@ def construir(destino):
         "**patrón de política del estudio con excepción por paquete** —Heredar, Ilimitado o "
         "Personalizado, con una línea que declara cuál regla quedó vigente—, que define cómo entran "
         "siete reglas distintas en lugar de siete campos sueltos en un formulario.")
-    tabla(doc, ["#", "Incorporación", "Tipo", "Origen", "Esf."],
-          [[x["num"], x["nombre"], x["tipo"], x["origen"], x["esfuerzo"]]
-           for x in olas["Ola 2 · antes del esquema"]], [0.9, 7.2, 2.4, 5.1, 1.0], pt=8)
+    tabla(doc, COLS_OLA, [fila_ola(x) for x in olas["Ola 2 · antes del esquema"]], ANCHOS_OLA, pt=8)
 
     titulo(doc, f"Ola 3 · {len(olas['Ola 3 · backend o terceros'])} incorporaciones que dependen "
                 "del backend, de la pasarela o de terceros", 2)
@@ -259,11 +273,9 @@ def construir(destino):
         "donde hoy entra toda la captación. Le sigue el **pago presencial con la reserva bloqueada "
         "hasta que entre el pago**, que no requiere pasarela y entrega buena parte del beneficio de "
         "cobrar en línea a una fracción del costo.")
-    tabla(doc, ["#", "Incorporación", "Tipo", "Origen", "Esf."],
-          [[x["num"], x["nombre"], x["tipo"], x["origen"], x["esfuerzo"]]
-           for x in olas["Ola 3 · backend o terceros"]], [0.9, 7.2, 2.4, 5.1, 1.0], pt=8)
+    tabla(doc, COLS_OLA, [fila_ola(x) for x in olas["Ola 3 · backend o terceros"]], ANCHOS_OLA, pt=8)
     nota(doc, "Esfuerzo: S = una sesión de trabajo · M = uno o dos días · L = varios días o depende "
-              "de terceros. El detalle de cada incorporación —qué resuelve, qué hace Nexo hoy y qué "
+              "de terceros; las ya construidas no llevan estimación. El detalle de cada incorporación —qué resuelve, qué hace Nexo hoy y qué "
               "le falta— está en el libro de Excel que acompaña a este documento.")
 
     # ------------------------------------------------------------ decisiones
@@ -292,7 +304,8 @@ def construir(destino):
         "**El plazo mínimo para cancelar procede en cualquier escenario**, se decida premiar o "
         "cobrar: con un plazo configurable, cancelar a tiempo devuelve el crédito y la ausencia "
         "cuesta lo que el estudio determine. Sin plazo, ni la recompensa ni la multa tienen base "
-        "sobre la que aplicarse. Esta corrección ya está en desarrollo.")
+        "sobre la que aplicarse. **La corrección ya está construida** y se entrega en cero, es "
+        "decir sin cambio de comportamiento, hasta que el estudio fije su plazo en horas.")
 
     # ------------------------------------------------------------- descartes
     titulo(doc, "Lo que se descarta, y por qué", 1)
@@ -307,8 +320,9 @@ def construir(destino):
     tabla(doc, ["Acción", "Responsable", "Plazo"],
         [["Resolver la disyuntiva entre premiar la asistencia y cobrar la falta. Bloquea tres incorporaciones.",
           "Dirección del estudio", "Antes de iniciar la Ola 2"],
-         ["Autorizar el plazo mínimo para cancelar y fijarlo en horas. Procede en cualquier escenario.",
-          "Dirección del estudio", "Inmediato; el desarrollo ya está en curso"],
+         ["Fijar en horas el plazo mínimo para cancelar. La función ya está construida y se entrega "
+          "en cero, sin cambio de comportamiento, hasta que se teclee el plazo.",
+          "Dirección del estudio", "Inmediato"],
          ["Ejecutar la Ola 1: 13 incorporaciones sin cambios en la base de datos.",
           "Artica Digital", "Sesiones de trabajo sucesivas"],
          ["Cerrar el alcance de la Ola 2 y fijar el esquema definitivo antes de aplicarlo en Supabase.",
