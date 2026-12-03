@@ -129,10 +129,13 @@ Todo en `src/estilos.css`: subir el padding de `.card` y `.stat`, subir el tama�
 filetes, rehacer `.vacio`, quitar `.stat::before` y aflojar el halo radial del `body::before`. Se ve
 el cambio en toda la aplicación de una vez, porque todas las vistas usan las mismas clases.
 
-**Paso 2 — Iconos de línea (una sesión larga).**
-Un juego de iconos SVG de trazo fino, de una sola fuente, que reemplace los emojis en títulos de
-sección, barra lateral, chips y estados vacíos. Sin dependencias nuevas: SVG en línea, como ya se
-hizo con el QR y con los logotipos.
+**Paso 2 — Iconos de línea — hecho (2-dic-2026, commit `0efb5cd`).**
+`src/ui/Icono.jsx`: 76 dibujos SVG de trazo fino de una sola fuente (geometría de Lucide, licencia
+ISC, incrustada sin dependencia nueva), 163 usos en 32 vistas. Heredan `currentColor`, así que
+respetan los seis temas sin escribir un color en ningún JSX. Los emojis se quedaron solo donde el
+texto se lo manda a la alumna —WhatsApp, correo de alta, aviso del mapa de sala—: ahí son tono del
+estudio, no iconografía. `DESIGN.md` pedía lo contrario y se corrigió, con una sección de
+*Iconografía* nueva.
 
 **Paso 3 — La estructura editorial (una o dos pantallas primero).**
 Índice numerado, filetes en vez de cajas, la tira de clases del día en el pase de lista. Esto sí
@@ -140,6 +143,11 @@ toca los JSX, así que lo haría en **Inicio y Agenda primero**, se ve, y si con
 
 Los tres pasos caben en el lienzo de la marca y ninguno pelea con `npm run prueba:temas`, que
 seguiría validando el contraste de los seis temas.
+
+**Dónde se construye.** Este documento es análisis y se escribió en la bifurcación de evaluación de
+competencia. **Los pasos 1 y 3 se implementan en el chat de la versión 2**, que es el que lleva el
+desarrollo de `main`. Las dos sesiones comparten la misma carpeta y la misma rama, así que el
+paso 2 ya quedó en su lugar; lo que cambia es de dónde se decide y se avanza.
 
 **Una cosa antes de empezar**: `docs/PENDIENTES.md` tiene abierto *regenerar `.impeccable/design.json`
 con `/impeccable document`*, porque el sidecar todavía trae los colores del sistema monocromo y va

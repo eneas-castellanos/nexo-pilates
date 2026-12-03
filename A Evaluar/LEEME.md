@@ -13,6 +13,12 @@ propósito, viven solo en el disco de Eneas.
 que salgan se anotan en `docs/PENDIENTES.md` con su fecha. Esta carpeta es material de entrada; el
 producto del trabajo es el documento.
 
+**Quién evalúa y quién construye.** Esta evaluación se lleva en su propio chat —la bifurcación de
+competencia—, y ahí **se sugiere**: el análisis, los huecos y la dirección. **Lo que se construye se
+construye en el chat «Nexo Pilates — versión 2»**, que es el que lleva `main`. Las dos sesiones
+trabajan en la misma carpeta y la misma rama, así que no hay nada que trasladar entre ellas; lo que
+cambia es dónde se decide y dónde se escribe el código.
+
 | Solución | Fecha | Análisis |
 |---|---|---|
 | FitCo LATAM | 1-dic-2026 | [`docs/competencia/fitco-latam.md`](../docs/competencia/fitco-latam.md) |
