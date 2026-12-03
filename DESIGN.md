@@ -294,6 +294,11 @@ en Ocupación y Año, *Reportes* (9 bloques), *Respaldo* (5), *Colores* (4), y l
 están leyendo un informe, están buscando su clase—, los modales —ya son un contexto único—, ni una
 pantalla con una sola sección, donde un `(01)` solitario no indexa nada.
 
+**Tira de clases del día** (`.tira-dia`): en el pase de lista, las demás clases de ese día con su
+hora en Cormorant, su tipo y su ocupación; la actual va en el tinte del acento y las que ya pasaron
+al 55 %. Solo aparece con más de una clase en el día. Cambiar de clase reemplaza el contenido del
+modal, así que la pantalla interna —mapa, cancelación— se reinicia sola.
+
 **Filetes dentro de las tarjetas, no cajas dentro de cajas** (`.sub-seccion`): una tarjeta blanca
 agrupa de verdad; dentro de ella, las secciones se separan con una línea de 1px y con aire. La
 primera lleva `.primera` y va sin línea, porque arriba ya está la del título.

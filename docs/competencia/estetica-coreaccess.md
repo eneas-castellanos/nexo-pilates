@@ -154,8 +154,12 @@ tandas de cifras), *Respaldo*, *Colores*, y las cifras de *Productos*, *Cupones*
 dejaron fuera a propósito los portales de la alumna y del instructor —no leen un informe, buscan su
 clase—, los modales y las pantallas de una sola sección.
 
-**Falta de este paso**: la tira de clases del día en el pase de lista, que es lo único de los tres
-puntos que añade contenido en vez de reordenar el que hay.
+**La tira de clases del día** cerró el paso el 3-dic-2026: en el pase de lista, arriba del todo,
+van las demás clases de ese día con su hora, su tipo y su ocupación, y se salta entre ellas sin
+volver a la agenda. En el estudio se pasa lista de las 07:00, luego de las 09:00 y luego de las
+18:00, y eso eran tres viajes de ida y vuelta. Solo aparece si el día tiene más de una clase.
+
+**Los tres pasos están hechos.**
 
 Los tres pasos caben en el lienzo de la marca y ninguno pelea con `npm run prueba:temas`, que
 seguiría validando el contraste de los seis temas.

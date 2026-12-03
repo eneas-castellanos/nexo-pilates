@@ -124,9 +124,33 @@ export default function ModalClase({ claseId }) {
       reservada: <span className="chip ok">Confirmada</span>, asistio: <span className="chip ok"><Icono n="palomita" /> Asistió</span>, falta: <span className="chip rojo">Faltó</span> }[r.estado] || r.estado;
   };
 
+  /* Las clases del día, para pasar lista de corrido. En el estudio se pasa
+     lista de las 07:00, luego de las 09:00 y luego de las 18:00, y hasta hoy
+     eso eran tres viajes de ida y vuelta a la agenda. `abrir()` reemplaza el
+     contenido del modal, así que saltar de clase no necesita estado nuevo y
+     la pantalla interna (mapa, cancelar) se reinicia sola, que es lo correcto. */
+  const delDia = t.clases.filter(x => x.fecha === c.fecha).sort((x, y) => x.hora.localeCompare(y.hora));
+
   return (
     <>
       <h3>{tipo} — {fmtFecha(c.fecha)} {hm(c.hora)}</h3>
+      {delDia.length > 1 && (
+        <div className="tira-dia" role="tablist" aria-label={"Clases del " + fmtFecha(c.fecha)}>
+          {delDia.map(x => {
+            const esta = x.id === claseId;
+            const n = q.activos(t, x.id).length;
+            return (
+              <button key={x.id} type="button" role="tab" aria-selected={esta}
+                className={"tira-clase" + (esta ? " activa" : "") + (claseYaPaso(x) ? " pasada" : "")}
+                onClick={() => { if (!esta) abrir(<ModalClase claseId={x.id} />); }}>
+                <b>{hm(x.hora)}</b>
+                <span>{q.nombreTipo(t, x)}</span>
+                <i>{n}/{x.capacidad}</i>
+              </button>
+            );
+          })}
+        </div>
+      )}
       <p style={{ color: "var(--gris)", fontSize: 13, marginBottom: 10 }}><span className="chip gris">{q.nombreCategoria(t, c)} · máx {c.capacidad}</span>{q.usaCreditos(t) && <span className="chip azul"><Icono n="paquetes" /> {q.costoDeClase(t, c)} {q.unidad(t, q.costoDeClase(t, c))} por alumna</span>} Cupo {res.length}/{c.capacidad}{espera.length ? ` · ${espera.length} en espera` : ""} {paso && <>· <b style={{ color: "var(--ambar)" }}>Clase pasada — pasa lista</b></>}</p>
       <div className="alerta-item" style={{ background: "var(--crema)", borderRadius: 10, padding: "10px 12px", borderBottom: "none", marginBottom: 12 }}>
         <div className="alerta-ico" style={{ background: q.colorInst(t, c) + "22" }}><Icono n="instructor" t={15} /></div>

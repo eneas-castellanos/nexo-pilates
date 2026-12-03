@@ -479,6 +479,18 @@ body.modo-cliente .main{max-width:920px;margin:0 auto;padding-top:30px}
 .sub-seccion .ico-svg{opacity:.7}
 .sub-seccion .extra{font-weight:500;letter-spacing:0}
 
+/* Tira de clases del día en el pase de lista: saltar de una clase a la
+   siguiente sin volver a la agenda. Se desplaza sola cuando el día es largo. */
+.tira-dia{display:flex;gap:7px;overflow-x:auto;padding:0 0 9px;margin-bottom:12px;scrollbar-width:thin}
+.tira-clase{display:flex;flex-direction:column;gap:1px;align-items:flex-start;flex-shrink:0;min-width:104px;padding:7px 11px;border:1px solid var(--linea);border-radius:10px;background:var(--blanco);color:var(--tinta);text-align:left;transition:all .15s}
+.tira-clase:hover{border-color:var(--linea-fuerte)}
+.tira-clase b{font-family:var(--display);font-size:16px;font-weight:600;letter-spacing:.3px;line-height:1.1}
+.tira-clase span{font-size:11px;color:var(--gris);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tira-clase i{font-size:10.5px;font-style:normal;font-weight:600;letter-spacing:.4px;color:var(--gris);opacity:.8}
+.tira-clase.pasada{opacity:.55}
+.tira-clase.activa{border-color:var(--verde);background:var(--verde-tinte);opacity:1;cursor:default;box-shadow:inset 0 0 0 1px var(--verde)}
+.tira-clase.activa b,.tira-clase.activa span,.tira-clase.activa i{color:var(--tinta)}
+
 /* Créditos por clase: campo de configuración dentro del chip de la subcategoría */
 .costo-cr{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:700;letter-spacing:.3px;opacity:.9}
 .costo-cr input{width:42px;padding:1px 3px;font-family:inherit;font-size:11.5px;font-weight:700;text-align:center;color:var(--tinta);background:var(--blanco);border:1px solid var(--linea-fuerte);border-radius:7px;appearance:textfield}
