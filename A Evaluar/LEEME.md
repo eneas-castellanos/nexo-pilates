@@ -29,5 +29,12 @@ acumula: el análisis de cada herramienta se lee una vez, el comparativo se cons
 [`docs/competencia/que-incorporar.md`](../docs/competencia/que-incorporar.md). Ese es el documento
 que se lleva a la junta; los demás son el respaldo.
 
+**Qué hace cada funcionalidad**, por área de trabajo y con la mejora propuesta para Nexo al lado,
+está en [`docs/competencia/catalogo-funcionalidades.md`](../docs/competencia/catalogo-funcionalidades.md).
+Es el catálogo: se lee para entender, no para priorizar.
+
+**La dirección visual** que salió de CoreAccess está en
+[`docs/competencia/estetica-coreaccess.md`](../docs/competencia/estetica-coreaccess.md).
+
 **La carpeta dice `FitTune` pero el producto se llama `Fitune`.** La transcripción lo escribe de
 seis maneras; el nombre bueno es el del logo y la URL, `fitune.io`. La carpeta se dejó como venía.
