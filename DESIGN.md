@@ -106,11 +106,11 @@ components:
   card:
     backgroundColor: "{colors.blanco}"
     rounded: "{rounded.xl}"
-    padding: "22px 24px"
+    padding: "30px 32px"
   stat:
     backgroundColor: "{colors.blanco}"
     rounded: "{rounded.xl}"
-    padding: "18px 20px 16px"
+    padding: "26px 24px 22px"
   chip:
     rounded: "20px"
     padding: "3.5px 11px"
@@ -239,6 +239,29 @@ Densidad: operativa pero aireada. Filas de tabla de 11px 12px; nunca menos de 32
 
 Responsive (< 900px): la barra lateral pasa a barra superior compacta y pegajosa con isotipo y hamburguesa; el menú se despliega debajo con ítems de 16.5px. El contenido baja a 16px 14px 50px; las estadísticas van a 2 columnas; la agenda semanal a 2 columnas; el calendario mensual conserva 560px de mínimo con scroll horizontal; el POS apila el ticket bajo la rejilla; las filas de modal pasan a una columna. Anchos < 600px apilan también las rejillas de casillas.
 
+## Aire y peso
+
+Revisión del 2-dic-2026, a partir de la estética de CoreAccess (el desarme completo está en
+`docs/competencia/estetica-coreaccess.md`). Lo que se adoptó es la **estructura**, no la paleta:
+el manual `IDENTIDAD NEXO` y los seis temas no se tocaron, y `npm run prueba:temas` sigue en verde.
+
+- **La tarjeta respira.** `.card` pasó de `22px 24px` a `30px 32px` y de `18px` a `26px` de
+  separación entre tarjetas; la rejilla, de `16px` a `20px` de hueco. El margen de página subió a
+  `40px 46px`. Es el cambio que más pesa de toda la revisión y es puro número.
+- **La cifra manda.** `.stat .num` pasó de 34px/600 a **46px/500**: grande y de trazo ligero, con la
+  etiqueta chica en versalitas debajo. En Cormorant, bajar el peso al subir el tamaño es lo que
+  evita que la cifra se vea pesada.
+- **Menos contorno.** Las sombras de reposo y hover se aflojaron, el encabezado de tabla cambió su
+  doble línea por un filete de 1px y el halo radial del lienzo quedó al 55 %. La tarjeta se separa
+  del fondo por su borde, no por la sombra; sigue valiendo *The Border-Does-The-Work Rule*.
+- **El estado vacío instruye.** `.vacio` perdió la cursiva: la cursiva gris se lee como disculpa.
+  Ahora es texto de peso 500 con aire alrededor y el icono encima cuando la vista se lo pasa. La
+  **redacción** de cada estado vacío —decir qué hacer, no solo que no hay nada— es trabajo aparte,
+  pendiente, y toca los JSX.
+
+Pendiente de este mismo frente: la **estructura editorial** (índice numerado, filetes en vez de
+cajas) y la **decisión de la barra lateral**, que es de Eneas.
+
 ## Elevation & Depth
 
 Híbrido con predominio del borde: cada superficie blanca lleva un borde de 1px en color línea, y una sombra ambiental tan suave que solo se percibe como separación del alabastro. La sombra no construye jerarquía; el borde y el color de fondo lo hacen. En hover la sombra crece y la tarjeta de estadística sube 2px: la profundidad responde al cursor, no está impuesta.
@@ -246,8 +269,8 @@ Híbrido con predominio del borde: cada superficie blanca lleva un borde de 1px 
 El modal es la única superficie con sombra estructural, sobre un velo oscuro con desenfoque de 4px. El toast flota en ciruela honda con sombra fuerte. La barra lateral no tiene sombra en escritorio y sí en móvil (barra superior).
 
 ### Shadow Vocabulary
-- **Reposo** (`0 1px 2px rgba(36,31,32,.05), 0 8px 24px -8px rgba(36,31,32,.09)`): tarjetas, estadísticas, días de la agenda, calendario mensual, tarjetas de producto.
-- **Hover** (`0 2px 4px rgba(36,31,32,.06), 0 14px 34px -8px rgba(36,31,32,.14)`): las mismas superficies al pasar el cursor.
+- **Reposo** (`0 1px 1px rgba(36,31,32,.03), 0 6px 18px -10px rgba(36,31,32,.06)`): tarjetas, estadísticas, días de la agenda, calendario mensual, tarjetas de producto.
+- **Hover** (`0 1px 2px rgba(36,31,32,.04), 0 12px 28px -10px rgba(36,31,32,.10)`): las mismas superficies al pasar el cursor.
 - **Botón primario** (`0 2px 8px -2px rgba(59,28,36,.38)`; hover `0 4px 14px -2px rgba(59,28,36,.48)`): un halo mínimo bajo la tinta.
 - **Modal** (`0 24px 80px -12px rgba(0,0,0,.35)`): la única sombra que separa niveles.
 - **Toast** (`0 10px 30px -6px rgba(0,0,0,.4)`).
@@ -291,8 +314,8 @@ Bordes: 1px línea en superficies; 1.5px en campos, botón secundario, chips de 
 - **Background:** blanco sobre alabastro.
 - **Shadow Strategy:** reposo → hover (ver Elevación).
 - **Border:** 1px línea.
-- **Internal Padding:** 22px 24px (16px 14px en móvil).
-- **Stat:** misma tarjeta con barra superior de 3px (Madera Miel; terracota/ocre/verde según estado), cifra en Cormorant a 34px y etiqueta gris en mayúsculas.
+- **Internal Padding:** 30px 32px (20px 16px en móvil).
+- **Stat:** la misma tarjeta, con la cifra en Cormorant a 46px y peso 500 —grande y de trazo ligero— y la etiqueta gris en mayúsculas a 11px debajo. **Sin barra de color arriba**: el estado vive en el color de la cifra (terracota / ocre / verde), que es donde se mira.
 - **Título de sección:** Cormorant 19px seguida de una línea de 1px que llena el resto del ancho.
 
 ### Inputs / Fields
@@ -379,7 +402,6 @@ El detector mecánico marca estas cosas; en este proyecto son intencionales y as
 - **Montserrat como tipografía de cuerpo, con un manual que nombra solo Cormorant.** Cormorant es una serif de display de asta fina y altura de x baja; a 14–15px en tablas de asistencia y listas de pagos se vuelve ilegible, y esta app se opera de pie y con prisa. Cormorant queda para display (≥17px) y Montserrat sostiene lo operativo. Si el estudio de diseño quiere la serif también en cuerpo, es una decisión suya y hay que probarla en la tabla de clientes antes de adoptarla.
 - **Verde ok (#5C6E44) y azul (#4A5A72) fuera del manual.** Son señales de estado, no marca; la paleta no tiene verde ni azul y "confirmado" e "informativo" deben distinguirse sin leer el texto.
 - **Borde lateral de 5px en la tarjeta de clase.** Lleva el color del instructor con su degradado lavado; es el componente firma de la agenda y el único lugar donde existe ese borde.
-- **Barra superior de 3px en la tarjeta de estadística.** Es el acento de estado del componente, no decoración.
 - **Tamaños de tipografía fuera de la rampa documentada.** Es una app administrativa densa con escalas finas heredadas de Fase 2; la rampa describe los seis roles, no el inventario completo.
 - **Madera Miel a 3.49:1 sobre alabastro.** Está por debajo de 4.5:1 y por encima del 3:1 que WCAG 1.4.11 pide para componentes de interfaz. Por eso solo aparece en bordes, barras y anillos de foco, nunca como texto.
 
@@ -404,7 +426,7 @@ El detector mecánico marca estas cosas; en este proyecto son intencionales y as
 - **Don't** parecer app de gimnasio (negro con neón, fotos de stock, gamificación), ERP (azul corporativo, tablas grises densas) ni spa de Instagram (degradados suaves, cursivas decorativas).
 - **Don't** poner párrafos ni texto de cuerpo en Cormorant, ni usarla por debajo de 17px: es una serif de display y a tamaños pequeños desaparece.
 - **Don't** añadir sombras estructurales a tarjetas en reposo ni quitar el borde de 1px confiando en la sombra.
-- **Don't** usar bordes laterales gruesos de color fuera de la tarjeta de clase; en cualquier otra tarjeta el acento es la barra superior de 3px de las estadísticas o nada.
+- **Don't** usar bordes laterales gruesos de color fuera de la tarjeta de clase, ni devolverle a la estadística la barra de color superior: fuera de la agenda, el acento de estado va en la cifra o no va.
 - **Don't** usar easing elástico o con rebote; la curva del sistema es `cubic-bezier(.22,1,.36,1)`, que desacelera sin sobreimpulso.
 - **Don't** volver a meter emojis en la interfaz —títulos, botones, chips, menú, estados vacíos—: cambian de dibujo en cada sistema operativo, meten color ajeno a la paleta y no respetan el tema elegido.
 - **Don't** poner un icono dentro de un `<option>` ni dentro de un atributo de texto (`title`, `alt`, `placeholder`): ahí va texto plano.
