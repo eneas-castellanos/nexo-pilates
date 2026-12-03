@@ -204,6 +204,10 @@ create table if not exists reservas (
   llegada_via   text check (llegada_via in ('qr', 'codigo', 'manual')),
   cancelada_ts  timestamptz,
   cancelada_por text,
+  -- Si al cancelar volvió el crédito al paquete. Lo decide el plazo del
+  -- estudio (config.min_cancela) o, desde recepción, quien está en el
+  -- mostrador. Se guarda porque es la respuesta a «yo cancelé a tiempo».
+  credito_devuelto boolean not null default false,
   creado_en     timestamptz not null default now(),
   constraint reserva_tiene_persona check (cliente_id is not null or invitado_id is not null),
   unique (clase_id, cliente_id)
@@ -364,6 +368,10 @@ create table if not exists config (
   politicas text,
   min_confirma int not null default 5,
   min_instructor int not null default 30,
+  -- Plazo para cancelar con devolución del crédito, en minutos antes de la
+  -- clase. 0 = nunca se devuelve, que es la política con la que nació el
+  -- estudio: cancelar descuenta la clase, se avise o no.
+  min_cancela int not null default 0,
   max_clases_invitado int not null default 2,
   -- Colores del escritorio (Sistema → Colores). `tema` es el id de un lienzo
   -- de src/datos/tema.js; los otros dos son ids de tono del manual y en null

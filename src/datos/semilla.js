@@ -186,10 +186,10 @@ export function semilla() {
     { id: ID.aviso(1), fecha: sumarDias(hoy, -1), titulo: "Nuevo horario de sábado", texto: "A partir de la próxima semana abrimos la clase de 10:00 los sábados.", activo: true, creado_en: hoy },
   ];
   const config = [{
-    id: 1, app_url: "https://nexo-pilates-react.netlify.app", min_confirma: 5, min_instructor: 30, max_clases_invitado: 2, tema: "alabastro", tema_acento: null, tema_barra: null, actualizado_en: hoy,
+    id: 1, app_url: "https://nexo-pilates-react.netlify.app", min_confirma: 5, min_instructor: 30, max_clases_invitado: 2, min_cancela: 0, tema: "alabastro", tema_acento: null, tema_barra: null, actualizado_en: hoy,
     politicas: `• Llega al menos 10 minutos antes de tu clase. El instructor registra su llegada 30 minutos antes.
 • Confirma tu asistencia hasta 5 minutos antes de la clase; de lo contrario tu lugar puede liberarse a la lista de espera.
-• Las clases canceladas se descuentan de tu paquete y no se reponen.
+• Las clases canceladas se descuentan de tu paquete y no se reponen. (Si el estudio fija un plazo de cancelación en Respaldo, actualiza esta línea: la app no reescribe este texto.)
 • Invitados: cada alumno puede traer un invitado por clase. Después de 3 visitas, el invitado deberá adquirir su propio paquete.
 • Los paquetes tienen vigencia y días de congelamiento según el plan contratado.
 • Uso de calcetas antiderrapantes obligatorio en Reformer.`,

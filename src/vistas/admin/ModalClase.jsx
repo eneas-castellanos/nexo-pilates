@@ -6,7 +6,7 @@ import { useAccion } from "../../ui/useAccion.js";
 import { useModal } from "../../ui/Modal.jsx";
 import { MapaSala, SelectorLugar } from "./MapaSala.jsx";
 import ModalClaseForm from "./ModalClaseForm.jsx";
-import { fmtFecha, hm, horaDe, claseYaPaso, waLink, primerNombre } from "../../utiles.js";
+import { fmtFecha, hm, horaDe, claseYaPaso, waLink, primerNombre, minsPara, enPalabras } from "../../utiles.js";
 import Icono from "../../ui/Icono.jsx";
 
 /** Detalle de clase: reservas, pase de lista, lista de espera, invitados. */
@@ -17,7 +17,7 @@ export default function ModalClase({ claseId }) {
   const c = t.clases.find(x => x.id === claseId);
   const [selAlumno, setSelAlumno] = useState("");
   const [selInvitado, setSelInvitado] = useState("");
-  const [pantalla, setPantalla] = useState(null); // null | {tipo:"lugar", personaId, esInvitado} | {tipo:"mapa"}
+  const [pantalla, setPantalla] = useState(null); // null | {tipo:"lugar", personaId, esInvitado} | {tipo:"mapa"} | {tipo:"cancelar", reserva}
 
   if (!c) return <><h3>Clase no encontrada</h3><div className="pie"><button className="btn sec" onClick={cerrar}>Cerrar</button></div></>;
 
@@ -55,9 +55,12 @@ export default function ModalClase({ claseId }) {
     const r = pantalla.esInvitado ? await ejecutar(api.agendarInvitado, claseId, pantalla.personaId, lugar) : await ejecutar(api.preRegistrar, claseId, pantalla.personaId, lugar);
     if (r.ok) setPantalla(null);
   }
-  function cancelar(r) {
-    if (!confirm("¿Cancelar la reserva? Política del estudio: la clase SE DESCUENTA del paquete del alumno y no se repone.")) return;
-    ejecutar(api.cancelarReserva, r.id, "recepción");
+  // Cancelar no es un confirm: el mostrador tiene que poder devolver el
+  // crédito aunque el plazo haya pasado, y eso es una decisión, no un «sí».
+  function cancelar(r) { setPantalla({ tipo: "cancelar", reserva: r }); }
+  async function confirmarCancelacion(r, devolver) {
+    const res = await ejecutar(api.cancelarReserva, r.id, "recepción", devolver);
+    if (res.ok) setPantalla(null);
   }
   function borrar() {
     if (!confirm("¿Eliminar esta clase? Las clases de paquetes reservadas serán devueltas.")) return;
@@ -67,6 +70,45 @@ export default function ModalClase({ claseId }) {
   if (pantalla && pantalla.tipo === "lugar") {
     const persona = pantalla.esInvitado ? q.invitado(t, pantalla.personaId) : q.cliente(t, pantalla.personaId);
     return <SelectorLugar clase={c} persona={persona} esInvitado={pantalla.esInvitado} onElegir={elegido} onCancelar={() => setPantalla(null)} />;
+  }
+  if (pantalla && pantalla.tipo === "cancelar") {
+    const r = pantalla.reserva;
+    const persona = r.cliente_id ? q.cliente(t, r.cliente_id) : q.invitado(t, r.invitado_id);
+    const quien = persona ? persona.nombre : "esta persona";
+    const plazo = parseInt(q.config(t).min_cancela) || 0;
+    const faltan = minsPara(c);
+    const aTiempo = q.devuelveAlCancelar(t, c);
+    const conPaquete = q.creditoDevolvible(t, r);
+    const costo = q.costoDeClase(t, c);
+    const credito = costo + " " + q.unidad(t, costo);
+    // El botón primario es lo que dice la política; el otro es la excepción.
+    const bt = (clase, devolver, texto) =>
+      <button className={clase} onClick={() => confirmarCancelacion(r, devolver)}>{texto}</button>;
+    return (<>
+      <h3>Cancelar la reserva de {quien}</h3>
+      <p style={{ color: "var(--gris)", fontSize: 13.5, lineHeight: 1.55, marginBottom: 10 }}>
+        {tipo} · {fmtFecha(c.fecha)} {hm(c.hora)}{faltan > 0 ? " · faltan " + enPalabras(faltan) : " · la clase ya empezó"}
+      </p>
+      <p style={{ background: "var(--arena-sutil)", border: "1px solid var(--linea)", borderRadius: 10, padding: "11px 13px", fontSize: 13.5, lineHeight: 1.55, marginBottom: 14 }}>
+        {!conPaquete
+          ? (r.compra_id
+            ? "Su paquete es ilimitado: no gastó crédito al reservar, así que no hay nada que devolverle."
+            : "Esta reserva no se pagó con un paquete, así que no hay crédito que devolver.")
+          : plazo === 0
+            ? <>El estudio <b>no devuelve el crédito al cancelar</b>: no hay plazo configurado. Se cambia en <i>Respaldo → Reglas del estudio</i>.</>
+            : aTiempo
+              ? <>Cancela <b>dentro del plazo</b> de {enPalabras(plazo)}, así que su paquete recupera {credito}.</>
+              : <>Cancela <b>fuera del plazo</b> de {enPalabras(plazo)}, así que pierde {credito}. Si hubo un acuerdo, puedes devolver el crédito de todas formas.</>}
+      </p>
+      <div className="pie">
+        <button className="btn ghost" onClick={() => setPantalla(null)}>Mejor no</button>
+        {!conPaquete
+          ? bt("btn", false, "Cancelar la reserva")
+          : aTiempo
+            ? <>{bt("btn sec", false, "Cancelar sin devolver")}{bt("btn", true, "Cancelar y devolver")}</>
+            : <>{bt("btn sec", true, "Cancelar y devolver")}{bt("btn", false, "Cancelar sin devolver")}</>}
+      </div>
+    </>);
   }
   if (pantalla && pantalla.tipo === "mapa") {
     const s = q.sala(t, c.sala_id);

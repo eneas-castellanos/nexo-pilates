@@ -9,7 +9,7 @@ import Avatar from "../ui/Avatar.jsx";
 import Credencial, { guardarCredencial } from "../ui/Credencial.jsx";
 import { CardAvisos, CardPoliticas, HeroPortal } from "../ui/CardsEstudio.jsx";
 import { SelectorLugar } from "./admin/MapaSala.jsx";
-import { hoyStr, fechaStr, fmtFecha, fmtDinero, fmtTs, esCumple, claseYaPaso, ahoraHM, hm } from "../utiles.js";
+import { hoyStr, fechaStr, fmtFecha, fmtDinero, fmtTs, esCumple, claseYaPaso, ahoraHM, hm, enPalabras } from "../utiles.js";
 import Icono from "../ui/Icono.jsx";
 
 const chipCat = tx => <span className="chip gris" style={{ fontSize: 10, padding: "2px 8px" }}>{tx}</span>;
@@ -41,7 +41,16 @@ export default function PortalAlumno() {
     } else ejecutar(api.reservarComoAlumno, cl.id, c.id, null);
   }
   function cancelar(r) {
-    if (!confirm("Política del estudio: al cancelar, la clase se descuenta de tu paquete y no se repone. ¿Deseas cancelar?")) return;
+    // El aviso dice lo que de verdad va a pasar con el crédito, no la política
+    // en abstracto: cancelar a tiempo y cancelar tarde ya no cuestan lo mismo.
+    const cl = t.clases.find(x => x.id === r.clase_id);
+    const plazo = parseInt(q.config(t).min_cancela) || 0;
+    const aviso = q.devuelveAlCancelar(t, cl)
+      ? "Cancelas dentro del plazo de " + enPalabras(plazo) + ", así que tu clase vuelve a tu paquete. ¿Cancelar?"
+      : plazo > 0
+        ? "El plazo para cancelar sin perder la clase es de " + enPalabras(plazo) + " y ya pasó: al cancelar, la clase se descuenta de tu paquete. ¿Cancelar?"
+        : "Política del estudio: al cancelar, la clase se descuenta de tu paquete y no se repone. ¿Deseas cancelar?";
+    if (!confirm(aviso)) return;
     ejecutar(api.cancelarComoAlumno, r.id);
   }
 

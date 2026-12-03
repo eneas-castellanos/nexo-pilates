@@ -161,9 +161,37 @@ export function liberarLugar(reservaId) {
   if (sig) { const res = subirDeEspera(r.clase_id, sig.cliente_id); const cl = q.cliente(t(), sig.cliente_id); return ok("Lugar liberado → sube " + (cl ? cl.nombre : "alumno") + " de la espera" + (res.ok ? "" : " (" + res.error + ")")); }
   return ok("Lugar liberado");
 }
-export function cancelarReserva(reservaId, por = "recepción") {
-  almacen.actualizar("reservas", reservaId, { estado: "cancelada", cancelada_ts: ahora(), cancelada_por: por, lugar: null });
+/**
+ * Cancela una reserva desde recepción.
+ *
+ * `devolver` es una decisión explícita de quien está en el mostrador, no el
+ * resultado del plazo: el admin tiene que poder devolver aunque el plazo ya
+ * haya pasado —la alumna se enfermó, el estudio movió la clase, hubo un
+ * acuerdo— y también poder no devolver. La pantalla propone lo que dice la
+ * política (`q.devuelveAlCancelar`) y manda lo que el mostrador elija.
+ */
+export function cancelarReserva(reservaId, por = "recepción", devolver = false) {
+  const r = almacen.buscar("reservas", reservaId); if (!r) return err("Reserva no encontrada");
+  if (r.estado === "cancelada") return err("Esa reserva ya estaba cancelada");
+  const tb = t();
+  const c = almacen.buscar("clases", r.clase_id);
+  // El ilimitado no gastó crédito al reservar, así que no hay nada que
+  // devolverle por mucho que el mostrador lo pida: se registra tal cual.
+  const hubo = !!devolver && q.creditoDevolvible(tb, r);
+  almacen.actualizar("reservas", reservaId, { estado: "cancelada", cancelada_ts: ahora(), cancelada_por: por, lugar: null, credito_devuelto: hubo });
+  if (hubo) { devolverClase(r.compra_id, q.costoDeClase(tb, c)); return ok("Reserva cancelada — " + seDevolvio(tb, c)); }
+  if (!q.creditoDevolvible(tb, r)) return ok("Reserva cancelada — no había crédito que devolver");
   return ok("Reserva cancelada — la clase se descontó del paquete");
+}
+
+/** «se devolvió 1 clase» / «se devolvieron 22 créditos»: el verbo concuerda. */
+function textoCredito(tb, clase) {
+  const costo = q.costoDeClase(tb, clase);
+  return costo + " " + q.unidad(tb, costo);
+}
+function seDevolvio(tb, clase) {
+  const costo = q.costoDeClase(tb, clase);
+  return (costo === 1 ? "se devolvió " : "se devolvieron ") + textoCredito(tb, clase);
 }
 export function marcar(reservaId, estado) {
   almacen.actualizar("reservas", reservaId, { estado });
@@ -444,15 +472,24 @@ export function confirmarComoAlumno(reservaId) {
 /** Cancela y, si hay lista de espera, pasa al siguiente a pre-registro. */
 export function cancelarComoAlumno(reservaId) {
   const r = almacen.buscar("reservas", reservaId); if (!r || r.estado === "cancelada") return err("Reserva no encontrada");
+  const tb = t();
   const c = almacen.buscar("clases", r.clase_id);
   if (minsPara(c) <= 0) return err("La clase ya comenzó, ya no es posible cancelar");
-  almacen.actualizar("reservas", reservaId, { estado: "cancelada", cancelada_ts: ahora(), cancelada_por: "alumno", lugar: null });
+  /* El plazo del estudio decide si el crédito vuelve. Se resuelve ANTES de
+     tocar la lista de espera: esa promoción consume el crédito de OTRA compra,
+     la de quien entra, y las dos no se deben cruzar. */
+  const aTiempo = q.devuelveAlCancelar(tb, c);
+  const devuelve = aTiempo && q.creditoDevolvible(tb, r);
+  almacen.actualizar("reservas", reservaId, { estado: "cancelada", cancelada_ts: ahora(), cancelada_por: "alumno", lugar: null, credito_devuelto: devuelve });
+  if (devuelve) devolverClase(r.compra_id, q.costoDeClase(tb, c));
   const sig = q.esperaDe(t(), c.id)[0];
   if (sig) {
     almacen.eliminarDonde("lista_espera", e => e.id === sig.id);
     const cons = consumirClase(sig.cliente_id, q.costoDeClase(t(), c));
     almacen.insertar("reservas", { id: uuid(), clase_id: c.id, cliente_id: sig.cliente_id, invitado_id: null, compra_id: cons ? cons.compra.id : null, estado: "prereg", lugar: q.primerLugarLibre(t(), c), confirmada_ts: null, cancelada_ts: null, cancelada_por: null, creado_en: ahora() });
   }
+  if (devuelve) return ok("Clase cancelada a tiempo — " + textoCredito(tb, c) + " de vuelta en tu paquete");
+  if (aTiempo) return ok("Clase cancelada a tiempo");
   return ok("Clase cancelada — se descontó de tu paquete");
 }
 

@@ -5,14 +5,14 @@ import * as api from "../../datos/api.js";
 import { useAccion } from "../../ui/useAccion.js";
 import { useToast } from "../../ui/Toast.jsx";
 import { esSandbox } from "../../auth/sesion.jsx";
-import { hoyStr } from "../../utiles.js";
+import { hoyStr, enPalabras } from "../../utiles.js";
 import Icono from "../../ui/Icono.jsx";
 
 /** Respaldo y configuración del estudio. En sandbox: exportar/importar/restablecer el almacén local. */
 export default function Respaldo() {
   const t = useAlmacen(); const ejecutar = useAccion(); const toast = useToast();
   const cfg = q.config(t);
-  const [c, setC] = useState({ app_url: cfg.app_url || "", min_confirma: cfg.min_confirma, min_instructor: cfg.min_instructor, max_clases_invitado: cfg.max_clases_invitado });
+  const [c, setC] = useState({ app_url: cfg.app_url || "", min_confirma: cfg.min_confirma, min_instructor: cfg.min_instructor, max_clases_invitado: cfg.max_clases_invitado, min_cancela: cfg.min_cancela || 0 });
   function exportar() { const a = document.createElement("a"); a.href = "data:application/json;charset=utf-8," + encodeURIComponent(api.exportarRespaldo()); a.download = "nexo-pilates-respaldo-" + hoyStr() + ".json"; a.click(); toast("Respaldo descargado"); }
   function importar(e) { const f = e.target.files && e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { ejecutar(api.importarRespaldo, r.result); } catch { alert("Archivo no válido"); } }; r.readAsText(f); e.target.value = ""; }
   return (<>
@@ -22,8 +22,16 @@ export default function Respaldo() {
         <div><label>Confirmar hasta (min antes)</label><input type="number" min={0} value={c.min_confirma} onChange={e => setC({ ...c, min_confirma: e.target.value })} /></div>
         <div><label>Check-in instructor (min antes)</label><input type="number" min={0} value={c.min_instructor} onChange={e => setC({ ...c, min_instructor: e.target.value })} /></div>
         <div><label>Clases máx. por invitado</label><input type="number" min={1} value={c.max_clases_invitado} onChange={e => setC({ ...c, max_clases_invitado: e.target.value })} /></div></div>
+      <div className="fila uno"><div><label>Plazo para cancelar con devolución (min antes)</label>
+        <input type="number" min={0} value={c.min_cancela} onChange={e => setC({ ...c, min_cancela: e.target.value })} />
+        <p style={{ fontSize: 12.5, color: "var(--gris)", marginTop: 6, lineHeight: 1.5 }}>
+          {(parseInt(c.min_cancela) || 0) > 0
+            ? <>Quien cancele con <b>{enPalabras(parseInt(c.min_cancela))}</b> o más de anticipación recupera su clase; quien cancele después, no. En horas: 120 = 2 h, 1440 = 1 día.</>
+            : <>En <b>0</b> no se devuelve nunca, que es como nació el estudio: cancelar descuenta la clase, se avise o no. Teclea un plazo para distinguir a quien avisa.</>}
+          {" "}Recepción siempre puede devolver a mano. <b>Si cambias esto, actualiza también el texto de políticas de abajo</b>, que es el que lee la alumna.
+        </p></div></div>
       <div className="fila uno"><div><label>Enlace de la aplicación (se incluye en el mensaje de alta de alumnos)</label><input value={c.app_url} placeholder="https://…" onChange={e => setC({ ...c, app_url: e.target.value })} /></div></div>
-      <button className="btn" onClick={() => ejecutar(api.guardarConfig, { app_url: c.app_url.trim() || null, min_confirma: parseInt(c.min_confirma) || 0, min_instructor: parseInt(c.min_instructor) || 0, max_clases_invitado: parseInt(c.max_clases_invitado) || 1 })}>Guardar</button></div>
+      <button className="btn" onClick={() => ejecutar(api.guardarConfig, { app_url: c.app_url.trim() || null, min_confirma: parseInt(c.min_confirma) || 0, min_instructor: parseInt(c.min_instructor) || 0, max_clases_invitado: parseInt(c.max_clases_invitado) || 1, min_cancela: Math.max(0, parseInt(c.min_cancela) || 0) })}>Guardar</button></div>
     <div className="card"><div className="seccion-titulo"><Icono n="importar" /> Exportar</div><p style={{ marginBottom: 12, fontSize: 14, color: "var(--gris)" }}>Descarga un archivo con todos los datos (alumnos, clases, pagos).</p><button className="btn" onClick={exportar}>Descargar respaldo</button></div>
     <div className="card"><div className="seccion-titulo"><Icono n="exportar" /> Restaurar</div><p style={{ marginBottom: 12, fontSize: 14, color: "var(--gris)" }}>Carga un respaldo previamente descargado. Reemplaza los datos actuales.</p><input type="file" accept=".json" onChange={importar} /></div>
     <div className="card"><div className="seccion-titulo"><Icono n="candado" /> Accesos</div><p style={{ fontSize: 14, color: "var(--gris)" }}>Administración, instructores y alumnos entran con correo y contraseña. La recuperación de contraseña y las invitaciones se envían por correo (Supabase Auth, Etapa 4).{esSandbox && <> En el sandbox, los usuarios de prueba están en <code>src/datos/acceso-local.json</code>.</>}</p></div>

@@ -21,6 +21,20 @@ export function hm(hora) { return (hora || "").slice(0, 5); }
 // Fecha-hora de una clase (fecha 'YYYY-MM-DD' + hora 'HH:MM')
 export function claseDT(c) { const d = deStr(c.fecha); const [hh, mm] = hm(c.hora).split(":").map(Number); d.setHours(hh, mm, 0, 0); return d; }
 export function minsPara(c) { return (claseDT(c) - Date.now()) / 60000; }
+/**
+ * Minutos en palabras: «45 min», «2 h», «1 h 30 min», «1 día».
+ * Los plazos del estudio se guardan en minutos para que las tres reglas usen
+ * la misma unidad, pero un plazo de cancelación se piensa en horas y «1440»
+ * no se lee. Esto es solo para enseñarlo, nunca para calcular.
+ */
+export function enPalabras(min) {
+  const m = Math.round(Math.abs(min));
+  if (m < 60) return m + " min";
+  const h = Math.floor(m / 60), r = m % 60;
+  if (h < 24) return h + " h" + (r ? " " + r + " min" : "");
+  const d = Math.floor(h / 24), hr = h % 24;
+  return d + (d === 1 ? " día" : " días") + (hr ? " " + hr + " h" : "");
+}
 export function claseYaPaso(c) {
   return deStr(c.fecha).getTime() < new Date(new Date().toDateString()).getTime() || (c.fecha === hoyStr() && hm(c.hora) < ahoraHM());
 }
