@@ -4,6 +4,8 @@ Agente auditado: **Claude Code operando la Fase 3 de Nexo Pilates** (Lectura B),
 Método: `Code/Blueprint a SO`, Prompt 01. Auditor: sesión de Claude Code en el rol de auditor, 2026-09-20. Solicitante: Eneas.
 
 > **Corrección del 30-nov-2026** · El esquema pasó de 23 a 24 tablas al agregarse `clientes_zonas` (mapa del cuerpo, decidido antes de correr la Etapa 2 para que su política RLS se pruebe junto con las demás). Se actualizó el conteo donde aparecía; el criterio es el mismo, solo cambia el número. Todo lo demás queda como se escribió el 2026-09-20.
+>
+> **Corrección del 4-dic-2026** · La variable de la llave publicable se renombró de `VITE_SUPABASE_ANON_KEY` a `VITE_SUPABASE_LLAVE_PUBLICA`, antes de escribirla en Netlify: las llaves `anon` y `service_role` quedan retiradas a principios de 2027 y el nombre ya no decía lo que guarda. Se actualizó el nombre donde aparecía; lo que la variable hace es lo mismo.
 
 Regla aplicada: no se rediseña el agente ni se proponen herramientas nuevas. Lo que el blueprint no dice, aquí se declara como faltante; no se completa con inferencias. Cada hallazgo cita la sección del blueprint (§) o el archivo del repo que lo sustenta.
 
@@ -106,4 +108,4 @@ Siguientes prompts del método, en orden: 02 Test Pack → 03 Guardrails → 04 
 
 - **B1 resuelto por Eneas: se crea un proyecto Supabase nuevo** para la Fase 3. El proyecto actual (el de `.env`, con la tabla `estado` jsonb de Fase 2) queda para el sitio anterior hasta que se apague.
 - **B3 queda sin efecto**: la anon key que estuvo en el historial (`9f3d271`→`5e2ed8a`) pertenece al proyecto viejo y no dará acceso al nuevo.
-- Pendiente para que la Etapa 2 pase a READY: Eneas crea el proyecto en el dashboard de Supabase y anota su URL y anon key en `.env` y `.env.produccion.local` (B4); confirma B2 (él ejecuta el SQL en el SQL Editor). Cuando se publique, las variables de Netlify (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`) deben apuntar al proyecto nuevo.
+- Pendiente para que la Etapa 2 pase a READY: Eneas crea el proyecto en el dashboard de Supabase y anota su URL y anon key en `.env` y `.env.produccion.local` (B4); confirma B2 (él ejecuta el SQL en el SQL Editor). Cuando se publique, las variables de Netlify (`VITE_SUPABASE_URL`, `VITE_SUPABASE_LLAVE_PUBLICA`) deben apuntar al proyecto nuevo.

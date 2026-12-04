@@ -4,7 +4,7 @@
 - GitHub: `github.com/eneas-castellanos/nexo-pilates` (rama `main`)
 - Netlify: `https://nexo-pilates-react.netlify.app`, build automático en cada push a `main`
 - Stack: React 19 + Vite 8 + Supabase (`@supabase/supabase-js`)
-- Variables en Netlify: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`
+- Variables en Netlify: `VITE_SUPABASE_URL`, `VITE_SUPABASE_LLAVE_PUBLICA`
 - Sitio anterior (Fase 2, monolito HTML): `https://nexo-pilates.netlify.app`
 
 ## Ambientes locales
@@ -79,7 +79,7 @@ Las mismas tres en los tres lados —`.env` (sandbox), `.env.produccion.local`
 |---|---|
 | `VITE_MODO` | `local` hasta la Etapa 5; después `supabase` |
 | `VITE_SUPABASE_URL` | `https://<proyecto>.supabase.co` |
-| `VITE_SUPABASE_ANON_KEY` | la llave publicable (`sb_publishable_…`); el nombre quedó de cuando se llamaba `anon` |
+| `VITE_SUPABASE_LLAVE_PUBLICA` | la llave publicable (`sb_publishable_…`); se llamaba `VITE_SUPABASE_ANON_KEY` hasta el 4-dic-2026 |
 
 Mientras `VITE_MODO` sea `local`, la app guarda todo en el navegador aunque la base
 exista: el adaptador que la usa se escribe en la Etapa 5. Por eso levantar la base no

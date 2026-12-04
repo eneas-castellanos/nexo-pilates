@@ -146,7 +146,7 @@ llaves nunca se publican. La plantilla con los comentarios es `.env.example`.
 ```
 VITE_MODO=local
 VITE_SUPABASE_URL=https://<el-tuyo>.supabase.co
-VITE_SUPABASE_ANON_KEY=sb_publishable_...
+VITE_SUPABASE_LLAVE_PUBLICA=sb_publishable_...
 ```
 
 El archivo ya existe y trae la URL del proyecto viejo: hay que **reemplazar** las dos
@@ -163,11 +163,12 @@ cp .env.produccion.local.example .env.produccion.local
 
 Luego se editan las dos líneas.
 
-**Sobre el nombre `VITE_SUPABASE_ANON_KEY`**: se llama así desde septiembre, cuando las
-llaves se llamaban `anon`. El nombre ya no corresponde a lo que guarda, pero es solo un
-nombre y funciona igual. Si quieres que lo renombre a `VITE_SUPABASE_LLAVE_PUBLICA`, es
-un cambio de tres archivos y el momento más barato para hacerlo es ahora, antes de que
-esté escrito en Netlify. Dime y lo hago.
+**La variable se llama `VITE_SUPABASE_LLAVE_PUBLICA`** desde el 4-dic-2026. Antes se
+llamaba `VITE_SUPABASE_ANON_KEY`, de cuando las llaves se llamaban `anon`; se renombró
+ahora justamente para no tener que cambiarla después en Netlify también. Si tu `.env`
+todavía trae la línea `VITE_SUPABASE_ANON_KEY=`, hay que **cambiarle el nombre**, no
+agregar la nueva debajo: con las dos, la que manda es la nueva y la vieja se queda ahí
+confundiendo.
 
 ---
 
@@ -213,9 +214,11 @@ omisión compila bien este proyecto.
 |---|---|---|
 | `VITE_MODO` | `local` | se cambia a `supabase` en la Etapa 5, no antes |
 | `VITE_SUPABASE_URL` | `https://<el-tuyo>.supabase.co` | la misma de los dos `.env` |
-| `VITE_SUPABASE_ANON_KEY` | `sb_publishable_…` | la publicable, nunca la secreta |
+| `VITE_SUPABASE_LLAVE_PUBLICA` | `sb_publishable_…` | la publicable, nunca la secreta |
 
 Si ya estaban con los valores del proyecto viejo, se **editan**; no se agregan duplicadas.
+Y si existe una `VITE_SUPABASE_ANON_KEY` de antes, se **borra**: el nombre que lee el
+código es el nuevo, y la vieja solo queda ahí pareciendo que sirve.
 
 Déjalas con el alcance que Netlify propone por omisión (todos los contextos de despliegue).
 
