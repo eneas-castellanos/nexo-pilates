@@ -26,6 +26,9 @@ Ver `../CLAUDE.md` y `PLAN-FASE3.md`. SQL en `../supabase/`.
 
 ## Etapa 2 — levantar la base (3-dic-2026)
 
+**Paso a paso para el navegador: `GUIA-SUPABASE-NETLIFY.md`.** Esta sección es el resumen
+técnico; la guía es la que se sigue oprimiendo botones.
+
 Se arranca con un **proyecto nuevo**. El viejo (`nidcjjdvmiznzodhwqrq`) se queda con el
 sitio de Fase 2: su llave pública ya no sirve y la tabla `estado` de entonces no se
 parece a nada de lo que viene. No hay nada que migrar: los datos de hoy son demo.
@@ -49,9 +52,11 @@ parece a nada de lo que viene. No hay nada que migrar: los datos de hoy son demo
    `01` y `03` son idempotentes: se pueden volver a correr sin romper nada. `02` no se
    corre todavía a propósito: enciende RLS en las 24 tablas y, sin Auth, deja la base
    cerrada para todos. Primero se comprueba que el esquema quedó bien.
-3. **Pasar a Claude la URL y la llave pública** (*Settings → API*): la `anon` /
-   `publishable`, que es la que viaja al navegador. **La `service_role` jamás**: esa vive
-   solo en las variables de la Edge Function (Etapa 8).
+3. **Pasar a Claude la URL y la llave publicable** (botón *Connect*, o *Settings → API
+   Keys*): la `sb_publishable_…`, que es la que viaja al navegador. **La `sb_secret_…`
+   jamás**: esa vive solo en las variables de la Edge Function (Etapa 8). Supabase retira
+   las llaves viejas (`anon` y `service_role`, las largas que empiezan con `eyJ`) a
+   principios de 2027, así que este proyecto nace con las nuevas y no habrá que migrar.
 
 ### Lo que queda vacío a propósito
 
@@ -74,7 +79,7 @@ Las mismas tres en los tres lados —`.env` (sandbox), `.env.produccion.local`
 |---|---|
 | `VITE_MODO` | `local` hasta la Etapa 5; después `supabase` |
 | `VITE_SUPABASE_URL` | `https://<proyecto>.supabase.co` |
-| `VITE_SUPABASE_ANON_KEY` | la llave pública del proyecto |
+| `VITE_SUPABASE_ANON_KEY` | la llave publicable (`sb_publishable_…`); el nombre quedó de cuando se llamaba `anon` |
 
 Mientras `VITE_MODO` sea `local`, la app guarda todo en el navegador aunque la base
 exista: el adaptador que la usa se escribe en la Etapa 5. Por eso levantar la base no
