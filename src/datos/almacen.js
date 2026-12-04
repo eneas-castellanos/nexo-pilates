@@ -1,4 +1,4 @@
-// Almacén local del sandbox: las 23 tablas de Fase 3 en memoria, persistidas en localStorage.
+// Almacén local del sandbox: las 24 tablas de Fase 3 en memoria, persistidas en localStorage.
 // Las filas usan los mismos nombres de columna (snake_case) que supabase/01-schema.sql,
 // para que el adaptador de Supabase (Etapa 5) devuelva exactamente las mismas formas.
 import { useSyncExternalStore } from "react";

@@ -11,7 +11,8 @@
     "build:prod:local": "vite build --mode produccion",
     "prod:local": "npm run build:prod:local && vite preview --mode produccion --port 5185 --strictPort",
     "prueba:temas": "node pruebas/contraste-temas.mjs",
-    "prueba:qr": "node pruebas/qr.mjs"
+    "prueba:qr": "node pruebas/qr.mjs",
+    "sql:salas": "node supabase/generar-salas.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.116.0",

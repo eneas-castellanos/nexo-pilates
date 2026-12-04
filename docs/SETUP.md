@@ -21,3 +21,62 @@
 
 ## Fase 3
 Ver `../CLAUDE.md` y `PLAN-FASE3.md`. SQL en `../supabase/`.
+
+---
+
+## Etapa 2 — levantar la base (3-dic-2026)
+
+Se arranca con un **proyecto nuevo**. El viejo (`nidcjjdvmiznzodhwqrq`) se queda con el
+sitio de Fase 2: su llave pública ya no sirve y la tabla `estado` de entonces no se
+parece a nada de lo que viene. No hay nada que migrar: los datos de hoy son demo.
+
+### Lo que hace Eneas en el panel de Supabase
+
+1. **Crear el proyecto.** Nombre `nexo-pilates`, región de Estados Unidos
+   (`us-east-1` es la cercana a México). La contraseña de la base la genera el panel:
+   **guardarla en el gestor de contraseñas, no en el chat ni en ningún archivo.** No se
+   necesita para que la app funcione —eso lo hace la llave pública—, solo para conectarse
+   por `psql`.
+2. **Correr el SQL**, en *SQL Editor → New query*, **uno por uno y en este orden**,
+   leyendo el resultado de cada uno antes de seguir:
+
+   | # | Archivo | Qué deja | Cuándo |
+   |---|---|---|---|
+   | 1 | `supabase/01-schema.sql` | las 24 tablas, 3 enums, la vista de profesores, los 2 buckets privados y la fila única de `config` | ahora |
+   | 2 | `supabase/03-salas.sql` | las dos áreas del estudio con sus ids fijos | ahora, justo después |
+   | 3 | `supabase/02-rls.sql` | las 44 políticas de acceso | **Etapa 3**, con sus pruebas, no ahora |
+
+   `01` y `03` son idempotentes: se pueden volver a correr sin romper nada. `02` no se
+   corre todavía a propósito: enciende RLS en las 24 tablas y, sin Auth, deja la base
+   cerrada para todos. Primero se comprueba que el esquema quedó bien.
+3. **Pasar a Claude la URL y la llave pública** (*Settings → API*): la `anon` /
+   `publishable`, que es la que viaja al navegador. **La `service_role` jamás**: esa vive
+   solo en las variables de la Edge Function (Etapa 8).
+
+### Lo que queda vacío a propósito
+
+El esquema no siembra categorías, subcategorías, paquetes, productos ni cupones. Eso es
+información del negocio y **se captura desde la app**, nunca desde un script: los
+créditos por tipo de clase y los precios de los paquetes son decisiones del estudio y
+tienen que quedar escritas por quien las decide. Lo único que se siembra es lo que no es
+decisión de nadie: el plano del estudio y la fila de configuración.
+
+El plano de `03-salas.sql` **se genera**, no se escribe: sale de `src/datos/estudio.js`
+con `npm run sql:salas`, para que el dibujo de la app y las filas de la tabla no puedan
+discrepar. Si cambian las camas, se edita `estudio.js`, se regenera y se vuelve a correr.
+
+### Variables de entorno
+
+Las mismas tres en los tres lados —`.env` (sandbox), `.env.produccion.local`
+(producción local) y las variables de Netlify—, con la plantilla en `.env.example`:
+
+| Variable | Valor |
+|---|---|
+| `VITE_MODO` | `local` hasta la Etapa 5; después `supabase` |
+| `VITE_SUPABASE_URL` | `https://<proyecto>.supabase.co` |
+| `VITE_SUPABASE_ANON_KEY` | la llave pública del proyecto |
+
+Mientras `VITE_MODO` sea `local`, la app guarda todo en el navegador aunque la base
+exista: el adaptador que la usa se escribe en la Etapa 5. Por eso levantar la base no
+cambia nada de lo que se ve, y no hay prisa por publicar.
+
