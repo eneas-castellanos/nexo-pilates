@@ -101,7 +101,7 @@ begin
     'salas','categorias','tipos_clase','clases','reservas','lista_espera',
     'paquetes','compras','pagos','productos','ventas','egresos',
     'cupones','cupon_usos','invitados','avisos','config','notificaciones_log',
-    'perfiles_modulos'
+    'modulos','perfiles_modulos'
   ] loop
     execute format('alter table public.%I enable row level security', t);
     execute format('alter table public.%I force row level security', t);
@@ -125,6 +125,17 @@ create policy perfiles_admin_escribe on perfiles
 create policy perfiles_modulos_leer on perfiles_modulos
   for select to authenticated using (perfil_id = auth.uid() or es_admin());
 create policy perfiles_modulos_super on perfiles_modulos
+  for all to authenticated using (es_super()) with check (es_super());
+
+-- ------------------------------------------------------------
+-- modulos — lo lee cualquiera que haya entrado, porque sin saber qué módulos
+-- están en beta la app no puede decidir qué menú pintar ni dónde va el
+-- distintivo. No hay nada sensible aquí: una clave y una bandera. Escribe solo
+-- el super admin, que es quien decide qué es beta y quién lo prueba.
+-- ------------------------------------------------------------
+create policy modulos_leer on modulos
+  for select to authenticated using (true);
+create policy modulos_super on modulos
   for all to authenticated using (es_super()) with check (es_super());
 
 -- ------------------------------------------------------------

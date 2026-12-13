@@ -462,6 +462,10 @@ un vistazo qué es reciente y dónde mirar con lupa.
   Suelto, encima de lo que se marca: `<div className="beta-fila"><Beta /></div>`.
 - **Cuándo se quita**: cuando Eneas lo diga. No hay caducidad automática, porque «nuevo»
   es respecto de lo que los socios ya vieron y eso la aplicación no lo sabe.
+- **De dónde sale**: para una función suelta, se escribe en el JSX. Para un **módulo**
+  entero es un dato —`modulos.en_beta`—, que el super admin enciende desde la gestión de
+  roles sin necesidad de un despliegue, y que además decide quién lo ve: un módulo en
+  beta no lo ve nadie salvo a quien se le conceda.
 
 Hoy lo lleva la tira de clases del día del pase de lista, que es lo último que entró.
 

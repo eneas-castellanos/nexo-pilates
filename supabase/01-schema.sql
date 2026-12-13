@@ -159,23 +159,48 @@ create table if not exists perfiles (
   constraint super_es_admin check (not es_super or rol = 'admin')
 );
 
--- Acceso por módulos. Un renglón por cada módulo que el super admin decidió
--- acotarle a alguien; los módulos son los de `GRUPOS` en
--- src/vistas/admin/Layout.jsx y las secciones del portal, para que la pantalla
--- se genere del menú real y no pueda desfasarse de él.
+-- Estado de cada módulo. La *lista* de módulos sigue saliendo de `GRUPOS` en
+-- src/vistas/admin/Layout.jsx, para que no pueda desfasarse del menú real; esta
+-- tabla guarda solo lo que el super admin decide y el código no puede saber:
+-- si el módulo está **en beta**.
 --
--- **Ausencia de renglón = acceso completo.** Se escribe para *restringir*, no
--- para conceder, y la consecuencia está querida: un módulo nuevo lo ven todos
--- hasta que el super admin diga otra cosa. Es una app colaborativa —lo que uno
--- agrega, los demás lo ven— y un valor por omisión que esconda lo nuevo se
--- siente como una falla. El super admin nunca se acota: `es_super()` gana.
+-- Eneas, 13-dic-2026: *«cuando publiquemos un módulo nuevo beta yo decidiré
+-- quién o quiénes pueden probarlo desde la gestión de roles»*. Por eso la
+-- bandera vive en la base y no en una constante del código: marcar algo como
+-- beta, o graduarlo, no puede necesitar un despliegue.
+--
+-- Un módulo sin renglón aquí no está en beta, que es lo normal. La pantalla de
+-- roles crea el renglón la primera vez que toca un módulo, porque
+-- `perfiles_modulos.modulo` apunta aquí: así una clave mal escrita no puede
+-- producir una regla huérfana que parezca aplicarse y no haga nada.
+create table if not exists modulos (
+  clave          text primary key,
+  en_beta        boolean not null default false,
+  nota           text,
+  desde          date not null default current_date,
+  actualizado_en timestamptz not null default now()
+);
+
+-- Acceso por módulos. Un renglón por cada decisión del super admin sobre qué
+-- ve quién. Cómo se lee la ausencia de renglón **depende de si el módulo está
+-- en beta**, y son dos reglas opuestas a propósito:
+--
+--   · Módulo normal → **ausencia = acceso completo.** Se escribe para
+--     *restringir*. Es una app colaborativa: lo que uno agrega, los demás lo
+--     ven, y un valor por omisión que esconda lo de siempre se siente como
+--     falla.
+--   · Módulo **en beta** → **ausencia = no se ve.** Se escribe para *conceder*.
+--     Lo nuevo lo prueba a quien el super admin escoja, y nadie más se lo
+--     encuentra a medio terminar.
+--
+-- El super admin nunca se acota, ni siquiera en beta: `es_super()` gana.
 --
 -- Y lo que no hay que perder de vista: esto apaga *botones*. Lo que protege el
 -- dato son las políticas y los grants por columna. Cada módulo que se apague
 -- aquí se apaga también allá, y se prueba en la Etapa 3.
 create table if not exists perfiles_modulos (
   perfil_id    uuid not null references perfiles(id) on delete cascade,
-  modulo       text not null,
+  modulo       text not null references modulos(clave) on update cascade on delete cascade,
   puede_ver    boolean not null default true,
   puede_editar boolean not null default true,
   -- La llave primaria ya indexa `perfil_id` por ser la primera columna, y esa
@@ -463,4 +488,8 @@ create trigger clientes_touch before update on clientes
 
 drop trigger if exists clinico_touch on clientes_clinico;
 create trigger clinico_touch before update on clientes_clinico
+  for each row execute function tocar_actualizado_en();
+
+drop trigger if exists modulos_touch on modulos;
+create trigger modulos_touch before update on modulos
   for each row execute function tocar_actualizado_en();

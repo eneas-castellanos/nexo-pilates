@@ -31,7 +31,7 @@ Los datos clínicos y fiscales que captura la app son **datos personales sensibl
                                  │ RLS decide cada fila
                     ┌────────────▼─────────────┐
                     │   Supabase Postgres      │
-                    │   25 tablas normalizadas │
+                    │   26 tablas normalizadas │
                     │   perfiles: uid → rol    │
                     └────────────┬─────────────┘
                                  │ service_role (salta RLS)
