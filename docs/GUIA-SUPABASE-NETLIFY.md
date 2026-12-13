@@ -3,7 +3,7 @@
 Para Eneas, 3-dic-2026. Es la Etapa 2 del plan de Fase 3 vista desde el navegador:
 qué se oprime, en qué orden y cómo se sabe que quedó.
 
-**Lo que esta guía hace**: deja la base de datos creada, con sus 27 tablas, y los tres
+**Lo que esta guía hace**: deja la base de datos creada, con sus 28 tablas, y los tres
 ambientes —sandbox, producción local y Netlify— apuntando a ella.
 
 **Lo que esta guía NO hace**: no enciende el backend. Mientras `VITE_MODO` sea `local`,
@@ -66,7 +66,7 @@ del repo.
 
 ### Paso 1 — `supabase/01-schema.sql`
 
-Crea las 27 tablas, los 3 tipos enumerados, la vista de profesores, los dos *buckets*
+Crea las 28 tablas, los 3 tipos enumerados, la vista de profesores, los dos *buckets*
 privados de archivos y la única fila de configuración. **No borra nada.**
 
 Resultado esperado: `Success. No rows returned`.
@@ -106,7 +106,7 @@ etapa: hasta que yo los cuente, la Etapa 2 no se cierra.
 ### El archivo que NO se corre todavía
 
 `supabase/02-rls.sql` son las 44 políticas de acceso. **No lo corras.** Enciende la
-seguridad por fila en las 27 tablas y, como todavía no existe Supabase Auth, dejaría la
+seguridad por fila en las 28 tablas y, como todavía no existe Supabase Auth, dejaría la
 base cerrada para todos, incluida la app. Es la Etapa 3 y va con sus pruebas por rol,
 porque una política con un `or` de más abre todo sin dar ninguna señal.
 
@@ -241,7 +241,7 @@ dirección y no enruta por URL.
 # Parte 4 · Cómo se sabe que quedó
 
 1. Los siete renglones de `verificar-esquema.sql` en `OK`. **Pégamelos.**
-2. En el panel de Supabase, **Table Editor** muestra las 27 tablas; `salas` tiene dos
+2. En el panel de Supabase, **Table Editor** muestra las 28 tablas; `salas` tiene dos
    filas y `config` una.
 3. `grep VITE_SUPABASE_URL .env .env.produccion.local` devuelve **la misma URL** en los
    dos archivos, y es distinta de `https://nidcjjdvmiznzodhwqrq.supabase.co`, que es la

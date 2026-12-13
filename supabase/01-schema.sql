@@ -410,6 +410,17 @@ create table if not exists egresos (
   creado_en timestamptz not null default now()
 );
 
+-- Cupones. `negocio_id` es **de quién es la promoción**, y por lo tanto quién
+-- absorbe el descuento en su estado de resultados. No es dónde se canjea: eso
+-- lo dice `cupon_negocios`, abajo, y pueden ser distintos a propósito.
+--
+-- Eneas, 13-dic-2026: los tres negocios *comparten clientes y ofertas* para
+-- armar circuitos de ingresos —una alumna sale de su clase y pasa por un
+-- expreso con cupón—, pero cada uno lleva su propia administración y su propio
+-- P&L. Las dos cosas a la vez solo cuadran si se sabe quién paga la cortesía:
+-- si el estudio regala el café, el descuento es gasto del estudio y la
+-- cafetería cobra completo. Si no, el circuito se vería como una pérdida de la
+-- cafetería y nadie querría entrarle.
 create table if not exists cupones (
   id                 uuid primary key default gen_random_uuid(),
   negocio_id         uuid not null default '00000000-0000-4000-8000-9e6000000001' references negocios(id),
@@ -426,8 +437,25 @@ create table if not exists cupones (
   solo_cumple        boolean not null default false
 );
 
+-- Dónde vale un cupón. **Sin renglones vale solo en su propio negocio**, que es
+-- el caso de siempre y por eso no hay que escribir nada para que todo siga como
+-- está. Con renglones, los renglones son la lista completa: así se puede decir
+-- tanto «vale en los tres» como «es del estudio pero se canjea solo en la
+-- cafetería», que es justo el cupón del café de cortesía. Se eligió lista
+-- completa y no «negocios adicionales» para que no haya dos maneras de leer lo
+-- mismo.
+create table if not exists cupon_negocios (
+  cupon_id   uuid not null references cupones(id) on delete cascade,
+  negocio_id uuid not null references negocios(id) on delete cascade,
+  primary key (cupon_id, negocio_id)
+);
+
+-- `negocio_id` aquí es **dónde se canjeó**, que con las ofertas cruzadas ya no
+-- se puede deducir del cupón: el del estudio que se usa en la cafetería deja un
+-- uso en la cafetería. Por omisión es el estudio, como todo lo demás.
 create table if not exists cupon_usos (
   id         uuid primary key default gen_random_uuid(),
+  negocio_id uuid not null default '00000000-0000-4000-8000-9e6000000001' references negocios(id),
   cupon_id   uuid references cupones(id) on delete cascade,
   codigo     text,
   cliente_id uuid references clientes(id) on delete set null,
@@ -508,6 +536,7 @@ create table if not exists notificaciones_log (
 create index if not exists idx_ventas_negocio  on ventas(negocio_id, fecha);
 create index if not exists idx_egresos_negocio on egresos(negocio_id, fecha);
 create index if not exists idx_productos_negocio on productos(negocio_id);
+create index if not exists idx_cupon_usos_negocio on cupon_usos(negocio_id, fecha);
 
 -- ------------------------------------------------------------
 -- Storage

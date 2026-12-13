@@ -45,12 +45,12 @@ parece a nada de lo que viene. No hay nada que migrar: los datos de hoy son demo
 
    | # | Archivo | Qué deja | Cuándo |
    |---|---|---|---|
-   | 1 | `supabase/01-schema.sql` | las 27 tablas, 3 enums, la vista de profesores, los 2 buckets privados y la fila única de `config` | ahora |
+   | 1 | `supabase/01-schema.sql` | las 28 tablas, 3 enums, la vista de profesores, los 2 buckets privados y la fila única de `config` | ahora |
    | 2 | `supabase/03-salas.sql` | las dos áreas del estudio con sus ids fijos | ahora, justo después |
    | 3 | `supabase/02-rls.sql` | las 44 políticas de acceso | **Etapa 3**, con sus pruebas, no ahora |
 
    `01` y `03` son idempotentes: se pueden volver a correr sin romper nada. `02` no se
-   corre todavía a propósito: enciende RLS en las 27 tablas y, sin Auth, deja la base
+   corre todavía a propósito: enciende RLS en las 28 tablas y, sin Auth, deja la base
    cerrada para todos. Primero se comprueba que el esquema quedó bien.
 3. **Pasar a Claude la URL y la llave publicable** (botón *Connect*, o *Settings → API
    Keys*): la `sb_publishable_…`, que es la que viaja al navegador. **La `sb_secret_…`

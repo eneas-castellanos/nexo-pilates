@@ -100,7 +100,8 @@ begin
     'clientes','clientes_clinico','clientes_zonas','clientes_alerta_salud','profesores','perfiles',
     'salas','categorias','tipos_clase','clases','reservas','lista_espera',
     'paquetes','compras','pagos','productos','ventas','egresos',
-    'cupones','cupon_usos','invitados','avisos','config','notificaciones_log',
+    'cupones','cupon_usos','cupon_negocios','invitados','avisos','config',
+    'notificaciones_log',
     'modulos','perfiles_modulos','negocios'
   ] loop
     execute format('alter table public.%I enable row level security', t);
@@ -320,6 +321,20 @@ create policy cupones_alumno_vigentes on cupones
   using (activo
          and (desde is null or desde <= current_date)
          and (hasta is null or hasta >= current_date));
+
+-- Dónde vale cada cupón. Sigue a `cupones`, no a `negocios`: el alumno que está
+-- canjeando necesita saber si su código sirve en la cafetería, y eso es parte de
+-- validar el código. Pero solo lo lee de un cupón que ya pudo ver, y la lista
+-- completa de promociones sigue siendo del admin.
+create policy cupon_negocios_admin on cupon_negocios
+  for all to authenticated using (es_admin()) with check (es_admin());
+create policy cupon_negocios_leer on cupon_negocios
+  for select to authenticated
+  using (exists (select 1 from cupones c
+                 where c.id = cupon_negocios.cupon_id
+                   and c.activo
+                   and (c.desde is null or c.desde <= current_date)
+                   and (c.hasta is null or c.hasta >= current_date)));
 
 -- ------------------------------------------------------------
 -- Invitados — el alumno gestiona los que él invitó.
