@@ -30,7 +30,24 @@ Supabase.** No al chat, no a un archivo, no a Netlify. Más abajo se dice cuál 
 
 # Parte 1 · Supabase
 
-## 1.1 Crear el proyecto
+## 1.1 El proyecto — primero mira si ya lo tienes
+
+> **Comprobado el 13-dic-2026**: el proyecto `nidcjjdvmiznzodhwqrq` que trae `.env`
+> **está vivo y su llave sirve**. Al pedirle la tabla `clientes` contesta *«Could not find
+> the table public.clientes»*, que es la respuesta de quien ya te dejó entrar y no tiene
+> lo que pides: la base está **vacía**, no cerrada. La nota del 3-dic que lo daba por
+> inservible leyó mal un 401 de la raíz, que ahí es normal.
+>
+> Así que **no hace falta crear nada**: se le corre el esquema a ese y `.env` ya apunta
+> bien. Lo único viejo son sus llaves, del formato `eyJ…` que Supabase retira a
+> principios de 2027; en *Settings → API Keys* puedes ver si el panel ya te ofrece una
+> **Publishable key** nueva y usar esa.
+>
+> Si prefieres empezar en limpio, crea uno nuevo con los pasos de abajo y cambia la URL y
+> la llave en los dos `.env` y en Netlify. Las dos rutas terminan igual; la primera es
+> tres minutos más corta.
+
+## 1.1 bis · Si vas a crear uno nuevo
 
 1. Entra a `supabase.com/dashboard` y oprime **New project**.
 2. **Organization**: la tuya. Si es la primera vez, créala con tu nombre o «Artica
@@ -92,7 +109,7 @@ veredicto en `OK` o `REVISAR`.
 
 | prueba | esperado |
 |---|---|
-| tablas | 24 |
+| tablas | 30 |
 | enums | 3 |
 | llaves foráneas | 20 o más |
 | índices | 30 o más |
@@ -105,7 +122,7 @@ etapa: hasta que yo los cuente, la Etapa 2 no se cierra.
 
 ### El archivo que NO se corre todavía
 
-`supabase/02-rls.sql` son las 44 políticas de acceso. **No lo corras.** Enciende la
+`supabase/02-rls.sql` son las 55 políticas de acceso. **No lo corras.** Enciende la
 seguridad por fila en las 30 tablas y, como todavía no existe Supabase Auth, dejaría la
 base cerrada para todos, incluida la app. Es la Etapa 3 y va con sus pruebas por rol,
 porque una política con un `or` de más abre todo sin dar ninguna señal.
