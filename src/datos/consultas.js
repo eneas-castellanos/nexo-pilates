@@ -156,10 +156,20 @@ export function datosPyL(t, mes) {
   t.pagos.forEach(p => { if ((p.fecha || "").slice(0, 7) === mes) ingC += Number(p.monto); });
   t.ventas.forEach(v => { if ((v.fecha || "").slice(0, 7) === mes) { ingP += Number(v.monto); cogs += Number(v.costo_total || 0); } });
   const egresos = t.egresos.filter(e => (e.fecha || "").slice(0, 7) === mes);
-  const porCat = {}; egresos.forEach(e => { porCat[e.categoria] = (porCat[e.categoria] || 0) + Number(e.monto); });
+  // Dos columnas, no una: `porCat` es lo que se causó en el mes y `porCatPag`
+  // lo que de eso ya se pagó. Los ingresos no llevan el par porque ya son
+  // dinero cobrado —salen de `pagos` y de `ventas`—, así que `utilidadPag` es
+  // flujo de verdad y no una mezcla de criterios.
+  const porCat = {}, porCatPag = {};
+  egresos.forEach(e => {
+    porCat[e.categoria] = (porCat[e.categoria] || 0) + Number(e.monto);
+    if (e.pagado_en) porCatPag[e.categoria] = (porCatPag[e.categoria] || 0) + Number(e.monto);
+  });
   const totE = egresos.reduce((s, e) => s + Number(e.monto), 0);
+  const totPag = egresos.reduce((s, e) => s + (e.pagado_en ? Number(e.monto) : 0), 0);
   const ingresos = ingC + ingP, utilBruta = ingresos - cogs, utilidad = utilBruta - totE;
-  return { ingC, ingP, cogs, porCat, totE, ingresos, utilBruta, utilidad };
+  return { ingC, ingP, cogs, porCat, porCatPag, totE, totPag, porPagar: totE - totPag,
+           ingresos, utilBruta, utilidad, utilidadPag: utilBruta - totPag };
 }
 
 /* ---- Notificaciones del mes (cumpleaños, aniversarios) ---- */

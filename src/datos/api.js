@@ -645,6 +645,15 @@ export function guardarEgreso(id, d) {
   return ok("Gasto registrado $" + monto.toLocaleString("es-MX") + " · " + fila.categoria + " · " + fmtFecha(fila.fecha), { mes: fila.fecha.slice(0, 7) });
 }
 export function borrarEgreso(id) { almacen.eliminar("egresos", id); return ok("Gasto eliminado"); }
+/* Marca un gasto como pagado de verdad, o le quita la marca. La fecha la pone
+   el día en que se palomea, que es el dato que de otro modo se pierde: un
+   boolean diría «sí» y nunca «cuándo». Se puede desmarcar, porque palomear por
+   error es más fácil que corregirlo en la base. */
+export function marcarEgresoPagado(id, pagado) {
+  const e = almacen.buscar("egresos", id); if (!e) return err("Gasto no encontrado");
+  almacen.actualizar("egresos", id, { pagado_en: pagado ? hoyStr() : null });
+  return ok(pagado ? "Pago confirmado" : "Marcado como pendiente de pago");
+}
 export function registrarNomina(profesorId, mes, monto) {
   const p = almacen.buscar("profesores", profesorId); if (!p) return err("Profesor no encontrado");
   const concepto = "Pago " + p.nombre + " " + mes;

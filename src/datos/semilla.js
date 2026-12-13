@@ -177,8 +177,8 @@ export function semilla() {
     { id: ID.venta(2), negocio_id: NEGOCIO.estudio, fecha: hoy, producto_id: ID.prod(2), nombre_producto: "Agua mineral 600 ml", cantidad: 1, monto: 25, costo_total: 10, metodo: "Efectivo", cliente_id: null, cupon_codigo: null, creado_en: hoy },
   ];
   const egresos = [
-    { id: ID.egr(1), negocio_id: NEGOCIO.estudio, fecha: sumarDias(hoy, -6), categoria: "Renta", monto: 12000, metodo: "Transferencia", concepto: "Renta del local", creado_en: hoy },
-    { id: ID.egr(2), negocio_id: NEGOCIO.estudio, fecha: sumarDias(hoy, -4), categoria: "Servicios", monto: 1350, metodo: "Transferencia", concepto: "Luz e internet", creado_en: hoy },
+    { id: ID.egr(1), negocio_id: NEGOCIO.estudio, fecha: sumarDias(hoy, -6), categoria: "Renta", monto: 12000, metodo: "Transferencia", concepto: "Renta del local", pagado_en: sumarDias(hoy, -6), creado_en: hoy },
+    { id: ID.egr(2), negocio_id: NEGOCIO.estudio, fecha: sumarDias(hoy, -4), categoria: "Servicios", monto: 1350, metodo: "Transferencia", concepto: "Luz e internet", pagado_en: null, creado_en: hoy },
   ];
   const cupones = [
     { id: ID.cupon(1), negocio_id: NEGOCIO.estudio, nombre: "Cumpleaños", codigo: "CUMPLE15", tipo: "pct", valor: 15, desde: null, hasta: null, limite: null, usados: 2, activo: true, una_vez_por_alumno: true, solo_cumple: true },

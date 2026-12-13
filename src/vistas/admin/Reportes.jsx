@@ -8,6 +8,7 @@ import NavMeses, { mesLabel } from "../../ui/NavMeses.jsx";
 import { hoyStr, fmtFecha, fmtDinero, fmtTs, claseYaPaso, hm, METODOS, MESES } from "../../utiles.js";
 import Icono from "../../ui/Icono.jsx";
 import { Seccion, Stat } from "../../ui/Indice.jsx";
+import Beta from "../../ui/Beta.jsx";
 
 const der = { textAlign: "right" };
 const rojo = { textAlign: "right", color: "var(--rojo)" };
@@ -51,7 +52,7 @@ export default function Reportes() {
 }
 
 function Desplegable({ id, abiertos, setAbiertos }) { const ab = abiertos[id]; return <button className="btn ghost mini" style={{ width: 24, padding: "2px 0", fontWeight: 800 }} onClick={() => setAbiertos({ ...abiertos, [id]: !ab })}>{ab ? "−" : "+"}</button>; }
-const FilaDet = ({ texto, monto, neg }) => <tr><td style={{ paddingLeft: 38, color: "var(--gris)", fontSize: 13 }}>↳ {texto}</td><td style={{ textAlign: "right", fontSize: 13, color: neg ? "var(--rojo)" : "var(--gris)" }}>{neg ? "−" : ""}{fmtDinero(monto)}</td></tr>;
+const FilaDet = ({ texto, monto, neg, pag }) => <tr><td style={{ paddingLeft: 38, color: "var(--gris)", fontSize: 13 }}>↳ {texto}</td><td style={{ textAlign: "right", fontSize: 13, color: neg ? "var(--rojo)" : "var(--gris)" }}>{neg ? "−" : ""}{fmtDinero(monto)}</td><td style={{ textAlign: "right", fontSize: 13, color: "var(--gris)" }}>{pag === undefined ? "" : pag ? "−" + fmtDinero(monto) : "—"}</td></tr>;
 
 function PyL({ t, mes, p, toast }) {
   const [ab, setAb] = useState({});
@@ -60,26 +61,34 @@ function PyL({ t, mes, p, toast }) {
   const egsMes = t.egresos.filter(e => e.fecha.slice(0, 7) === mes);
   function exportar() {
     const [a, mm] = mes.split("-");
-    const filas = [["ESTADO DE RESULTADOS — NEXO PILATES & FUNCTIONAL HUB"], ["Periodo", MESES[Number(mm) - 1] + " " + a], [], ["Concepto", "Monto"], ["Ingresos por clases y paquetes", p.ingC], ["Ingresos por productos", p.ingP], ["Total ingresos", p.ingresos], ["(-) Costo de productos vendidos", -p.cogs], ["Utilidad bruta", p.utilBruta]];
-    Object.entries(p.porCat).sort((x, y) => y[1] - x[1]).forEach(([c, mn]) => filas.push(["(-) " + c, -mn]));
-    filas.push(["Total egresos operativos", -p.totE], ["UTILIDAD NETA", p.utilidad]);
+    const filas = [["ESTADO DE RESULTADOS — NEXO PILATES & FUNCTIONAL HUB"], ["Periodo", MESES[Number(mm) - 1] + " " + a], [], ["Concepto", "Monto", "Pagado"], ["Ingresos por clases y paquetes", p.ingC], ["Ingresos por productos", p.ingP], ["Total ingresos", p.ingresos], ["(-) Costo de productos vendidos", -p.cogs], ["Utilidad bruta", p.utilBruta]];
+    filas.push([], ["Egresos", "Estimado", "Pagado"]);
+    Object.entries(p.porCat).sort((x, y) => y[1] - x[1]).forEach(([c, mn]) => filas.push(["(-) " + c, -mn, -(p.porCatPag[c] || 0)]));
+    filas.push(["Total egresos operativos", -p.totE, -p.totPag], ["Pendiente de pago", p.porPagar],
+               ["UTILIDAD NETA", p.utilidad, p.utilidadPag]);
     csv(filas, "nexo-PyL-" + mes + ".csv"); toast("P&L descargado");
   }
   return (<div className="card"><Seccion n={1} ico="pyl">Estado de resultados (P&L)</Seccion>
-    <p style={{ fontSize: 12, color: "var(--gris)", marginBottom: 8 }}>Toca el <b>+</b> de cualquier concepto para desplegar su detalle.</p>
+    <p style={{ fontSize: 12, color: "var(--gris)", marginBottom: 8 }}>Toca el <b>+</b> de cualquier concepto para desplegar su detalle. <b>Estimado</b> es lo que se causó en el mes; <b>pagado</b> es lo que ya salió de la caja, según la palomita de cada gasto. Los ingresos no llevan ese par porque ya son dinero cobrado.</p>
     <table><tbody>
-      <tr><td><Desplegable id="ingc" abiertos={ab} setAbiertos={setAb} /> <b>Ingresos por clases y paquetes</b></td><td style={der}>{fmtDinero(p.ingC)}</td></tr>
+      <tr><td><Desplegable id="ingc" abiertos={ab} setAbiertos={setAb} /> <b>Ingresos por clases y paquetes</b></td><td style={der}>{fmtDinero(p.ingC)}</td><td /></tr>
       {ab.ingc && Object.entries(detC).sort((x, y) => y[1] - x[1]).map(([k, mo]) => <FilaDet key={k} texto={k} monto={mo} />)}
-      <tr><td><Desplegable id="ingp" abiertos={ab} setAbiertos={setAb} /> <b>Ingresos por productos</b></td><td style={der}>{fmtDinero(p.ingP)}</td></tr>
+      <tr><td><Desplegable id="ingp" abiertos={ab} setAbiertos={setAb} /> <b>Ingresos por productos</b></td><td style={der}>{fmtDinero(p.ingP)}</td><td /></tr>
       {ab.ingp && Object.entries(detP).sort((x, y) => y[1] - x[1]).map(([k, mo]) => <FilaDet key={k} texto={k} monto={mo} />)}
-      <tr><td style={der}><b>Total ingresos</b></td><td style={der}><b>{fmtDinero(p.ingresos)}</b></td></tr>
-      <tr><td style={{ color: "var(--gris)" }}>(−) Costo de productos vendidos</td><td style={rojo}>−{fmtDinero(p.cogs)}</td></tr>
-      <tr><td style={der}><b>Utilidad bruta</b></td><td style={der}><b>{fmtDinero(p.utilBruta)}</b></td></tr>
-      {Object.entries(p.porCat).sort((x, y) => y[1] - x[1]).map(([c, mo], ix) => { const id = "eg" + ix; return [
-        <tr key={id}><td style={{ color: "var(--gris)" }}><Desplegable id={id} abiertos={ab} setAbiertos={setAb} /> (−) {c}</td><td style={rojo}>−{fmtDinero(mo)}</td></tr>,
-        ...(ab[id] ? egsMes.filter(e => e.categoria === c).sort((x, y) => y.monto - x.monto).map(e => <FilaDet key={e.id} texto={(e.concepto || "(sin concepto)") + " · " + fmtFecha(e.fecha) + (e.metodo ? " · " + e.metodo : "")} monto={e.monto} neg />) : [])]; })}
-      <tr><td style={der}><b>Total egresos operativos</b></td><td style={rojo}><b>−{fmtDinero(p.totE)}</b></td></tr>
-      <tr><td style={{ ...der, fontSize: 15 }}><b>Utilidad neta</b></td><td style={der}><b style={{ color: p.utilidad >= 0 ? "var(--ok)" : "var(--rojo)", fontFamily: "var(--display)", fontSize: 20 }}>{p.utilidad < 0 ? "−" : ""}{fmtDinero(Math.abs(p.utilidad))}</b></td></tr>
+      <tr><td style={der}><b>Total ingresos</b></td><td style={der}><b>{fmtDinero(p.ingresos)}</b></td><td /></tr>
+      <tr><td style={{ color: "var(--gris)" }}>(−) Costo de productos vendidos</td><td style={rojo}>−{fmtDinero(p.cogs)}</td><td /></tr>
+      <tr><td style={der}><b>Utilidad bruta</b></td><td style={der}><b>{fmtDinero(p.utilBruta)}</b></td><td /></tr>
+      <tr><td style={{ fontSize: 11, letterSpacing: ".6px", textTransform: "uppercase", color: "var(--gris)", paddingTop: 14 }}>Egresos <Beta /></td>
+        <td style={{ ...der, fontSize: 11, letterSpacing: ".6px", textTransform: "uppercase", color: "var(--gris)", paddingTop: 14 }}>Estimado</td>
+        <td style={{ ...der, fontSize: 11, letterSpacing: ".6px", textTransform: "uppercase", color: "var(--gris)", paddingTop: 14 }}>Pagado</td></tr>
+      {Object.entries(p.porCat).sort((x, y) => y[1] - x[1]).map(([c, mo], ix) => { const id = "eg" + ix; const pg = p.porCatPag[c] || 0; return [
+        <tr key={id}><td style={{ color: "var(--gris)" }}><Desplegable id={id} abiertos={ab} setAbiertos={setAb} /> (−) {c}</td><td style={rojo}>−{fmtDinero(mo)}</td><td style={pg ? rojo : { ...der, color: "var(--gris)" }}>{pg ? "−" + fmtDinero(pg) : "—"}</td></tr>,
+        ...(ab[id] ? egsMes.filter(e => e.categoria === c).sort((x, y) => y.monto - x.monto).map(e => <FilaDet key={e.id} texto={(e.concepto || "(sin concepto)") + " · " + fmtFecha(e.fecha) + (e.metodo ? " · " + e.metodo : "")} monto={e.monto} neg pag={!!e.pagado_en} />) : [])]; })}
+      <tr><td style={der}><b>Total egresos operativos</b></td><td style={rojo}><b>−{fmtDinero(p.totE)}</b></td><td style={rojo}><b>−{fmtDinero(p.totPag)}</b></td></tr>
+      {p.porPagar > 0 && <tr><td style={{ ...der, color: "var(--ambar)" }}>Pendiente de pago</td><td colSpan={2} style={{ ...der, color: "var(--ambar)" }}><b>{fmtDinero(p.porPagar)}</b></td></tr>}
+      <tr><td style={{ ...der, fontSize: 15 }}><b>Utilidad neta</b></td>
+        <td style={der}><b style={{ color: p.utilidad >= 0 ? "var(--ok)" : "var(--rojo)", fontFamily: "var(--display)", fontSize: 20 }}>{p.utilidad < 0 ? "−" : ""}{fmtDinero(Math.abs(p.utilidad))}</b></td>
+        <td style={der}><b style={{ color: p.utilidadPag >= 0 ? "var(--ok)" : "var(--rojo)", fontFamily: "var(--display)", fontSize: 20 }}>{p.utilidadPag < 0 ? "−" : ""}{fmtDinero(Math.abs(p.utilidadPag))}</b></td></tr>
     </tbody></table>
     <div style={{ marginTop: 14 }}><button className="btn sec" onClick={exportar}><Icono n="abajo" /> Descargar P&L (CSV)</button></div></div>);
 }
@@ -114,14 +123,22 @@ function Cartera({ t, mes }) {
 }
 
 function PagoPersonal({ t, mes, ejecutar }) {
-  const filas = t.profesores.map(p => { const n = q.clasesImpartidasMes(t, p.id, mes); const pago = p.pago_tipo === "clase" ? n * Number(p.pago_monto || 0) : p.pago_tipo === "mensual" ? Number(p.pago_monto || 0) : 0; const ya = t.egresos.some(e => e.categoria === "Nómina" && e.concepto === "Pago " + p.nombre + " " + mes); return { p, n, pago, ya }; });
+  const filas = t.profesores.map(p => { const n = q.clasesImpartidasMes(t, p.id, mes); const pago = p.pago_tipo === "clase" ? n * Number(p.pago_monto || 0) : p.pago_tipo === "mensual" ? Number(p.pago_monto || 0) : 0; const eg = t.egresos.find(e => e.categoria === "Nómina" && e.concepto === "Pago " + p.nombre + " " + mes); return { p, n, pago, eg }; });
   const tot = filas.reduce((s, f) => s + f.pago, 0);
+  // Lo que se le debe al personal: lo calculado menos lo que ya tiene palomita.
+  const deuda = filas.reduce((s, f) => s + (f.eg && f.eg.pagado_en ? 0 : f.pago), 0);
   return (<div className="card"><Seccion n={4} ico="dinero">Pago al personal — {MESES[Number(mes.slice(5, 7)) - 1]}</Seccion>
-    <table><thead><tr><th>Instructor</th><th>Esquema</th><th>Clases impartidas</th><th>A pagar</th><th></th></tr></thead><tbody>
+    <table><thead><tr><th>Instructor</th><th>Esquema</th><th>Clases impartidas</th><th>A pagar</th><th>Pago <Beta /></th></tr></thead><tbody>
       {!filas.length && <tr><td colSpan={5} className="vacio">Registra profesores con su esquema de pago</td></tr>}
-      {filas.map(({ p, n, pago, ya }) => <tr key={p.id}><td><b>{p.nombre}</b></td><td>{p.pago_tipo === "clase" ? fmtDinero(p.pago_monto || 0) + " / clase" : p.pago_tipo === "mensual" ? "Salario fijo" : <span className="chip gris">Sin definir</span>}</td><td>{n}</td><td><b>{fmtDinero(pago)}</b></td>
-        <td>{pago > 0 && (ya ? <span className="chip ok">En egresos</span> : <button className="btn mini sec" onClick={() => ejecutar(api.registrarNomina, p.id, mes, pago)}>Registrar egreso</button>)}</td></tr>)}
-      {filas.length > 0 && <tr><td colSpan={3} style={der}><b>Total nómina</b></td><td colSpan={2}><b>{fmtDinero(tot)}</b></td></tr>}
+      {filas.map(({ p, n, pago, eg }) => <tr key={p.id}><td><b>{p.nombre}</b></td><td>{p.pago_tipo === "clase" ? fmtDinero(p.pago_monto || 0) + " / clase" : p.pago_tipo === "mensual" ? "Salario fijo" : <span className="chip gris">Sin definir</span>}</td><td>{n}</td><td><b>{fmtDinero(pago)}</b></td>
+        <td>{pago > 0 && (eg
+          ? <label className="pagado-chk" title={eg.pagado_en ? "Pagado el " + fmtFecha(eg.pagado_en) : "Registrado en egresos, todavía sin pagar"}>
+              <input type="checkbox" checked={!!eg.pagado_en} onChange={ev => ejecutar(api.marcarEgresoPagado, eg.id, ev.target.checked)} />
+              {eg.pagado_en ? <span className="chip ok">Pagado {fmtFecha(eg.pagado_en)}</span> : <span className="chip ambar">Por pagar</span>}
+            </label>
+          : <button className="btn mini sec" onClick={() => ejecutar(api.registrarNomina, p.id, mes, pago)}>Registrar egreso</button>)}</td></tr>)}
+      {filas.length > 0 && <tr><td colSpan={3} style={der}><b>Total nómina</b></td><td><b>{fmtDinero(tot)}</b></td>
+        <td>{deuda > 0 ? <b style={{ color: "var(--ambar)" }}>Falta pagar {fmtDinero(deuda)}</b> : tot > 0 && <span className="chip ok">Todo pagado</span>}</td></tr>}
     </tbody></table></div>);
 }
 

@@ -238,6 +238,10 @@ construyó. Lo único que entró es la costura para que quepa.
 
 **Lo que falta decidir cuando se retome**:
 
+- [ ] **Qué se considera «pagado» en la nómina.** La palomita dice que el gasto salió de la caja,
+      no que el instructor haya recibido el dinero. Mientras sea la misma persona la que paga y
+      la que palomea, da igual; si un día alguien más captura, hay que decidir si la palomita es
+      del que paga o del que confirma que le pagaron.
 - [ ] **Los gastos compartidos.** La renta y la luz son del local, no de un negocio, y hoy caen
       enteras en el estudio porque es el valor por omisión. Mientras la cafetería no abra da igual;
       el día que abra, un P&L que le cargue $0 de renta a la cafetería la hace ver más rentable de

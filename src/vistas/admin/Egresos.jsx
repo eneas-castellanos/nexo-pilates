@@ -8,6 +8,7 @@ import NavMeses from "../../ui/NavMeses.jsx";
 import { hoyStr, fmtFecha, fmtDinero, METODOS, MESES } from "../../utiles.js";
 import Icono from "../../ui/Icono.jsx";
 import { Stat } from "../../ui/Indice.jsx";
+import Beta from "../../ui/Beta.jsx";
 
 export const CAT_EGRESOS = ["Renta", "Luz", "Agua", "Artículos de limpieza", "Papelería", "Nómina", "Mantenimiento", "Servicios", "Otro"];
 
@@ -16,6 +17,10 @@ export default function Egresos() {
   const [mes, setMes] = useState(hoyStr().slice(0, 7));
   const lista = t.egresos.filter(e => e.fecha.slice(0, 7) === mes).sort((a, b) => b.fecha.localeCompare(a.fecha));
   const total = lista.reduce((s, e) => s + Number(e.monto), 0);
+  // Causado contra pagado. La app no está ligada al banco, así que la palomita
+  // es la única manera de saber qué salió de verdad de la caja.
+  const pagado = lista.reduce((s, e) => s + (e.pagado_en ? Number(e.monto) : 0), 0);
+  const porPagar = total - pagado;
   const porCat = {}; lista.forEach(e => { porCat[e.categoria] = (porCat[e.categoria] || 0) + Number(e.monto); });
   const abrirEgreso = id => abrir(<ModalEgreso egresoId={id} alGuardar={m => setMes(m)} />);
   return (<>
@@ -23,11 +28,17 @@ export default function Egresos() {
     <NavMeses mes={mes} setMes={setMes} meses={q.mesesConActividad(t)} extra={<button className="btn" onClick={() => abrirEgreso(null)}>+ Registrar gasto</button>} />
     <div className="grid grid-4" style={{ marginBottom: 18 }}>
       <Stat n={1} tono="warn" num={fmtDinero(total)} lbl={"Egresos de " + MESES[Number(mes.slice(5, 7)) - 1]} />
-      <Stat n={2} num={lista.length} lbl="Gastos registrados" /></div>
+      <Stat n={2} num={lista.length} lbl="Gastos registrados" />
+      <Stat n={3} tono="ok" num={fmtDinero(pagado)} lbl="Ya pagado" beta />
+      <Stat n={4} tono={porPagar > 0 ? "warn" : undefined} num={fmtDinero(porPagar)} lbl="Pendiente de pago" beta /></div>
     {Object.keys(porCat).length > 0 && <div className="leyenda" style={{ marginBottom: 14 }}>{Object.entries(porCat).sort((a, b) => b[1] - a[1]).map(([c, m]) => <span key={c} className="chip gris">{c}: {fmtDinero(m)}</span>)}</div>}
-    <div className="card"><table><thead><tr><th>Fecha</th><th>Categoría</th><th>Concepto</th><th>Método</th><th>Monto</th><th></th></tr></thead><tbody>
-      {!lista.length && <tr><td colSpan={6} className="vacio">Sin gastos este mes</td></tr>}
+    <div className="card"><table><thead><tr><th>Fecha</th><th>Categoría</th><th>Concepto</th><th>Método</th><th>Monto</th><th>Pagado <Beta /></th><th></th></tr></thead><tbody>
+      {!lista.length && <tr><td colSpan={7} className="vacio">Sin gastos este mes</td></tr>}
       {lista.map(e => <tr key={e.id}><td>{fmtFecha(e.fecha)}</td><td><b>{e.categoria}</b></td><td>{e.concepto || "—"}</td><td>{e.metodo || "—"}</td><td><b style={{ color: "var(--rojo)" }}>{fmtDinero(e.monto)}</b></td>
+        <td><label className="pagado-chk" title={e.pagado_en ? "Pagado el " + fmtFecha(e.pagado_en) : "Todavía no se paga"}>
+          <input type="checkbox" checked={!!e.pagado_en} onChange={ev => ejecutar(api.marcarEgresoPagado, e.id, ev.target.checked)} />
+          {e.pagado_en ? <span className="chip ok">{fmtFecha(e.pagado_en)}</span> : <span className="chip gris">Por pagar</span>}
+        </label></td>
         <td><div className="acciones"><button className="btn mini ghost" onClick={() => abrirEgreso(e.id)}><Icono n="editar" t={15} /></button><button className="btn mini ghost" onClick={() => { if (confirm("¿Eliminar este gasto?")) ejecutar(api.borrarEgreso, e.id); }}><Icono n="borrar" t={15} /></button></div></td></tr>)}
     </tbody></table></div>
   </>);

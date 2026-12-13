@@ -399,15 +399,27 @@ create table if not exists ventas (
   creado_en       timestamptz not null default now()
 );
 
+-- Egresos. `fecha` es cuándo se causó el gasto; `pagado_en` es cuándo se pagó
+-- de verdad, y **en nulo significa que todavía no se paga**.
+--
+-- Eneas, 13-dic-2026, al decidir no ligar la app a una cuenta de banco: *«uno
+-- es un egreso planificado y el otro es un egreso realmente pagado»*. Sin esa
+-- distinción, registrar la nómina del mes y pagarla son el mismo acto para la
+-- app, y el P&L no puede decir cuánto se debe todavía.
+--
+-- Es una fecha y no un `boolean` porque «ya se pagó» siempre lleva pegado un
+-- «¿cuándo?», y una palomita obliga a volver a preguntarlo después. Nulo es la
+-- respuesta de un gasto que aún no se paga, más honesta que un false.
 create table if not exists egresos (
   id         uuid primary key default gen_random_uuid(),
   negocio_id uuid not null default '00000000-0000-4000-8000-9e6000000001' references negocios(id),
   fecha      date not null default current_date,
-  categoria text,
-  monto     numeric(10,2) not null,
-  metodo    text,
-  concepto  text,
-  creado_en timestamptz not null default now()
+  categoria  text,
+  monto      numeric(10,2) not null,
+  metodo     text,
+  concepto   text,
+  pagado_en  date,
+  creado_en  timestamptz not null default now()
 );
 
 -- Cupones. `negocio_id` es **de quién es la promoción**, y por lo tanto quién
@@ -535,6 +547,9 @@ create table if not exists notificaciones_log (
 -- recorre por fecha, así que van juntos en el mismo índice.
 create index if not exists idx_ventas_negocio  on ventas(negocio_id, fecha);
 create index if not exists idx_egresos_negocio on egresos(negocio_id, fecha);
+-- Lo que falta por pagar se consulta seguido y casi siempre es poco: índice
+-- parcial, que solo indexa los renglones que todavía deben algo.
+create index if not exists idx_egresos_por_pagar on egresos(fecha) where pagado_en is null;
 create index if not exists idx_productos_negocio on productos(negocio_id);
 create index if not exists idx_cupon_usos_negocio on cupon_usos(negocio_id, fecha);
 
