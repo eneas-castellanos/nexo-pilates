@@ -596,6 +596,91 @@ export function guardarAviso(id, d) {
 }
 export function alternarAviso(id) { const a = almacen.buscar("avisos", id); almacen.actualizar("avisos", id, { activo: !a.activo }); return ok(a.activo ? "Aviso oculto" : "Aviso publicado"); }
 export function borrarAviso(id) { almacen.eliminar("avisos", id); return ok("Aviso eliminado"); }
+
+/* ---- Políticas del estudio ---- */
+/*
+   El reglamento se arma con las reglas que la app ya obedece (RENGLONES en
+   consultas.js). Lo que se guarda aquí son decisiones sobre él, nunca el texto
+   armado: si se guardara el texto, volvería a poder contradecir a la app, que
+   es justo lo que esto viene a quitar.
+*/
+
+/**
+ * Muestra u oculta uno de los renglones derivados.
+ *
+ * Mostrar **borra la fila** en vez de escribir `visible = true`: la ausencia ya
+ * significa «se muestra», y tener dos maneras de decir lo mismo haría que un
+ * renglón se comportara distinto según si alguien lo tocó alguna vez.
+ */
+export function mostrarRenglonPolitica(clave, mostrar) {
+  if (!q.RENGLONES.some(x => x.clave === clave)) return err("Ese renglón no existe");
+  const fila = (t().politicas || []).find(f => f.clave === clave);
+  if (mostrar) {
+    if (fila) almacen.eliminar("politicas", fila.id);
+    return ok("Renglón visible en el reglamento");
+  }
+  if (fila) almacen.actualizar("politicas", fila.id, { visible: false, actualizado_en: ahora() });
+  else almacen.insertar("politicas", { id: uuid(), clave, texto: null, visible: false, orden: 0, actualizado_en: ahora() });
+  return ok("Renglón oculto — deja de aparecer en el reglamento");
+}
+
+/** Alta o edición de un renglón propio: lo que ningún dato del estudio sabe. */
+export function guardarRenglonPolitica(id, texto) {
+  const tx = limpio(texto);
+  if (!tx) return err("Escribe el texto del renglón");
+  if (id) {
+    const f = almacen.buscar("politicas", id);
+    if (!f) return err("Ese renglón ya no existe");
+    if (f.clave) return err("Ese renglón lo arma la app con las reglas del estudio; su texto no se escribe a mano");
+    almacen.actualizar("politicas", id, { texto: tx, actualizado_en: ahora() });
+    return ok("Renglón actualizado");
+  }
+  const orden = (t().politicas || []).filter(f => !f.clave).reduce((m, f) => Math.max(m, f.orden || 0), 0) + 1;
+  almacen.insertar("politicas", { id: uuid(), clave: null, texto: tx, visible: true, orden, actualizado_en: ahora() });
+  return ok("Renglón agregado al reglamento");
+}
+
+export function borrarRenglonPolitica(id) {
+  const f = almacen.buscar("politicas", id);
+  if (!f) return err("Ese renglón ya no existe");
+  if (f.clave) return err("Ese renglón no se borra: se oculta, y vuelve si cambias de opinión");
+  almacen.eliminar("politicas", id);
+  return ok("Renglón eliminado");
+}
+
+/** Muestra u oculta un renglón propio, sin perder su texto. */
+export function alternarRenglonPolitica(id) {
+  const f = almacen.buscar("politicas", id);
+  if (!f || f.clave) return err("Ese renglón no se puede ocultar así");
+  almacen.actualizar("politicas", id, { visible: !f.visible, actualizado_en: ahora() });
+  return ok(f.visible ? "Renglón oculto" : "Renglón visible en el reglamento");
+}
+
+/** Sube o baja un renglón propio intercambiando el orden con su vecino. */
+export function moverRenglonPolitica(id, dir) {
+  const propios = (t().politicas || []).filter(f => !f.clave)
+    .sort((a, b) => ((a.orden || 0) - (b.orden || 0)) || String(a.id).localeCompare(String(b.id)));
+  const i = propios.findIndex(f => f.id === id);
+  if (i < 0) return err("Ese renglón ya no existe");
+  const j = i + (dir < 0 ? -1 : 1);
+  if (j < 0 || j >= propios.length) return err("Ya está en el extremo");
+  // Se reescriben los dos órdenes con la posición final, no se intercambian los
+  // valores: dos renglones pueden traer el mismo `orden` de una importación.
+  almacen.actualizar("politicas", propios[i].id, { orden: j + 1, actualizado_en: ahora() });
+  almacen.actualizar("politicas", propios[j].id, { orden: i + 1, actualizado_en: ahora() });
+  return ok("Renglón movido");
+}
+
+/**
+ * Cambia entre el reglamento armado y el párrafo escrito a mano.
+ *
+ * El texto libre de `config.politicas` no se toca al apagar el modo manual: el
+ * estudio que lo escribió lo recupera entero si vuelve.
+ */
+export function usarPoliticasManuales(manual) {
+  almacen.upsertPor("config", "id", 1, { politicas_manual: !!manual, actualizado_en: ahora() });
+  return ok(manual ? "El reglamento se escribe a mano" : "El reglamento se arma con las reglas del estudio");
+}
 export function guardarConfig(cambios) { almacen.upsertPor("config", "id", 1, { ...cambios, actualizado_en: ahora() }); return ok("Configuración guardada"); }
 /** Tema del escritorio. Solo se acepta un id de `tema.js`: la columna alimenta
  *  el color de toda la app y no debe poder quedar en un valor inventado. */

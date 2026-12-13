@@ -541,7 +541,11 @@ create table if not exists avisos (
 create table if not exists config (
   id        int primary key default 1,
   app_url   text,
+  -- El párrafo libre del reglamento. Desde el configurador de políticas solo
+  -- se usa cuando `politicas_manual` está encendido; el resto del tiempo el
+  -- texto se arma de la tabla `politicas` y de las reglas de abajo.
   politicas text,
+  politicas_manual boolean not null default false,
   min_confirma int not null default 5,
   min_instructor int not null default 30,
   -- Plazo para cancelar con devolución del crédito, en minutos antes de la
@@ -559,6 +563,48 @@ create table if not exists config (
   constraint config_fila_unica check (id = 1)
 );
 insert into config (id) values (1) on conflict (id) do nothing;
+
+-- ------------------------------------------------------------
+-- Políticas del estudio
+-- ------------------------------------------------------------
+-- El reglamento que lee la alumna se **arma solo** con las reglas que la app ya
+-- obedece —`config.min_confirma`, `config.min_cancela`,
+-- `config.max_clases_invitado`, `tipos_clase.costo_creditos`—: cada una produce
+-- su renglón, con las palabras del estudio, y así el texto no puede contradecir
+-- a la app. Antes era un párrafo escrito a mano en `config.politicas` que se
+-- desfasaba al primer cambio de plazo; tanto, que la semilla traía dentro del
+-- propio texto el aviso de «actualiza esta línea».
+--
+-- Esta tabla **no guarda el texto armado**, solo las decisiones sobre él:
+--
+--   · Renglón **derivado** (`clave` no nula): uno de los que arma el código.
+--     **Ausencia de renglón = se muestra**, igual que en `perfiles_modulos`
+--     para un módulo normal: el reglamento nace completo y correcto, y se
+--     escribe una fila solo para *ocultar* uno. `texto` va en null porque el
+--     texto sale del dato; guardarlo aquí sería volver a tener dos verdades.
+--   · Renglón **propio** (`clave` nula, `texto` lleno): lo que ningún dato
+--     puede saber —calcetas, vestimenta, celulares, menores, embarazo—. Se
+--     muestran después de los derivados, en el `orden` que fije el estudio.
+--
+-- `config.politicas_manual` apaga todo esto y vuelve al párrafo libre de
+-- `config.politicas`, que se conserva intacto: quien quiera escribir su propia
+-- redacción no la pierde.
+create table if not exists politicas (
+  id             uuid primary key default gen_random_uuid(),
+  -- Null = renglón propio del estudio. Si no, el id de un renglón derivado
+  -- (reserva, confirmacion, cancelacion, faltas, invitados, creditos,
+  -- ilimitado), tal como los nombra RENGLONES en src/datos/consultas.js.
+  clave          text,
+  texto          text,
+  visible        boolean not null default true,
+  orden          int not null default 0,
+  actualizado_en timestamptz not null default now(),
+  constraint politicas_derivada_sin_texto check (clave is null or texto is null),
+  constraint politicas_propia_con_texto   check (clave is not null or coalesce(texto, '') <> '')
+);
+-- Un renglón derivado no puede estar dos veces: dos filas con la misma clave
+-- serían dos respuestas a «¿se muestra?».
+create unique index if not exists idx_politicas_clave on politicas(clave) where clave is not null;
 
 -- ------------------------------------------------------------
 -- Notificaciones (Paso 4)
@@ -614,4 +660,8 @@ create trigger clinico_touch before update on clientes_clinico
 
 drop trigger if exists modulos_touch on modulos;
 create trigger modulos_touch before update on modulos
+  for each row execute function tocar_actualizado_en();
+
+drop trigger if exists politicas_touch on politicas;
+create trigger politicas_touch before update on politicas
   for each row execute function tocar_actualizado_en();

@@ -102,7 +102,7 @@ begin
     'paquetes','compras','pagos','productos','ventas','egresos',
     'cupones','cupon_usos','cupon_negocios','invitados','avisos','config',
     'notificaciones_log',
-    'modulos','perfiles_modulos','negocios','compras_producto'
+    'modulos','perfiles_modulos','negocios','compras_producto','politicas'
   ] loop
     execute format('alter table public.%I enable row level security', t);
     execute format('alter table public.%I force row level security', t);
@@ -234,7 +234,7 @@ grant select on profesores to service_role;
 do $$
 declare t text;
 begin
-  foreach t in array array['salas','categorias','tipos_clase','paquetes','productos','avisos'] loop
+  foreach t in array array['salas','categorias','tipos_clase','paquetes','productos','avisos','politicas'] loop
     execute format(
       'create policy %I on public.%I for select to authenticated using (true)',
       t||'_lectura', t);
@@ -243,6 +243,12 @@ begin
       t||'_admin', t);
   end loop;
 end $$;
+
+-- `politicas` entra en ese mismo lote y por la misma razón que `avisos`: es el
+-- reglamento, lo lee cualquiera que haya entrado y lo escribe el admin. Ojo con
+-- la lectura: un renglón derivado *oculto* se guarda como una fila visible=false
+-- que todos pueden leer, así que ocultar un renglón no esconde nada, solo deja
+-- de redactarlo. No se usa para guardar nada que deba quedar reservado.
 
 create policy config_lectura on config for select to authenticated using (true);
 create policy config_admin on config

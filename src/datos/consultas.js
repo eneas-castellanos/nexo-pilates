@@ -1,5 +1,5 @@
 // Lecturas derivadas sobre el conjunto de tablas `t` (puras, sin efectos).
-import { hoyStr, fechaStr, deStr, claseYaPaso, minsPara, claseDT, sumarDias } from "../utiles.js";
+import { hoyStr, fechaStr, deStr, claseYaPaso, minsPara, claseDT, sumarDias, enPalabras } from "../utiles.js";
 
 export const config = t => (t.config && t.config[0]) || { min_confirma: 5, min_instructor: 30, max_clases_invitado: 2, min_cancela: 0, politicas: "", tema: "alabastro", tema_acento: null, tema_barra: null };
 
@@ -359,4 +359,132 @@ export function llegadasDeHoy(t) {
     .flatMap(c => t.reservas.filter(r => r.clase_id === c.id && r.estado !== "cancelada").map(r => ({ r, c, persona: personaDeReserva(t, r) })))
     .filter(x => x.persona)
     .sort((a, b) => (a.c.hora || "").localeCompare(b.c.hora || "") || a.persona.nombre.localeCompare(b.persona.nombre));
+}
+
+/* ---- Políticas del estudio ---- */
+
+/**
+ * El reglamento que lee la alumna se **arma** con las reglas que la app ya
+ * obedece, en vez de escribirse aparte. Antes era un párrafo a mano y se
+ * desfasaba al primer cambio de plazo: la pantalla de cancelar le decía a la
+ * alumna que recuperaba su clase y el reglamento le decía que no.
+ *
+ * Cada renglón devuelve su texto, o `null` cuando **hoy no es verdad**: el de
+ * créditos solo aparece si algún tipo de clase cuesta distinto de 1, y el del
+ * ilimitado solo si el catálogo tiene uno. Un reglamento no debería prometer
+ * nada que el estudio no venda.
+ *
+ * El orden es el del camino de la alumna —reservar, confirmar, cancelar,
+ * faltar— y es fijo: lo que el estudio ordena son sus propios renglones, que
+ * van después. La `clave` es la que guarda la tabla `politicas`.
+ */
+export const RENGLONES = [
+  {
+    clave: "reserva",
+    titulo: "Reserva y descuento",
+    texto: t => (usaCreditos(t)
+      ? "Al reservar se descuentan de tu paquete los créditos que cuesta esa clase, en ese mismo momento y no el día de la clase."
+      : "Al reservar se descuenta una clase de tu paquete en ese mismo momento, no el día de la clase."),
+  },
+  {
+    clave: "creditos",
+    titulo: "Créditos por tipo de clase",
+    porque: "mientras todos los tipos de clase cuesten lo mismo, el estudio habla de clases y este renglón sobra",
+    texto: t => {
+      if (!usaCreditos(t)) return null;
+      const costos = t.tipos_clase.map(x => costoDeTipo(t, x.id));
+      const min = Math.min(...costos), max = Math.max(...costos);
+      return "No todas las clases cuestan lo mismo: cada tipo descuenta los créditos que indica el catálogo, de " + min + " a " + max + ".";
+    },
+  },
+  {
+    clave: "ilimitado",
+    titulo: "Paquete ilimitado",
+    porque: "el catálogo no tiene ningún paquete ilimitado a la venta",
+    texto: t => (t.paquetes || []).some(p => p.activo && p.clases >= 999)
+      ? "Con el paquete ilimitado no se descuenta nada al reservar, así que tampoco hay nada que devolverte si cancelas."
+      : null,
+  },
+  {
+    clave: "confirmacion",
+    titulo: "Confirmación de asistencia",
+    texto: t => {
+      const m = parseInt(config(t).min_confirma) || 0;
+      return "Confirma tu asistencia " + (m > 0 ? "hasta " + enPalabras(m) + " antes de la clase" : "antes de que empiece la clase")
+        + "; si no la confirmas, tu lugar puede pasar a quien esté en lista de espera.";
+    },
+  },
+  {
+    clave: "espera",
+    titulo: "Lista de espera",
+    texto: () => "Si la clase está llena puedes anotarte en la lista de espera: cuando alguien cancela, entra quien lleve más tiempo esperando.",
+  },
+  {
+    clave: "cancelacion",
+    titulo: "Cancelación",
+    texto: t => {
+      const m = parseInt(config(t).min_cancela) || 0;
+      if (m === 0) return usaCreditos(t)
+        ? "Puedes cancelar cuando quieras, pero los créditos de esa clase no vuelven a tu paquete."
+        : "Puedes cancelar cuando quieras, pero la clase se descuenta de tu paquete y no se repone.";
+      return "Cancela con " + enPalabras(m) + " o más de anticipación y " + (usaCreditos(t) ? "los créditos vuelven" : "la clase vuelve")
+        + " a tu paquete; si cancelas después, no.";
+    },
+  },
+  {
+    clave: "faltas",
+    titulo: "Si no te presentas",
+    texto: t => "Faltar sin cancelar cuesta igual que tomar la clase: " + (usaCreditos(t) ? "los créditos ya se descontaron y no se devuelven" : "la clase ya se descontó y no se devuelve") + ".",
+  },
+  {
+    clave: "vigencia",
+    titulo: "Vigencia de los paquetes",
+    porque: "todavía no hay paquetes activos en el catálogo",
+    texto: t => {
+      const ps = (t.paquetes || []).filter(p => p.activo);
+      if (!ps.length) return null;
+      const vs = ps.map(p => parseInt(p.vigencia_dias) || 0).filter(v => v > 0);
+      if (!vs.length) return null;
+      const min = Math.min(...vs), max = Math.max(...vs);
+      const cong = Math.max(0, ...ps.map(p => parseInt(p.congelamiento_dias) || 0));
+      return "Los paquetes tienen vigencia: " + (min === max ? min + " días desde la compra" : "de " + min + " a " + max + " días desde la compra, según el plan")
+        + (cong > 0 ? ", y algunos se pueden congelar hasta " + cong + " días." : ".");
+    },
+  },
+  {
+    clave: "invitados",
+    titulo: "Invitados",
+    texto: t => {
+      const n = parseInt(config(t).max_clases_invitado) || 1;
+      return "Puedes traer invitados: cada uno toma hasta " + n + (n === 1 ? " clase" : " clases") + " como visitante y después necesita su propio paquete.";
+    },
+  },
+];
+
+/**
+ * Los renglones del reglamento tal como quedan hoy, derivados y propios, para
+ * la pantalla del configurador.
+ *
+ * `aplica` es si hoy es verdad; `visible`, si el estudio lo muestra. Un
+ * derivado **sin fila en la tabla se muestra**: el reglamento nace completo y
+ * correcto, y solo se escribe una fila para ocultarlo.
+ */
+export function renglonesPolitica(t) {
+  const filas = t.politicas || [];
+  const derivados = RENGLONES.map(r => {
+    const fila = filas.find(f => f.clave === r.clave) || null;
+    const texto = r.texto(t);
+    return { clave: r.clave, titulo: r.titulo, porque: r.porque || null, texto, derivada: true, aplica: !!texto, visible: !fila || !!fila.visible, filaId: fila ? fila.id : null, orden: 0 };
+  });
+  const propios = filas.filter(f => !f.clave)
+    .sort((a, b) => ((a.orden || 0) - (b.orden || 0)) || String(a.id).localeCompare(String(b.id)))
+    .map(f => ({ clave: null, titulo: null, texto: (f.texto || "").trim(), derivada: false, aplica: true, visible: !!f.visible, filaId: f.id, orden: f.orden || 0 }));
+  return [...derivados, ...propios];
+}
+
+/** Lo que se publica en el portal y en el kiosko: el texto a mano o los renglones. */
+export function politicasPublicadas(t) {
+  const cfg = config(t);
+  if (cfg.politicas_manual) return { manual: true, texto: (cfg.politicas || "").trim(), lineas: [] };
+  return { manual: false, texto: "", lineas: renglonesPolitica(t).filter(r => r.aplica && r.visible).map(r => r.texto) };
 }

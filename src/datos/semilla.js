@@ -10,6 +10,7 @@ export const ID = {
   zona: n => id("20a5", n),
   compra: n => id("c0a0", n), pago: n => id("0a60", n), prod: n => id("0d0d", n), egr: n => id("e6e6", n),
   aviso: n => id("a1a1", n), cupon: n => id("c090", n), inv: n => id("1a1a", n), esp: n => id("e5e5", n), venta: n => id("0e7a", n), entrada: n => id("e07a", n),
+  pol: n => id("0b11", n),
 };
 
 export function semilla() {
@@ -204,11 +205,21 @@ export function semilla() {
     id: 1, app_url: "https://nexo-pilates-react.netlify.app", min_confirma: 5, min_instructor: 30, max_clases_invitado: 2, min_cancela: 0, tema: "alabastro", tema_acento: null, tema_barra: null, actualizado_en: hoy,
     politicas: `• Llega al menos 10 minutos antes de tu clase. El instructor registra su llegada 30 minutos antes.
 • Confirma tu asistencia hasta 5 minutos antes de la clase; de lo contrario tu lugar puede liberarse a la lista de espera.
-• Las clases canceladas se descuentan de tu paquete y no se reponen. (Si el estudio fija un plazo de cancelación en Respaldo, actualiza esta línea: la app no reescribe este texto.)
+• Las clases canceladas se descuentan de tu paquete y no se reponen.
 • Invitados: cada alumno puede traer un invitado por clase. Después de 3 visitas, el invitado deberá adquirir su propio paquete.
 • Los paquetes tienen vigencia y días de congelamiento según el plan contratado.
 • Uso de calcetas antiderrapantes obligatorio en Reformer.`,
   }];
 
-  return { negocios, compras_producto, categorias, tipos_clase, paquetes, salas, profesores, clientes, clientes_clinico, clientes_zonas, clientes_alerta_salud, compras, pagos, clases, reservas, lista_espera, productos, ventas, egresos, cupones, cupon_usos: [], invitados, avisos, config, perfiles: [], notificaciones_log: [] };
+  /* Los dos renglones que ningún dato del estudio puede saber. El resto del
+     reglamento no se siembra: lo arma la app con sus propias reglas, y un
+     derivado sin fila aquí ya se muestra (ver la tabla `politicas` en el
+     esquema). Sembrar los nueve sería escribir a mano justo lo que esto viene
+     a quitar. */
+  const politicas = [
+    { id: ID.pol(1), clave: null, texto: "Llega al menos 10 minutos antes de tu clase.", visible: true, orden: 1, actualizado_en: hoy },
+    { id: ID.pol(2), clave: null, texto: "Uso de calcetas antiderrapantes obligatorio en Reformer.", visible: true, orden: 2, actualizado_en: hoy },
+  ];
+
+  return { negocios, compras_producto, politicas, categorias, tipos_clase, paquetes, salas, profesores, clientes, clientes_clinico, clientes_zonas, clientes_alerta_salud, compras, pagos, clases, reservas, lista_espera, productos, ventas, egresos, cupones, cupon_usos: [], invitados, avisos, config, perfiles: [], notificaciones_log: [] };
 }

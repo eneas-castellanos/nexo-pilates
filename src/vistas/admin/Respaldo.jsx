@@ -28,7 +28,7 @@ export default function Respaldo() {
           {(parseInt(c.min_cancela) || 0) > 0
             ? <>Quien cancele con <b>{enPalabras(parseInt(c.min_cancela))}</b> o más de anticipación recupera su clase; quien cancele después, no. En horas: 120 = 2 h, 1440 = 1 día.</>
             : <>En <b>0</b> no se devuelve nunca, que es como nació el estudio: cancelar descuenta la clase, se avise o no. Teclea un plazo para distinguir a quien avisa.</>}
-          {" "}Recepción siempre puede devolver a mano. <b>Si cambias esto, actualiza también el texto de políticas de abajo</b>, que es el que lee la alumna.
+          {" "}Recepción siempre puede devolver a mano. El reglamento que lee la alumna se reescribe solo con lo que teclees aquí; se revisa en <i>Estudio → Avisos</i>.
         </p></div></div>
       <div className="fila uno"><div><label>Enlace de la aplicación (se incluye en el mensaje de alta de alumnos)</label><input value={c.app_url} placeholder="https://…" onChange={e => setC({ ...c, app_url: e.target.value })} /></div></div>
       <button className="btn" onClick={() => ejecutar(api.guardarConfig, { app_url: c.app_url.trim() || null, min_confirma: parseInt(c.min_confirma) || 0, min_instructor: parseInt(c.min_instructor) || 0, max_clases_invitado: parseInt(c.max_clases_invitado) || 1, min_cancela: Math.max(0, parseInt(c.min_cancela) || 0) })}>Guardar</button></div>

@@ -143,7 +143,7 @@ function PagoPersonal({ t, mes, ejecutar }) {
       {!filas.length && <tr><td colSpan={5} className="vacio">Registra profesores con su esquema de pago</td></tr>}
       {filas.map(({ p, n, pago, eg }) => <tr key={p.id}><td><b>{p.nombre}</b></td><td>{p.pago_tipo === "clase" ? fmtDinero(p.pago_monto || 0) + " / clase" : p.pago_tipo === "mensual" ? "Salario fijo" : <span className="chip gris">Sin definir</span>}</td><td>{n}</td><td><b>{fmtDinero(pago)}</b></td>
         <td>{pago > 0 && (eg
-          ? <label className="pagado-chk" title={eg.pagado_en ? "Pagado el " + fmtFecha(eg.pagado_en) : "Registrado en egresos, todavía sin pagar"}>
+          ? <label className="chk-linea" title={eg.pagado_en ? "Pagado el " + fmtFecha(eg.pagado_en) : "Registrado en egresos, todavía sin pagar"}>
               <input type="checkbox" checked={!!eg.pagado_en} onChange={ev => ejecutar(api.marcarEgresoPagado, eg.id, ev.target.checked)} />
               {eg.pagado_en ? <span className="chip ok">Pagado {fmtFecha(eg.pagado_en)}</span> : <span className="chip ambar">Por pagar</span>}
             </label>

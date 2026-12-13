@@ -50,7 +50,7 @@ export default function Productos() {
       {!entradas.length && <tr><td colSpan={8} className="vacio">Sin entradas registradas</td></tr>}
       {entradas.map(c => { const pr = t.productos.find(x => x.id === c.producto_id); return <tr key={c.id}><td>{fmtFecha(c.fecha)}</td><td><b>{pr ? pr.nombre : "(producto eliminado)"}</b></td><td>{c.cantidad}</td><td>{fmtDinero(c.costo_unitario)}</td>
         <td><b>{fmtDinero(c.cantidad * c.costo_unitario)}</b></td><td>{c.proveedor || "—"}</td>
-        <td><label className="pagado-chk" title={c.pagado_en ? "Pagado el " + fmtFecha(c.pagado_en) : "Todavía se le debe al proveedor"}>
+        <td><label className="chk-linea" title={c.pagado_en ? "Pagado el " + fmtFecha(c.pagado_en) : "Todavía se le debe al proveedor"}>
           <input type="checkbox" checked={!!c.pagado_en} onChange={ev => ejecutar(api.marcarCompraPagada, c.id, ev.target.checked)} />
           {c.pagado_en ? <span className="chip ok">{fmtFecha(c.pagado_en)}</span> : <span className="chip ambar">Por pagar</span>}</label></td>
         <td><button className="btn mini ghost" onClick={() => { if (confirm("¿Eliminar esta entrada? Se recalculan existencias y costo.")) ejecutar(api.borrarCompraProducto, c.id); }}><Icono n="borrar" t={15} /></button></td></tr>; })}

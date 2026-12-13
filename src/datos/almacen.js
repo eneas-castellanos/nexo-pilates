@@ -10,7 +10,7 @@ export const TABLAS = [
   "salas", "categorias", "tipos_clase", "clases", "reservas", "lista_espera",
   "paquetes", "compras", "pagos", "productos", "ventas", "egresos",
   "cupones", "cupon_usos", "invitados", "avisos", "config", "notificaciones_log",
-  "modulos", "perfiles_modulos", "negocios", "cupon_negocios", "compras_producto",
+  "modulos", "perfiles_modulos", "negocios", "cupon_negocios", "compras_producto", "politicas",
 ];
 const CLAVE = "nexoPilatesSandboxV2";
 

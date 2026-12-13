@@ -150,8 +150,29 @@ tr:hover td{background:var(--arena-sutil)}
    Recuadro y no píldora, a propósito: los .chip dicen cómo va algo, este dice desde cuándo existe. */
 .beta{display:inline-flex;align-items:center;flex-shrink:0;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.9px;padding:1.5px 5px;border-radius:4px;background:var(--ambar-bg);color:var(--ambar);border:1px solid currentColor;line-height:1.35;vertical-align:middle;position:relative;top:-1px}
 .beta-fila{margin-bottom:6px}
-.pagado-chk{display:inline-flex;align-items:center;gap:7px;cursor:pointer;user-select:none}
-.pagado-chk input{width:17px;height:17px;cursor:pointer;accent-color:var(--ok);flex-shrink:0}
+/* Palomita con su etiqueta al lado. Nació en Egresos («ya se pagó») y la usa
+   también el configurador del reglamento, así que el nombre dice la forma y no
+   el caso. */
+/* Es un <label>, y el label de formulario viene en versalitas de 11 px: aquí
+   adentro va texto corrido, así que se le devuelven la caja y el tamaño del
+   cuerpo. */
+.chk-linea{display:inline-flex;align-items:center;gap:7px;cursor:pointer;user-select:none;
+  text-transform:none;letter-spacing:normal;font-size:inherit;font-weight:inherit;color:inherit;margin-bottom:0}
+.chk-linea input{width:17px;height:17px;cursor:pointer;accent-color:var(--ok);flex-shrink:0}
+
+/* Configurador del reglamento (Avisos → Reglamento del estudio). */
+.pol-guia{font-size:12.5px;color:var(--gris);line-height:1.55;margin-bottom:12px}
+.pol-sub{font-family:var(--display);font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--gris);margin:18px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--linea)}
+.pol-nota{font-family:var(--cuerpo);font-size:11.5px;letter-spacing:0;text-transform:none;opacity:.8}
+.pol-ren{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--linea)}
+.pol-ren .chk-linea{align-items:flex-start;flex:1}
+.pol-ren .acciones{flex-shrink:0}
+.pol-cuerpo{display:block}
+.pol-cuerpo b{display:block;font-size:13.5px;margin-bottom:2px}
+.pol-txt{display:block;font-size:13.5px;color:var(--tinta);line-height:1.55}
+.pol-ren.no-aplica .pol-txt,.pol-ren.oculto .pol-txt{color:var(--gris)}
+.pol-ren.oculto{opacity:.6}
+.pol-previa{background:var(--arena-sutil);border:1px solid var(--linea);border-radius:10px;padding:13px 15px;font-size:13.5px;line-height:1.75;color:var(--tinta);display:grid;gap:5px}
 .btn{border:none;border-radius:24px;padding:10px 20px;font-size:14px;font-weight:600;letter-spacing:.2px;background:var(--verde-osc);color:var(--btn-txt);transition:all .18s;box-shadow:0 2px 8px -2px var(--sombra-btn);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .btn:hover{background:var(--bosque);transform:translateY(-1px);box-shadow:0 4px 14px -2px var(--sombra-btn-hover)}
 .btn:active{transform:translateY(0)}
