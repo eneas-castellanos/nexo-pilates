@@ -178,9 +178,11 @@ create table if not exists perfiles_modulos (
   modulo       text not null,
   puede_ver    boolean not null default true,
   puede_editar boolean not null default true,
+  -- La llave primaria ya indexa `perfil_id` por ser la primera columna, y esa
+  -- es la única búsqueda que hace la app: «los módulos de este perfil». Un
+  -- índice aparte sobre `perfil_id` sería el mismo índice dos veces.
   primary key (perfil_id, modulo)
 );
-create index if not exists idx_perfiles_modulos_perfil on perfiles_modulos(perfil_id);
 
 -- ------------------------------------------------------------
 -- Estudio
