@@ -151,6 +151,40 @@ export function calcAlertas(t) {
 }
 
 /* ---- Finanzas ---- */
+/* ---- Costos de productos ---- */
+
+/* `entradasDe`, no `comprasDe`: en este dominio «compra» ya es la de un alumno
+   que adquiere un paquete. Lo que entra al almacén son entradas de mercancía. */
+export const entradasDe = (t, productoId) =>
+  t.compras_producto.filter(c => c.producto_id === productoId).sort((a, b) => (b.fecha + b.creado_en).localeCompare(a.fecha + a.creado_en));
+
+/* Costo promedio ponderado de lo comprado. Se calcula sobre TODAS las entradas
+   del producto, no sobre lo que queda en existencia: así borrar una compra
+   devuelve el costo exacto que había antes, sin tener que reconstruir el orden
+   en que se vendió. Para lo que el estudio revende —calcetas, agua, playeras—
+   la diferencia con un costo móvil es despreciable, y a cambio el número nunca
+   se descuadra. Sin entradas registradas vale null: el producto conserva el
+   costo que se capturó a mano. */
+export function costoPromedio(t, productoId) {
+  const cs = t.compras_producto.filter(c => c.producto_id === productoId);
+  if (!cs.length) return null;
+  const u = cs.reduce((s, c) => s + Number(c.cantidad), 0);
+  if (!u) return null;
+  return cs.reduce((s, c) => s + Number(c.cantidad) * Number(c.costo_unitario), 0) / u;
+}
+
+/** Lo que vale la mercancía parada en el estudio: existencias por su costo. */
+export const valorInventario = t =>
+  t.productos.reduce((s, p) => s + Math.max(0, Number(p.stock) || 0) * Number(p.costo || 0), 0);
+
+/** Compras de mercancía de un mes: lo comprado, lo pagado y lo que se debe. */
+export function comprasMercanciaMes(t, mes) {
+  const cs = t.compras_producto.filter(c => (c.fecha || "").slice(0, 7) === mes);
+  const total = cs.reduce((s, c) => s + Number(c.cantidad) * Number(c.costo_unitario), 0);
+  const pagado = cs.reduce((s, c) => s + (c.pagado_en ? Number(c.cantidad) * Number(c.costo_unitario) : 0), 0);
+  return { lista: cs, total, pagado, porPagar: total - pagado };
+}
+
 export function datosPyL(t, mes) {
   let ingC = 0, ingP = 0, cogs = 0;
   t.pagos.forEach(p => { if ((p.fecha || "").slice(0, 7) === mes) ingC += Number(p.monto); });

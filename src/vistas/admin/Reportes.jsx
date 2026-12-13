@@ -59,6 +59,7 @@ function PyL({ t, mes, p, toast }) {
   const detC = {}; t.pagos.forEach(pg => { if ((pg.fecha || "").slice(0, 7) === mes) { const co = t.compras.find(c => c.id === pg.compra_id); const k = co ? co.nombre_paquete : "Paquete"; detC[k] = (detC[k] || 0) + Number(pg.monto); } });
   const detP = {}; t.ventas.forEach(v => { if (v.fecha.slice(0, 7) === mes) detP[v.nombre_producto] = (detP[v.nombre_producto] || 0) + Number(v.monto); });
   const egsMes = t.egresos.filter(e => e.fecha.slice(0, 7) === mes);
+  const merc = q.comprasMercanciaMes(t, mes);
   function exportar() {
     const [a, mm] = mes.split("-");
     const filas = [["ESTADO DE RESULTADOS — NEXO PILATES & FUNCTIONAL HUB"], ["Periodo", MESES[Number(mm) - 1] + " " + a], [], ["Concepto", "Monto", "Pagado"], ["Ingresos por clases y paquetes", p.ingC], ["Ingresos por productos", p.ingP], ["Total ingresos", p.ingresos], ["(-) Costo de productos vendidos", -p.cogs], ["Utilidad bruta", p.utilBruta]];
@@ -66,6 +67,8 @@ function PyL({ t, mes, p, toast }) {
     Object.entries(p.porCat).sort((x, y) => y[1] - x[1]).forEach(([c, mn]) => filas.push(["(-) " + c, -mn, -(p.porCatPag[c] || 0)]));
     filas.push(["Total egresos operativos", -p.totE, -p.totPag], ["Pendiente de pago", p.porPagar],
                ["UTILIDAD NETA", p.utilidad, p.utilidadPag]);
+    if (merc.total > 0) filas.push([], ["Fuera del P&L — compra de mercancia (no es gasto, es inventario)"],
+      ["Comprado en el mes", merc.total], ["Pagado al proveedor", merc.pagado], ["Pendiente con proveedores", merc.porPagar]);
     csv(filas, "nexo-PyL-" + mes + ".csv"); toast("P&L descargado");
   }
   return (<div className="card"><Seccion n={1} ico="pyl">Estado de resultados (P&L)</Seccion>
@@ -90,6 +93,14 @@ function PyL({ t, mes, p, toast }) {
         <td style={der}><b style={{ color: p.utilidad >= 0 ? "var(--ok)" : "var(--rojo)", fontFamily: "var(--display)", fontSize: 20 }}>{p.utilidad < 0 ? "−" : ""}{fmtDinero(Math.abs(p.utilidad))}</b></td>
         <td style={der}><b style={{ color: p.utilidadPag >= 0 ? "var(--ok)" : "var(--rojo)", fontFamily: "var(--display)", fontSize: 20 }}>{p.utilidadPag < 0 ? "−" : ""}{fmtDinero(Math.abs(p.utilidadPag))}</b></td></tr>
     </tbody></table>
+    {merc.total > 0 && <div style={{ marginTop: 16, padding: "12px 14px", border: "1px dashed var(--linea)", borderRadius: 10 }}>
+      <div style={{ fontSize: 12, letterSpacing: ".6px", textTransform: "uppercase", color: "var(--gris)", marginBottom: 6 }}>Fuera del P&amp;L — compra de mercancía <Beta /></div>
+      <p style={{ fontSize: 12.5, color: "var(--gris)", margin: "0 0 8px" }}>Comprar inventario <b>no es un gasto</b>: cambia dinero por mercancía. El gasto ya está arriba, como costo de lo vendido, y contarlo dos veces haría ver una pérdida que no existe. Se anota aquí porque sí es salida de caja.</p>
+      <table><tbody>
+        <tr><td>Comprado en el mes</td><td style={der}><b>{fmtDinero(merc.total)}</b></td></tr>
+        <tr><td style={{ color: "var(--gris)" }}>Ya pagado al proveedor</td><td style={der}>{fmtDinero(merc.pagado)}</td></tr>
+        {merc.porPagar > 0 && <tr><td style={{ color: "var(--ambar)" }}>Pendiente con proveedores</td><td style={{ ...der, color: "var(--ambar)" }}><b>{fmtDinero(merc.porPagar)}</b></td></tr>}
+      </tbody></table></div>}
     <div style={{ marginTop: 14 }}><button className="btn sec" onClick={exportar}><Icono n="abajo" /> Descargar P&L (CSV)</button></div></div>);
 }
 

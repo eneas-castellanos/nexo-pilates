@@ -102,7 +102,7 @@ begin
     'paquetes','compras','pagos','productos','ventas','egresos',
     'cupones','cupon_usos','cupon_negocios','invitados','avisos','config',
     'notificaciones_log',
-    'modulos','perfiles_modulos','negocios'
+    'modulos','perfiles_modulos','negocios','compras_producto'
   ] loop
     execute format('alter table public.%I enable row level security', t);
     execute format('alter table public.%I force row level security', t);
@@ -306,6 +306,10 @@ create policy pagos_alumno_lee on pagos
 create policy ventas_admin on ventas
   for all to authenticated using (es_admin()) with check (es_admin());
 create policy egresos_admin on egresos
+  for all to authenticated using (es_admin()) with check (es_admin());
+-- Lo que se le compra al proveedor es finanzas del estudio: nadie fuera de
+-- administración tiene por qué ver a cómo se compra lo que se revende.
+create policy compras_producto_admin on compras_producto
   for all to authenticated using (es_admin()) with check (es_admin());
 create policy cupon_usos_admin on cupon_usos
   for all to authenticated using (es_admin()) with check (es_admin());

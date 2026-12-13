@@ -3,7 +3,7 @@
 // Cada función devuelve { ok, mensaje } o { ok:false, error }.
 import { almacen } from "./almacen.js";
 import * as q from "./consultas.js";
-import { uuid, hoyStr, sumarDias, fmtFecha, claseDT, minsPara, horaDe, primerNombre } from "../utiles.js";
+import { uuid, hoyStr, sumarDias, fmtFecha, fmtDinero, claseDT, minsPara, horaDe, primerNombre } from "../utiles.js";
 import { LIENZOS, TONOS, esAuto } from "./tema.js";
 import { NEGOCIO } from "./estudio.js";
 
@@ -619,9 +619,54 @@ export function guardarColores({ tema, acento, barra }) {
 export function guardarProducto(id, d) {
   if (!limpio(d.nombre)) return err("Nombre obligatorio");
   const fila = { nombre: d.nombre.trim(), categoria: limpio(d.categoria), costo: parseFloat(d.costo) || 0, precio: parseFloat(d.precio) || 0, stock: parseInt(d.stock) || 0, descripcion: limpio(d.descripcion), foto_path: d.foto_path || null };
+  // Si el producto ya tiene entradas, el costo lo manda el promedio de lo
+  // comprado: dejar que el formulario lo pise sería volver al número suelto que
+  // justamente se quitó.
+  if (id && q.costoPromedio(t(), id) !== null) delete fila.costo;
   if (id) almacen.actualizar("productos", id, fila); else almacen.insertar("productos", { ...DEL_ESTUDIO, id: uuid(), activo: true, ...fila });
   return ok("Producto guardado");
 }
+/* Entrada de mercancía: sube las existencias y recalcula el costo del producto.
+
+   No crea un egreso, y es deliberado: comprar inventario cambia dinero por
+   mercancía, no empobrece al estudio. El gasto nace al vender, y ese ya lo
+   lleva el P&L como costo de lo vendido. Meterlo también en egresos contaría el
+   mismo dinero dos veces. */
+export function registrarCompraProducto(productoId, d) {
+  const p = almacen.buscar("productos", productoId); if (!p) return err("Producto no encontrado");
+  const cant = parseInt(d.cantidad) || 0;
+  const cu = parseFloat(d.costo_unitario);
+  if (cant <= 0) return err("La cantidad debe ser mayor a cero");
+  if (!(cu >= 0)) return err("Captura el costo unitario");
+  almacen.insertar("compras_producto", { ...DEL_ESTUDIO, id: uuid(), producto_id: productoId, fecha: d.fecha || hoyStr(),
+    cantidad: cant, costo_unitario: cu, proveedor: limpio(d.proveedor), nota: limpio(d.nota),
+    pagado_en: d.pagado ? (d.fecha || hoyStr()) : null, creado_en: ahora() });
+  recalcularCosto(productoId, (Number(p.stock) || 0) + cant);
+  return ok(cant + " × " + p.nombre + " · " + fmtDinero(cant * cu));
+}
+
+export function borrarCompraProducto(id) {
+  const c = almacen.buscar("compras_producto", id); if (!c) return err("Entrada no encontrada");
+  const p = almacen.buscar("productos", c.producto_id);
+  almacen.eliminar("compras_producto", id);
+  if (p) recalcularCosto(c.producto_id, Math.max(0, (Number(p.stock) || 0) - c.cantidad));
+  return ok("Entrada eliminada — existencias y costo recalculados");
+}
+
+export function marcarCompraPagada(id, pagado) {
+  const c = almacen.buscar("compras_producto", id); if (!c) return err("Entrada no encontrada");
+  almacen.actualizar("compras_producto", id, { pagado_en: pagado ? hoyStr() : null });
+  return ok(pagado ? "Pago al proveedor confirmado" : "Marcada como pendiente de pago");
+}
+
+/* El costo sale de las entradas, no de lo que alguien teclee. Sin entradas se
+   respeta el costo capturado a mano, para no borrarle el número a un catálogo
+   que ya existía. */
+function recalcularCosto(productoId, stock) {
+  const prom = q.costoPromedio(t(), productoId);
+  almacen.actualizar("productos", productoId, prom === null ? { stock } : { stock, costo: Math.round(prom * 100) / 100 });
+}
+
 export function borrarProducto(id) { almacen.eliminar("productos", id); return ok("Producto eliminado"); }
 
 /* ---- Cupones ---- */

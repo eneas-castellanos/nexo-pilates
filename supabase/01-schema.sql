@@ -371,6 +371,10 @@ alter table reservas drop constraint if exists reservas_compra_fk;
 alter table reservas add constraint reservas_compra_fk
   foreign key (compra_id) references compras(id) on delete set null;
 
+-- `costo` es el **promedio ponderado de lo comprado** (`compras_producto`), no
+-- un número que alguien teclea: lo recalcula la app en cada entrada. Mientras
+-- un producto no tenga ninguna compra registrada conserva el costo capturado a
+-- mano, para que el catálogo de siempre siga funcionando.
 create table if not exists productos (
   id          uuid primary key default gen_random_uuid(),
   negocio_id  uuid not null default '00000000-0000-4000-8000-9e6000000001' references negocios(id),
@@ -382,6 +386,34 @@ create table if not exists productos (
   descripcion text,
   foto_path   text,
   activo      boolean not null default true
+);
+
+-- Entradas de mercancía: lo que el estudio **compra** para revender. Hasta el
+-- 13-dic-2026 las existencias solo sabían bajar —una venta las descuenta— y
+-- para subirlas había que teclear el número a mano; `productos.costo` era un
+-- dato suelto que alguien recordaba actualizar. Eneas pidió control de costos y
+-- esto es lo que faltaba: de dónde salió ese costo y cuánto se pagó por él.
+--
+-- **Esto NO es un egreso, y es importante no confundirlo.** Comprar mercancía
+-- no empobrece al estudio: cambia dinero por inventario. El gasto nace cuando
+-- se vende, y ese ya está en el P&L como costo de lo vendido
+-- (`ventas.costo_total`). Si una compra entrara además como egreso, el mismo
+-- dinero se contaría dos veces y la utilidad saldría falsa. Por eso vive en su
+-- propia tabla y no en `egresos`.
+--
+-- Sí es salida de caja, así que lleva `pagado_en` con el mismo criterio que los
+-- egresos: nulo = todavía se le debe al proveedor.
+create table if not exists compras_producto (
+  id             uuid primary key default gen_random_uuid(),
+  negocio_id     uuid not null default '00000000-0000-4000-8000-9e6000000001' references negocios(id),
+  producto_id    uuid not null references productos(id) on delete cascade,
+  fecha          date not null default current_date,
+  cantidad       int not null check (cantidad > 0),
+  costo_unitario numeric(10,2) not null check (costo_unitario >= 0),
+  proveedor      text,
+  nota           text,
+  pagado_en      date,
+  creado_en      timestamptz not null default now()
 );
 
 create table if not exists ventas (
@@ -551,6 +583,9 @@ create index if not exists idx_egresos_negocio on egresos(negocio_id, fecha);
 -- parcial, que solo indexa los renglones que todavía deben algo.
 create index if not exists idx_egresos_por_pagar on egresos(fecha) where pagado_en is null;
 create index if not exists idx_productos_negocio on productos(negocio_id);
+create index if not exists idx_compras_producto on compras_producto(producto_id, fecha);
+create index if not exists idx_compras_producto_negocio on compras_producto(negocio_id, fecha);
+create index if not exists idx_compras_producto_por_pagar on compras_producto(fecha) where pagado_en is null;
 create index if not exists idx_cupon_usos_negocio on cupon_usos(negocio_id, fecha);
 
 -- ------------------------------------------------------------

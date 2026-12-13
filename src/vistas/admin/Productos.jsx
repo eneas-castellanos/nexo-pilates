@@ -9,12 +9,15 @@ import { ImgProducto } from "./POS.jsx";
 import { hoyStr, fmtFecha, fmtDinero, METODOS } from "../../utiles.js";
 import Icono from "../../ui/Icono.jsx";
 import { Stat } from "../../ui/Indice.jsx";
+import Beta from "../../ui/Beta.jsx";
 
 export default function Productos() {
   const t = useAlmacen(); const ejecutar = useAccion(); const { abrir } = useModal();
   const mes = hoyStr().slice(0, 7);
   const ventasMes = t.ventas.filter(v => v.fecha.slice(0, 7) === mes);
   const ult = [...t.ventas].sort((a, b) => (b.fecha + b.creado_en).localeCompare(a.fecha + a.creado_en)).slice(0, 15);
+  const merc = q.comprasMercanciaMes(t, mes);
+  const entradas = [...t.compras_producto].sort((a, b) => (b.fecha + b.creado_en).localeCompare(a.fecha + a.creado_en)).slice(0, 15);
   return (<>
     <div className="page-title">Productos</div><div className="page-sub">Catálogo de venta — ropa, accesorios, bebidas…</div>
     <div className="grid grid-4" style={{ marginBottom: 18 }}>
@@ -23,20 +26,64 @@ export default function Productos() {
       <Stat n={3} num={ventasMes.reduce((s, v) => s + v.cantidad, 0)} lbl="Unidades vendidas" />
       <Stat n={4} tono={t.productos.some(p => p.stock <= 3) ? "amber" : undefined} num={t.productos.filter(p => p.stock <= 3).length} lbl="Con stock bajo" />
     </div>
+    <div className="grid grid-4" style={{ marginBottom: 18 }}>
+      <Stat n={5} num={fmtDinero(q.valorInventario(t))} lbl="Valor del inventario" beta title="Lo que vale la mercancía parada: existencias por su costo" />
+      <Stat n={6} num={fmtDinero(merc.total)} lbl="Comprado este mes" beta />
+      <Stat n={7} tono={merc.porPagar > 0 ? "warn" : "ok"} num={fmtDinero(merc.porPagar)} lbl="Por pagar a proveedores" beta />
+    </div>
     <div className="toolbar"><div className="esp" /><button className="btn" onClick={() => abrir(<ModalProducto />)}>+ Nuevo producto</button></div>
-    <div className="card"><table><thead><tr><th>Producto</th><th>Categoría</th><th>Costo</th><th>Precio venta</th><th>Utilidad/u</th><th>Stock</th><th></th></tr></thead><tbody>
+    <div className="card"><table><thead><tr><th>Producto</th><th>Categoría</th><th>Costo <Beta /></th><th>Precio venta</th><th>Utilidad/u</th><th>Stock</th><th></th></tr></thead><tbody>
       {!t.productos.length && <tr><td colSpan={7} className="vacio">Sin productos aún</td></tr>}
       {t.productos.map(p => { const ut = Number(p.precio) - Number(p.costo || 0), pct = p.precio > 0 ? Math.round(ut / p.precio * 100) : 0; return (
-        <tr key={p.id}><td><div style={{ display: "flex", alignItems: "center", gap: 10 }}><ImgProducto p={p} px={38} /><b>{p.nombre}</b></div></td><td>{p.categoria || "—"}</td><td>{fmtDinero(p.costo || 0)}</td><td>{fmtDinero(p.precio)}</td>
+        <tr key={p.id}><td><div style={{ display: "flex", alignItems: "center", gap: 10 }}><ImgProducto p={p} px={38} /><b>{p.nombre}</b></div></td><td>{p.categoria || "—"}</td><td>{(() => { const n = q.entradasDe(t, p.id).length; return <span title={n ? "Promedio ponderado de " + n + (n === 1 ? " entrada" : " entradas") : "Capturado a mano: este producto no tiene entradas registradas"}>
+            {fmtDinero(p.costo || 0)} {n ? <small style={{ color: "var(--gris)" }}>· {n}</small> : <small style={{ color: "var(--ambar)" }}>· a mano</small>}</span>; })()}</td><td>{fmtDinero(p.precio)}</td>
           <td><b style={{ color: ut >= 0 ? "var(--ok)" : "var(--rojo)" }}>{fmtDinero(ut)}</b> <small style={{ color: "var(--gris)" }}>{pct}%</small></td>
           <td>{p.stock <= 0 ? <span className="chip rojo">Agotado</span> : p.stock <= 3 ? <span className="chip ambar">{p.stock}</span> : p.stock}</td>
           <td><div className="acciones"><button className="btn mini" disabled={p.stock <= 0} style={{ opacity: p.stock <= 0 ? 0.4 : 1 }} onClick={() => abrir(<ModalVentaProducto productoId={p.id} />)}>Vender</button>
+            <button className="btn mini sec" onClick={() => abrir(<ModalEntrada productoId={p.id} />)}>Entrada</button>
             <button className="btn mini ghost" onClick={() => abrir(<ModalProducto productoId={p.id} />)}><Icono n="editar" t={15} /></button><button className="btn mini ghost" onClick={() => { if (confirm("¿Eliminar producto del catálogo?")) ejecutar(api.borrarProducto, p.id); }}><Icono n="borrar" t={15} /></button></div></td></tr>); })}
     </tbody></table></div>
+    <div className="card"><div className="seccion-titulo"><Icono n="importar" /> Entradas de mercancía <Beta /></div>
+      <p style={{ fontSize: 12, color: "var(--gris)", margin: "0 0 10px" }}>Lo que se le compra al proveedor. Sube las existencias y de aquí sale el costo de cada producto.
+        <b> No es un gasto</b>: comprar mercancía cambia dinero por inventario, y el gasto nace al venderla. Por eso no aparece en egresos ni en la utilidad del P&amp;L.</p>
+      <table><thead><tr><th>Fecha</th><th>Producto</th><th>Cant.</th><th>Costo/u</th><th>Total</th><th>Proveedor</th><th>Pagado</th><th></th></tr></thead><tbody>
+      {!entradas.length && <tr><td colSpan={8} className="vacio">Sin entradas registradas</td></tr>}
+      {entradas.map(c => { const pr = t.productos.find(x => x.id === c.producto_id); return <tr key={c.id}><td>{fmtFecha(c.fecha)}</td><td><b>{pr ? pr.nombre : "(producto eliminado)"}</b></td><td>{c.cantidad}</td><td>{fmtDinero(c.costo_unitario)}</td>
+        <td><b>{fmtDinero(c.cantidad * c.costo_unitario)}</b></td><td>{c.proveedor || "—"}</td>
+        <td><label className="pagado-chk" title={c.pagado_en ? "Pagado el " + fmtFecha(c.pagado_en) : "Todavía se le debe al proveedor"}>
+          <input type="checkbox" checked={!!c.pagado_en} onChange={ev => ejecutar(api.marcarCompraPagada, c.id, ev.target.checked)} />
+          {c.pagado_en ? <span className="chip ok">{fmtFecha(c.pagado_en)}</span> : <span className="chip ambar">Por pagar</span>}</label></td>
+        <td><button className="btn mini ghost" onClick={() => { if (confirm("¿Eliminar esta entrada? Se recalculan existencias y costo.")) ejecutar(api.borrarCompraProducto, c.id); }}><Icono n="borrar" t={15} /></button></td></tr>; })}
+      </tbody></table></div>
     <div className="card"><div className="seccion-titulo"><Icono n="ticket" /> Últimas ventas</div><table><thead><tr><th>Fecha</th><th>Producto</th><th>Cant.</th><th>Alumno</th><th>Método</th><th>Total</th></tr></thead><tbody>
       {!ult.length && <tr><td colSpan={6} className="vacio">Sin ventas registradas</td></tr>}
       {ult.map(v => { const cl = v.cliente_id ? q.cliente(t, v.cliente_id) : null; return <tr key={v.id}><td>{fmtFecha(v.fecha)}</td><td><b>{v.nombre_producto}</b></td><td>{v.cantidad}</td><td>{cl ? cl.nombre : "Público"}</td><td>{v.metodo}</td><td>{fmtDinero(v.monto)}</td></tr>; })}
     </tbody></table></div>
+  </>);
+}
+
+function ModalEntrada({ productoId }) {
+  const t = useAlmacen(); const ejecutar = useAccion(); const { cerrar } = useModal();
+  const p = t.productos.find(x => x.id === productoId);
+  const ultima = q.entradasDe(t, productoId)[0];
+  // El costo y el proveedor se proponen de la última entrada: casi siempre se
+  // le vuelve a comprar al mismo, al mismo precio.
+  const [d, setD] = useState({ cantidad: "", costo_unitario: ultima ? String(ultima.costo_unitario) : String(p?.costo || ""),
+    fecha: hoyStr(), proveedor: ultima?.proveedor || "", nota: "", pagado: true });
+  const s = (k, v) => setD(x => ({ ...x, [k]: v }));
+  const total = (parseInt(d.cantidad) || 0) * (parseFloat(d.costo_unitario) || 0);
+  return (<>
+    <h3>Entrada de mercancía — {p?.nombre}</h3>
+    <p style={{ fontSize: 12.5, color: "var(--gris)", marginTop: -6 }}>Existencias actuales: <b>{p?.stock ?? 0}</b> · costo actual <b>{fmtDinero(p?.costo || 0)}</b></p>
+    <div className="fila"><div><label>Cantidad</label><input type="number" min={1} value={d.cantidad} onChange={e => s("cantidad", e.target.value)} /></div>
+      <div><label>Costo unitario</label><input type="number" min={0} step="0.01" value={d.costo_unitario} onChange={e => s("costo_unitario", e.target.value)} /></div></div>
+    <div className="fila"><div><label>Fecha</label><input type="date" value={d.fecha} onChange={e => s("fecha", e.target.value)} /></div>
+      <div><label>Proveedor</label><input value={d.proveedor} placeholder="Ej. Distribuidora…" onChange={e => s("proveedor", e.target.value)} /></div></div>
+    <div className="fila uno"><div><label>Nota</label><input value={d.nota} placeholder="Opcional" onChange={e => s("nota", e.target.value)} /></div></div>
+    <label className="chk-item"><input type="checkbox" checked={d.pagado} onChange={e => s("pagado", e.target.checked)} /> Ya se le pagó al proveedor</label>
+    {total > 0 && <p style={{ marginTop: 10, fontSize: 13 }}>Total de la entrada: <b>{fmtDinero(total)}</b> · las existencias quedarían en <b>{(p?.stock ?? 0) + (parseInt(d.cantidad) || 0)}</b></p>}
+    <div className="pie"><button className="btn sec" onClick={cerrar}>Cancelar</button>
+      <button className="btn" onClick={async () => { const r = await ejecutar(api.registrarCompraProducto, productoId, d); if (r.ok) cerrar(); }}>Registrar entrada</button></div>
   </>);
 }
 

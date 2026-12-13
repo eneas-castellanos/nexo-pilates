@@ -22,7 +22,7 @@ En el navegador vive esto:
 
 | Clave | Qué guarda | A dónde va |
 |---|---|---|
-| `nexoPilatesSandboxV2` | las 28 tablas enteras | a Postgres, en la Etapa 5 |
+| `nexoPilatesSandboxV2` | las 29 tablas enteras | a Postgres, en la Etapa 5 |
 | `nexoSesionV2` | la sesión | la reemplaza Supabase Auth en la Etapa 4 |
 | `nexoMenuGrupos` | los grupos plegados del menú | a `perfiles.preferencias`, con la Etapa 5 |
 
@@ -66,7 +66,7 @@ Para abrir la versión 1 desde esta carpeta: `cd "../Nexo Pilates v1"`. Para ver
 
 Todo se desarrolla y se prueba en local. **No se publica salvo que Eneas lo pida**: cada push a `main` dispara un build en Netlify y consume créditos. Los pushes los hace Eneas con GitHub Desktop; esta terminal no tiene credenciales.
 
-- **Sandbox** = `npm run dev` → `http://localhost:5175`. Modo local sin Supabase: las 28 tablas viven en `localStorage` (`nexoPilatesSandboxV2`) con datos semilla relativos a hoy (`src/datos/semilla.js`). Usuarios de desarrollo en `src/datos/acceso-local.json`: admin@nexo.local / admin1234 · mariana@nexo.local / instructor1234 (instructor) · ana@nexo.local / alumna1234 (alumna); la pantalla de login los muestra con botón de entrada. Recarga automática. Aquí se verifica cada cambio antes de darlo por hecho.
+- **Sandbox** = `npm run dev` → `http://localhost:5175`. Modo local sin Supabase: las 29 tablas viven en `localStorage` (`nexoPilatesSandboxV2`) con datos semilla relativos a hoy (`src/datos/semilla.js`). Usuarios de desarrollo en `src/datos/acceso-local.json`: admin@nexo.local / admin1234 · mariana@nexo.local / instructor1234 (instructor) · ana@nexo.local / alumna1234 (alumna); la pantalla de login los muestra con botón de entrada. Recarga automática. Aquí se verifica cada cambio antes de darlo por hecho.
 - **Producción local** = `npm run prod:local` → `http://localhost:5185`. El mismo código compilado como en producción (`vite build --mode produccion`) con variables de `.env.produccion.local` (ignorado; plantilla en `.env.produccion.local.example`). **Se recompila tras cada cambio de código, por iniciativa de Claude**, y al terminar un cambio se confirma que 5175 y 5185 están al día. *Hasta que existan Auth (Etapa 4) y el adaptador Supabase (Etapa 5), producción local corre también en modo local; `VITE_MODO=supabase` activará el backend real.*
 - Los dos servidores están definidos en `.claude/launch.json` (`sandbox`, `prod-local`) para abrirlos en el navegador integrado.
 - Esta carpeta es la **versión 2** (rama `main`). La versión 1 vive en la carpeta vecina `Nexo Pilates v1`, con sus propios puertos y su propio chat; ver *Dos versiones del proyecto* arriba. **No mezclar las dos en una misma sesión.**
@@ -88,7 +88,7 @@ src/
   auth/sesion.jsx    contexto de sesión; sandbox = usuarios de acceso-local.json; Etapa 4 = Supabase Auth
   datos/
     tema.js          paleta del manual y derivación de los 6 temas de color (ver DESIGN.md)
-    almacen.js       store reactivo (useSyncExternalStore) con las 28 tablas en snake_case, persistido en localStorage
+    almacen.js       store reactivo (useSyncExternalStore) con las 29 tablas en snake_case, persistido en localStorage
     semilla.js       datos demo (UUIDs legibles: prefijo por tabla)
     consultas.js     lecturas derivadas puras: calcAlertas, compraActiva, datosPyL, estadoInstructor, conflictosDe…
     api.js           mutaciones de negocio (crearClases, preRegistrar, marcar, liberarLugar…) → { ok, mensaje | error }
@@ -105,7 +105,7 @@ src/
     admin/POS.jsx (ticket, cupón prorrateado, stock) · Pagos.jsx (pendientes, historial con corrección/eliminación)
     admin/Clientes.jsx · ModalPerfil.jsx (ficha, clínico, paquetes, historial) · ModalCliente.jsx (alta/edición, 3 tablas) · ModalVenta.jsx (cupones) · ModalesCompra.jsx (cobro, editar compra/pagos, datos de alta)
 supabase/
-  01-schema.sql      esquema normalizado Fase 3: 28 tablas, UUIDs, FKs
+  01-schema.sql      esquema normalizado Fase 3: 29 tablas, UUIDs, FKs
   02-rls.sql         políticas RLS por rol (44), helpers security definer, grants por columna
 pruebas/
   contraste-temas.mjs  `npm run prueba:temas`: falla si algún tema de color baja del contraste objetivo
@@ -137,7 +137,7 @@ actualizar los logotipos en los dos lados.**
 
 ## Dominio (heredado de Fase 2, ver `referencia/nexo-pilates.html`)
 
-Colecciones del estado global `db`: `clientes`, `profesores`, `clases` (con `reservas[]` y `listaEspera[]`), `compras` (con `pagos[]`), `catalogo` (paquetes), `productos`, `ventas`, `egresos`, `cupones`, `cuponUsos`, `salas`, `invitados`, `noticias`, `categorias`, `tiposClase`, `config`, `seq`. Ids correlativos en cliente; `clases.instructor` referencia al profesor por nombre. En Fase 3 todo esto pasa a las 28 tablas de `supabase/01-schema.sql` con UUIDs y FKs.
+Colecciones del estado global `db`: `clientes`, `profesores`, `clases` (con `reservas[]` y `listaEspera[]`), `compras` (con `pagos[]`), `catalogo` (paquetes), `productos`, `ventas`, `egresos`, `cupones`, `cuponUsos`, `salas`, `invitados`, `noticias`, `categorias`, `tiposClase`, `config`, `seq`. Ids correlativos en cliente; `clases.instructor` referencia al profesor por nombre. En Fase 3 todo esto pasa a las 29 tablas de `supabase/01-schema.sql` con UUIDs y FKs.
 
 Roles Fase 2: `admin` (PIN), `alumno` (`vPortal`), `profesor` (`vPortalProfe`), `modoCliente` (kiosko). Roles Fase 3: `admin`, `instructor`, `alumno` (enum `rol_usuario`, tabla `perfiles` uid → rol).
 
@@ -190,4 +190,5 @@ Decisiones abiertas: WhatsApp manual asistido vs API; edición de perfil por ins
 - **Créditos por tipo de clase**: cada subcategoría del catálogo cuesta los créditos de `tipos_clase.costo_creditos` (default 1). **Es configuración del estudio, no un número del código**: se teclea en el campo `cr` de cada subcategoría en *Catálogo de clases*, y la semilla deja todo en 1. Nunca cargar los costos reales desde `semilla.js` ni desde un script. Mientras **todos** valgan 1, la app habla de «clases» y se comporta como antes; en cuanto uno cuesta distinto, habla de «créditos». Ese interruptor se **deriva**, no se guarda: `q.usaCreditos(t)`, y la palabra sale de `q.unidad(t, n)` / `q.Unidad(t, n)` — nunca escribir «clases» o «créditos» a mano en un JSX que muestre contadores. **Una clase se paga de un solo paquete**: los créditos de dos paquetes no se suman para pagar una reserva (`q.compraActiva(t, id, costo)` pide uno que alcance solo), y por eso `creditosDe()` devuelve `porPaquete` además de `restantes`. Reservar descuenta el costo, borrar la clase lo devuelve con tope en 0, y cambiar el tipo de una clase con reservas ajusta la diferencia.
 - **Distintivo «beta»** (regla de Eneas, 13-dic-2026, al abrir las pruebas integrales con los socios): **todo lo nuevo que entre a la app va marcado** con el recuadro de `src/ui/Beta.jsx`, para que quien la pruebe sepa de un vistazo qué es reciente. `Indice`, `Seccion` y `Stat` aceptan `beta` —`<Seccion n={3} beta>`—, así que marcar un bloque cuesta una palabra; suelto se usa `<div className="beta-fila"><Beta /></div>` encima de lo que se marca. Es **recuadro, no píldora**: los `.chip` dicen cómo va algo, el beta dice desde cuándo existe. El color sale de `--ambar` sobre `--ambar-bg`, par ya comprobado por `npm run prueba:temas`; nunca escribirlo a mano. **Se quita cuando Eneas lo diga**, no solo: «nuevo» es respecto de lo que los socios ya vieron, y eso la app no lo sabe. **Para un módulo entero, «beta» es un dato, no una decoración del código** (Eneas, 13-dic-2026): vive en `modulos.en_beta` y lo enciende el super admin desde la gestión de roles, sin despliegue. Y cambia quién lo ve: un módulo normal lo ven todos salvo a quien se le quite; **uno en beta no lo ve nadie salvo a quien Eneas se lo dé**. Las dos reglas son opuestas a propósito y están explicadas en `supabase/01-schema.sql`, encima de `perfiles_modulos`.
 - **Egreso causado contra egreso pagado** (Eneas, 13-dic-2026, al decidir no ligar la app al banco): `egresos.fecha` es cuándo se causó el gasto y `egresos.pagado_en` cuándo se pagó de verdad; **nulo = todavía no se paga**. Es fecha y no `boolean` porque «ya se pagó» siempre lleva pegado un «¿cuándo?». Se palomea en *Egresos* y, para la nómina, en *Reportes → Pago al personal*: registrar el gasto y pagarlo son **dos pasos distintos a propósito**, y entre uno y otro está lo que se le debe al instructor. El P&L muestra las dos columnas, *estimado* y *pagado*, con `q.datosPyL()` devolviendo `totPag`, `porPagar` y `utilidadPag`. Los **ingresos no llevan ese par**: ya son dinero cobrado, porque salen de `pagos` y de `ventas`, así que la utilidad con egresos pagados es flujo de verdad y no una mezcla de criterios.
+- **Costo de productos**: `productos.costo` es el **promedio ponderado de lo comprado**, que la app recalcula en cada entrada de `compras_producto`; nunca se teclea si el producto ya tiene entradas (`guardarProducto` ignora el campo en ese caso). Sin entradas conserva el costo capturado a mano, para no romper el catálogo que ya existía. El promedio se saca sobre **todas** las entradas, no sobre lo que queda en existencia: así borrar una entrada devuelve el costo exacto de antes. **Comprar mercancía no es un egreso**: cambia dinero por inventario, y el gasto nace al vender, donde ya está como costo de lo vendido (`ventas.costo_total`); meterlo también en `egresos` contaría el mismo dinero dos veces. Por eso vive en su propia tabla y el P&L lo muestra aparte, fuera de la utilidad, como salida de caja con su `pagado_en`.
 - Diseño minimalista. La identidad vigente es el manual `docs/IDENTIDAD NEXO.pdf` (20-nov-2026): Alabastro #FAF5EF, Blush Ballet #E8C1C5, Luz Champagne #F8D1AA, Madera Miel #AA794D, Ciruela Cacao #3B1C24 y Ónix Mate #241F20, con Cormorant para display y Montserrat para cuerpo. Todo el color entra por los tokens de `src/estilos.css`; el detalle y las excepciones están en `DESIGN.md`.

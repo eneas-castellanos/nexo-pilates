@@ -9,7 +9,7 @@ export const ID = {
   prof: n => id("0f0f", n), cli: n => id("c11e", n), clase: n => id("c1a5", n), res: n => id("4e5e", n),
   zona: n => id("20a5", n),
   compra: n => id("c0a0", n), pago: n => id("0a60", n), prod: n => id("0d0d", n), egr: n => id("e6e6", n),
-  aviso: n => id("a1a1", n), cupon: n => id("c090", n), inv: n => id("1a1a", n), esp: n => id("e5e5", n), venta: n => id("0e7a", n),
+  aviso: n => id("a1a1", n), cupon: n => id("c090", n), inv: n => id("1a1a", n), esp: n => id("e5e5", n), venta: n => id("0e7a", n), entrada: n => id("e07a", n),
 };
 
 export function semilla() {
@@ -172,6 +172,16 @@ export function semilla() {
     { id: ID.prod(3), negocio_id: NEGOCIO.estudio, nombre: "Playera Nexo", categoria: "Ropa", costo: 150, precio: 350, stock: 6, descripcion: "Algodón, unisex", foto_path: null, activo: true },
     { id: ID.prod(4), negocio_id: NEGOCIO.estudio, nombre: "Banda elástica", categoria: "Accesorios", costo: 60, precio: 150, stock: 0, descripcion: "Resistencia media", foto_path: null, activo: true },
   ];
+  /* Entradas de mercancía. Cuadran con la demo: lo comprado = lo vendido + lo
+     que queda en existencia, y el costo unitario es el mismo que trae el
+     producto, así que el promedio ponderado da exactamente ese número. La
+     banda elástica se queda sin entradas a propósito: es el caso del producto
+     que ya estaba en el catálogo con su costo capturado a mano. */
+  const compras_producto = [
+    { id: ID.entrada(1), negocio_id: NEGOCIO.estudio, producto_id: ID.prod(1), fecha: sumarDias(hoy, -20), cantidad: 16, costo_unitario: 90, proveedor: "Distribuidora Pilates MX", nota: "", pagado_en: sumarDias(hoy, -20), creado_en: hoy },
+    { id: ID.entrada(2), negocio_id: NEGOCIO.estudio, producto_id: ID.prod(2), fecha: sumarDias(hoy, -12), cantidad: 31, costo_unitario: 10, proveedor: "Abarrotes del Valle", nota: "", pagado_en: sumarDias(hoy, -12), creado_en: hoy },
+    { id: ID.entrada(3), negocio_id: NEGOCIO.estudio, producto_id: ID.prod(3), fecha: sumarDias(hoy, -3), cantidad: 6, costo_unitario: 150, proveedor: "Textiles Artica", nota: "Pedido de playeras", pagado_en: null, creado_en: hoy },
+  ];
   const ventas = [
     { id: ID.venta(1), negocio_id: NEGOCIO.estudio, fecha: sumarDias(hoy, -2), producto_id: ID.prod(1), nombre_producto: "Calcetas antiderrapantes", cantidad: 2, monto: 360, costo_total: 180, metodo: "Efectivo", cliente_id: ID.cli(2), cupon_codigo: null, creado_en: hoy },
     { id: ID.venta(2), negocio_id: NEGOCIO.estudio, fecha: hoy, producto_id: ID.prod(2), nombre_producto: "Agua mineral 600 ml", cantidad: 1, monto: 25, costo_total: 10, metodo: "Efectivo", cliente_id: null, cupon_codigo: null, creado_en: hoy },
@@ -200,5 +210,5 @@ export function semilla() {
 • Uso de calcetas antiderrapantes obligatorio en Reformer.`,
   }];
 
-  return { negocios, categorias, tipos_clase, paquetes, salas, profesores, clientes, clientes_clinico, clientes_zonas, clientes_alerta_salud, compras, pagos, clases, reservas, lista_espera, productos, ventas, egresos, cupones, cupon_usos: [], invitados, avisos, config, perfiles: [], notificaciones_log: [] };
+  return { negocios, compras_producto, categorias, tipos_clase, paquetes, salas, profesores, clientes, clientes_clinico, clientes_zonas, clientes_alerta_salud, compras, pagos, clases, reservas, lista_espera, productos, ventas, egresos, cupones, cupon_usos: [], invitados, avisos, config, perfiles: [], notificaciones_log: [] };
 }
