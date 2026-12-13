@@ -5,6 +5,14 @@ import { almacen } from "./almacen.js";
 import * as q from "./consultas.js";
 import { uuid, hoyStr, sumarDias, fmtFecha, claseDT, minsPara, horaDe, primerNombre } from "../utiles.js";
 import { LIENZOS, TONOS, esAuto } from "./tema.js";
+import { NEGOCIO } from "./estudio.js";
+
+/* Lo que se captura hoy es del estudio. Es el mismo valor que Postgres pone por
+   omisión en `negocio_id`, escrito aquí para que el sandbox y la base no se
+   separen: sin esto, una venta hecha en el sandbox no aparecería al cortar el
+   P&L por negocio. Cuando la cafetería tenga pantalla, el negocio vendrá de
+   quién está capturando, no de esta constante. */
+const DEL_ESTUDIO = { negocio_id: NEGOCIO.estudio };
 const ff = fmtFecha;
 
 const t = () => almacen.get();
@@ -343,7 +351,7 @@ export function borrarCliente(id) {
 /* ---- Venta de paquetes, pagos, compras ---- */
 function registrarUsoCupon(cu, clienteId, descuento, origen) {
   almacen.actualizar("cupones", cu.id, { usados: (cu.usados || 0) + 1 });
-  almacen.insertar("cupon_usos", { id: uuid(), cupon_id: cu.id, codigo: cu.codigo, cliente_id: clienteId || null, descuento, origen, fecha: hoyStr(), creado_en: ahora() });
+  almacen.insertar("cupon_usos", { ...DEL_ESTUDIO, id: uuid(), cupon_id: cu.id, codigo: cu.codigo, cliente_id: clienteId || null, descuento, origen, fecha: hoyStr(), creado_en: ahora() });
 }
 export function venderPaquete({ cliente_id, paquete_id, tipoInicio = "hoy", fechaInicio, cupon, pagoInicial = 0, metodo = "Efectivo" }) {
   const tb = t(); const p = tb.paquetes.find(x => x.id === paquete_id); if (!p) return err("Elige un paquete");
@@ -425,7 +433,7 @@ export function cobrarPOS({ carrito, cliente_id, metodo, cupon }) {
     if (i.tipo === "producto") {
       const neto = netos[idx]; total += neto;
       almacen.actualizar("productos", p.id, { stock: p.stock - i.cantidad });
-      almacen.insertar("ventas", { id: uuid(), fecha: hoyStr(), producto_id: p.id, nombre_producto: p.nombre, cantidad: i.cantidad, monto: neto, costo_total: i.cantidad * Number(p.costo || 0), metodo, cliente_id: cliente_id || null, cupon_codigo: cu ? cu.codigo : null, creado_en: ahora() });
+      almacen.insertar("ventas", { ...DEL_ESTUDIO, id: uuid(), fecha: hoyStr(), producto_id: p.id, nombre_producto: p.nombre, cantidad: i.cantidad, monto: neto, costo_total: i.cantidad * Number(p.costo || 0), metodo, cliente_id: cliente_id || null, cupon_codigo: cu ? cu.codigo : null, creado_en: ahora() });
     } else {
       const netoU = Math.round(netos[idx] / i.cantidad * 100) / 100;
       for (let n = 0; n < i.cantidad; n++) {
@@ -611,7 +619,7 @@ export function guardarColores({ tema, acento, barra }) {
 export function guardarProducto(id, d) {
   if (!limpio(d.nombre)) return err("Nombre obligatorio");
   const fila = { nombre: d.nombre.trim(), categoria: limpio(d.categoria), costo: parseFloat(d.costo) || 0, precio: parseFloat(d.precio) || 0, stock: parseInt(d.stock) || 0, descripcion: limpio(d.descripcion), foto_path: d.foto_path || null };
-  if (id) almacen.actualizar("productos", id, fila); else almacen.insertar("productos", { id: uuid(), activo: true, ...fila });
+  if (id) almacen.actualizar("productos", id, fila); else almacen.insertar("productos", { ...DEL_ESTUDIO, id: uuid(), activo: true, ...fila });
   return ok("Producto guardado");
 }
 export function borrarProducto(id) { almacen.eliminar("productos", id); return ok("Producto eliminado"); }
@@ -622,7 +630,7 @@ export function guardarCupon(id, d) {
   if (!limpio(d.nombre) || !codigo) return err("Nombre y código obligatorios");
   if (t().cupones.some(c => c.codigo === codigo && c.id !== id)) return err("Ese código ya existe");
   const fila = { nombre: d.nombre.trim(), codigo, tipo: d.tipo === "monto" ? "monto" : "pct", valor: parseFloat(d.valor) || 0, desde: limpio(d.desde), hasta: limpio(d.hasta), limite: parseInt(d.limite) || null, una_vez_por_alumno: !!d.una_vez_por_alumno, solo_cumple: !!d.solo_cumple };
-  if (id) almacen.actualizar("cupones", id, fila); else almacen.insertar("cupones", { id: uuid(), usados: 0, activo: true, ...fila });
+  if (id) almacen.actualizar("cupones", id, fila); else almacen.insertar("cupones", { ...DEL_ESTUDIO, id: uuid(), usados: 0, activo: true, ...fila });
   return ok("Cupón guardado");
 }
 export function alternarCupon(id) { const c = almacen.buscar("cupones", id); almacen.actualizar("cupones", id, { activo: !c.activo }); return ok(c.activo ? "Cupón desactivado" : "Cupón activado"); }
@@ -633,7 +641,7 @@ export function guardarEgreso(id, d) {
   const monto = parseFloat(String(d.monto).replace(/[^0-9.-]/g, ""));
   if (!monto || monto <= 0) return err("Monto inválido — escribe solo números, ej. 350");
   const fila = { fecha: d.fecha || hoyStr(), categoria: d.categoria || "Otro", monto, metodo: d.metodo || null, concepto: limpio(d.concepto) };
-  if (id) almacen.actualizar("egresos", id, fila); else almacen.insertar("egresos", { id: uuid(), creado_en: ahora(), ...fila });
+  if (id) almacen.actualizar("egresos", id, fila); else almacen.insertar("egresos", { ...DEL_ESTUDIO, id: uuid(), creado_en: ahora(), ...fila });
   return ok("Gasto registrado $" + monto.toLocaleString("es-MX") + " · " + fila.categoria + " · " + fmtFecha(fila.fecha), { mes: fila.fecha.slice(0, 7) });
 }
 export function borrarEgreso(id) { almacen.eliminar("egresos", id); return ok("Gasto eliminado"); }
@@ -641,6 +649,6 @@ export function registrarNomina(profesorId, mes, monto) {
   const p = almacen.buscar("profesores", profesorId); if (!p) return err("Profesor no encontrado");
   const concepto = "Pago " + p.nombre + " " + mes;
   if (t().egresos.some(e => e.categoria === "Nómina" && e.concepto === concepto)) return err("Ya está registrado en egresos");
-  almacen.insertar("egresos", { id: uuid(), fecha: hoyStr(), categoria: "Nómina", monto, metodo: "Transferencia", concepto, creado_en: ahora() });
+  almacen.insertar("egresos", { ...DEL_ESTUDIO, id: uuid(), fecha: hoyStr(), categoria: "Nómina", monto, metodo: "Transferencia", concepto, creado_en: ahora() });
   return ok("Registrado en egresos");
 }

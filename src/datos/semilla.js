@@ -1,6 +1,6 @@
 // Datos semilla del sandbox (demo). Fechas relativas a hoy para que la demo siempre esté viva.
 import { hoyStr, sumarDias, deStr, fechaStr } from "../utiles.js";
-import { salasFijas, SALA_REFORMER, SALA_FUNCIONAL } from "./estudio.js";
+import { salasFijas, SALA_REFORMER, SALA_FUNCIONAL, NEGOCIO } from "./estudio.js";
 
 const id = (p, n) => `00000000-0000-4000-8000-${p}${String(n).padStart(8, "0")}`;
 // Prefijos de 4 hex por tabla para que los UUID demo sean legibles
@@ -10,15 +10,7 @@ export const ID = {
   zona: n => id("20a5", n),
   compra: n => id("c0a0", n), pago: n => id("0a60", n), prod: n => id("0d0d", n), egr: n => id("e6e6", n),
   aviso: n => id("a1a1", n), cupon: n => id("c090", n), inv: n => id("1a1a", n), esp: n => id("e5e5", n), venta: n => id("0e7a", n),
-  negocio: n => id("9e60", n),
 };
-
-/* Los tres negocios que conviven en Nexo (Eneas, 13-dic-2026). Los ids son
-   fijos y están escritos igual en `supabase/01-schema.sql`, donde el del
-   estudio es además el valor por omisión de `negocio_id`: por eso lo que ya
-   existe cuelga del estudio sin que nadie lo diga. Hoy ninguna vista los usa;
-   están para que la base y el sandbox digan lo mismo desde el principio. */
-export const NEGOCIO = { estudio: ID.negocio(1), cafeteria: ID.negocio(2), eventos: ID.negocio(3) };
 
 export function semilla() {
   const hoy = hoyStr();

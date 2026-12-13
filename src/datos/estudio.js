@@ -18,6 +18,17 @@ const idSala = n => `00000000-0000-4000-8000-5a1a${String(n).padStart(8, "0")}`;
 export const SALA_REFORMER = idSala(1);
 export const SALA_FUNCIONAL = idSala(2);
 
+/* Los tres negocios que conviven en Nexo (Eneas, 13-dic-2026): el estudio, la
+   cafetería y los eventos especiales. Comparten clientes y ofertas, pero cada
+   uno lleva su propia venta, su propio inventario y su propio P&L.
+
+   Vive aquí, junto al plano, porque es estructura del negocio y no datos demo:
+   lo necesitan tanto la semilla como `api.js` al escribir. Los ids están
+   escritos igual en `supabase/01-schema.sql`, donde el del estudio es además el
+   valor por omisión de `negocio_id`. */
+const idNegocio = n => `00000000-0000-4000-8000-9e60${String(n).padStart(8, "0")}`;
+export const NEGOCIO = { estudio: idNegocio(1), cafeteria: idNegocio(2), eventos: idNegocio(3) };
+
 const CAMA = { w: 2.4, h: 0.72 };      // cama de reformer: 2.40 × 0.72 m
 const PASILLO = 1.2;                   // pasillo central del área de reformer
 const ESTACION = { w: 1.1, h: 1.1 };   // tapete del área funcional
