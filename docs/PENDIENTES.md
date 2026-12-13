@@ -194,6 +194,47 @@ Menores, anotados sin compromiso: nivel de la clienta (Activa / Intermedio) en l
 
 ~~**Descartado a propósito**: su matriz de permisos editable (5 roles × 7 áreas, «ver y editar» / «sólo ver»). Para un estudio con un dueño, tres roles bien hechos valen más que una pantalla de permisos que alguien configure mal.~~ **Revertido por Eneas el 13-dic-2026** (ver *Acceso por módulos* arriba): el descarte fue una recomendación mía escrita como si fuera decisión, y además partía de un supuesto que ya no se cumple —«un estudio con un dueño»—, porque ahora son cuatro administradores con oficios distintos. Lo que **sí** se sostiene de aquel párrafo: los permisos de Nexo son por **renglón** vía RLS, que es lo que corresponde con datos clínicos bajo la LFPDPPP. La pantalla de módulos se suma a eso, no lo reemplaza.
 
+## Evolución del proyecto — la cafetería dentro de Nexo (13-dic-2026)
+
+Eneas, adelantando y **pidiendo expresamente que no se construya nada todavía**: *«dentro de
+NEXO yo pondré una cafetería, por lo que esta aplicación será en la misma plataforma pero se
+manejará independiente del negocio, con accesos a la aplicación diferentes»*.
+
+Queda registrado como evolución, no como pendiente de construcción. Lo que sí hay que decidir
+pronto —y por eso no se guarda solo como una nota al pie— es **si el esquema lleva la costura
+desde ahora**, porque separar negocios es de las poquísimas cosas que son casi gratis antes de
+la primera corrida y caras después: implica tocar datos ya capturados, no solo código.
+
+**Qué cambiaría y qué no.** La cafetería comparte el local, la marca y probablemente a las
+personas; no comparte el dinero ni quién lo administra. Así que las tablas se parten en tres
+grupos:
+
+| Grupo | Tablas | Qué pasa con la cafetería |
+|---|---|---|
+| Del dinero | `productos`, `ventas`, `egresos`, `cupones`, `cupon_usos`, `pagos` | **Separadas.** Un P&L que mezcle café y pilates no sirve a nadie |
+| Del estudio | `clases`, `reservas`, `paquetes`, `compras`, `salas`, `tipos_clase` | No aplican a la cafetería |
+| De las personas | `clientes`, `perfiles`, `clientes_clinico` | **Probablemente compartidas**: la misma alumna toma café. Falta confirmarlo |
+
+**Las tres formas de hacerlo**, con su costo honesto:
+
+1. **`negocio_id` en las tablas del dinero**, con una fila de `negocios` para el estudio y otra
+   para la cafetería. Hoy no cambia el comportamiento —todo cuelga del negocio por omisión— y
+   mañana el P&L se filtra por negocio. Barato ahora; algo de trabajo en las vistas después.
+2. **Correrlo como está y migrar cuando llegue.** Más simple hoy. Después significa `alter
+   table`, rellenar `negocio_id` en datos reales y revisar las 50 políticas de la RLS, con el
+   estudio ya operando.
+3. **Un proyecto de Supabase aparte para la cafetería.** Aislamiento total y cero riesgo de
+   mezclar, pero son dos bases, dos juegos de cuentas y nada compartido: si la misma persona
+   es alumna y clienta del café, son dos personas distintas. Contradice *«la misma
+   plataforma»*.
+
+**Recomendación**: la 1, acotada a las tablas del dinero y con la fila del estudio por omisión,
+de modo que nada en la app cambie hoy. Pero **es decisión de Eneas** y hay que tomarla antes de
+correr `01-schema.sql`, no después. Si se corre sin esto, la opción que queda es la 2.
+
+Pendiente de confirmar con Eneas cuando lo retome: si los **clientes** se comparten entre los
+dos negocios o se llevan aparte. De eso depende si `clientes` también lleva `negocio_id`.
+
 ## Decisiones abiertas del negocio (requieren al dueño, Juan Antonio González Plata)
 - [ ] Plazo de retención del permiso médico (LFPDPPP exige plazo definido). (01-sep-2026)
 - [ ] Aviso de privacidad publicado en la app (obligatorio al capturar CURP y datos clínicos). (01-sep-2026)
