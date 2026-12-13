@@ -444,6 +444,27 @@ El icono cuadrado de las filas (`.alerta-ico`, 38px) toma su par semántico de u
 `ambar`, `ok`, `azul`, `morado`— en vez del fondo en línea que usaba antes: el icono necesita
 heredar la tinta, no solo el fondo.
 
+## Distintivo «beta»
+
+Regla de Eneas del 13-dic-2026, al abrir el periodo de pruebas integrales con los socios:
+**todo lo nuevo que entra a la app va marcado**, para que quien la esté probando sepa de
+un vistazo qué es reciente y dónde mirar con lupa.
+
+- **Forma**: recuadro, `border-radius: 4px`. A propósito **no** es píldora: los `.chip`
+  —rojo, ámbar, verde, azul— dicen *cómo va* algo; el beta dice *desde cuándo existe*. Dos
+  cosas distintas no deben compartir forma.
+- **Tipografía**: 9.5 px, 700, versalitas, `letter-spacing: .9px`. La palabra va en
+  minúsculas en el código y la mayúscula la pone el CSS, como el resto de las etiquetas.
+- **Color**: `--ambar` sobre `--ambar-bg`, con el borde en `currentColor`. Es un par que
+  `npm run prueba:temas` ya comprueba en los seis temas, así que el distintivo se lee en
+  todos sin añadir una combinación nueva que validar. Nunca escribir el color a mano.
+- **Cómo se pone**: `Indice`, `Seccion` y `Stat` aceptan `beta` (`<Seccion n={3} beta>`).
+  Suelto, encima de lo que se marca: `<div className="beta-fila"><Beta /></div>`.
+- **Cuándo se quita**: cuando Eneas lo diga. No hay caducidad automática, porque «nuevo»
+  es respecto de lo que los socios ya vieron y eso la aplicación no lo sabe.
+
+Hoy lo lleva la tira de clases del día del pase de lista, que es lo último que entró.
+
 ## Excepciones declaradas
 
 El detector mecánico marca estas cosas; en este proyecto son intencionales y así se quedan:

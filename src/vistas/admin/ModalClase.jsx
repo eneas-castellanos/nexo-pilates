@@ -8,6 +8,7 @@ import { MapaSala, SelectorLugar } from "./MapaSala.jsx";
 import ModalClaseForm from "./ModalClaseForm.jsx";
 import { fmtFecha, hm, horaDe, claseYaPaso, waLink, primerNombre, minsPara, enPalabras } from "../../utiles.js";
 import Icono from "../../ui/Icono.jsx";
+import Beta from "../../ui/Beta.jsx";
 
 /** Detalle de clase: reservas, pase de lista, lista de espera, invitados. */
 export default function ModalClase({ claseId }) {
@@ -134,6 +135,7 @@ export default function ModalClase({ claseId }) {
   return (
     <>
       <h3>{tipo} — {fmtFecha(c.fecha)} {hm(c.hora)}</h3>
+      {delDia.length > 1 && (<div className="beta-fila"><Beta /></div>)}
       {delDia.length > 1 && (
         <div className="tira-dia" role="tablist" aria-label={"Clases del " + fmtFecha(c.fecha)}>
           {delDia.map(x => {
