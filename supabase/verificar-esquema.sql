@@ -18,7 +18,8 @@ with t as (
       'clientes','clientes_clinico','clientes_zonas','clientes_alerta_salud','profesores','perfiles',
       'salas','categorias','tipos_clase','clases','reservas','lista_espera',
       'paquetes','compras','pagos','productos','ventas','egresos',
-      'cupones','cupon_usos','invitados','avisos','config','notificaciones_log'
+      'cupones','cupon_usos','invitados','avisos','config','notificaciones_log',
+      'perfiles_modulos'
     ]) x
   ) e
   where not exists (
@@ -36,8 +37,8 @@ with t as (
   select count(*) n from storage.buckets where id in ('fotos','permisos-medicos') and not public
 ), sa as (select count(*) n from salas), cf as (select count(*) n from config)
 select * from (
-  select 1 orden, 'tablas' prueba, t.n::text valor, '24' esperado,
-         case when t.n = 24 then 'OK' else 'REVISAR' end veredicto,
+  select 1 orden, 'tablas' prueba, t.n::text valor, '25' esperado,
+         case when t.n = 25 then 'OK' else 'REVISAR' end veredicto,
          coalesce('faltan: ' || faltantes.f, '') nota
     from t, faltantes
   union all

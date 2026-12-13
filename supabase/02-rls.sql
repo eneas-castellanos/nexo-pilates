@@ -56,10 +56,39 @@ language sql stable security definer set search_path = public as $$
   )
 $$;
 
-revoke execute on function auth_rol, es_admin, mi_cliente_id,
+-- ¿Es el super admin? Es quien reparte el acceso por módulos (Eneas, 13-dic-2026).
+create or replace function es_super() returns boolean
+language sql stable security definer set search_path = public as $$
+  select coalesce((select es_super from perfiles where id = auth.uid()), false)
+$$;
+
+revoke execute on function auth_rol, es_admin, es_super, mi_cliente_id,
   mi_profesor_id, es_mi_clase, es_mi_alumno from public;
-grant execute on function auth_rol, es_admin, mi_cliente_id,
+grant execute on function auth_rol, es_admin, es_super, mi_cliente_id,
   mi_profesor_id, es_mi_clase, es_mi_alumno to authenticated;
+
+-- Una política es por renglón y esto hace falta por columna: la política de
+-- `perfiles` deja escribir a cualquier admin, así que sin este disparador un
+-- admin se encendería `es_super` a sí mismo y el reparto de módulos sería
+-- decorativo. El primer super admin se siembra desde el SQL Editor, donde
+-- `auth.uid()` es nulo y `es_super()` da falso: por eso la excepción explícita
+-- de abajo, que deja pasar lo que no viene de una sesión del navegador.
+create or replace function solo_super_reparte_super() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if auth.uid() is null then return new; end if;              -- SQL Editor / service_role
+  if tg_op = 'INSERT' and new.es_super and not es_super() then
+    raise exception 'Solo el super admin puede crear otro super admin';
+  end if;
+  if tg_op = 'UPDATE' and new.es_super is distinct from old.es_super and not es_super() then
+    raise exception 'Solo el super admin puede repartir el super admin';
+  end if;
+  return new;
+end $$;
+
+drop trigger if exists perfiles_super on perfiles;
+create trigger perfiles_super before insert or update on perfiles
+  for each row execute function solo_super_reparte_super();
 
 -- ------------------------------------------------------------
 -- Activar RLS en absolutamente todo
@@ -71,7 +100,8 @@ begin
     'clientes','clientes_clinico','clientes_zonas','clientes_alerta_salud','profesores','perfiles',
     'salas','categorias','tipos_clase','clases','reservas','lista_espera',
     'paquetes','compras','pagos','productos','ventas','egresos',
-    'cupones','cupon_usos','invitados','avisos','config','notificaciones_log'
+    'cupones','cupon_usos','invitados','avisos','config','notificaciones_log',
+    'perfiles_modulos'
   ] loop
     execute format('alter table public.%I enable row level security', t);
     execute format('alter table public.%I force row level security', t);
@@ -86,6 +116,16 @@ create policy perfiles_leer_propio on perfiles
   for select to authenticated using (id = auth.uid() or es_admin());
 create policy perfiles_admin_escribe on perfiles
   for all to authenticated using (es_admin()) with check (es_admin());
+
+-- ------------------------------------------------------------
+-- perfiles_modulos — cada quien lee lo suyo, para que la app sepa qué menú
+-- pintarle; solo el super admin escribe. Un admin que pudiera escribir aquí
+-- se devolvería los módulos que le quitaron.
+-- ------------------------------------------------------------
+create policy perfiles_modulos_leer on perfiles_modulos
+  for select to authenticated using (perfil_id = auth.uid() or es_admin());
+create policy perfiles_modulos_super on perfiles_modulos
+  for all to authenticated using (es_super()) with check (es_super());
 
 -- ------------------------------------------------------------
 -- clientes
@@ -305,3 +345,10 @@ create policy permisos_propios on storage.objects
 -- ------------------------------------------------------------
 revoke all on all tables in schema public from anon;
 revoke all on all functions in schema public from anon;
+
+-- Ojo al agregar tablas después: este `revoke` alcanza solo a las que existen
+-- al correrlo, así que una tabla nueva nace otra vez alcanzable por `anon`. El
+-- síntoma no es «cero renglones», es un error de permiso, que despista. Para
+-- que no dependa de acordarse:
+alter default privileges in schema public revoke all on tables from anon;
+alter default privileges in schema public revoke all on functions from anon;

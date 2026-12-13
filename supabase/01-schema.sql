@@ -129,18 +129,58 @@ create or replace view profesores_publico as
   from profesores where activo;
 
 -- Puente auth.users → rol → persona. Es el corazón de toda la RLS.
+--
+-- `es_super` es el super admin (Eneas, 13-dic-2026): el único que reparte el
+-- acceso por módulos. Es bandera y no un cuarto valor de `rol_usuario` a
+-- propósito: las 44 políticas de 02-rls.sql preguntan por `rol = 'admin'` y así
+-- ninguna cambia. Quién puede encenderla lo cuida un disparador en 02-rls.sql,
+-- porque una política es por renglón y esto es por columna: sin él, cualquier
+-- admin se haría super a sí mismo y el reparto de módulos sería decorativo.
+--
+-- `preferencias` guarda lo que antes vivía en el navegador —los grupos plegados
+-- del menú, por ejemplo—. Regla de Eneas del 13-dic-2026: *nada* vive en el
+-- navegador del usuario. Entrar desde la casa, el trabajo o el celular tiene que
+-- dar lo mismo, y una preferencia que no viaja es una diferencia que se nota.
 create table if not exists perfiles (
-  id          uuid primary key references auth.users(id) on delete cascade,
-  rol         rol_usuario not null default 'alumno',
-  cliente_id  uuid unique references clientes(id) on delete set null,
-  profesor_id uuid unique references profesores(id) on delete set null,
-  creado_en   timestamptz not null default now(),
+  id           uuid primary key references auth.users(id) on delete cascade,
+  rol          rol_usuario not null default 'alumno',
+  es_super     boolean not null default false,
+  cliente_id   uuid unique references clientes(id) on delete set null,
+  profesor_id  uuid unique references profesores(id) on delete set null,
+  preferencias jsonb not null default '{}'::jsonb,
+  creado_en    timestamptz not null default now(),
   constraint perfil_coherente check (
     (rol = 'alumno'     and cliente_id  is not null and profesor_id is null) or
     (rol = 'instructor' and profesor_id is not null and cliente_id  is null) or
     (rol = 'admin')
-  )
+  ),
+  -- El super admin es un admin. Sin esto, un alumno con la bandera encendida
+  -- pasaría todas las comprobaciones que preguntan por `es_super()`.
+  constraint super_es_admin check (not es_super or rol = 'admin')
 );
+
+-- Acceso por módulos. Un renglón por cada módulo que el super admin decidió
+-- acotarle a alguien; los módulos son los de `GRUPOS` en
+-- src/vistas/admin/Layout.jsx y las secciones del portal, para que la pantalla
+-- se genere del menú real y no pueda desfasarse de él.
+--
+-- **Ausencia de renglón = acceso completo.** Se escribe para *restringir*, no
+-- para conceder, y la consecuencia está querida: un módulo nuevo lo ven todos
+-- hasta que el super admin diga otra cosa. Es una app colaborativa —lo que uno
+-- agrega, los demás lo ven— y un valor por omisión que esconda lo nuevo se
+-- siente como una falla. El super admin nunca se acota: `es_super()` gana.
+--
+-- Y lo que no hay que perder de vista: esto apaga *botones*. Lo que protege el
+-- dato son las políticas y los grants por columna. Cada módulo que se apague
+-- aquí se apaga también allá, y se prueba en la Etapa 3.
+create table if not exists perfiles_modulos (
+  perfil_id    uuid not null references perfiles(id) on delete cascade,
+  modulo       text not null,
+  puede_ver    boolean not null default true,
+  puede_editar boolean not null default true,
+  primary key (perfil_id, modulo)
+);
+create index if not exists idx_perfiles_modulos_perfil on perfiles_modulos(perfil_id);
 
 -- ------------------------------------------------------------
 -- Estudio

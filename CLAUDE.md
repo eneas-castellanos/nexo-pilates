@@ -8,6 +8,37 @@ Este repo es la **continuación en React + Vite** del proyecto que vivía en `Cl
 
 ---
 
+## Prioridad 1 — es una app colaborativa y nada vive en el navegador
+
+Regla de Eneas, 13-dic-2026: *«esta es una aplicación colaborativa… los usuarios que tengan
+acceso pueden ver lo que se ha agregado… nada vive en el browser de los usuarios»*.
+
+Lo que uno captura, los demás lo ven. La misma persona entra desde su casa, su trabajo, su
+celular o su tableta y encuentra **lo mismo**. Eso no es una mejora pendiente: es lo que la
+app es, y por eso manda sobre cualquier otra prioridad del proyecto.
+
+**Hoy no se cumple**, y conviene tenerlo claro para no confundir el andamio con el producto.
+En el navegador vive esto:
+
+| Clave | Qué guarda | A dónde va |
+|---|---|---|
+| `nexoPilatesSandboxV2` | las 25 tablas enteras | a Postgres, en la Etapa 5 |
+| `nexoSesionV2` | la sesión | la reemplaza Supabase Auth en la Etapa 4 |
+| `nexoMenuGrupos` | los grupos plegados del menú | a `perfiles.preferencias`, con la Etapa 5 |
+
+La **única** excepción legítima, cuando todo esto termine, es el token de sesión que Supabase
+Auth guarda en el navegador: así funciona la autenticación en todas partes y no es un dato del
+negocio. Cualquier otra cosa que se escriba en `localStorage` es un error, y si una función
+parece necesitarlo hay que decirlo en vez de hacerlo.
+
+El `localStorage` del sandbox es **andamio para desarrollar sin backend, no un modo de
+operación**. Mientras la app corra así, cada navegador es un estudio aparte: dos personas no
+pueden probar nada juntas y la misma persona no se encuentra a sí misma al cambiar de equipo.
+
+**Lo que desbloquea esto**: Etapa 2 (esquema) → 3 (RLS probada) → 4 (Auth) → 5 (adaptador).
+Está detenido en el paso 1 de la Etapa 2: crear el proyecto de Supabase. Ver
+`docs/PENDIENTES.md`, que lleva el estado al día.
+
 ## Dos versiones del proyecto
 
 El proyecto se maneja en **dos versiones vivas al mismo tiempo**, en un solo repositorio:
@@ -35,7 +66,7 @@ Para abrir la versión 1 desde esta carpeta: `cd "../Nexo Pilates v1"`. Para ver
 
 Todo se desarrolla y se prueba en local. **No se publica salvo que Eneas lo pida**: cada push a `main` dispara un build en Netlify y consume créditos. Los pushes los hace Eneas con GitHub Desktop; esta terminal no tiene credenciales.
 
-- **Sandbox** = `npm run dev` → `http://localhost:5175`. Modo local sin Supabase: las 24 tablas viven en `localStorage` (`nexoPilatesSandboxV2`) con datos semilla relativos a hoy (`src/datos/semilla.js`). Usuarios de desarrollo en `src/datos/acceso-local.json`: admin@nexo.local / admin1234 · mariana@nexo.local / instructor1234 (instructor) · ana@nexo.local / alumna1234 (alumna); la pantalla de login los muestra con botón de entrada. Recarga automática. Aquí se verifica cada cambio antes de darlo por hecho.
+- **Sandbox** = `npm run dev` → `http://localhost:5175`. Modo local sin Supabase: las 25 tablas viven en `localStorage` (`nexoPilatesSandboxV2`) con datos semilla relativos a hoy (`src/datos/semilla.js`). Usuarios de desarrollo en `src/datos/acceso-local.json`: admin@nexo.local / admin1234 · mariana@nexo.local / instructor1234 (instructor) · ana@nexo.local / alumna1234 (alumna); la pantalla de login los muestra con botón de entrada. Recarga automática. Aquí se verifica cada cambio antes de darlo por hecho.
 - **Producción local** = `npm run prod:local` → `http://localhost:5185`. El mismo código compilado como en producción (`vite build --mode produccion`) con variables de `.env.produccion.local` (ignorado; plantilla en `.env.produccion.local.example`). **Se recompila tras cada cambio de código, por iniciativa de Claude**, y al terminar un cambio se confirma que 5175 y 5185 están al día. *Hasta que existan Auth (Etapa 4) y el adaptador Supabase (Etapa 5), producción local corre también en modo local; `VITE_MODO=supabase` activará el backend real.*
 - Los dos servidores están definidos en `.claude/launch.json` (`sandbox`, `prod-local`) para abrirlos en el navegador integrado.
 - Esta carpeta es la **versión 2** (rama `main`). La versión 1 vive en la carpeta vecina `Nexo Pilates v1`, con sus propios puertos y su propio chat; ver *Dos versiones del proyecto* arriba. **No mezclar las dos en una misma sesión.**
@@ -57,7 +88,7 @@ src/
   auth/sesion.jsx    contexto de sesión; sandbox = usuarios de acceso-local.json; Etapa 4 = Supabase Auth
   datos/
     tema.js          paleta del manual y derivación de los 6 temas de color (ver DESIGN.md)
-    almacen.js       store reactivo (useSyncExternalStore) con las 24 tablas en snake_case, persistido en localStorage
+    almacen.js       store reactivo (useSyncExternalStore) con las 25 tablas en snake_case, persistido en localStorage
     semilla.js       datos demo (UUIDs legibles: prefijo por tabla)
     consultas.js     lecturas derivadas puras: calcAlertas, compraActiva, datosPyL, estadoInstructor, conflictosDe…
     api.js           mutaciones de negocio (crearClases, preRegistrar, marcar, liberarLugar…) → { ok, mensaje | error }
@@ -74,7 +105,7 @@ src/
     admin/POS.jsx (ticket, cupón prorrateado, stock) · Pagos.jsx (pendientes, historial con corrección/eliminación)
     admin/Clientes.jsx · ModalPerfil.jsx (ficha, clínico, paquetes, historial) · ModalCliente.jsx (alta/edición, 3 tablas) · ModalVenta.jsx (cupones) · ModalesCompra.jsx (cobro, editar compra/pagos, datos de alta)
 supabase/
-  01-schema.sql      esquema normalizado Fase 3: 24 tablas, UUIDs, FKs
+  01-schema.sql      esquema normalizado Fase 3: 25 tablas, UUIDs, FKs
   02-rls.sql         políticas RLS por rol (44), helpers security definer, grants por columna
 pruebas/
   contraste-temas.mjs  `npm run prueba:temas`: falla si algún tema de color baja del contraste objetivo
@@ -106,7 +137,7 @@ actualizar los logotipos en los dos lados.**
 
 ## Dominio (heredado de Fase 2, ver `referencia/nexo-pilates.html`)
 
-Colecciones del estado global `db`: `clientes`, `profesores`, `clases` (con `reservas[]` y `listaEspera[]`), `compras` (con `pagos[]`), `catalogo` (paquetes), `productos`, `ventas`, `egresos`, `cupones`, `cuponUsos`, `salas`, `invitados`, `noticias`, `categorias`, `tiposClase`, `config`, `seq`. Ids correlativos en cliente; `clases.instructor` referencia al profesor por nombre. En Fase 3 todo esto pasa a las 24 tablas de `supabase/01-schema.sql` con UUIDs y FKs.
+Colecciones del estado global `db`: `clientes`, `profesores`, `clases` (con `reservas[]` y `listaEspera[]`), `compras` (con `pagos[]`), `catalogo` (paquetes), `productos`, `ventas`, `egresos`, `cupones`, `cuponUsos`, `salas`, `invitados`, `noticias`, `categorias`, `tiposClase`, `config`, `seq`. Ids correlativos en cliente; `clases.instructor` referencia al profesor por nombre. En Fase 3 todo esto pasa a las 25 tablas de `supabase/01-schema.sql` con UUIDs y FKs.
 
 Roles Fase 2: `admin` (PIN), `alumno` (`vPortal`), `profesor` (`vPortalProfe`), `modoCliente` (kiosko). Roles Fase 3: `admin`, `instructor`, `alumno` (enum `rol_usuario`, tabla `perfiles` uid → rol).
 

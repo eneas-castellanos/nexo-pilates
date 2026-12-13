@@ -5,6 +5,8 @@ Proyecto: Nexo Pilates v2.0 · Repo: `Claude/Code/Nexo Pilates` (`github.com/ene
 Método: `Code/Blueprint a SO` (Taller IntellexIA, Módulos 5–7). **Lectura B**: el agente es Claude Code operando el proyecto (desarrollo, build, backend real, preparación de la publicación). El proceso de negocio del estudio (Lectura A: agenda, asistencias, cobros que operan Juan Antonio y su equipo) **no** es el agente de este blueprint; si algún día se audita, será un blueprint aparte.
 
 > **Corrección del 30-nov-2026** · El esquema pasó de 23 a 24 tablas al agregarse `clientes_zonas` (mapa del cuerpo, decidido antes de correr la Etapa 2 para que su política RLS se pruebe junto con las demás). Se actualizó el conteo donde aparecía; el criterio es el mismo, solo cambia el número. Todo lo demás queda como se escribió el 2026-09-20.
+>
+> **Corrección del 13-dic-2026** · El esquema pasó de 24 a 25 tablas al agregarse `perfiles_modulos`, el acceso por módulos que pidió Eneas, junto con las columnas `perfiles.es_super` y `perfiles.preferencias`. Entró **antes** de la primera corrida de la Etapa 2, que es lo que lo hace gratis: después habría sido una migración. Se actualizó el conteo donde era criterio de éxito; el criterio es el mismo, solo cambia el número.
 
 Lo que no se sabe queda como `[PENDIENTE · quién lo define]`. Nada se rellena con supuestos. Cada afirmación sobre el estado del repo fue leída de vuelta en la sesión que escribió este documento (archivos, `git log`, `which`).
 
@@ -22,7 +24,7 @@ Lo que no se sabe queda como `[PENDIENTE · quién lo define]`. Nada se rellena 
   - No manda correos ni mensajes a personas reales, ni en pruebas de la Etapa 8.
   - No reescribe commits existentes (`amend`, `rebase` interactivo, `force push`).
   - No rediseña la UI heredada de Fase 2 salvo instrucción explícita (los cambios de diseño entran por `/impeccable` cuando Eneas lo invoca).
-- **Resultado observable de una corrida exitosa.** Uno o más commits en `main` local con mensaje en español; el sandbox (`http://localhost:5175`) y producción local (`http://localhost:5185`, recompilada) mostrando el cambio; para etapas de backend, el objeto creado en Supabase leído de vuelta (por ejemplo, las 24 tablas listadas desde `information_schema`, o la suite RLS con PASS por rol); `docs/PENDIENTES.md` actualizado; y, cuando el cambio toque conocimiento del negocio, la propuesta de Fase A para la bóveda Segundo Cerebro esperando aprobación.
+- **Resultado observable de una corrida exitosa.** Uno o más commits en `main` local con mensaje en español; el sandbox (`http://localhost:5175`) y producción local (`http://localhost:5185`, recompilada) mostrando el cambio; para etapas de backend, el objeto creado en Supabase leído de vuelta (por ejemplo, las 25 tablas listadas desde `information_schema`, o la suite RLS con PASS por rol); `docs/PENDIENTES.md` actualizado; y, cuando el cambio toque conocimiento del negocio, la propuesta de Fase A para la bóveda Segundo Cerebro esperando aprobación.
 
 ## 2. Proceso real
 
@@ -83,7 +85,7 @@ Artefactos concretos según el tipo de corrida:
 |---|---|---|
 | Cambio de código | Commit(s) en `main` local | Mensaje en español; `git diff --stat` coincide con lo anunciado; sin archivos `.env*`, `Dos varios /`, `dist/` ni secretos |
 | Cambio de código | Sandbox y producción local al día | 5175 muestra el cambio; 5185 recompilado después del último cambio y muestra lo mismo |
-| Etapa 2 | 24 tablas en el proyecto Supabase | Listado de `information_schema.tables` (esquema `public`) con las 24 tablas, FKs e índices de `01-schema.sql` |
+| Etapa 2 | 25 tablas en el proyecto Supabase | Listado de `information_schema.tables` (esquema `public`) con las 25 tablas, FKs e índices de `01-schema.sql` |
 | Etapa 3 | Reporte de la suite RLS | Por tabla y rol: lo que puede y lo que no; prueba clave: como alumno, `select * from clientes` devuelve **una** fila y `clientes_clinico` de otro alumno devuelve **cero** |
 | Etapa 4 | Login real por rol en producción local | Los tres roles entran y la app enruta como en sandbox; `perfiles` creado por trigger |
 | Etapa 5 | Adaptador que cumple el contrato de `api.js`/`almacen.js` | Las vistas no cambian; `VITE_MODO=supabase` activa el backend; Layout muestra "☁️ Supabase" |
@@ -235,7 +237,7 @@ Regla cardinal: **no se afirma haber hecho nada que no se haya ejecutado y leíd
 
 ## 11. Visual operativo
 
-- Diagrama del sistema destino: `docs/PLAN-FASE3.md`, §2 "Arquitectura destino" (ASCII: navegador con anon key + JWT → Postgres con RLS y 24 tablas → Edge Function + `pg_cron` con `service_role`).
+- Diagrama del sistema destino: `docs/PLAN-FASE3.md`, §2 "Arquitectura destino" (ASCII: navegador con anon key + JWT → Postgres con RLS y 25 tablas → Edge Function + `pg_cron` con `service_role`).
 - Fuente de los dos diagramas de abajo: `docs/gobernanza/diagrama-proceso.mmd` y `docs/gobernanza/diagrama-estados.mmd`. Se copian aquí como bloques Mermaid para que se dibujen en GitHub y en cualquier visor de Markdown; si se edita uno, se edita también el `.mmd` (y al revés). Verificados renderizados con Mermaid 11 el 2026-09-26, sin errores.
 
 ### Proceso operativo (los 13 pasos de §2)
@@ -259,7 +261,7 @@ flowchart TD
     G2 -- sí --> C7["7a · Preparar SQL o configuración<br/>archivo · proyecto destino · efecto · consulta de verificación"]:::claude
     C7 --> R1{{"REVIEW · esperar aprobación"}}:::paro
     R1 --> E1["7b · Eneas aplica en el dashboard de Supabase<br/>y pega el resultado"]:::humano
-    E1 --> C8["8 · Leer de vuelta<br/>contar las 24 tablas · suite RLS por rol y tabla"]:::claude
+    E1 --> C8["8 · Leer de vuelta<br/>contar las 25 tablas · suite RLS por rol y tabla"]:::claude
     C8 --> G3{"¿La evidencia cumple<br/>el criterio de éxito?"}:::paro
     G3 -- no --> STOP
     G3 -- sí --> C9["9 · Commit local, mensaje en español<br/>nunca amend"]:::claude
@@ -306,7 +308,7 @@ stateDiagram-v2
 Cómo sabremos que el agente mejora el proceso (sin histórico):
 - Cada etapa cerrada deja: commit(s) en local, 5175 y 5185 al día, objeto de backend leído de vuelta cuando aplica, `docs/PENDIENTES.md` actualizado. Si falta uno, la etapa no está cerrada.
 - Cero secretos versionados (`git grep` limpio) y cero acciones externas no pedidas por Eneas (ningún push, correo ni cambio en Supabase que Eneas no haya ordenado).
-- Etapa 3 solo se declara terminada con la suite RLS en PASS para las 24 tablas y los 3 roles.
+- Etapa 3 solo se declara terminada con la suite RLS en PASS para las 25 tablas y los 3 roles.
 - Antes de publicar: `/code-review` y `/security-review` sin hallazgos bloqueantes abiertos.
 
 Línea base a capturar en el ciclo de 7 días (los campos los definirá Eneas; se proponen, no se inventan valores):
