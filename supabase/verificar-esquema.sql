@@ -26,6 +26,22 @@ with t as (
     select 1 from information_schema.tables
     where table_schema = 'public' and table_name = e.x
   )
+), sobrantes as (
+  -- Lo contrario de `faltantes`: lo que está en la base y no en la lista. Pasó
+  -- el 13-dic-2026 al correr el esquema sobre el proyecto de septiembre, que
+  -- todavía tenía la tabla `estado` de la Fase 2: la cuenta daba 31 contra 30 y
+  -- la nota salía vacía, así que había que adivinar cuál era. Una cuenta que no
+  -- cuadra tiene que decir por qué sin que nadie vaya a buscarla.
+  select string_agg(table_name, ', ' order by table_name) f
+    from information_schema.tables
+   where table_schema = 'public' and table_type = 'BASE TABLE'
+     and table_name <> all (array[
+      'clientes','clientes_clinico','clientes_zonas','clientes_alerta_salud','profesores','perfiles',
+      'salas','categorias','tipos_clase','clases','reservas','lista_espera',
+      'paquetes','compras','pagos','productos','ventas','egresos',
+      'cupones','cupon_usos','invitados','avisos','config','notificaciones_log',
+      'modulos','perfiles_modulos','negocios','cupon_negocios','compras_producto','politicas'
+     ])
 ), en as (
   select count(*) n from pg_type where typname in ('rol_usuario','estado_reserva','tipo_cupon')
 ), fk as (
@@ -39,8 +55,11 @@ with t as (
 select * from (
   select 1 orden, 'tablas' prueba, t.n::text valor, '30' esperado,
          case when t.n = 30 then 'OK' else 'REVISAR' end veredicto,
-         coalesce('faltan: ' || faltantes.f, '') nota
-    from t, faltantes
+         trim(both ' · ' from
+           coalesce('faltan: ' || faltantes.f, '') ||
+           case when faltantes.f is not null and sobrantes.f is not null then ' · ' else '' end ||
+           coalesce('sobran: ' || sobrantes.f, '')) nota
+    from t, faltantes, sobrantes
   union all
   select 2, 'enums', en.n::text, '3', case when en.n = 3 then 'OK' else 'REVISAR' end, '' from en
   union all
