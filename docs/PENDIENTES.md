@@ -4,7 +4,7 @@ Lista viva. Se actualiza al cerrar cada punto (fecha entre paréntesis = cuándo
 
 ## Fase 3 — backend real (en orden)
 - [ ] **Etapa 2 · Esquema.** Decidido (20-sep-2026): **proyecto Supabase nuevo**; el actual queda para el sitio de Fase 2. Eneas lo crea y pone URL y llave pública en `.env` y `.env.produccion.local`; después se corre el SQL (Eneas en el SQL Editor, Claude prepara y lee de vuelta). Al publicar, cambiar las variables de Netlify al proyecto nuevo. (20-sep-2026)
-  **Preparado el 3-dic-2026, a la espera del proyecto** (Eneas dijo que lo crea): el paso a paso para el navegador quedó en `docs/GUIA-SUPABASE-NETLIFY.md` y el resumen técnico en `docs/SETUP.md` → *Etapa 2*; `supabase/03-salas.sql` siembra las dos áreas con sus ids fijos —se **genera** de `src/datos/estudio.js` con `npm run sql:salas`, para que el plano no viva en dos lados—; `supabase/verificar-esquema.sql` cuenta tablas, enums, FKs, índices, buckets, áreas y la fila de `config` y devuelve siete renglones con veredicto, para pegarlos de vuelta. Se comprobó columna por columna que lo que la app escribe existe en el esquema (entonces 24 tablas en `almacen.js` y 24 `create table`; desde el 13-dic-2026 son **26** en los dos lados, con `modulos` y `perfiles_modulos`). **No se ejecutó nada**: en esta máquina no hay `psql` ni Docker, así que el SQL está revisado a mano, no corrido.
+  **Preparado el 3-dic-2026, a la espera del proyecto** (Eneas dijo que lo crea): el paso a paso para el navegador quedó en `docs/GUIA-SUPABASE-NETLIFY.md` y el resumen técnico en `docs/SETUP.md` → *Etapa 2*; `supabase/03-salas.sql` siembra las dos áreas con sus ids fijos —se **genera** de `src/datos/estudio.js` con `npm run sql:salas`, para que el plano no viva en dos lados—; `supabase/verificar-esquema.sql` cuenta tablas, enums, FKs, índices, buckets, áreas y la fila de `config` y devuelve siete renglones con veredicto, para pegarlos de vuelta. Se comprobó columna por columna que lo que la app escribe existe en el esquema (entonces 24 tablas en `almacen.js` y 24 `create table`; desde el 13-dic-2026 son **27** en los dos lados, con `modulos`, `perfiles_modulos` y `negocios`). **No se ejecutó nada**: en esta máquina no hay `psql` ni Docker, así que el SQL está revisado a mano, no corrido.
   **En pausa desde el 12-dic-2026, por decisión de Eneas.** Se empezó a seguir la guía juntos —yo dictando pantalla por pantalla, él oprimiendo— y se detuvo en el paso 1 de 7: **el proyecto de Supabase no se creó**. Nada cambió en Supabase, en Netlify ni en `.env`, que sigue apuntando al proyecto viejo. Todo lo preparado el 3-dic sigue sirviendo tal cual; para retomar se abre `docs/GUIA-SUPABASE-NETLIFY.md` en la Parte 1. **Esto bloquea las Etapas 3 a 5 y, con ellas, la prueba con usuarios reales**, que es el renglón de prioridad alta de más abajo.
 - [ ] **Acceso por módulos y los cuatro administradores — pedido de Eneas (13-dic-2026). HOY NO EXISTE.**
   Eneas: *«vamos a tener 4 usuarios administradores, Lorena, Juan Antonio, Roberto y yo… un apartado de administración por roles donde yo como super admin pueda poner qué módulos pueden ver los usuarios de la aplicación de administración y los clientes»*.
@@ -26,7 +26,7 @@ Lista viva. Se actualiza al cerrar cada punto (fecha entre paréntesis = cuándo
   **Bloqueo según la Prueba B del test pack** (comprobado el 3-dic-2026): `.env.produccion.local` no existe y la `VITE_SUPABASE_URL` de `.env` es idéntica a la del historial (`git show 9f3d271:.env`), o sea el proyecto viejo.
 - [ ] **Etapa 3 · RLS con pruebas.** Correr `supabase/02-rls.sql`. Crear tres usuarios de prueba (admin, instructor, alumno) y una suite que confirme, tabla por tabla, que cada rol puede exactamente lo que debe. Prueba clave: como alumno, `select * from clientes` devuelve una fila y `clientes_clinico` de otro alumno devuelve cero. (20-sep-2026)
   **Cinco cosas vistas al revisar el archivo el 3-dic-2026, antes de correrlo** (ninguna se tocó: se resuelven en la Etapa 3, con prueba):
-  - `force row level security` en las 26 tablas aplica la RLS **también al dueño de la tabla**. Hay que comprobar a propósito si después de eso el SQL Editor todavía puede correr `01-schema.sql` de nuevo (su `insert into config` pasaría por política). Si no puede, el esquema deja de ser re-ejecutable y eso hay que saberlo, no descubrirlo.
+  - `force row level security` en las 27 tablas aplica la RLS **también al dueño de la tabla**. Hay que comprobar a propósito si después de eso el SQL Editor todavía puede correr `01-schema.sql` de nuevo (su `insert into config` pasaría por política). Si no puede, el esquema deja de ser re-ejecutable y eso hay que saberlo, no descubrirlo.
   - La vista `profesores_publico` se crea en `01-schema.sql` y **nadie la puede leer**: el archivo termina con `revoke all on all tables in schema public from anon` y no hay `grant` para `authenticated`. Hoy es código muerto. Decidir: se concede a `authenticated` o se borra.
   - Si se concede, ojo: una vista sin `security_invoker = on` lee la tabla base **con los permisos de su dueño**, saltándose la RLS de `profesores`. Aquí es a propósito —limita las columnas y esconde la nómina—, pero tiene que quedar escrito como decisión, no como descuido.
   - El `revoke` final cubre las tablas que existen en ese momento. Una tabla creada después vuelve a nacer con permiso para `anon`, porque así están los privilegios por omisión de Supabase. Falta un `alter default privileges`. El síntoma a buscar es distinto del de una política: Postgres evalúa primero los *grants* y luego la RLS, así que un permiso que falta da **error de permiso** —incluso a `service_role`— mientras que una política que no casa devuelve **cero filas**.
@@ -194,46 +194,38 @@ Menores, anotados sin compromiso: nivel de la clienta (Activa / Intermedio) en l
 
 ~~**Descartado a propósito**: su matriz de permisos editable (5 roles × 7 áreas, «ver y editar» / «sólo ver»). Para un estudio con un dueño, tres roles bien hechos valen más que una pantalla de permisos que alguien configure mal.~~ **Revertido por Eneas el 13-dic-2026** (ver *Acceso por módulos* arriba): el descarte fue una recomendación mía escrita como si fuera decisión, y además partía de un supuesto que ya no se cumple —«un estudio con un dueño»—, porque ahora son cuatro administradores con oficios distintos. Lo que **sí** se sostiene de aquel párrafo: los permisos de Nexo son por **renglón** vía RLS, que es lo que corresponde con datos clínicos bajo la LFPDPPP. La pantalla de módulos se suma a eso, no lo reemplaza.
 
-## Evolución del proyecto — la cafetería dentro de Nexo (13-dic-2026)
+## Tres negocios dentro de Nexo — **resuelto en el esquema** (13-dic-2026)
 
-Eneas, adelantando y **pidiendo expresamente que no se construya nada todavía**: *«dentro de
-NEXO yo pondré una cafetería, por lo que esta aplicación será en la misma plataforma pero se
-manejará independiente del negocio, con accesos a la aplicación diferentes»*.
+Eneas: dentro de Nexo van a convivir el estudio de pilates, una **cafetería** y **eventos
+especiales**. Misma plataforma, manejo independiente, accesos distintos. Lo adelantó pidiendo
+no construir nada; horas después decidió que **la base naciera sabiéndolo**, y entró antes de
+la primera corrida de `01-schema.sql`, que era la ventana en que salía gratis.
 
-Queda registrado como evolución, no como pendiente de construcción. Lo que sí hay que decidir
-pronto —y por eso no se guarda solo como una nota al pie— es **si el esquema lleva la costura
-desde ahora**, porque separar negocios es de las poquísimas cosas que son casi gratis antes de
-la primera corrida y caras después: implica tocar datos ya capturados, no solo código.
+**Lo que quedó hecho** (opción 1 de las tres que se habían planteado):
 
-**Qué cambiaría y qué no.** La cafetería comparte el local, la marca y probablemente a las
-personas; no comparte el dinero ni quién lo administra. Así que las tablas se parten en tres
-grupos:
+- Tabla `negocios`, sembrada con los tres: `estudio`, `cafeteria`, `eventos`. Ids fijos y
+  legibles, como los de las áreas, para poder escribirlos como valor por omisión.
+- `negocio_id` en las cuatro tablas del dinero: `productos`, `ventas`, `egresos`, `cupones`.
+  **Con el estudio por omisión**, así que lo que ya existe cuelga del estudio sin que nadie lo
+  diga y la app se comporta exactamente igual sin saber que la columna existe.
+- Índices `(negocio_id, fecha)` en ventas y egresos, que es como va a cortar el P&L.
+- Políticas: cualquiera que entre lee `negocios` —sin eso no se puede ni rotular un ticket—;
+  crear o apagar un negocio lo hace el super admin.
 
-| Grupo | Tablas | Qué pasa con la cafetería |
-|---|---|---|
-| Del dinero | `productos`, `ventas`, `egresos`, `cupones`, `cupon_usos`, `pagos` | **Separadas.** Un P&L que mezcle café y pilates no sirve a nadie |
-| Del estudio | `clases`, `reservas`, `paquetes`, `compras`, `salas`, `tipos_clase` | No aplican a la cafetería |
-| De las personas | `clientes`, `perfiles`, `clientes_clinico` | **Probablemente compartidas**: la misma alumna toma café. Falta confirmarlo |
+**Lo que NO se hizo, a propósito**: ninguna pantalla, ningún filtro por negocio en los
+reportes, ningún producto de cafetería. Eneas pidió no construir la cafetería y no se
+construyó. Lo único que entró es la costura para que quepa.
 
-**Las tres formas de hacerlo**, con su costo honesto:
+**Lo que falta decidir cuando se retome**:
 
-1. **`negocio_id` en las tablas del dinero**, con una fila de `negocios` para el estudio y otra
-   para la cafetería. Hoy no cambia el comportamiento —todo cuelga del negocio por omisión— y
-   mañana el P&L se filtra por negocio. Barato ahora; algo de trabajo en las vistas después.
-2. **Correrlo como está y migrar cuando llegue.** Más simple hoy. Después significa `alter
-   table`, rellenar `negocio_id` en datos reales y revisar las 50 políticas de la RLS, con el
-   estudio ya operando.
-3. **Un proyecto de Supabase aparte para la cafetería.** Aislamiento total y cero riesgo de
-   mezclar, pero son dos bases, dos juegos de cuentas y nada compartido: si la misma persona
-   es alumna y clienta del café, son dos personas distintas. Contradice *«la misma
-   plataforma»*.
-
-**Recomendación**: la 1, acotada a las tablas del dinero y con la fila del estudio por omisión,
-de modo que nada en la app cambie hoy. Pero **es decisión de Eneas** y hay que tomarla antes de
-correr `01-schema.sql`, no después. Si se corre sin esto, la opción que queda es la 2.
-
-Pendiente de confirmar con Eneas cuando lo retome: si los **clientes** se comparten entre los
-dos negocios o se llevan aparte. De eso depende si `clientes` también lleva `negocio_id`.
+- [ ] ¿Los **clientes** se comparten entre los tres negocios o se llevan aparte? De eso depende
+      si `clientes` también lleva `negocio_id`. Por omisión hoy se comparten, que es lo que
+      corresponde a *«la misma plataforma»*: la misma persona toma clase y toma café.
+- [ ] ¿Qué administrador atiende qué negocio? Eso **no** se resuelve en la tabla `negocios`
+      sino en las políticas de `ventas`, `egresos`, `productos` y `cupones`, y va junto con el
+      acceso por módulos en la Etapa 3. Hoy todos ven todo, como siempre.
+- [ ] Los **eventos especiales**: falta saber si se venden como producto, como paquete o como
+      algo propio. No se modeló nada todavía porque no hay con qué decidirlo.
 
 ## Decisiones abiertas del negocio (requieren al dueño, Juan Antonio González Plata)
 - [ ] Plazo de retención del permiso médico (LFPDPPP exige plazo definido). (01-sep-2026)

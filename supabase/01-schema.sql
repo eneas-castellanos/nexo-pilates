@@ -28,6 +28,39 @@ do $$ begin
 exception when duplicate_object then null; end $$;
 
 -- ------------------------------------------------------------
+-- Negocios
+-- ------------------------------------------------------------
+-- Eneas, 13-dic-2026: dentro de Nexo van a convivir el estudio de pilates, una
+-- **cafetería** y **eventos especiales**. Misma plataforma, manejo
+-- independiente y accesos distintos.
+--
+-- Entra ahora, antes de la primera corrida, porque es cuando sale gratis:
+-- después significaría `alter table`, rellenar la columna en ventas y egresos
+-- ya capturados y repasar las políticas con el estudio operando.
+--
+-- Hoy **no cambia nada**. Todo lo que ya existe cuelga del estudio por
+-- omisión, así que la app sigue comportándose igual sin saber que esta columna
+-- existe. El día que la cafetería arranque, el estado de resultados se filtra
+-- por negocio en vez de mezclar el café con las clases, que es lo único que de
+-- verdad hacía falta separar.
+--
+-- Los ids son fijos y legibles, como los de las áreas del estudio, para poder
+-- escribirlos como valor por omisión y sembrarlos sin inventar nada.
+create table if not exists negocios (
+  id     uuid primary key,
+  nombre text not null,
+  clave  text unique not null,
+  activo boolean not null default true,
+  orden  int not null default 0
+);
+
+insert into negocios (id, nombre, clave, orden) values
+  ('00000000-0000-4000-8000-9e6000000001', 'Estudio',           'estudio',  1),
+  ('00000000-0000-4000-8000-9e6000000002', 'Cafetería',         'cafeteria', 2),
+  ('00000000-0000-4000-8000-9e6000000003', 'Eventos especiales','eventos',  3)
+on conflict (id) do nothing;
+
+-- ------------------------------------------------------------
 -- Personas
 -- ------------------------------------------------------------
 
@@ -340,6 +373,7 @@ alter table reservas add constraint reservas_compra_fk
 
 create table if not exists productos (
   id          uuid primary key default gen_random_uuid(),
+  negocio_id  uuid not null default '00000000-0000-4000-8000-9e6000000001' references negocios(id),
   nombre      text not null,
   categoria   text,
   costo       numeric(10,2) not null default 0,
@@ -352,6 +386,7 @@ create table if not exists productos (
 
 create table if not exists ventas (
   id              uuid primary key default gen_random_uuid(),
+  negocio_id      uuid not null default '00000000-0000-4000-8000-9e6000000001' references negocios(id),
   fecha           date not null default current_date,
   producto_id     uuid references productos(id) on delete set null,
   nombre_producto text not null,
@@ -365,8 +400,9 @@ create table if not exists ventas (
 );
 
 create table if not exists egresos (
-  id        uuid primary key default gen_random_uuid(),
-  fecha     date not null default current_date,
+  id         uuid primary key default gen_random_uuid(),
+  negocio_id uuid not null default '00000000-0000-4000-8000-9e6000000001' references negocios(id),
+  fecha      date not null default current_date,
   categoria text,
   monto     numeric(10,2) not null,
   metodo    text,
@@ -376,6 +412,7 @@ create table if not exists egresos (
 
 create table if not exists cupones (
   id                 uuid primary key default gen_random_uuid(),
+  negocio_id         uuid not null default '00000000-0000-4000-8000-9e6000000001' references negocios(id),
   nombre             text not null,
   codigo             text unique not null,
   tipo               tipo_cupon not null default 'pct',
@@ -465,6 +502,12 @@ create table if not exists notificaciones_log (
   detalle    text,
   unique (tipo, canal, cliente_id, referencia)   -- evita reenviar lo mismo
 );
+
+-- Índices del corte por negocio: el estado de resultados filtra por negocio y
+-- recorre por fecha, así que van juntos en el mismo índice.
+create index if not exists idx_ventas_negocio  on ventas(negocio_id, fecha);
+create index if not exists idx_egresos_negocio on egresos(negocio_id, fecha);
+create index if not exists idx_productos_negocio on productos(negocio_id);
 
 -- ------------------------------------------------------------
 -- Storage

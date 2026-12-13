@@ -10,7 +10,15 @@ export const ID = {
   zona: n => id("20a5", n),
   compra: n => id("c0a0", n), pago: n => id("0a60", n), prod: n => id("0d0d", n), egr: n => id("e6e6", n),
   aviso: n => id("a1a1", n), cupon: n => id("c090", n), inv: n => id("1a1a", n), esp: n => id("e5e5", n), venta: n => id("0e7a", n),
+  negocio: n => id("9e60", n),
 };
+
+/* Los tres negocios que conviven en Nexo (Eneas, 13-dic-2026). Los ids son
+   fijos y están escritos igual en `supabase/01-schema.sql`, donde el del
+   estudio es además el valor por omisión de `negocio_id`: por eso lo que ya
+   existe cuelga del estudio sin que nadie lo diga. Hoy ninguna vista los usa;
+   están para que la base y el sandbox digan lo mismo desde el principio. */
+export const NEGOCIO = { estudio: ID.negocio(1), cafeteria: ID.negocio(2), eventos: ID.negocio(3) };
 
 export function semilla() {
   const hoy = hoyStr();
@@ -161,23 +169,28 @@ export function semilla() {
   // Ana reincidente: 3 faltas en la semana pasada
   reservas.filter(r => r.cliente_id === ID.cli(1) && clases.find(c => c.id === r.clase_id).fecha < hoy).slice(0, 3).forEach(r => { r.estado = "falta"; });
 
+  const negocios = [
+    { id: NEGOCIO.estudio,   nombre: "Estudio",            clave: "estudio",   activo: true, orden: 1 },
+    { id: NEGOCIO.cafeteria, nombre: "Cafetería",          clave: "cafeteria", activo: true, orden: 2 },
+    { id: NEGOCIO.eventos,   nombre: "Eventos especiales", clave: "eventos",   activo: true, orden: 3 },
+  ];
   const productos = [
-    { id: ID.prod(1), nombre: "Calcetas antiderrapantes", categoria: "Accesorios", costo: 90, precio: 180, stock: 14, descripcion: "Talla única", foto_path: null, activo: true },
-    { id: ID.prod(2), nombre: "Agua mineral 600 ml", categoria: "Bebidas", costo: 10, precio: 25, stock: 30, descripcion: "", foto_path: null, activo: true },
-    { id: ID.prod(3), nombre: "Playera Nexo", categoria: "Ropa", costo: 150, precio: 350, stock: 6, descripcion: "Algodón, unisex", foto_path: null, activo: true },
-    { id: ID.prod(4), nombre: "Banda elástica", categoria: "Accesorios", costo: 60, precio: 150, stock: 0, descripcion: "Resistencia media", foto_path: null, activo: true },
+    { id: ID.prod(1), negocio_id: NEGOCIO.estudio, nombre: "Calcetas antiderrapantes", categoria: "Accesorios", costo: 90, precio: 180, stock: 14, descripcion: "Talla única", foto_path: null, activo: true },
+    { id: ID.prod(2), negocio_id: NEGOCIO.estudio, nombre: "Agua mineral 600 ml", categoria: "Bebidas", costo: 10, precio: 25, stock: 30, descripcion: "", foto_path: null, activo: true },
+    { id: ID.prod(3), negocio_id: NEGOCIO.estudio, nombre: "Playera Nexo", categoria: "Ropa", costo: 150, precio: 350, stock: 6, descripcion: "Algodón, unisex", foto_path: null, activo: true },
+    { id: ID.prod(4), negocio_id: NEGOCIO.estudio, nombre: "Banda elástica", categoria: "Accesorios", costo: 60, precio: 150, stock: 0, descripcion: "Resistencia media", foto_path: null, activo: true },
   ];
   const ventas = [
-    { id: ID.venta(1), fecha: sumarDias(hoy, -2), producto_id: ID.prod(1), nombre_producto: "Calcetas antiderrapantes", cantidad: 2, monto: 360, costo_total: 180, metodo: "Efectivo", cliente_id: ID.cli(2), cupon_codigo: null, creado_en: hoy },
-    { id: ID.venta(2), fecha: hoy, producto_id: ID.prod(2), nombre_producto: "Agua mineral 600 ml", cantidad: 1, monto: 25, costo_total: 10, metodo: "Efectivo", cliente_id: null, cupon_codigo: null, creado_en: hoy },
+    { id: ID.venta(1), negocio_id: NEGOCIO.estudio, fecha: sumarDias(hoy, -2), producto_id: ID.prod(1), nombre_producto: "Calcetas antiderrapantes", cantidad: 2, monto: 360, costo_total: 180, metodo: "Efectivo", cliente_id: ID.cli(2), cupon_codigo: null, creado_en: hoy },
+    { id: ID.venta(2), negocio_id: NEGOCIO.estudio, fecha: hoy, producto_id: ID.prod(2), nombre_producto: "Agua mineral 600 ml", cantidad: 1, monto: 25, costo_total: 10, metodo: "Efectivo", cliente_id: null, cupon_codigo: null, creado_en: hoy },
   ];
   const egresos = [
-    { id: ID.egr(1), fecha: sumarDias(hoy, -6), categoria: "Renta", monto: 12000, metodo: "Transferencia", concepto: "Renta del local", creado_en: hoy },
-    { id: ID.egr(2), fecha: sumarDias(hoy, -4), categoria: "Servicios", monto: 1350, metodo: "Transferencia", concepto: "Luz e internet", creado_en: hoy },
+    { id: ID.egr(1), negocio_id: NEGOCIO.estudio, fecha: sumarDias(hoy, -6), categoria: "Renta", monto: 12000, metodo: "Transferencia", concepto: "Renta del local", creado_en: hoy },
+    { id: ID.egr(2), negocio_id: NEGOCIO.estudio, fecha: sumarDias(hoy, -4), categoria: "Servicios", monto: 1350, metodo: "Transferencia", concepto: "Luz e internet", creado_en: hoy },
   ];
   const cupones = [
-    { id: ID.cupon(1), nombre: "Cumpleaños", codigo: "CUMPLE15", tipo: "pct", valor: 15, desde: null, hasta: null, limite: null, usados: 2, activo: true, una_vez_por_alumno: true, solo_cumple: true },
-    { id: ID.cupon(2), nombre: "Bienvenida", codigo: "NEXO100", tipo: "monto", valor: 100, desde: null, hasta: null, limite: 50, usados: 5, activo: true, una_vez_por_alumno: true, solo_cumple: false },
+    { id: ID.cupon(1), negocio_id: NEGOCIO.estudio, nombre: "Cumpleaños", codigo: "CUMPLE15", tipo: "pct", valor: 15, desde: null, hasta: null, limite: null, usados: 2, activo: true, una_vez_por_alumno: true, solo_cumple: true },
+    { id: ID.cupon(2), negocio_id: NEGOCIO.estudio, nombre: "Bienvenida", codigo: "NEXO100", tipo: "monto", valor: 100, desde: null, hasta: null, limite: 50, usados: 5, activo: true, una_vez_por_alumno: true, solo_cumple: false },
   ];
   const invitados = [
     { id: ID.inv(1), nombre: "Lucía Garza", telefono: "5215599990001", email: null, fecha_nac: null, alumno_id: ID.cli(1), notas: "", creado_en: hoy },
@@ -195,5 +208,5 @@ export function semilla() {
 • Uso de calcetas antiderrapantes obligatorio en Reformer.`,
   }];
 
-  return { categorias, tipos_clase, paquetes, salas, profesores, clientes, clientes_clinico, clientes_zonas, clientes_alerta_salud, compras, pagos, clases, reservas, lista_espera, productos, ventas, egresos, cupones, cupon_usos: [], invitados, avisos, config, perfiles: [], notificaciones_log: [] };
+  return { negocios, categorias, tipos_clase, paquetes, salas, profesores, clientes, clientes_clinico, clientes_zonas, clientes_alerta_salud, compras, pagos, clases, reservas, lista_espera, productos, ventas, egresos, cupones, cupon_usos: [], invitados, avisos, config, perfiles: [], notificaciones_log: [] };
 }

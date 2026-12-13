@@ -101,7 +101,7 @@ begin
     'salas','categorias','tipos_clase','clases','reservas','lista_espera',
     'paquetes','compras','pagos','productos','ventas','egresos',
     'cupones','cupon_usos','invitados','avisos','config','notificaciones_log',
-    'modulos','perfiles_modulos'
+    'modulos','perfiles_modulos','negocios'
   ] loop
     execute format('alter table public.%I enable row level security', t);
     execute format('alter table public.%I force row level security', t);
@@ -136,6 +136,19 @@ create policy perfiles_modulos_super on perfiles_modulos
 create policy modulos_leer on modulos
   for select to authenticated using (true);
 create policy modulos_super on modulos
+  for all to authenticated using (es_super()) with check (es_super());
+
+-- ------------------------------------------------------------
+-- negocios — el estudio, la cafetería y los eventos especiales. Lo lee
+-- cualquiera que haya entrado: sin esto no se puede ni rotular un ticket. Crear
+-- o apagar un negocio es estructural y raro, así que lo hace el super admin.
+-- Nota para la Etapa 3: separar *quién ve qué negocio* no se hace aquí, se hace
+-- en las políticas de ventas, egresos, productos y cupones, cuando se decida
+-- qué administrador atiende qué negocio. Hoy todos ven todo, como siempre.
+-- ------------------------------------------------------------
+create policy negocios_leer on negocios
+  for select to authenticated using (true);
+create policy negocios_super on negocios
   for all to authenticated using (es_super()) with check (es_super());
 
 -- ------------------------------------------------------------

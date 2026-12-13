@@ -1,4 +1,4 @@
-// Almacén local del sandbox: las 26 tablas de Fase 3 en memoria, persistidas en localStorage.
+// Almacén local del sandbox: las 27 tablas de Fase 3 en memoria, persistidas en localStorage.
 // Las filas usan los mismos nombres de columna (snake_case) que supabase/01-schema.sql,
 // para que el adaptador de Supabase (Etapa 5) devuelva exactamente las mismas formas.
 import { useSyncExternalStore } from "react";
@@ -10,7 +10,7 @@ export const TABLAS = [
   "salas", "categorias", "tipos_clase", "clases", "reservas", "lista_espera",
   "paquetes", "compras", "pagos", "productos", "ventas", "egresos",
   "cupones", "cupon_usos", "invitados", "avisos", "config", "notificaciones_log",
-  "modulos", "perfiles_modulos",
+  "modulos", "perfiles_modulos", "negocios",
 ];
 const CLAVE = "nexoPilatesSandboxV2";
 
