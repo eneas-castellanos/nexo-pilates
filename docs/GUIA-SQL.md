@@ -1,0 +1,174 @@
+# Qué correr en Supabase, en orden
+
+Guía del 14-dic-2026, escrita para hacerse de una sentada frente a la computadora.
+Todo pasa en **un solo lugar**: `https://supabase.com/dashboard/project/nidcjjdvmiznzodhwqrq`
+→ menú de la izquierda → **SQL Editor** → *New query*.
+
+La mecánica es siempre la misma, y conviene no improvisarla:
+
+1. abrir el archivo de esta carpeta, seleccionarlo entero (`⌘A`) y copiarlo (`⌘C`);
+2. pegarlo en el SQL Editor (`⌘V`), reemplazando lo que hubiera;
+3. apretar **Run** (`⌘↵`);
+4. mirar el renglón que devuelve y compararlo con lo que esta guía dice que debe decir.
+
+Si algo sale en rojo, **no sigas al siguiente**: pégame el texto del error tal cual.
+Todos estos archivos están escritos para poder correrse dos veces sin romper nada,
+así que volver atrás nunca es el problema.
+
+---
+
+## Paso 0 — Saber qué falta antes de tocar nada
+
+Corre **`supabase/verificar-pendientes.sql`**.
+
+No cambia nada: solo lee el catálogo de Postgres. Devuelve **24 renglones** con cuatro
+columnas —`revisa`, `hay`, `esperado`, `veredicto`— y el veredicto dice `OK` o `FALTA`.
+El nombre de cada renglón empieza con el número del archivo que lo arregla.
+
+**Pégame esa tabla de vuelta.** Con eso sé exactamente dónde estamos y, si algo ya
+está hecho, nos saltamos el paso. Lo que sigue asume el caso completo.
+
+---
+
+## Paso 1 — `supabase/10-acomodos.sql`
+
+Los acomodos del área funcional, y dónde vive cuánta gente cabe.
+
+Son tres bloques en un solo archivo y el editor **solo enseña el resultado del último
+select**, así que de los tres solo vas a ver el tercero:
+
+> `áreas por categoría · <con área> · <sin área>`
+
+El archivo asigna el área sola a las categorías que se llamen «reformer» o «funcional»,
+así que los dos números dependen de cómo estén nombradas en la base de verdad. Lo
+normal es `2 · 0`. **Si `sin área` sale mayor que cero no es un error**: son categorías
+con otro nombre, y el área se les pone a mano en *Catálogo de clases*. Dime el número
+que te salga.
+
+Los otros dos bloques —«acomodos listos · 3 · 1» y «catálogo listo · 1»— corren igual
+aunque no los veas; el Paso 6 los comprueba.
+
+**Qué trae**: la tabla `acomodos` con los tres acomodos de arranque del área funcional,
+`clases.acomodo_id` para la excepción de un día, `tipos_clase.acomodo_id` —que es donde
+de verdad vive cuánta gente cabe— y `categorias.sala_id`, que es lo que impide que el
+catálogo le ofrezca un acomodo de baile a una clase de reformer.
+
+---
+
+## Paso 2 — `supabase/11-bloqueos.sql`
+
+Las camas fuera de servicio por mantenimiento o falla. **Va después del 10.**
+
+Debe decir:
+
+> `bloqueos listos · 1 · 2`
+
+Una tabla y dos políticas.
+
+---
+
+## Paso 3 — `supabase/12-comunidad.sql`
+
+El ranking que sí se puede ver, el consentimiento de la alumna y los equipos que
+concursan. **Va después del 11.**
+
+Debe decir:
+
+> `comunidad lista · 2 · 2 · 4 · 1`
+
+Dos tablas (`equipos`, `equipo_miembros`), dos vistas (`ranking_publico`,
+`equipos_marcador`), cuatro políticas y el módulo `comunidad` dado de alta.
+
+**Este archivo no es opcional si el ranking va a verse.** La RLS deja que una alumna
+lea solo su propia fila de `clientes`, así que sin la vista `ranking_publico` el ranking
+contra Postgres saldría con un renglón: el suyo. En el sandbox se ve bien porque ahí no
+hay RLS, y eso engaña.
+
+---
+
+## Paso 4 — `supabase/13-captacion.sql`
+
+Por dónde llegó cada quien, qué clase de plan compra y si la clase de prueba convirtió.
+**Va después del 12.**
+
+Debe decir:
+
+> `captación lista · 2 · 1 · 1 · 1`
+
+Las dos columnas de origen en `clientes`, `paquetes.tipo`, `compras.es_prueba` y la
+vista `conversion_pruebas`.
+
+---
+
+## Paso 5 — Lo de la Etapa 4, **solo si el Paso 0 lo pidió**
+
+Si los renglones «Etapa 4» del verificador ya salieron en `OK`, sáltate este paso
+entero: quiere decir que las cuentas y los perfiles ya están.
+
+Si salieron en `FALTA`, va en este orden y **no se puede desordenar**:
+
+1. **`supabase/05-auth.sql`, la parte 1 sola.** El archivo trae dos encabezados:
+   `PARTE 1 — el rol del kiosko (correr sola)` y `PARTE 2 — el resto`. Copia desde el
+   principio hasta justo antes del encabezado de la parte 2, córrelo, espera el
+   *Success*, y hasta entonces pega la parte 2. Postgres no deja usar un valor de enum
+   recién creado en la misma transacción, y el rol `kiosko` es justo eso.
+   Al terminar las dos partes debe decir: `etapa 4 lista · 21 · 4`.
+2. **Las cinco cuentas**, en *Authentication → Users*: los cuatro administradores con
+   **Invite** (les llega un correo y ellos ponen su contraseña) y el kiosko con **Create
+   new user** + *Auto Confirm*. La contraseña del kiosko la tecleas tú en el panel; no
+   va en ningún archivo ni en el chat. Los cuatro correos están en `docs/PENDIENTES.md`:
+   no inventar ninguno.
+3. **`supabase/06-cuentas.sql`**, que asigna los perfiles por correo y termina diciendo,
+   renglón por renglón, quién quedó listo y a quién le falta cuenta.
+
+---
+
+## Paso 6 — Verificar otra vez
+
+Vuelve a correr **`supabase/verificar-pendientes.sql`**.
+
+Los 24 renglones deben decir `OK`. Pégame la tabla.
+
+Si alguno sigue en `FALTA`, el nombre del renglón dice qué archivo volver a correr.
+
+---
+
+## Paso 7 — Dos cosas del panel que no son SQL
+
+Estas dos llevan pendientes desde hace días y no se pueden comprobar desde fuera, así
+que hay que verlas en pantalla:
+
+- **Authentication → URL Configuration**: *Site URL* = `https://nexopfhub.netlify.app`
+  y, en *Redirect URLs*, `https://nexopfhub.netlify.app/**`. Sin esto, el enlace del
+  correo de invitación y el de recuperar contraseña mandan a `localhost` y no sirven
+  para nadie.
+- **Edge Functions → Deploy a new function**, con el nombre `invitar` y el contenido de
+  `supabase/functions/invitar/index.ts`. No necesita variables: la llave secreta ya vive
+  en el entorno de la función. Hoy responde 404, así que el botón de invitar no funciona
+  todavía contra la base.
+
+---
+
+## Paso 8 — Probar contra la base de verdad
+
+En la terminal, dentro de esta carpeta:
+
+```bash
+npm run prod:supabase
+```
+
+Abre `http://localhost:5190` y entra con tu cuenta real. Ahí la app lee y escribe en
+Postgres y no guarda nada del estudio en el navegador.
+
+Lo que conviene mirar, que es justo lo que las cuatro corridas desbloquean:
+
+| Dónde | Qué debe funcionar |
+|---|---|
+| *Estudio → Áreas del estudio* | los tres acomodos del área funcional, arrastrar un lugar, y sacar una cama de servicio tocándola |
+| *Catálogo de clases* | el acomodo y el área por subcategoría, con el cupo saliendo de ahí |
+| *Personas → Comunidad* | el ranking del estudio completo, las rachas, los equipos y cuántas ya decidieron |
+| *Portal de una alumna* | la pregunta del ranking, y que al contestar «solo mi nombre de pila» las demás la vean recortada |
+| *Reportes → De dónde sale la gente* | los canales con su retención, y la conversión de las clases de prueba |
+
+**Nada de esto se publica todavía.** Los pushes los haces tú con GitHub Desktop, y la
+app en producción solo se actualiza cuando tú lo pidas.

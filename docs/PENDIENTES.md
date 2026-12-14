@@ -45,6 +45,10 @@ Lista viva. Se actualiza al cerrar cada punto (fecha entre paréntesis = cuándo
 - [x] **El registro público estaba abierto — cerrado el 14-dic-2026.** Con la llave publicable, que viaja en la aplicación, cualquiera podía registrarse mandando `rol: "admin"` y entrar como administrador. Cerrado en los dos lados: el interruptor del panel (comprobado desde fuera: `disable_signup` en true) y la guarda `invited_at` del disparador (`09-registro-cerrado.sql`, repetida en `05-auth.sql`). Las cinco cuentas son las esperadas, sin intrusos.
 
 - [ ] **Etapa 4 · Supabase Auth — la aplicación está lista; falta la base y las cuentas (13-dic-2026).**
+  **Ojo (14-dic-2026)**: no está claro desde aquí si esto ya se corrió. La Etapa 5 se publicó y
+  Eneas entró con su cuenta real, lo que solo es posible con las cuentas creadas y los perfiles
+  asignados, así que este renglón puede estar desfasado. **Lo resuelve `verificar-pendientes.sql`**:
+  sus cuatro renglones «Etapa 4» dicen si falta algo. Si salen en OK, este punto está cerrado.
   **Hecho**: `src/auth/sesion.jsx` tiene los dos caminos con la misma forma (sandbox y Supabase Auth: entrar, salir, enlace de recuperación, poner contraseña), el login recupera contraseña, `NuevaPassword.jsx` recibe a quien llega del correo, el kiosko entra con su propio rol, y el acceso por módulos funciona de punta a punta en *Sistema → Usuarios y accesos* (probado con dos administradores en el sandbox: quitar Reportes a uno y marcar Cupones en beta cambian su menú, y las dos reglas son opuestas a propósito).
   **Falta, y lo hace Eneas**:
   1. correr `supabase/05-auth.sql` — **la parte 1 sola** (Postgres no deja usar un valor de enum recién creado en la misma transacción), esperar el *Success*, y luego la parte 2;
@@ -188,8 +192,13 @@ Fitune mira hacia afuera —sitio web, app de marca, pasarela, campañas, prospe
 
 - [x] **Tasa de asistencia y su costo — construida (14-dic-2026).** En *Comunidad* y en el encabezado de *Reportes*. El precio de referencia sale del paquete más caro dividido entre sus créditos; sin paquetes no se inventa un número y la cifra en pesos no se muestra. *Lo de abajo es como estaba anotado.*
 - [ ] ~~**Tasa de asistencia**~~ (anotación original): Fitune la muestra como cifra —318 reservas, 258 asistencias, 81.13%— y el vendedor hizo la cuenta que convence a un socio: 60 faltas × $420 = **$25,000 al mes que no se cobraron**. Nexo ya guarda cada reserva y cada falta y tiene el % por alumna; falta el del estudio y la traducción a pesos. No toca el esquema. (1-dic-2026)
-> **Los SQL esperan a que Eneas esté en la computadora** (14-dic-2026, dicho desde el celular):
-> *«no tengo acceso al SQL… déjalo pendiente hasta que te diga que ya estoy en la computadora»*.
+> **El paso a paso para correrlos está en `docs/GUIA-SQL.md`** (14-dic-2026), escrito para
+> hacerse de una sentada: el orden, lo que debe decir cada archivo y las dos cosas del panel
+> que no son SQL. Empieza y termina corriendo `supabase/verificar-pendientes.sql`, que dice
+> en 24 renglones qué falta y qué ya está, **sin tronar aunque no exista nada**.
+>
+> *Pedido original (14-dic-2026, desde el celular): «no tengo acceso al SQL… déjalo pendiente
+> hasta que te diga que ya estoy en la computadora».*
 > Van **en este orden**, y ya son cinco: **10** (acomodos, catálogo y `categorias.sala_id`),
 > **11** (camas fuera de servicio), **12** (la vista `ranking_publico` y los equipos que
 > concursan), **13** (origen del alumno, tipo de plan y clase de prueba) y los de la Etapa 4 que

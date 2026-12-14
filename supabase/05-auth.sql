@@ -160,12 +160,15 @@ insert into modulos (clave, nota) values
   ('pagos',            'Pendientes e historial de cobros'),
   ('egresos',          'Gastos del estudio'),
   ('reportes',         'P&L, cartera, nómina, ventas'),
+  ('comunidad',        'Rachas, ranking y costo de las faltas'),
   ('vistaAlumnos',     'El kiosko, como lo ve una alumna'),
   ('usuarios',         'Quién entra y qué ve'),
   ('colores',          'Tema del escritorio'),
   ('ajustes',          'Reglas del estudio, respaldo y demo')
 on conflict (clave) do update set nota = excluded.nota;
 
+-- Debe decir «etapa 4 lista · 21 · 4»: los 21 módulos de `src/datos/modulos.js`
+-- y los cuatro roles del enum (admin, instructor, alumno, kiosko).
 select 'etapa 4 lista' as paso,
        (select count(*) from modulos) as modulos,
        (select count(*) from pg_enum e join pg_type t on t.oid = e.enumtypid
