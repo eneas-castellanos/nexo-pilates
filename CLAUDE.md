@@ -17,10 +17,11 @@ Lo que uno captura, los demás lo ven. La misma persona entra desde su casa, su 
 celular o su tableta y encuentra **lo mismo**. Eso no es una mejora pendiente: es lo que la
 app es, y por eso manda sobre cualquier otra prioridad del proyecto.
 
-**Ya está construido y falta encenderlo** (13-dic-2026). El adaptador de la Etapa 5 existe: con
-`VITE_MODO=supabase` la aplicación trae el estudio de Postgres al entrar, escribe ahí y **no
-guarda ni una fila del negocio en el navegador**. Lo que falta es probarlo con una sesión real y
-publicarlo. Mientras se corra en modo local, sigue siendo cierto lo de abajo.
+**Hecho y publicado (14-dic-2026).** `https://nexopfhub.netlify.app` corre contra Postgres: se
+entra con las cuentas reales y el `localStorage` del sitio publicado **no tiene ni una clave del
+estudio**, comprobado en el navegador. El pie del login lo dice: «conectado al estudio».
+Lo de abajo sigue siendo cierto **solo del sandbox** (`npm run dev`), que es andamio de
+desarrollo.
 En el navegador vive esto:
 
 | Clave | Qué guarda | A dónde va |
@@ -67,7 +68,7 @@ Para abrir la versión 1 desde esta carpeta: `cd "../Nexo Pilates v1"`. Para ver
 
 ## Política de trabajo (leer primero)
 
-Todo se desarrolla y se prueba en local. **No se publica salvo que Eneas lo pida**: cada push a `main` dispara un build en Netlify y consume créditos. Los pushes los hace Eneas con GitHub Desktop; esta terminal no tiene credenciales.
+Todo se desarrolla y se prueba en local. **No se publica salvo que Eneas lo pida**: cada push a `main` dispara un build en Netlify y consume créditos. Los pushes los hace Eneas con GitHub Desktop. Esta terminal **sí** alcanza el remoto por SSH (comprobado el 14-dic-2026), así que puede empujar si Eneas lo pide; lo que no puede es decidirlo sola.
 
 - **Sandbox** = `npm run dev` → `http://localhost:5175`. Modo local sin Supabase: las 30 tablas viven en `localStorage` (`nexoPilatesSandboxV2`) con datos semilla relativos a hoy (`src/datos/semilla.js`). Usuarios de desarrollo en `src/datos/acceso-local.json`: admin@nexo.local / admin1234 · mariana@nexo.local / instructor1234 (instructor) · ana@nexo.local / alumna1234 (alumna); la pantalla de login los muestra con botón de entrada. Recarga automática. Aquí se verifica cada cambio antes de darlo por hecho.
 - **Contra Supabase** = `npm run prod:supabase` → `http://localhost:5190`. El mismo código compilado con `VITE_MODO=supabase`: entra con las cuentas reales, lee y escribe en Postgres y no guarda nada en el navegador. Es el ambiente donde se prueba la Etapa 5 antes de publicar; no reemplaza a los otros dos.
@@ -185,7 +186,7 @@ navegador es un estudio aparte y no hay prueba posible entre varias personas.
    no debe ver se le quita por fila, y lo que sí necesita de una tabla que no le toca se
    le da por vista (`alumnos_de_mis_clases`, `profesores_publico`).
 4. Supabase Auth — **la aplicación ya está lista (13-dic-2026)**; falta que Eneas corra `05-auth.sql` y `06-cuentas.sql` y cree las cinco cuentas. Admin/instructores por invitación; a las alumnas las invita recepción (nadie se registra solo, decisión de Eneas). **Cuatro administradores** (Eneas, 13-dic-2026): Lorena, Juan Antonio, Roberto y Eneas, que entra como **super admin**. Los cuatro correos ya están, en `docs/PENDIENTES.md`; no inventar ninguno ni sustituirlos. Va junto con el **acceso por módulos**: el super admin decide qué ve cada quien, en administración y en el portal. Los módulos salen de `GRUPOS` en `src/vistas/admin/Layout.jsx`, para que la pantalla no se desfase del menú. **Apagar un renglón del menú no es seguridad**: lo que protege es la RLS y los grants por columna, así que cada módulo apagado se apaga también en las políticas y se prueba en la Etapa 3. Detalle y forma propuesta en `docs/PENDIENTES.md` → *Acceso por módulos*
-5. Capa de datos — **construida el 13-dic-2026, falta probarla con una sesión real**. `src/datos/remoto.js` trae el estudio al entrar y manda las escrituras por una cola; `almacen.js` elige motor según `VITE_MODO`. Las vistas y `api.js` no cambiaron. Se prueba con `npm run prod:supabase` → `http://localhost:5190`
+5. Capa de datos — **hecha, probada y publicada (14-dic-2026)**: Eneas entró con su cuenta y el sitio publicado no guarda nada en el navegador. `src/datos/remoto.js` trae el estudio al entrar y manda las escrituras por una cola; `almacen.js` elige motor según `VITE_MODO`. Las vistas y `api.js` no cambiaron. Se prueba con `npm run prod:supabase` → `http://localhost:5190`
 6. Vistas por rol — **hecha (20-sep-2026)**: las 16 vistas de administración y los 3 portales están portados conservando la UI. Los portales solo consultan lo que el RLS permitirá a su rol (alumno: lo propio + catálogo público; instructor: sus clases, nombre/teléfono/lugar/bandera de salud de sus alumnos). Ya no existe el flujo "código como contraseña" ni el cambio de contraseña en el portal: eso lo hará Supabase Auth (Etapa 4). Las "visitas" de invitados ya no son una lista aparte: son sus reservas (`reservas.invitado_id`).
 7. Fotos y permisos médicos a Storage privado con URL firmada
 8. Notificaciones: Edge Function + pg_cron; correo por SMTP de Google Workspace (regla Artica, no Resend)
