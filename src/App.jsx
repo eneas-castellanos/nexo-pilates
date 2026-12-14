@@ -18,6 +18,7 @@ import POS from "./vistas/admin/POS.jsx";
 import Pagos from "./vistas/admin/Pagos.jsx";
 import Invitados from "./vistas/admin/Invitados.jsx";
 import Profesores from "./vistas/admin/Profesores.jsx";
+import Comunidad from "./vistas/admin/Comunidad.jsx";
 import CatalogoClases from "./vistas/admin/CatalogoClases.jsx";
 import Paquetes from "./vistas/admin/Paquetes.jsx";
 import Salas from "./vistas/admin/Salas.jsx";
@@ -66,6 +67,7 @@ function Admin() {
       {vis === "pagos" && <Pagos alertas={alertas} />}
       {vis === "invitados" && <Invitados irA={irA} />}
       {vis === "profesores" && <Profesores />}
+      {vis === "comunidad" && <Comunidad />}
       {vis === "catalogoClases" && <CatalogoClases />}
       {vis === "paquetes" && <Paquetes />}
       {vis === "salas" && <Salas />}

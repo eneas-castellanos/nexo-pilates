@@ -11,6 +11,9 @@ import { CardAvisos, CardPoliticas, HeroPortal } from "../ui/CardsEstudio.jsx";
 import { SelectorLugar } from "./admin/MapaSala.jsx";
 import { hoyStr, fechaStr, fmtFecha, fmtDinero, fmtTs, esCumple, claseYaPaso, ahoraHM, hm, enPalabras } from "../utiles.js";
 import Icono from "../ui/Icono.jsx";
+import Beta from "../ui/Beta.jsx";
+import Medalla from "../ui/Medalla.jsx";
+import Ranking from "../ui/Ranking.jsx";
 
 const chipCat = tx => <span className="chip gris" style={{ fontSize: 10, padding: "2px 8px" }}>{tx}</span>;
 
@@ -102,6 +105,8 @@ export default function PortalAlumno() {
             </div></div>); })}
       </div>
 
+      <MiComunidad cliente={c} />
+
       <div className="card"><div className="seccion-titulo"><Icono n="agenda" /> Reservar clase</div>
         {!dias.length && <div className="vacio">Aún no hay clases publicadas</div>}
         {dias.map(({ i, fs, clases }) => (<div key={fs}>
@@ -130,5 +135,56 @@ export default function PortalAlumno() {
         <p style={{ fontSize: 12.5, color: "var(--gris)", marginBottom: 8 }}>Las clases canceladas se descuentan de tu paquete (política del estudio).</p>
         {cancs.slice(0, 10).map(({ cl, r }) => <div className="alerta-item" key={r.id}><div className="txt"><b>{q.nombreTipo(t, cl)} — {fmtFecha(cl.fecha)} {hm(cl.hora)}</b><span>Cancelaste el {fmtTs(r.cancelada_ts)}{r.cancelada_por === "recepción" ? " (por recepción)" : ""}</span></div><span className="chip gris">Descontada</span></div>)}</div>}
     </>
+  );
+}
+
+/* Mi constancia: la racha, las insignias y dónde voy en el ranking.
+ *
+ * Lo pidió Eneas: «generar ahí como comunidades, que puedan estar concursando
+ * entre ellos». Va después de las clases propias y antes de reservar, que es el
+ * orden en que importa: primero lo que ya tengo, luego por qué volver.
+ *
+ * Los nombres de las demás personas se ven (decisión de Eneas, 14-dic-2026).
+ * Quien mira encuentra siempre su renglón, aunque no haya entrado al corte.
+ */
+function MiComunidad({ cliente: c }) {
+  const t = useAlmacen();
+  const r = q.rachaDe(t, c.id);
+  const ins = q.insigniasDe(t, c.id);
+  const ganadas = ins.filter(i => i.ganada).length;
+  const mes = hoyStr().slice(0, 7) + "-01";
+
+  return (
+    <div className="card">
+      <div className="seccion-titulo"><Icono n="corazon" /> Mi constancia <Beta /></div>
+
+      <div className="racha-caja" style={{ marginBottom: 18 }}>
+        <div>
+          <div className={"racha-num" + (r.actual ? "" : " cero")}>{r.actual}</div>
+          <div style={{ fontSize: 12, color: "var(--gris)", textTransform: "uppercase", letterSpacing: 1, marginTop: 4 }}>
+            {r.actual === 1 ? "semana seguida" : "semanas seguidas"}
+          </div>
+        </div>
+        <div style={{ flex: 1, minWidth: 210, fontSize: 13.5, lineHeight: 1.65, color: "var(--gris)" }}>
+          {r.actual === 0
+            ? <>Tu racha empieza con tu próxima clase. Cuenta una clase por semana, de lunes a domingo.</>
+            : r.viva
+              ? <>Ya viniste esta semana. {r.mejor > r.actual ? <>Tu mejor racha fue de <b>{r.mejor}</b> semanas.</> : <>Es tu mejor racha hasta ahora.</>}</>
+              : <>Todavía no vienes esta semana. <b>Tu racha sigue viva</b> hasta el domingo: reserva una clase y la conservas.</>}
+        </div>
+      </div>
+
+      <div style={{ fontSize: 12, color: "var(--gris)", textTransform: "uppercase", letterSpacing: 1, marginBottom: 12 }}>
+        Mis insignias · {ganadas} de {ins.length}
+      </div>
+      <div className="medallas" style={{ marginBottom: 20 }}>
+        {ins.map(i => <Medalla key={i.clave} insignia={i} />)}
+      </div>
+
+      <div style={{ fontSize: 12, color: "var(--gris)", textTransform: "uppercase", letterSpacing: 1, marginBottom: 10 }}>
+        El ranking del mes
+      </div>
+      <Ranking desde={mes} tope={5} yo={c.id} />
+    </div>
   );
 }

@@ -17,6 +17,7 @@ export const MODULOS = [
   { clave: "clientes",       etiqueta: "Alumnos",             ico: "alumnos",    grupo: "personas", nota: "Ficha, expediente, paquetes" },
   { clave: "invitados",      etiqueta: "Invitados",           ico: "invitados",  grupo: "personas", nota: "Invitados de las alumnas" },
   { clave: "profesores",     etiqueta: "Profesores",          ico: "profesores", grupo: "personas", nota: "Instructores y su nómina" },
+  { clave: "comunidad",      etiqueta: "Comunidad",           ico: "corazon",    grupo: "personas", nota: "Rachas, ranking y costo de las faltas" },
 
   { clave: "catalogoClases", etiqueta: "Catálogo clases",     ico: "catalogo",   grupo: "estudio",  nota: "Categorías, subcategorías y créditos" },
   { clave: "paquetes",       etiqueta: "Paquetes de Clases",  ico: "paquetes",   grupo: "estudio",  nota: "Paquetes a la venta" },

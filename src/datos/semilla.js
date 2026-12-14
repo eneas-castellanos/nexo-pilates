@@ -114,7 +114,12 @@ export function semilla() {
     { hora: "18:00", tipo: 4, prof: 3, cat: 1 },
   ];
   const pasada = f => f < hoy;
-  for (let semana = -1; semana <= 1; semana++) {
+  /* Diez semanas de historia, no una (14-dic-2026).
+     Con una sola semana atrás no hay racha que enseñar, ni mapa de calor, ni
+     frecuencia de visita: la pantalla de Comunidad salía en ceros y no se podía
+     saber si estaba bien calculada o mal. Es andamio de desarrollo —datos de
+     demo—, no números del estudio. */
+  for (let semana = -9; semana <= 1; semana++) {
     for (let d = 0; d < 7; d++) {
       const fecha = dia(d + semana * 7);
       const bloques = d === 5 ? [plantilla[1]] : d === 6 ? [{ ...plantilla[0], hora: "10:00" }] : plantilla;
@@ -131,6 +136,10 @@ export function semilla() {
         const cuantos = bi === 0 ? 4 : bi === 1 ? 3 : 5;
         for (let k = 0; k < cuantos; k++) {
           const cli = ((d + k + bi + semana + 20) % 8) + 1; // clientes 1..8
+          /* Dos ausencias a propósito: una alumna que desapareció dos semanas y
+             otra que faltó una. Sin ellas todas las rachas saldrían del mismo
+             largo y la pantalla no probaría nada. */
+          if (yaPaso && ((cli === 5 && semana >= -5 && semana <= -4) || (cli === 7 && semana === -2))) continue;
           let estado = "reservada";
           if (yaPaso) estado = (k === 1 && d % 2 === 0) ? "falta" : (k === 2 && d === 3 && semana === 0) ? "reservada" : "asistio";
           else if (fecha === hoy) estado = k % 2 === 0 ? "reservada" : "prereg";

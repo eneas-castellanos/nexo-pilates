@@ -678,3 +678,252 @@ export function invitacionesPendientes(t) {
     .map(i => ({ ...i, quienInvito: (perfil(i.invitado_por) || {}).nombre || "—" }))
     .sort((a, b) => String(b.creada_en).localeCompare(String(a.creada_en)));
 }
+
+/* ---- Comunidad: rachas, ranking e insignias (beta, 14-dic-2026) ----
+ *
+ * Lo pidió Eneas por su cuenta, antes de que se lo enseñaran en ninguna demo:
+ * «generar ahí como comunidades, que puedan estar concursando entre ellos».
+ *
+ * Todo esto se **deriva**, no se guarda: cada asistencia ya está escrita en
+ * `reservas`, así que la racha y el ranking son una lectura sobre lo que hay.
+ * Por eso esta parte no necesitó tocar la base ni esperar al SQL. Lo que sí la
+ * va a tocar son los equipos que concursen entre sí, y guardar una insignia
+ * ganada para que no se pierda si el historial se recorta.
+ *
+ * **Los nombres se ven**, decisión de Eneas del 14-dic-2026: las alumnas y los
+ * alumnos se ven entre sí en el ranking. Eso tiene consecuencia en el backend
+ * y no es un detalle de pantalla: hoy la RLS no deja que una alumna lea otra
+ * fila de `clientes`, así que el ranking necesita su propia vista —nombre,
+ * foto y cuenta, nada más— del mismo modo que `profesores_publico`. Mientras
+ * el sandbox no tenga RLS, funciona; contra Supabase hay que crearla.
+ */
+
+/** El lunes de la semana a la que pertenece una fecha. La semana del estudio
+ *  corre de lunes a domingo, que es como se piensa un horario en México. */
+export function lunesDe(fecha) {
+  const d = deStr(fecha);
+  const dow = (d.getDay() + 6) % 7;        // lunes = 0 … domingo = 6
+  return fechaStr(new Date(d.getTime() - dow * 864e5));
+}
+
+/** Las fechas en que alguien sí vino, en orden. */
+export function asistenciasDe(t, cid) {
+  const porClase = new Map(t.clases.map(c => [c.id, c]));
+  return t.reservas
+    .filter(r => r.cliente_id === cid && r.estado === "asistio")
+    .map(r => porClase.get(r.clase_id))
+    .filter(Boolean)
+    .map(c => c.fecha)
+    .sort();
+}
+
+/**
+ * La racha: semanas seguidas viniendo al menos una vez.
+ *
+ * Una clase por semana y no dos (Eneas, 14-dic-2026): quien viene cada martes
+ * religiosamente nunca tendría racha con el otro criterio, y esa es justo la
+ * constancia que se quiere premiar.
+ *
+ * La racha **no se rompe a media semana**. Si todavía no ha venido pero la
+ * semana no termina, se cuenta desde la semana pasada: no ha faltado, le falta
+ * venir, que no es lo mismo. Romperla el lunes castigaría por no haber hecho
+ * algo que todavía puede hacer, y eso vuelve inútil el contador.
+ */
+export function rachaDe(t, cid) {
+  const semanas = new Set(asistenciasDe(t, cid).map(lunesDe));
+  if (!semanas.size) return { actual: 0, mejor: 0, semanas: 0, viva: false };
+
+  const estaSemana = lunesDe(hoyStr());
+  const viva = semanas.has(estaSemana);
+  let cursor = viva ? estaSemana : sumarDias(estaSemana, -7);
+  let actual = 0;
+  while (semanas.has(cursor)) { actual++; cursor = sumarDias(cursor, -7); }
+
+  // La mejor de su historia: el tramo más largo de semanas consecutivas.
+  let mejor = 0, run = 0, prev = null;
+  [...semanas].sort().forEach(s => {
+    run = (prev && sumarDias(prev, 7) === s) ? run + 1 : 1;
+    prev = s;
+    if (run > mejor) mejor = run;
+  });
+  return { actual, mejor, semanas: semanas.size, viva };
+}
+
+/**
+ * El ranking del estudio: quién vino más en el periodo.
+ *
+ * `desde` acota (null = toda la historia). Los empates comparten posición —dos
+ * personas con 12 clases son las dos primeras y la siguiente es la tercera—,
+ * porque lo contrario inventa una diferencia que no existe y la segunda se
+ * sentiría pasada por alto sin razón.
+ */
+export function rankingComunidad(t, desde = null) {
+  const porClase = new Map(t.clases.map(c => [c.id, c]));
+  const cuenta = new Map();
+  t.reservas.forEach(r => {
+    if (r.estado !== "asistio" || !r.cliente_id) return;
+    const cl = porClase.get(r.clase_id);
+    if (!cl || (desde && cl.fecha < desde)) return;
+    cuenta.set(r.cliente_id, (cuenta.get(r.cliente_id) || 0) + 1);
+  });
+
+  const filas = [...cuenta.entries()]
+    .map(([id, n]) => { const c = cliente(t, id); return c ? { c, asistencias: n, racha: rachaDe(t, id).actual } : null; })
+    .filter(Boolean)
+    .sort((a, b) => b.asistencias - a.asistencias || b.racha - a.racha || a.c.nombre.localeCompare(b.c.nombre));
+
+  let pos = 0, prev = null;
+  filas.forEach((f, i) => {
+    if (prev === null || f.asistencias !== prev) { pos = i + 1; prev = f.asistencias; }
+    f.pos = pos;
+  });
+  return filas;
+}
+
+/**
+ * Las insignias. Se **derivan** del historial, no se guardan.
+ *
+ * Así nadie tiene que acordarse de otorgarlas y no hay forma de que la pantalla
+ * diga una cosa y la base otra. El precio es que una insignia se podría perder
+ * si algún día se recorta el historial viejo; cuando eso importe, se guardan, y
+ * ahí sí toca la base.
+ *
+ * `gana` recibe lo ya calculado para no recorrer las reservas una vez por
+ * insignia.
+ */
+export const INSIGNIAS = [
+  { clave: "primera",  ico: "destello", nombre: "Primera clase",   dice: "Viniste por primera vez",             gana: x => x.total >= 1,   meta: x => Math.min(x.total, 1) + "/1" },
+  { clave: "diez",     ico: "clase",    nombre: "10 clases",       dice: "Diez clases en el estudio",           gana: x => x.total >= 10,  meta: x => x.total + "/10" },
+  { clave: "veinti",   ico: "clase",    nombre: "25 clases",       dice: "Veinticinco clases",                  gana: x => x.total >= 25,  meta: x => x.total + "/25" },
+  { clave: "cincuenta",ico: "clase",    nombre: "50 clases",       dice: "Cincuenta clases",                    gana: x => x.total >= 50,  meta: x => x.total + "/50" },
+  { clave: "cien",     ico: "fiesta",   nombre: "100 clases",      dice: "Cien clases. Ya eres de la casa",     gana: x => x.total >= 100, meta: x => x.total + "/100" },
+  { clave: "racha4",   ico: "sube",     nombre: "Un mes seguido",  dice: "Cuatro semanas sin faltar una",       gana: x => x.mejor >= 4,   meta: x => x.mejor + "/4 semanas" },
+  { clave: "racha12",  ico: "corazon",  nombre: "Tres meses",      dice: "Doce semanas seguidas",               gana: x => x.mejor >= 12,  meta: x => x.mejor + "/12 semanas" },
+  { clave: "temprano", ico: "reloj",    nombre: "Madrugadora",     dice: "Diez clases antes de las 8 de la mañana", gana: x => x.temprano >= 10, meta: x => x.temprano + "/10" },
+  { clave: "limpio",   ico: "palomita", nombre: "Mes sin faltas",  dice: "Un mes entero sin faltar a lo que reservaste", gana: x => x.mesLimpio, meta: () => "" },
+];
+
+export function insigniasDe(t, cid) {
+  const porClase = new Map(t.clases.map(c => [c.id, c]));
+  const mias = t.reservas.filter(r => r.cliente_id === cid).map(r => ({ r, cl: porClase.get(r.clase_id) })).filter(x => x.cl);
+  const asis = mias.filter(x => x.r.estado === "asistio");
+  const mes = hoyStr().slice(0, 7);
+  const delMes = mias.filter(x => x.cl.fecha.slice(0, 7) === mes);
+
+  const x = {
+    total: asis.length,
+    mejor: rachaDe(t, cid).mejor,
+    temprano: asis.filter(a => a.cl.hora < "08:00").length,
+    // Un mes limpio pide haber venido: sin clases no hay mérito que reconocer.
+    mesLimpio: delMes.some(d => d.r.estado === "asistio") && !delMes.some(d => d.r.estado === "falta"),
+  };
+  return INSIGNIAS.map(i => ({ ...i, ganada: !!i.gana(x), avance: i.meta(x) }));
+}
+
+/**
+ * La tasa de asistencia del estudio, y lo que cuestan las faltas.
+ *
+ * La cifra que convence a un socio no es el porcentaje, es el dinero: «60
+ * faltas por $420 son $25,000 que no se cobraron». El precio de referencia sale
+ * del paquete más caro dividido entre sus créditos, que es lo que de verdad
+ * vale una clase en este estudio; si no hay paquetes, no se inventa un número
+ * y la cifra en pesos simplemente no se muestra.
+ */
+export function asistenciaEstudio(t, desde = null) {
+  const porClase = new Map(t.clases.map(c => [c.id, c]));
+  let asistio = 0, falta = 0, cancelada = 0;
+  t.reservas.forEach(r => {
+    const cl = porClase.get(r.clase_id);
+    if (!cl || (desde && cl.fecha < desde)) return;
+    if (r.estado === "asistio") asistio++;
+    else if (r.estado === "falta") falta++;
+    else if (r.estado === "cancelada") cancelada++;
+  });
+  const marcadas = asistio + falta;
+  const precios = t.paquetes
+    .filter(p => Number(p.clases) > 0 && Number(p.clases) < 999 && Number(p.precio) > 0)
+    .map(p => Number(p.precio) / Number(p.clases));
+  const precioClase = precios.length ? Math.round(Math.max(...precios)) : null;
+  return {
+    asistio, falta, cancelada, marcadas,
+    tasa: marcadas ? Math.round(asistio / marcadas * 100) : null,
+    precioClase,
+    perdido: precioClase == null ? null : falta * precioClase,
+  };
+}
+
+/**
+ * Demanda por día de la semana y hora: el mapa de calor.
+ *
+ * Contesta la pregunta que un estudio recién abierto se hace cada mes —a qué
+ * hora abrir una clase nueva— con las reservas que ya existen. Cuenta lugares
+ * apartados contra lugares ofrecidos, no clases: una clase llena de 4 y una
+ * vacía de 20 no dicen lo mismo y promediarlas las haría parecer iguales.
+ */
+export function demandaPorHora(t, desde = null) {
+  const celdas = new Map();   // "dow|hora" → { res, cap, clases }
+  t.clases.forEach(cl => {
+    if (cl.cancelada || !claseYaPaso(cl)) return;
+    if (desde && cl.fecha < desde) return;
+    const dow = deStr(cl.fecha).getDay();
+    const h = String(cl.hora || "").slice(0, 2);
+    const k = dow + "|" + h;
+    const c = celdas.get(k) || { dow, h, res: 0, cap: 0, clases: 0 };
+    c.res += activos(t, cl.id).length;
+    c.cap += Number(cl.capacidad) || 0;
+    c.clases++;
+    celdas.set(k, c);
+  });
+  const filas = [...celdas.values()].map(c => ({ ...c, pct: c.cap ? Math.round(c.res / c.cap * 100) : 0 }));
+  return {
+    filas,
+    horas: [...new Set(filas.map(f => f.h))].sort(),
+    max: filas.reduce((m, f) => Math.max(m, f.pct), 0),
+  };
+}
+
+/** Ocupación media por tipo de clase: cuál llena y cuál se queda vacía. */
+export function ocupacionPorTipo(t, desde = null) {
+  const acc = new Map();
+  t.clases.forEach(cl => {
+    if (cl.cancelada || !claseYaPaso(cl)) return;
+    if (desde && cl.fecha < desde) return;
+    const a = acc.get(cl.tipo_id) || { tipo_id: cl.tipo_id, res: 0, cap: 0, clases: 0 };
+    a.res += activos(t, cl.id).length;
+    a.cap += Number(cl.capacidad) || 0;
+    a.clases++;
+    acc.set(cl.tipo_id, a);
+  });
+  return [...acc.values()]
+    .map(a => ({ ...a, nombre: (tipoClase(t, a.tipo_id) || {}).nombre || "Clase", pct: a.cap ? Math.round(a.res / a.cap * 100) : 0 }))
+    .sort((x, y) => y.pct - x.pct);
+}
+
+/**
+ * Frecuencia de visita: cuántas veces vino cada quien en el periodo.
+ *
+ * Dice si las alumnas vienen o nada más pagan, que no es la misma pregunta que
+ * contesta la cartera. Solo cuenta a quien tiene paquete vigente: alguien que
+ * dejó de venir hace un año no es baja frecuencia, es baja, y mezclarlos
+ * hundiría el promedio sin decir nada útil.
+ */
+export function frecuenciaVisita(t, desde) {
+  const porClase = new Map(t.clases.map(c => [c.id, c]));
+  const cuenta = new Map();
+  t.reservas.forEach(r => {
+    if (r.estado !== "asistio" || !r.cliente_id) return;
+    const cl = porClase.get(r.clase_id);
+    if (!cl || cl.fecha < desde) return;
+    cuenta.set(r.cliente_id, (cuenta.get(r.cliente_id) || 0) + 1);
+  });
+  const activas = t.clientes.filter(c => c.activo !== false && comprasDe(t, c.id).some(esVigenteCompra));
+  const filas = activas
+    .map(c => ({ c, visitas: cuenta.get(c.id) || 0 }))
+    .sort((a, b) => b.visitas - a.visitas || a.c.nombre.localeCompare(b.c.nombre));
+  const total = filas.reduce((s, f) => s + f.visitas, 0);
+  return {
+    filas,
+    promedio: filas.length ? Math.round(total / filas.length * 10) / 10 : 0,
+    sinVenir: filas.filter(f => !f.visitas).length,
+  };
+}

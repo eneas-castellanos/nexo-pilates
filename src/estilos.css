@@ -607,3 +607,31 @@ body.modo-cliente .main{max-width:920px;margin:0 auto;padding-top:30px}
   border:1px solid currentColor;border-radius:5px;padding:1px 3px;margin-left:4px;max-width:124px;
   opacity:.8;cursor:pointer}
 .acomodo-tipo:hover{opacity:1}
+
+/* ---- Comunidad: medallas y ranking (beta, 14-dic-2026) ----
+   Ni un color escrito a mano: todo sale de los tokens del tema, así que esto
+   sigue a los seis lienzos y lo barre `npm run prueba:temas` con lo demás. */
+.medallas{display:flex;flex-wrap:wrap;gap:16px}
+.medalla{width:84px;text-align:center;opacity:.42;filter:grayscale(1)}
+.medalla.ganada{opacity:1;filter:none}
+.medalla-disco{display:flex;align-items:center;justify-content:center;margin:0 auto 7px;
+  border-radius:50%;border:1.5px solid currentColor;color:var(--gris);background:var(--arena)}
+.medalla.ganada .medalla-disco{color:var(--ambar);background:var(--ambar-bg);border-width:2px}
+.medalla-nom{font-size:11px;font-weight:600;line-height:1.3}
+.medalla.ganada .medalla-nom{color:var(--tinta)}
+.medalla-avance{font-size:10px;color:var(--gris);margin-top:2px;font-variant-numeric:tabular-nums}
+
+.rank td{vertical-align:middle}
+.rank-quien{display:flex;align-items:center;gap:9px}
+.rank-pos{font-variant-numeric:tabular-nums;font-weight:700;color:var(--gris)}
+.rank-medalla{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;
+  border-radius:50%;font-size:12px;font-weight:800;border:1.5px solid currentColor;
+  color:var(--ambar);background:var(--ambar-bg)}
+.rank-medalla.p2,.rank-medalla.p3{color:var(--gris);background:var(--arena)}
+.rank tr.yo{background:var(--ambar-bg)}
+.rank tr.yo td{font-weight:600}
+.rank-corte td{text-align:center;color:var(--gris);letter-spacing:4px;padding:2px 0}
+
+.racha-caja{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.racha-num{font-family:var(--display);font-size:52px;font-weight:500;line-height:1;color:var(--ambar)}
+.racha-num.cero{color:var(--gris)}
