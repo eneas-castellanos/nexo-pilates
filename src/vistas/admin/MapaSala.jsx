@@ -73,7 +73,7 @@ export function PlanoSala({ sala, ocupados = {}, onElegir, mini, ancho }) {
 /** Mapa de lugares de la clase. Si recibe `onElegir(n)`, los lugares libres son clicables. */
 export function MapaSala({ clase, onElegir, mini }) {
   const t = useAlmacen();
-  const s = q.sala(t, clase.sala_id); if (!s) return null;
+  const s = q.salaDeClase(t, clase); if (!s) return null;
   return (
     <div className="mapa-scroll">
       <PlanoSala sala={s} ocupados={q.lugaresOcupados(t, clase.id)} onElegir={onElegir} mini={mini} />
@@ -84,7 +84,7 @@ export function MapaSala({ clase, onElegir, mini }) {
 /** Selector de lugar al reservar. `onElegir(lugar|null)`; `onCancelar()`. */
 export function SelectorLugar({ clase, persona, esInvitado, onElegir, onCancelar }) {
   const t = useAlmacen();
-  const s = q.sala(t, clase.sala_id);
+  const s = q.salaDeClase(t, clase);
   const esReformer = s && s.tipo === "reformer";
   return (
     <>

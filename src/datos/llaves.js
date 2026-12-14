@@ -15,6 +15,7 @@ export const LLAVES = {
   profesores: "id",
   perfiles: "id",
   salas: "id",
+  acomodos: "id",
   categorias: "id",
   tipos_clase: "id",
   clases: "id",

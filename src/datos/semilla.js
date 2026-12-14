@@ -1,6 +1,6 @@
 // Datos semilla del sandbox (demo). Fechas relativas a hoy para que la demo siempre esté viva.
 import { hoyStr, sumarDias, deStr, fechaStr } from "../utiles.js";
-import { salasFijas, SALA_REFORMER, SALA_FUNCIONAL, NEGOCIO } from "./estudio.js";
+import { salasFijas, acomodosBase, SALA_REFORMER, SALA_FUNCIONAL, NEGOCIO } from "./estudio.js";
 import { MODULOS } from "./modulos.js";
 import acceso from "./acceso-local.json";
 
@@ -43,6 +43,7 @@ export function semilla() {
   ];
   // Las dos áreas del estudio son instalaciones fijas (ver datos/estudio.js)
   const salas = salasFijas();
+  const acomodos = acomodosBase();
 
   const profesores = [
     { id: ID.prof(1), codigo: "2001", nombre: "Mariana López", especialidades: [ID.tipo(1), ID.tipo(2), ID.tipo(3)], telefono: "5215511110001", email: "mariana@nexo.local", fecha_nac: "1990-04-12", color: "#8F6338", bio: "Certificada en Pilates Reformer y Mat.", pago_tipo: "clase", pago_monto: 250, foto_path: null, activo: true, creado_en: hoy },
@@ -238,5 +239,5 @@ export function semilla() {
     preferencias: {}, creado_en: hoy,
   }));
 
-  return { negocios, compras_producto, politicas, categorias, tipos_clase, paquetes, salas, profesores, clientes, clientes_clinico, clientes_zonas, clientes_alerta_salud, compras, pagos, clases, reservas, lista_espera, productos, ventas, egresos, cupones, cupon_usos: [], invitados, avisos, config, modulos, perfiles, perfiles_modulos: [], invitaciones: [], notificaciones_log: [] };
+  return { negocios, compras_producto, politicas, categorias, tipos_clase, paquetes, salas, acomodos, profesores, clientes, clientes_clinico, clientes_zonas, clientes_alerta_salud, compras, pagos, clases, reservas, lista_espera, productos, ventas, egresos, cupones, cupon_usos: [], invitados, avisos, config, modulos, perfiles, perfiles_modulos: [], invitaciones: [], notificaciones_log: [] };
 }

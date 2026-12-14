@@ -49,13 +49,17 @@ function devolverClase(compraId, costo = 1) {
 }
 
 /* ---- Clases ---- */
-export function crearClases({ fecha, hora, tipo_id, categoria_id, profesor_id, sala_id, capacidad, repetir = 1 }) {
+export function crearClases({ fecha, hora, tipo_id, categoria_id, profesor_id, sala_id, acomodo_id, capacidad, repetir = 1 }) {
   const tb = t();
   if (!fecha || !hora || !tipo_id) return err("Completa fecha, hora y tipo");
-  const cupo = q.cupoDe(tb, categoria_id);
+  // Un acomodo elegido a mano manda sobre el cupo de la categoría: ese cupo es
+  // el valor por omisión del área, y el acomodo es una decisión explícita para
+  // esta clase. Sin esto, un acomodo de baile para 18 quedaría topado en 10.
+  const lugares = acomodo_id ? q.lugaresDeClase(tb, { sala_id, acomodo_id }) : 0;
+  const cupo = acomodo_id ? lugares : q.cupoDe(tb, categoria_id);
   let cap = Math.min(parseInt(capacidad) || cupo, cupo);
   const s = sala_id ? q.sala(tb, sala_id) : null;
-  if (s) cap = Math.min(cap, q.lugaresDeSala(s));
+  if (s && !acomodo_id) cap = Math.min(cap, q.lugaresDeSala(s));
   const problemas = [];
   for (let i = 0; i < repetir; i++) {
     const f = sumarDias(fecha, i * 7);
@@ -66,11 +70,11 @@ export function crearClases({ fecha, hora, tipo_id, categoria_id, profesor_id, s
   }
   if (problemas.length) return err("Empalme detectado — no se creó ninguna clase:\n\n" + problemas.slice(0, 8).join("\n") + (problemas.length > 8 ? "\n…y " + (problemas.length - 8) + " más" : "") + "\n\nCambia la hora, el instructor o la sala.");
   const filas = [];
-  for (let i = 0; i < repetir; i++) filas.push({ id: uuid(), fecha: sumarDias(fecha, i * 7), hora, tipo_id, categoria_id, profesor_id: profesor_id || null, sala_id: sala_id || null, capacidad: cap, instructor_checkin: null, cancelada: false, creado_en: ahora() });
+  for (let i = 0; i < repetir; i++) filas.push({ id: uuid(), fecha: sumarDias(fecha, i * 7), hora, tipo_id, categoria_id, profesor_id: profesor_id || null, sala_id: sala_id || null, acomodo_id: acomodo_id || null, capacidad: cap, instructor_checkin: null, cancelada: false, creado_en: ahora() });
   almacen.insertarVarias("clases", filas);
   return ok(repetir > 1 ? repetir + " clases creadas" : "Clase creada", { ajustada: cap !== (parseInt(capacidad) || cupo) ? cap : null });
 }
-export function editarClase(id, { fecha, hora, tipo_id, categoria_id, profesor_id, sala_id, capacidad }) {
+export function editarClase(id, { fecha, hora, tipo_id, categoria_id, profesor_id, sala_id, acomodo_id, capacidad }) {
   const tb = t();
   const cl = almacen.buscar("clases", id); if (!cl) return err("La clase no existe");
   if (!fecha || !hora || !tipo_id) return err("Completa fecha, hora y tipo");
@@ -78,15 +82,21 @@ export function editarClase(id, { fecha, hora, tipo_id, categoria_id, profesor_i
   let cap = parseInt(capacidad) || cl.capacidad;
   if (cap < ocupados) return err("No puedes reducir la capacidad a " + cap + ": ya hay " + ocupados + " persona(s) agendadas.");
   const s = sala_id ? q.sala(tb, sala_id) : null;
-  if (s) { const lug = q.lugaresDeSala(s); if (cap > lug) cap = lug; if (cap < ocupados) return err("Esa sala tiene " + lug + " lugares y ya hay " + ocupados + " agendados. Elige otra sala."); }
-  cap = Math.min(cap, q.cupoDe(tb, categoria_id));
+  if (s) {
+    const lug = acomodo_id ? q.lugaresDeClase(tb, { sala_id, acomodo_id }) : q.lugaresDeSala(s);
+    if (cap > lug) cap = lug;
+    // Cambiar a un acomodo más chico que la gente ya agendada dejaría a alguien
+    // sin lugar y sin avisarle: se niega el cambio en vez de reacomodar a ciegas.
+    if (cap < ocupados) return err((acomodo_id ? "Ese acomodo tiene " : "Esa sala tiene ") + lug + " lugares y ya hay " + ocupados + " agendados. " + (acomodo_id ? "Elige otro acomodo o cancela reservas." : "Elige otra sala."));
+  }
+  if (!acomodo_id) cap = Math.min(cap, q.cupoDe(tb, categoria_id));
   const conf = q.conflictosDe(tb, fecha, hora, profesor_id, sala_id, id);
   if (conf.length) return err("Empalme: " + (profesor_id && conf[0].profesor_id === profesor_id ? q.nombreInstructor(tb, conf[0]) + " ya tiene " + q.nombreTipo(tb, conf[0]) : "la sala está ocupada por " + q.nombreTipo(tb, conf[0])) + " a las " + conf[0].hora + " ese día.");
   const cambioSala = (cl.sala_id || null) !== (sala_id || null);
   // Cambiar el tipo cambia lo que cuesta la clase: a quien ya reservó se le
   // cobra o se le devuelve la diferencia, o su paquete queda mal contado.
   const dif = q.costoDeTipo(tb, tipo_id) - q.costoDeTipo(tb, cl.tipo_id);
-  almacen.actualizar("clases", id, { fecha, hora, tipo_id, categoria_id, profesor_id: profesor_id || null, sala_id: sala_id || null, capacidad: cap });
+  almacen.actualizar("clases", id, { fecha, hora, tipo_id, categoria_id, profesor_id: profesor_id || null, sala_id: sala_id || null, acomodo_id: acomodo_id || null, capacidad: cap });
   let ajustadas = 0;
   if (dif !== 0) q.activos(tb, id).forEach(r => {
     const co = r.compra_id ? almacen.buscar("compras", r.compra_id) : null;
@@ -964,4 +974,28 @@ export function marcarEnvioInvitacion(id, via) {
   if (!i) return err("Esa invitación ya no existe");
   almacen.actualizar("invitaciones", id, { enviada_via: via, enviada_en: ahora() });
   return ok(via === "whatsapp" ? "Anotado: se mandó por WhatsApp" : via === "correo" ? "Anotado: se mandó por correo" : "Enlace copiado");
+}
+
+/* ---- Acomodos del área funcional ----
+ * El reformer no tiene esto: sus camas están atornilladas al piso. El área
+ * funcional no tiene nada fijo, así que el acomodo es un dato del estudio. */
+export function guardarAcomodo(id, { sala_id, nombre, posiciones }) {
+  if (!limpio(nombre)) return err("Ponle nombre al acomodo");
+  const pos = Array.isArray(posiciones) ? posiciones : [];
+  if (!pos.filter(p => !p.inst).length) return err("Un acomodo necesita al menos un lugar");
+  // Los lugares se renumeran al guardar: lo que la alumna ve es «lugar 7», y
+  // si los números saltan porque se borró el 3, nadie encuentra el suyo.
+  let n = 0;
+  const filas = pos.map(p => (p.inst ? { ...p, n: 0 } : { ...p, n: ++n }));
+  const fila = { sala_id, nombre: nombre.trim(), posiciones: filas };
+  if (id) almacen.actualizar("acomodos", id, fila);
+  else almacen.insertar("acomodos", { id: uuid(), activo: true, creado_en: ahora(), ...fila });
+  return ok("Acomodo guardado: " + nombre.trim() + " · " + n + " lugares");
+}
+export function eliminarAcomodo(id) {
+  const tb = t();
+  const usos = tb.clases.filter(c => c.acomodo_id === id && !c.cancelada).length;
+  if (usos) return err("No se puede borrar: " + usos + " clase(s) lo están usando. Quítaselo primero o cancélalas.");
+  almacen.eliminar("acomodos", id);
+  return ok("Acomodo eliminado");
 }

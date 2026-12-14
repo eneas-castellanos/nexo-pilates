@@ -17,6 +17,7 @@
 const idSala = n => `00000000-0000-4000-8000-5a1a${String(n).padStart(8, "0")}`;
 export const SALA_REFORMER = idSala(1);
 export const SALA_FUNCIONAL = idSala(2);
+const idAcomodo = n => `00000000-0000-4000-8000-ac00${String(n).padStart(8, "0")}`;
 
 /* Los tres negocios que conviven en Nexo (Eneas, 13-dic-2026): el estudio, la
    cafetería y los eventos especiales. Comparten clientes y ofertas, pero cada
@@ -43,16 +44,37 @@ function camasReformer() {
   return camas;
 }
 
-/** 11 lugares: el del instructor al frente y 10 estaciones en dos hileras de 5. */
-function estacionesFuncional() {
-  const paso = ESTACION.w + 0.25;
-  const pos = [{ n: 0, inst: true, x: MARGEN + 2 * paso, y: MARGEN, w: ESTACION.w, h: ESTACION.h }];
-  let n = 0;
-  for (let hilera = 0; hilera < 2; hilera++) {
-    for (let c = 0; c < 5; c++) pos.push({ n: ++n, x: MARGEN + c * paso, y: 1.9 + hilera * paso, w: ESTACION.w, h: ESTACION.h });
+/* Una rejilla de estaciones: `cols` por hilera, tantas hileras como hagan falta.
+ * El lugar del instructor va al frente y no cuenta en el aforo. */
+export function rejillaFuncional(cuantas, cols = 5, lado = ESTACION.w) {
+  const paso = lado + 0.25;
+  // Redondeado a centímetros: sumar 1.35 tres veces da 4.050000000000001, y ese
+  // ruido acabaría escrito en la base, distinto del SQL que siembra lo mismo.
+  const cm = v => Math.round(v * 100) / 100;
+  const pos = [{ n: 0, inst: true, x: cm(MARGEN + 2 * paso), y: MARGEN, w: ESTACION.w, h: ESTACION.h }];
+  for (let i = 0; i < cuantas; i++) {
+    pos.push({ n: i + 1, x: cm(MARGEN + (i % cols) * paso), y: cm(1.9 + Math.floor(i / cols) * paso), w: lado, h: lado });
   }
   return pos;
 }
+
+/* Los acomodos del área funcional. El primero es el de siempre —diez estaciones
+ * en dos hileras— y es el que usa una clase que no elija ninguno, así que el
+ * comportamiento sin tocar nada es idéntico al de antes de que esto existiera.
+ *
+ * Los demás existen porque el área funcional **no tiene nada fijo al piso**: en
+ * una clase de baile nadie se acuesta, así que caben muchas más personas de pie
+ * que tapetes caben en el suelo. El reformer no tiene esta pantalla porque sus
+ * camas sí están ancladas.
+ *
+ * Son un punto de partida editable, no una instalación: el estudio los arrastra,
+ * los renombra y crea los suyos desde *Estudio → Áreas del estudio*.
+ */
+export const ACOMODOS = [
+  { n: 1, nombre: "Funcional · 10 estaciones", posiciones: rejillaFuncional(10, 5) },
+  { n: 2, nombre: "Baile · 18 de pie", posiciones: rejillaFuncional(18, 6, 0.8) },
+  { n: 3, nombre: "Circuito · 6 estaciones", posiciones: rejillaFuncional(6, 3) },
+];
 
 export const AREAS = [
   {
@@ -67,11 +89,21 @@ export const AREAS = [
     id: SALA_FUNCIONAL, nombre: "Área Funcional", tipo: "funcional",
     plano: {
       ancho: 7.1, alto: 4.7, lado: "derecho", pasillo: null,
-      nota: "11 personas: 10 estaciones más el lugar del instructor.",
+      nota: "Sin nada fijo al piso: el acomodo se arrastra y cada clase puede usar el suyo.",
+      editable: true,
     },
-    posiciones: estacionesFuncional(),
+    posiciones: rejillaFuncional(10, 5),
   },
 ];
 
 /** Filas de la tabla `salas`, recién copiadas (el plano no se comparte por referencia). */
+/** Filas de `acomodos`, con ids fijos para que un respaldo del sandbox entre en la base. */
+export const acomodosBase = () => ACOMODOS.map(a => ({
+  id: idAcomodo(a.n), sala_id: SALA_FUNCIONAL, nombre: a.nombre,
+  posiciones: JSON.parse(JSON.stringify(a.posiciones)), activo: true,
+}));
+
+/** El acomodo que usa una clase que no eligió ninguno. */
+export const ACOMODO_BASE = idAcomodo(1);
+
 export const salasFijas = () => JSON.parse(JSON.stringify(AREAS));

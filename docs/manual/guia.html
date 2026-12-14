@@ -311,20 +311,51 @@ table.campos td:nth-child(2){color:var(--onix)}
 
 <div class="seccion">
 <h2><span class="num">Paso 06</span>Áreas del estudio</h2>
-<p class="entrada">No hay que cargarlas: ya están. Pero conviene entender qué dicen.</p>
+<p class="entrada">Una se consulta y la otra se acomoda. La diferencia es física, no un capricho.</p>
 
 <figure><img src="img/areas.jpg" alt="Áreas del estudio"><figcaption>Las dos áreas, con sus lugares numerados tal como están en el salón</figcaption></figure>
 
-<p>El estudio es un rectángulo partido en dos: a la izquierda el <b>Pilates Reformer</b>, con diez camas, cinco de cada lado del pasillo; a la derecha el <b>área funcional</b>, con diez estaciones más el lugar del instructor.</p>
+<p>El estudio es un rectángulo partido en dos: a la izquierda el <b>Pilates Reformer</b>, con diez camas, cinco de cada lado del pasillo; a la derecha el <b>área funcional</b>.</p>
 
-<p>Estos números son los que ve la alumna cuando elige dónde quiere ponerse, y los que recepción usa para saber a dónde mandarla. Por eso están numerados igual que en el salón.</p>
+<table class="campos">
+<tr><th>Área</th><th>Se puede cambiar</th></tr>
+<tr><td>Pilates Reformer</td><td><b>No.</b> Las camas están atornilladas al piso: ese plano es un hecho, no una decisión. Solo se consulta.</td></tr>
+<tr><td>Área funcional</td><td><b>Sí.</b> No tiene nada fijo, así que su acomodo se arrastra y cada clase puede usar el suyo.</td></tr>
+</table>
 
-<div class="nota">
-  <span class="tit">Esto no se edita desde la aplicación</span>
-  Son las instalaciones, no una configuración. Si algún día cambia el acomodo —se mueve una cama, se abre otro salón—, hay que avisarnos para ajustarlo. No es algo que se pueda romper por accidente desde una pantalla.
+<h3>Por qué el funcional es variable <span style="font-size:8pt;color:var(--madera);border:1px solid var(--champagne);border-radius:4px;padding:1px 6px;letter-spacing:1px">BETA</span></h3>
+<p>Porque lo que cabe depende de la clase. En una clase de tapete caben diez personas acostadas; en una de baile nadie se acuesta, así que caben ocho o nueve parejas de pie en el mismo salón. Antes el área estaba topada en diez y no había manera de programar esa clase.</p>
+
+<figure><img src="img/acomodos.jpg" alt="Acomodos del área funcional"><figcaption>Los acomodos, con cuántos lugares tiene cada uno y cuántas clases lo usan</figcaption></figure>
+
+<h3>Armar un acomodo</h3>
+<p>Abajo de la pantalla, en <em>Acomodos de Área Funcional</em>, con <em>+ Nuevo acomodo</em>:</p>
+<ol class="pasos">
+  <li><b>Ponle nombre</b>, y que diga para qué es: <em>Baile en parejas</em>, <em>Circuito de 6</em>.</li>
+  <li><b>Agrega o quita lugares</b> con <em>+ Lugar</em> y <em>Quitar</em>.</li>
+  <li><b>Arrástralos</b> como van a quedar en el salón. Se pegan a una cuadrícula de 5 cm para que no queden chuecos; <em>Alinear 5</em> y <em>Alinear 6</em> los acomodan en hileras de un golpe.</li>
+  <li><b>Guarda.</b> Los lugares se renumeran solos, del 1 en adelante.</li>
+</ol>
+
+<figure><img src="img/editor-acomodo.jpg" alt="Editor de acomodo"><figcaption>El editor: se arrastran los cuadros y se guarda con nombre</figcaption></figure>
+
+<div class="ej">
+  <span class="tit">Vienen tres de arranque</span>
+  <code>Funcional · 10 estaciones</code> — el de siempre<br>
+  <code>Baile · 18 de pie</code> — nueve parejas<br>
+  <code>Circuito · 6 estaciones</code> — grupos chicos<br>
+  <i>Son un punto de partida: arrástrenlos, renómbrenlos o hagan los suyos.</i>
 </div>
 
-<p>El lugar del instructor no cuenta en el aforo: por eso el área funcional dice once personas pero diez lugares reservables.</p>
+<h3>Usarlo en una clase</h3>
+<p>Al programar una clase del área funcional aparece <em>Acomodo del salón</em>. El que se elija <b>manda sobre el cupo de la categoría</b>: si el acomodo tiene 18 lugares, la clase admite 18 aunque la categoría diga 10. Una clase que no elija ninguno usa el de siempre, exactamente como antes.</p>
+
+<div class="nota">
+  <span class="tit">Dos cosas que la aplicación no deja hacer, a propósito</span>
+  No se puede borrar un acomodo que alguna clase esté usando, ni cambiar una clase a un acomodo más chico que la gente que ya tiene agendada: alguien se quedaría sin lugar y sin enterarse. En los dos casos la pantalla lo dice y no hace nada.
+</div>
+
+<p>El lugar del instructor no cuenta en el aforo: por eso el área dice once personas pero diez lugares reservables.</p>
 </div>
 
 <div class="seccion">

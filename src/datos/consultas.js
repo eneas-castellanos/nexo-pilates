@@ -77,6 +77,41 @@ export function primerLugarLibre(t, c) {
   return libre ? String(libre.n) : null;
 }
 export const lugaresDeSala = s => (s ? (s.posiciones || []).filter(p => !p.inst).length : 0);
+
+/* ---- Acomodos del área funcional --------------------------------------
+ * El reformer tiene sus camas ancladas al piso, pero el área funcional no
+ * tiene nada fijo: en una clase de baile nadie se acuesta y caben muchas más
+ * personas de las que caben tapetes. Por eso el acomodo de esa área es un
+ * dato editable y cada clase puede traer el suyo.
+ *
+ * Una clase sin `acomodo_id` usa las posiciones de la sala, que es
+ * exactamente lo que hacía antes de que los acomodos existieran. */
+export const acomodosDe = (t, salaId) => (t.acomodos || []).filter(a => a.sala_id === salaId && a.activo !== false);
+export const acomodo = (t, id) => (t.acomodos || []).find(a => a.id === id) || null;
+
+/** Las posiciones que de verdad usa una clase: las de su acomodo, o las del área. */
+export function posicionesDeClase(t, clase) {
+  const s = sala(t, clase && clase.sala_id); if (!s) return [];
+  const a = clase && clase.acomodo_id ? acomodo(t, clase.acomodo_id) : null;
+  return (a && a.posiciones && a.posiciones.length) ? a.posiciones : (s.posiciones || []);
+}
+
+/** El área tal como la ve esta clase: mismo plano, con las posiciones de su acomodo.
+ *  El alto se recalcula, porque un acomodo con más hileras no cabe en el de la sala. */
+export function salaDeClase(t, clase) {
+  const s = sala(t, clase && clase.sala_id); if (!s) return null;
+  const pos = posicionesDeClase(t, clase);
+  if (pos === s.posiciones) return s;
+  const alto = Math.max((s.plano || {}).alto || 0, ...pos.map(p => p.y + p.h + 0.3));
+  const ancho = Math.max((s.plano || {}).ancho || 0, ...pos.map(p => p.x + p.w + 0.3));
+  return { ...s, plano: { ...(s.plano || {}), alto, ancho }, posiciones: pos };
+}
+
+/** Cuántos alumnos caben en esta clase según su acomodo (sin contar al instructor). */
+export const lugaresDeClase = (t, clase) => posicionesDeClase(t, clase).filter(p => !p.inst).length;
+
+/** Un área cuyo acomodo se puede editar: hoy, la funcional. */
+export const esEditable = s => !!s && !!(s.plano || {}).editable;
 export const esReformer = s => !!s && s.tipo === "reformer";
 
 export function preregVencida(t, c, r) { return r.estado === "prereg" && minsPara(c) <= config(t).min_confirma; }
