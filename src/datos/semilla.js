@@ -36,10 +36,11 @@ export function semilla() {
     { id: ID.tipo(6), categoria_id: ID.cat(2), nombre: "TRX", costo_creditos: 1 },
   ];
   const paquetes = [
-    { id: ID.paq(1), nombre: "Clase suelta", clases: 1, precio: 250, vigencia_dias: 15, congelamiento_dias: 0, activo: true },
-    { id: ID.paq(2), nombre: "Paquete 4 clases", clases: 4, precio: 900, vigencia_dias: 30, congelamiento_dias: 0, activo: true },
-    { id: ID.paq(3), nombre: "Paquete 8 clases", clases: 8, precio: 1600, vigencia_dias: 30, congelamiento_dias: 5, activo: true },
-    { id: ID.paq(4), nombre: "Ilimitado mensual", clases: 999, precio: 2400, vigencia_dias: 30, congelamiento_dias: 7, activo: true },
+    { id: ID.paq(1), nombre: "Clase suelta", clases: 1, precio: 250, vigencia_dias: 15, congelamiento_dias: 0, tipo: "paquete", activo: true },
+    { id: ID.paq(2), nombre: "Paquete 4 clases", clases: 4, precio: 900, vigencia_dias: 30, congelamiento_dias: 0, tipo: "paquete", activo: true },
+    { id: ID.paq(5), nombre: "Clase de prueba", clases: 1, precio: 0, vigencia_dias: 7, congelamiento_dias: 0, tipo: "prueba", activo: true },
+    { id: ID.paq(3), nombre: "Paquete 8 clases", clases: 8, precio: 1600, vigencia_dias: 30, congelamiento_dias: 5, tipo: "paquete", activo: true },
+    { id: ID.paq(4), nombre: "Ilimitado mensual", clases: 999, precio: 2400, vigencia_dias: 30, congelamiento_dias: 7, tipo: "ilimitado", activo: true },
   ];
   // Las dos áreas del estudio son instalaciones fijas (ver datos/estudio.js)
   const salas = salasFijas();
@@ -68,8 +69,14 @@ export function semilla() {
   ];
 
   const nombres = ["Ana Torres", "Luis Pérez", "Carla Méndez", "Jorge Salinas", "Paola Rivas", "Renata Ocampo", "Miguel Ángel Cruz", "Valeria Núñez", "Daniela Fuentes", "Andrés Ibarra"];
+  /* Por dónde llegó cada quien. Repartido a propósito para que el reporte de
+     captación tenga canales que comparar: con todos en «instagram» la tabla
+     sale de un renglón y no se ve si la retención se calcula bien. */
+  const ORIGEN_DEMO = ["instagram", "recomendacion", "instagram", "paso", "instagram", "recomendacion", "google", "instagram", "evento", ""];
   const clientes = nombres.map((nombre, i) => ({
     id: ID.cli(i + 1), codigo: String(1001 + i), nombre,
+    origen: ORIGEN_DEMO[i] || null,
+    origen_detalle: ORIGEN_DEMO[i] === "recomendacion" ? "Vino con una amiga" : null,
     telefono: "52155123450" + String(i).padStart(2, "0"), email: nombre.toLowerCase().replace(/[^a-z]+/g, ".") + "@correo.mx",
     fecha_nac: `${1985 + i}-0${(i % 9) + 1}-${String(3 + i * 2).padStart(2, "0")}`,
     lugar_nac: "CDMX", curp: null, rfc: null, cp: "06600", requiere_factura: i % 4 === 0,
@@ -106,6 +113,12 @@ export function semilla() {
     { id: ID.compra(5), cliente_id: ID.cli(5), paquete_id: ID.paq(2), nombre_paquete: "Paquete 4 clases", clases_total: 4, clases_usadas: 4, fecha_compra: sumarDias(hoy, -40), fecha_inicio: sumarDias(hoy, -40), fecha_vence: sumarDias(hoy, -10), vigencia_dias: 30, congelamiento_dias: 0, congelados: [], precio: 900, cupon_codigo: null, creado_en: hoy },
     { id: ID.compra(6), cliente_id: ID.cli(6), paquete_id: ID.paq(3), nombre_paquete: "Paquete 8 clases", clases_total: 8, clases_usadas: 0, fecha_compra: hoy, fecha_inicio: null, fecha_vence: null, vigencia_dias: 30, congelamiento_dias: 5, congelados: [], precio: 1600, cupon_codigo: null, creado_en: hoy },
     { id: ID.compra(7), cliente_id: ID.cli(7), paquete_id: ID.paq(2), nombre_paquete: "Paquete 4 clases", clases_total: 4, clases_usadas: 1, fecha_compra: sumarDias(hoy, -8), fecha_inicio: sumarDias(hoy, -8), fecha_vence: sumarDias(hoy, 22), vigencia_dias: 30, congelamiento_dias: 0, congelados: [], precio: 900, cupon_codigo: null, creado_en: hoy },
+    // Dos clases de prueba: Daniela convirtió (después compró un paquete) y
+    // Andrés todavía no. Así la tasa de conversión da 50% y se ve que la
+    // derivación funciona en los dos sentidos.
+    { id: ID.compra(9),  cliente_id: ID.cli(9),  paquete_id: ID.paq(5), nombre_paquete: "Clase de prueba", es_prueba: true, clases_total: 1, clases_usadas: 1, fecha_compra: sumarDias(hoy, -35), fecha_inicio: sumarDias(hoy, -35), fecha_vence: sumarDias(hoy, -28), vigencia_dias: 7, congelamiento_dias: 0, congelados: [], precio: 0, cupon_codigo: null, creado_en: hoy },
+    { id: ID.compra(10), cliente_id: ID.cli(9),  paquete_id: ID.paq(3), nombre_paquete: "Paquete 8 clases", es_prueba: false, clases_total: 8, clases_usadas: 2, fecha_compra: sumarDias(hoy, -20), fecha_inicio: sumarDias(hoy, -20), fecha_vence: sumarDias(hoy, 10), vigencia_dias: 30, congelamiento_dias: 5, congelados: [], precio: 1600, cupon_codigo: null, creado_en: hoy },
+    { id: ID.compra(11), cliente_id: ID.cli(10), paquete_id: ID.paq(5), nombre_paquete: "Clase de prueba", es_prueba: true, clases_total: 1, clases_usadas: 1, fecha_compra: sumarDias(hoy, -11), fecha_inicio: sumarDias(hoy, -11), fecha_vence: sumarDias(hoy, -4), vigencia_dias: 7, congelamiento_dias: 0, congelados: [], precio: 0, cupon_codigo: null, creado_en: hoy },
     { id: ID.compra(8), cliente_id: ID.cli(8), paquete_id: ID.paq(1), nombre_paquete: "Clase suelta", clases_total: 1, clases_usadas: 0, fecha_compra: sumarDias(hoy, -1), fecha_inicio: sumarDias(hoy, -1), fecha_vence: sumarDias(hoy, 14), vigencia_dias: 15, congelamiento_dias: 0, congelados: [], precio: 250, cupon_codigo: null, creado_en: hoy },
   ];
   const pagos = [

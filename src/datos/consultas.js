@@ -1067,3 +1067,48 @@ export const libresParaEquipo = (t, equipoId) => t.clientes
   })
   .filter(c => !(t.equipo_miembros || []).some(m => m.equipo_id === equipoId && m.cliente_id === c.id))
   .sort((a, b) => a.nombre.localeCompare(b.nombre));
+
+/* ---- Captación: de dónde sale la gente y cuántos se quedan (beta, 14-dic-2026) ----
+ *
+ * El estudio vive de clases de muestra traídas por Instagram y hasta hoy no
+ * había forma de saber cuántas convierten ni qué publicación las trae.
+ *
+ * **Convertir no se guarda, se deriva**: alguien convirtió si después de su
+ * compra de prueba hay otra compra que no lo es. Guardarlo obligaría a
+ * acordarse de ponerlo, y el día que a alguien se le olvide, el número miente.
+ */
+export function conversionPruebas(t, desde = null) {
+  const porCliente = new Map();
+  t.compras.forEach(co => {
+    if (!co.es_prueba) return;
+    const f = co.fecha_compra || co.fecha_inicio;
+    if (!f || (desde && f < desde)) return;
+    const prev = porCliente.get(co.cliente_id);
+    if (!prev || f < prev) porCliente.set(co.cliente_id, f);
+  });
+
+  const filas = [...porCliente.entries()].map(([cid, primera]) => {
+    const c = cliente(t, cid);
+    if (!c) return null;
+    const convirtio = t.compras.some(o => o.cliente_id === cid && !o.es_prueba && (o.fecha_compra || "") >= primera);
+    return { c, primera, convirtio };
+  }).filter(Boolean).sort((a, b) => b.primera.localeCompare(a.primera));
+
+  const conv = filas.filter(f => f.convirtio).length;
+  return { filas, total: filas.length, convirtieron: conv, tasa: filas.length ? Math.round(conv / filas.length * 100) : null };
+}
+
+/** Por dónde llegó la gente: cuántos, y cuántos siguen viniendo. */
+export function porOrigen(t) {
+  const acc = new Map();
+  t.clientes.filter(c => c.activo !== false).forEach(c => {
+    const k = c.origen || "";
+    const a = acc.get(k) || { origen: k, total: 0, vigentes: 0 };
+    a.total++;
+    if (comprasDe(t, c.id).some(esVigenteCompra)) a.vigentes++;
+    acc.set(k, a);
+  });
+  return [...acc.values()]
+    .map(a => ({ ...a, retencion: a.total ? Math.round(a.vigentes / a.total * 100) : 0 }))
+    .sort((x, y) => y.total - x.total);
+}

@@ -321,6 +321,10 @@ export function guardarCliente(id, datos, clinico, alerta, zonas) {
     curp: limpio(datos.curp) && datos.curp.trim().toUpperCase(), rfc: limpio(datos.rfc) && datos.rfc.trim().toUpperCase(), cp: limpio(datos.cp),
     requiere_factura: !!datos.requiere_factura, emer_nombre: limpio(datos.emer_nombre), emer_tel: limpio(datos.emer_tel), notas: limpio(datos.notas),
     foto_path: datos.foto_path || null, actualizado_en: ahora(),
+    // Por dónde llegó. El detalle solo se guarda si su origen lo pide: un
+    // «¿quién la recomendó?» pegado a «pasó por el local» no quiere decir nada.
+    origen: limpio(datos.origen) || null,
+    origen_detalle: limpio(datos.origen) && limpio(datos.origen_detalle) ? datos.origen_detalle.trim() : null,
   };
   let cid = id, mensaje;
   if (id) { almacen.actualizar("clientes", id, fila); mensaje = "Alumno guardado"; }
@@ -387,7 +391,10 @@ export function venderPaquete({ cliente_id, paquete_id, tipoInicio = "hoy", fech
   const precio = Math.round((Number(p.precio) - desc) * 100) / 100;
   const pendiente = tipoInicio === "alUso";
   const inicio = tipoInicio === "fecha" ? (fechaInicio || hoyStr()) : hoyStr();
-  const compra = { id: uuid(), cliente_id, paquete_id: p.id, nombre_paquete: p.nombre, clases_total: p.clases, clases_usadas: 0, fecha_compra: hoyStr(),
+  // Que una compra sea de prueba se deriva del tipo del paquete, no se teclea:
+  // así nadie tiene que acordarse de marcarla y el número de conversión no
+  // depende de que a alguien se le olvide.
+  const compra = { id: uuid(), cliente_id, paquete_id: p.id, nombre_paquete: p.nombre, es_prueba: p.tipo === "prueba", clases_total: p.clases, clases_usadas: 0, fecha_compra: hoyStr(),
     fecha_inicio: pendiente ? null : inicio, fecha_vence: pendiente ? null : sumarDias(inicio, p.vigencia_dias), vigencia_dias: p.vigencia_dias,
     congelamiento_dias: p.congelamiento_dias || 0, congelados: [], precio, cupon_codigo: cu ? cu.codigo : null, creado_en: ahora() };
   almacen.insertar("compras", compra);
@@ -467,7 +474,7 @@ export function cobrarPOS({ carrito, cliente_id, metodo, cupon }) {
         const precioU = n === i.cantidad - 1 ? Math.round((netos[idx] - netoU * (i.cantidad - 1)) * 100) / 100 : netoU;
         total += precioU;
         const id = uuid();
-        almacen.insertar("compras", { id, cliente_id, paquete_id: p.id, nombre_paquete: p.nombre, clases_total: p.clases, clases_usadas: 0, fecha_compra: hoyStr(), fecha_inicio: hoyStr(), fecha_vence: sumarDias(hoyStr(), p.vigencia_dias), vigencia_dias: p.vigencia_dias, congelamiento_dias: p.congelamiento_dias || 0, congelados: [], precio: precioU, cupon_codigo: cu ? cu.codigo : null, creado_en: ahora() });
+        almacen.insertar("compras", { id, cliente_id, paquete_id: p.id, nombre_paquete: p.nombre, es_prueba: p.tipo === "prueba", clases_total: p.clases, clases_usadas: 0, fecha_compra: hoyStr(), fecha_inicio: hoyStr(), fecha_vence: sumarDias(hoyStr(), p.vigencia_dias), vigencia_dias: p.vigencia_dias, congelamiento_dias: p.congelamiento_dias || 0, congelados: [], precio: precioU, cupon_codigo: cu ? cu.codigo : null, creado_en: ahora() });
         almacen.insertar("pagos", { id: uuid(), compra_id: id, fecha: hoyStr(), monto: precioU, metodo, creado_en: ahora() });
       }
     }
@@ -606,7 +613,11 @@ export function borrarTipoClase(id) {
 /* ---- Paquetes (catálogo) ---- */
 export function guardarPaquete(id, d) {
   if (!limpio(d.nombre)) return err("Nombre obligatorio");
-  const fila = { nombre: d.nombre.trim(), clases: parseInt(d.clases) || 1, precio: parseFloat(d.precio) || 0, vigencia_dias: parseInt(d.vigencia_dias) || 30, congelamiento_dias: parseInt(d.congelamiento_dias) || 0 };
+  // El centinela 999 manda sobre el tipo: marcar mal un paquete de 10 clases
+  // como «ilimitado» no lo vuelve ilimitado, y eso protege a quien vende.
+  const clases = parseInt(d.clases) || 1;
+  const tipo = clases >= 999 ? "ilimitado" : (d.tipo && d.tipo !== "ilimitado" ? d.tipo : "paquete");
+  const fila = { nombre: d.nombre.trim(), clases, tipo, precio: parseFloat(d.precio) || 0, vigencia_dias: parseInt(d.vigencia_dias) || 30, congelamiento_dias: parseInt(d.congelamiento_dias) || 0 };
   if (id) almacen.actualizar("paquetes", id, fila); else almacen.insertar("paquetes", { id: uuid(), activo: true, ...fila });
   return ok("Paquete guardado");
 }

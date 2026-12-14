@@ -10,6 +10,8 @@ import { EditorZonas } from "../../ui/MapaCuerpo.jsx";
 import ModalPerfil from "./ModalPerfil.jsx";
 import { hoyStr } from "../../utiles.js";
 import Icono from "../../ui/Icono.jsx";
+import Beta from "../../ui/Beta.jsx";
+import { ORIGENES, origen } from "../../datos/origenes.js";
 
 const SANGRE = ["", "O+", "O-", "A+", "A-", "B+", "B-", "AB+", "AB-"];
 const chk = { display: "flex", alignItems: "center", gap: 9, textTransform: "none", letterSpacing: 0, fontSize: 13.5, fontWeight: 600, color: "var(--tinta)", margin: 0, cursor: "pointer" };
@@ -29,6 +31,7 @@ export default function ModalCliente({ clienteId, alTerminar }) {
     nombre: c?.nombre || "", telefono: c?.telefono || "", email: c?.email || "", fecha_nac: c?.fecha_nac || "", lugar_nac: c?.lugar_nac || "",
     curp: c?.curp || "", rfc: c?.rfc || "", cp: c?.cp || "", requiere_factura: !!c?.requiere_factura, emer_nombre: c?.emer_nombre || "", emer_tel: c?.emer_tel || "",
     notas: c?.notas || "", foto_path: c?.foto_path || null,
+    origen: c?.origen || "", origen_detalle: c?.origen_detalle || "",
   }));
   const [k, setK] = useState(() => ({ tipo_sangre: cl?.tipo_sangre || "", alergias: cl?.alergias || "", lesiones: cl?.lesiones || "", operaciones: cl?.operaciones || "",
     permiso_path: cl?.permiso_path || null, permiso_nombre: cl?.permiso_nombre || null, permiso_fecha: cl?.permiso_fecha || null }));
@@ -86,6 +89,15 @@ export default function ModalCliente({ clienteId, alTerminar }) {
           <div className="fila"><div><label>Contacto de emergencia</label><input value={d.emer_nombre} onChange={e => sd("emer_nombre", e.target.value)} placeholder="Nombre" /></div>
             <div><label>Teléfono de emergencia</label><input value={d.emer_tel} onChange={e => sd("emer_tel", e.target.value)} /></div></div>
         </>}
+        <div className="fila"><div><label>¿Por dónde nos encontró? <Beta /></label>
+          <select value={d.origen} onChange={e => sd("origen", e.target.value)}>
+            <option value="">— Sin registrar —</option>
+            {ORIGENES.map(o => <option key={o.clave} value={o.clave}>{o.etiqueta}</option>)}
+          </select></div>
+          <div>{(origen(d.origen) || {}).detalle
+            ? <><label>{origen(d.origen).detalle}</label><input value={d.origen_detalle} onChange={e => sd("origen_detalle", e.target.value)} /></>
+            : <><label>&nbsp;</label><p style={{ fontSize: 12, color: "var(--gris)", paddingTop: 10 }}>Con la captación saliendo toda de redes, esto es lo único que dice qué publicación trae alumnas.</p></>}
+          </div></div>
         <div className="fila"><div><label>Notas generales</label><textarea rows={2} value={d.notas} onChange={e => sd("notas", e.target.value)} /></div>
           <div><label>Código de acceso</label><input value={c ? c.codigo : "Se genera al guardar"} disabled style={{ background: "var(--arena)" }} /></div></div>
       </div>}

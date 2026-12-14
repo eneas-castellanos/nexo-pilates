@@ -9,6 +9,7 @@ import { hoyStr, fmtFecha, fmtDinero, fmtTs, claseYaPaso, hm, sumarDias, METODOS
 import Icono from "../../ui/Icono.jsx";
 import { Seccion, Stat } from "../../ui/Indice.jsx";
 import Beta from "../../ui/Beta.jsx";
+import { etiquetaOrigen } from "../../datos/origenes.js";
 
 const der = { textAlign: "right" };
 const rojo = { textAlign: "right", color: "var(--rojo)" };
@@ -46,11 +47,12 @@ export default function Reportes() {
     <PagoPersonal t={t} mes={mes} ejecutar={ejecutar} />
     <Ventas t={t} mes={mes} toast={toast} />
     <Cancelaciones t={t} mes={mes} />
+    <Captacion t={t} />
     <ReporteLibre t={t} mes={mes} />
     <Demanda t={t} />
     <OcupacionTipo t={t} mes={mes} />
     <Frecuencia t={t} mes={mes} />
-    <div className="card"><Seccion n={13}>Asistencia por alumno — {MESES[m - 1]} {anio}</Seccion>
+    <div className="card"><Seccion n={14}>Asistencia por alumno — {MESES[m - 1]} {anio}</Seccion>
       <table><thead><tr><th>Alumno</th><th>Asistió</th><th>Faltó</th><th>% asistencia</th><th></th></tr></thead><tbody>
         {!ranking.length && <tr><td colSpan={5} className="vacio">Sin datos este mes</td></tr>}
         {ranking.map(x => { const tot = x.a + x.f, pct = tot ? Math.round(x.a / tot * 100) : 0; return <tr key={x.c.id}><td><b>{x.c.nombre}</b></td><td>{x.a}</td><td>{x.f ? <span className="chip rojo">{x.f}</span> : 0}</td><td>{pct}%</td><td><div className="barra"><i style={{ width: pct + "%" }} /></div></td></tr>; })}
@@ -226,7 +228,7 @@ function Cancelaciones({ t, mes }) {
 function Demanda({ t }) {
   const d = q.demandaPorHora(t, sumarDias(hoyStr(), -90));
   if (!d.filas.length) return (
-    <div className="card"><Seccion n={10} beta>Demanda por día y hora</Seccion>
+    <div className="card"><Seccion n={11} beta>Demanda por día y hora</Seccion>
       <div className="vacio">Todavía no hay clases pasadas suficientes. Cuando el estudio lleve algunas semanas de operación, aquí se ve a qué horas se llena y a cuáles conviene abrir una clase nueva.</div>
     </div>);
 
@@ -236,7 +238,7 @@ function Demanda({ t }) {
   const peor = d.filas.filter(f => f.clases >= 2).reduce((a, b) => (b.pct < (a ? a.pct : 999) ? b : a), null);
 
   return (
-    <div className="card"><Seccion n={10} beta>Demanda por día y hora</Seccion>
+    <div className="card"><Seccion n={11} beta>Demanda por día y hora</Seccion>
       <p style={{ fontSize: 13.5, color: "var(--gris)", marginBottom: 14 }}>
         Qué tan llenas van las clases en los últimos 90 días. Más oscuro, más llena.
       </p>
@@ -267,7 +269,7 @@ function Demanda({ t }) {
 function OcupacionTipo({ t, mes }) {
   const filas = q.ocupacionPorTipo(t, mes + "-01");
   return (
-    <div className="card"><Seccion n={11} beta>Ocupación por tipo de clase</Seccion>
+    <div className="card"><Seccion n={12} beta>Ocupación por tipo de clase</Seccion>
       {!filas.length ? <div className="vacio">No hay clases dadas este mes. Elige otro mes arriba, o espera a que pase la primera clase.</div> : <>
         <table><thead><tr><th>Tipo de clase</th><th>Clases</th><th>Lugares tomados</th><th>Ocupación</th><th /></tr></thead><tbody>
           {filas.map(f => <tr key={f.tipo_id}>
@@ -291,7 +293,7 @@ function OcupacionTipo({ t, mes }) {
 function Frecuencia({ t, mes }) {
   const f = q.frecuenciaVisita(t, mes + "-01");
   return (
-    <div className="card"><Seccion n={12} beta>Frecuencia de visita</Seccion>
+    <div className="card"><Seccion n={13} beta>Frecuencia de visita</Seccion>
       {!f.filas.length ? <div className="vacio">Nadie tiene paquete vigente ahora mismo. Esta cifra mira solo a quien está pagando: quien dejó de venir hace meses no es baja frecuencia, es baja.</div> : <>
         <div className="grid grid-4" style={{ marginBottom: 14 }}>
           <Stat n={1} num={f.promedio} lbl="Visitas por alumno en el mes" />
@@ -330,7 +332,7 @@ function ReporteLibre({ t, mes }) {
   const pon = (k, v) => setF({ ...f, [k]: v });
 
   return (
-    <div className="card"><Seccion n={9} beta>Reporte a la medida</Seccion>
+    <div className="card"><Seccion n={10} beta>Reporte a la medida</Seccion>
       <p style={{ fontSize: 13.5, color: "var(--gris)", marginBottom: 14 }}>
         El dinero que entró, acotado como quieras. Lo que se vea aquí es lo que sale en el archivo.
       </p>
@@ -369,6 +371,69 @@ function ReporteLibre({ t, mes }) {
       {filas.length > 60 && <p style={{ fontSize: 12.5, color: "var(--gris)", marginTop: 10 }}>
         Se muestran los 60 más recientes. El archivo los lleva todos ({filas.length}).
       </p>}
+    </div>
+  );
+}
+
+
+/* ---- Captación: de dónde sale la gente y cuántos se quedan (beta, 14-dic-2026) ----
+ *
+ * Toda la captación del estudio sale de Instagram y hasta hoy no había forma
+ * de saber qué publicación trae alumnas ni cuántas pruebas se vuelven clientas.
+ * Las dos cifras salen de dos columnas nuevas, `clientes.origen` y
+ * `compras.es_prueba` (ver `supabase/13-captacion.sql`).
+ *
+ * La retención por canal es la cifra que de verdad decide dónde gastar: un
+ * canal que trae veinte y retiene dos es peor que uno que trae cinco y retiene
+ * cuatro, aunque en el conteo bruto se vea al revés.
+ */
+function Captacion({ t }) {
+  const orgs = q.porOrigen(t);
+  const pr = q.conversionPruebas(t);
+  const sinRegistrar = (orgs.find(o => !o.origen) || {}).total || 0;
+  const conDato = orgs.filter(o => o.origen);
+
+  return (
+    <div className="card"><Seccion n={9} beta>De dónde sale la gente</Seccion>
+
+      {!conDato.length
+        ? <div className="vacio">Nadie tiene registrado por dónde llegó. El campo está en el alta del alumno, debajo de las notas: en cuanto recepción empiece a llenarlo, aquí se ve qué canal trae gente y cuál la retiene.</div>
+        : <>
+          <table><thead><tr><th>Por dónde llegó</th><th>Alumnos</th><th>Siguen activos</th><th>Retención</th><th /></tr></thead><tbody>
+            {conDato.map(o => <tr key={o.origen}>
+              <td><b>{etiquetaOrigen(o.origen)}</b></td>
+              <td>{o.total}</td>
+              <td>{o.vigentes}</td>
+              <td><b>{o.retencion}%</b></td>
+              <td style={{ width: 150 }}><div className="barra"><i style={{ width: o.retencion + "%" }} /></div></td>
+            </tr>)}
+          </tbody></table>
+          <p style={{ fontSize: 13, color: "var(--gris)", marginTop: 12, lineHeight: 1.65 }}>
+            Lo que decide dónde gastar es la <b>retención</b>, no el conteo: un canal que trae veinte y retiene dos es peor que uno que trae cinco y retiene cuatro.
+            {sinRegistrar > 0 && <> Hay <b>{sinRegistrar}</b> sin registrar, que no entran en la cuenta.</>}
+          </p>
+        </>}
+
+      <div style={{ fontSize: 12, color: "var(--gris)", textTransform: "uppercase", letterSpacing: 1, margin: "22px 0 12px" }}>
+        Clases de prueba
+      </div>
+      {!pr.total
+        ? <div className="vacio">No se ha vendido ninguna clase de prueba. Marca un paquete como «Clase de prueba» en Paquetes de Clases y, desde ahí, cada venta cuenta sola.</div>
+        : <>
+          <div className="grid grid-4" style={{ marginBottom: 14 }}>
+            <Stat n={1} num={pr.total} lbl="Pruebas vendidas" />
+            <Stat n={2} tono="ok" num={pr.convirtieron} lbl="Se volvieron alumnos" />
+            <Stat n={3} tono={pr.tasa != null && pr.tasa < 30 ? "warn" : "ok"} num={pr.tasa + "%"} lbl="Convierten" />
+          </div>
+          <table><thead><tr><th>Quién</th><th>Vino a probar</th><th>Por dónde llegó</th><th>¿Se quedó?</th></tr></thead><tbody>
+            {pr.filas.slice(0, 12).map(f => <tr key={f.c.id}>
+              <td><b>{f.c.nombre}</b></td>
+              <td>{fmtFecha(f.primera)}</td>
+              <td>{etiquetaOrigen(f.c.origen)}</td>
+              <td>{f.convirtio ? <span className="chip ok"><Icono n="palomita" /> Sí</span> : <span className="chip ambar">Todavía no</span>}</td>
+            </tr>)}
+          </tbody></table>
+        </>}
     </div>
   );
 }

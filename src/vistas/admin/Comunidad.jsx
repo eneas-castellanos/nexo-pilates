@@ -160,7 +160,7 @@ function Equipos() {
       <Icono n="info" /> Hay un solo equipo abierto. Un concurso necesita al menos dos.
     </p>}
 
-    {eqs.map((e, i) => (
+    {eqs.map(e => (
       <div key={e.id} className={"equipo" + (e.abierto ? "" : " cerrado")}>
         <div className="equipo-cab" onClick={() => setAbierto(abierto === e.id ? null : e.id)}>
           <span className="equipo-pos">{e.abierto && vivos.length > 1 ? "#" + (vivos.findIndex(x => x.id === e.id) + 1) : "—"}</span>

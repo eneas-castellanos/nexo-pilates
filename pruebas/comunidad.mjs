@@ -197,5 +197,45 @@ console.log("\nLos equipos que concursan");
   comprueba("pero sigue libre para su propio equipo", q.libresParaEquipo(t, "eA").length, 0);
 }
 
+console.log("\nLa conversión de las clases de prueba");
+{
+  const t = estudio([]);
+  t.clientes = [{ id: "a", nombre: "Ana", activo: true, origen: "instagram" },
+                { id: "b", nombre: "Bruno", activo: true, origen: "instagram" }];
+  t.compras = [
+    { id: "c1", cliente_id: "a", es_prueba: true,  fecha_compra: haceDias(40), fecha_vence: haceDias(33), clases_total: 1, clases_usadas: 1 },
+    { id: "c2", cliente_id: "a", es_prueba: false, fecha_compra: haceDias(20), fecha_vence: haceDias(-10), clases_total: 8, clases_usadas: 2 },
+    { id: "c3", cliente_id: "b", es_prueba: true,  fecha_compra: haceDias(10), fecha_vence: haceDias(3),  clases_total: 1, clases_usadas: 1 },
+  ];
+  const r = q.conversionPruebas(t);
+  comprueba("dos pruebas, una convirtió: 50%", r.tasa, 50);
+  comprueba("convertir se deriva de la compra posterior, no se guarda",
+    r.filas.find(f => f.c.id === "a").convirtio, true);
+  comprueba("y quien solo probó no cuenta como convertido",
+    r.filas.find(f => f.c.id === "b").convirtio, false);
+}
+{
+  // Una compra ANTERIOR a la prueba no cuenta como conversión de esa prueba.
+  const t = estudio([]);
+  t.clientes = [{ id: "a", nombre: "Ana", activo: true }];
+  t.compras = [
+    { id: "c1", cliente_id: "a", es_prueba: false, fecha_compra: haceDias(90), fecha_vence: haceDias(60), clases_total: 8, clases_usadas: 8 },
+    { id: "c2", cliente_id: "a", es_prueba: true,  fecha_compra: haceDias(5),  fecha_vence: haceDias(-2), clases_total: 1, clases_usadas: 0 },
+  ];
+  comprueba("una compra vieja no convierte una prueba nueva", q.conversionPruebas(t).tasa, 0);
+}
+{
+  const t = estudio([]);
+  t.clientes = [
+    { id: "a", nombre: "Ana", activo: true, origen: "instagram" },
+    { id: "b", nombre: "Bruno", activo: true, origen: "instagram" },
+    { id: "c", nombre: "Cris", activo: true, origen: "recomendacion" },
+  ];
+  t.compras = [{ id: "c1", cliente_id: "c", es_prueba: false, fecha_compra: haceDias(3), fecha_vence: haceDias(-25), clases_total: 8, clases_usadas: 1 }];
+  const o = q.porOrigen(t);
+  comprueba("instagram trae dos y retiene cero", [o[0].origen, o[0].total, o[0].retencion], ["instagram", 2, 0]);
+  comprueba("la recomendación trae uno y lo retiene", [o[1].origen, o[1].total, o[1].retencion], ["recomendacion", 1, 100]);
+}
+
 console.log("\n" + (mal ? "✗ " + mal + " de " + (ok + mal) + " fallaron" : "✓ Las " + ok + " comprobaciones de comunidad pasan") + "\n");
 process.exit(mal ? 1 : 0);
