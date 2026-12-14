@@ -2,7 +2,7 @@
 
 App de gestión para un estudio de pilates: agenda de clases, asistencias, paquetes, punto de venta y alertas de inasistencia. Dueño del estudio: Juan Antonio González Plata. Desarrollo: Artica Digital (Eneas, eneas@artica.digital).
 
-Repo: `github.com/eneas-castellanos/nexo-pilates` · Producción: `https://nexo-pilates-react.netlify.app` (Netlify, build automático en cada push a `main`).
+Repo: `github.com/eneas-castellanos/nexo-pilates` · Producción: `https://nexopfhub.netlify.app` (Netlify, build automático en cada push a `main`).
 
 Este repo es la **continuación en React + Vite** del proyecto que vivía en `Claude/Proyectos/Nexo Pilates` (Fase 2, monolito HTML). El plan original recomendaba JS vanilla modularizado; la decisión del 19-sep-2026 fue arrancar en React. Aquí se ejecuta la **Fase 3**.
 

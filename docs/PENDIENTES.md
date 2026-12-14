@@ -276,7 +276,7 @@ construyó. Lo único que entró es la costura para que quepa.
 
 ## Higiene del repo
 - [ ] Mover `Dos varios /` (contiene el .docx del token de GitHub) fuera del repo; ya está en `.gitignore`. (20-sep-2026)
-- [ ] Publicar en lote cuando Eneas lo decida: push a `main` → Netlify `nexo-pilates-react`. Antes: `/code-review` y `/security-review`. (20-sep-2026)
+- [ ] Publicar en lote cuando Eneas lo decida: push a `main` → Netlify `nexopfhub`. Antes: `/code-review` y `/security-review`. (20-sep-2026)
   **Estado comprobado el 13-dic-2026, y no es el que decía `CLAUDE.md`**: `main` en GitHub sigue en `abf5f70` (20-sep-2026) y el sitio en vivo sirve la **plantilla de Vite** —«Edit src/App.jsx and save to test HMR», «Count is 0»—. La app de Fase 3 **nunca se ha publicado**: son 116 commits sin empujar. Netlify sí compila en cada push; lo que no ha habido es pushes.
   **Verificado antes de publicar** (13-dic-2026): `npm run build` compila, `prueba:temas` y `prueba:qr` en verde, 17 avisos de lint (los de siempre), y `dist` pesa 752 KB con solo el bundle, el CSS, el trozo del lector de QR y los logos —ni el PDF del manual ni los documentos llegan a la web—.
   **Lo que se publicaría es un demo abierto, no una plataforma**: sin backend la app corre en modo local y `src/vistas/Login.jsx:46` imprime los tres usuarios con su contraseña y un botón de entrada, así que cualquiera entra al panel de administración. No hay datos reales —cada visitante recibe su propia copia de la semilla—, pero tampoco hay un estudio compartido: eso llega con las Etapas 2 a 4.

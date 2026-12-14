@@ -20,7 +20,7 @@ es lo correcto: primero se levanta la base, después se le conecta la app.
 | Necesitas | Dónde |
 |---|---|
 | Cuenta de Supabase | `supabase.com`, con la de GitHub o la de Google |
-| Cuenta de Netlify con el sitio ya conectado | `nexo-pilates-react.netlify.app` |
+| Cuenta de Netlify con el sitio ya conectado | `nexopfhub.netlify.app` |
 | Gestor de contraseñas abierto | para la contraseña de la base de datos |
 
 Y una regla que vale para toda la guía: **la llave secreta nunca sale del panel de
@@ -191,7 +191,7 @@ confundiendo.
 
 # Parte 3 · Netlify
 
-**El sitio ya existe** (`nexo-pilates-react.netlify.app`, conectado al repo, con build
+**El sitio ya existe** (`nexopfhub.netlify.app`, conectado al repo, con build
 automático en cada push a `main`). Así que aquí no se crea nada: se revisa que la
 compilación esté bien configurada y se le ponen las tres variables.
 

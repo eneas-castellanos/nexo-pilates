@@ -2,7 +2,7 @@
 
 ## Estado (20-sep-2026)
 - GitHub: `github.com/eneas-castellanos/nexo-pilates` (rama `main`)
-- Netlify: `https://nexo-pilates-react.netlify.app`, build automático en cada push a `main`
+- Netlify: `https://nexopfhub.netlify.app`, build automático en cada push a `main`
 - Stack: React 19 + Vite 8 + Supabase (`@supabase/supabase-js`)
 - Variables en Netlify: `VITE_SUPABASE_URL`, `VITE_SUPABASE_LLAVE_PUBLICA`
 - Sitio anterior (Fase 2, monolito HTML): `https://nexo-pilates.netlify.app`

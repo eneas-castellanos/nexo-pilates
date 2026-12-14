@@ -43,7 +43,7 @@ Un renglón por paso del ciclo de una etapa o cambio de Fase 3, tal como se ha v
 | 9. Commit local | Claude Code | Cambios verificados | Mensaje en español que describa el lote | `git add` + `git commit` (nunca `amend`) | Commit en `main` local | Versionar un secreto o material local | automatizable |
 | 10. Actualizar pendientes y bóveda | Claude Code | Resultado de la corrida | ¿Qué cerró, qué abrió, qué aprendió el negocio? | Marcar en `docs/PENDIENTES.md`; para la bóveda, Fase A (propuesta) → aprobación de Eneas → Fase B | Docs al día | Escribir en la bóveda sin aprobación o sin ID válido | asistido por IA |
 | 11. Revisiones previas a publicar | Claude Code | Lote de commits | ¿Hay hallazgos que bloquean? | `/code-review` y `/security-review` | Lista de hallazgos | Publicar con hallazgos abiertos | asistido por IA |
-| 12. Publicar | **Eneas** | Lote aprobado | ¿Se publica ahora? | Push a `main` con GitHub Desktop → build Netlify | Sitio `nexo-pilates-react.netlify.app` actualizado | Créditos de Netlify; regresión en producción | no debe automatizarse |
+| 12. Publicar | **Eneas** | Lote aprobado | ¿Se publica ahora? | Push a `main` con GitHub Desktop → build Netlify | Sitio `nexopfhub.netlify.app` actualizado | Créditos de Netlify; regresión en producción | no debe automatizarse |
 | 13. Verificar producción | Claude Code o Eneas | URL pública | ¿Se ve el cambio? | Abrir la URL y leer de vuelta | Cierre de la corrida | Declarar éxito sin verificar | asistido por IA |
 
 Excepciones conocidas:
@@ -146,7 +146,7 @@ Solo lo que existe hoy en esta máquina y en este repo. Nada propuesto.
 | Cliente Supabase JS (`src/services/supabase.js`) con anon key | Acceso del navegador al backend en modo `supabase` (Etapa 5) | Lo que permita RLS al rol autenticado | Proyecto de `.env` / `.env.produccion.local`; **no puede ejecutar DDL** | Cambio de proyecto o de key: Eneas | Logs de Supabase (dashboard, Eneas) |
 | Dashboard de Supabase (SQL Editor, Auth, Storage, Edge Functions, variables) | Aplicar esquema, RLS, crear usuarios de prueba, configurar buckets y funciones | Escritura | Proyecto Supabase decidido | **Siempre**; lo opera Eneas | Historial del SQL Editor y logs del proyecto |
 | GitHub Desktop | Push a `main` | Escritura remota | `eneas-castellanos/nexo-pilates` | **Siempre**; lo opera Eneas | Historial del remoto |
-| Netlify (`nexo-pilates-react`) | Build automático en cada push a `main`; variables `VITE_SUPABASE_URL`, `VITE_SUPABASE_LLAVE_PUBLICA` | Se dispara solo | Producción pública | Indirecta: la del push | Deploys en Netlify |
+| Netlify (`nexopfhub`) | Build automático en cada push a `main`; variables `VITE_SUPABASE_URL`, `VITE_SUPABASE_LLAVE_PUBLICA` | Se dispara solo | Producción pública | Indirecta: la del push | Deploys en Netlify |
 | Skills `/code-review`, `/security-review`, `/simplify` | Revisión previa a publicar | Lectura del diff | Repo local | No | Hallazgos en el chat / `docs/gobernanza/corridas/` |
 | Skill `/impeccable` y sus subagentes | Diseño (critique, polish, adapt) | Lectura y escritura en `src/` | Repo local | Solo cuando Eneas lo invoca | Commits |
 | Bóveda Segundo Cerebro (`schema/bin/vault-lock.sh`, `schema/bin/next-id.sh`) | Registrar evidencia y decisiones del negocio | Lectura libre; escritura en Fase B | `Code/Segundo Cerebro` | **Fase A → aprobación de Eneas → Fase B** | `wiki/log.md` |
