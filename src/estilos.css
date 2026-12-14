@@ -8,9 +8,16 @@
      Regla del manual: sobre fondo claro el logo va en tono oscuro y al revés; sobre Blush
      Ballet, en Alabastro. Madera Miel y Ciruela Cacao son los dos Pantones protagonistas.
      Los neutros intermedios se derivan mezclando Luz Champagne con Alabastro y blanco.
-     Las tintas semánticas (rojo/ámbar/ok/azul/morado) quedan fuera del manual a propósito:
-     son señales de estado, no marca, y se afinan para dar ≥4.5:1 sobre su fondo pálido,
-     sobre el lienzo y sobre blanco. Los nombres --verde* son históricos. */
+     Las tintas semánticas (rojo/ámbar/ok/azul/morado/ocupado) quedan fuera del manual a
+     propósito: son señales de estado, no marca, y se afinan para dar ≥4.5:1 sobre su fondo
+     pálido, sobre el lienzo y sobre blanco. Los nombres --verde* son históricos.
+
+     --ocupado es el único que sí sale del manual: es Madera Miel oscurecido hasta que
+     contrasta. Un lugar apartado estaba pintado de rojo, y eso es una alarma (Eneas,
+     14-dic-2026): *«ponerle color rojo cuando está ocupado es visualmente como alerta…
+     búscame un color que parezca que está ocupado y que sea armónico a la aplicación»*.
+     Que una alumna haya apartado su lugar es la operación normal del estudio, no un
+     problema. El rojo queda libre para lo que sí lo es: una cama fuera de servicio. */
   --alabastro:#FAF5EF; --blush:#E8C1C5; --champagne:#F8D1AA;
   --miel:#AA794D; --ciruela:#3B1C24; --onix:#241F20;
 
@@ -20,6 +27,7 @@
   --terra:#6E5B4A; --rojo:#B23A2B; --rojo-bg:#FAE6E1;
   --ambar:#8A6224; --ambar-bg:#F9EEDB; --ok:#5C6E44; --ok-bg:#EEF1E7; --azul:#4A5A72; --azul-bg:#E9EDF2;
   --morado:#93485C; --morado-bg:#F7E7EA;
+  --ocupado:#8C5F33; --ocupado-bg:#F6EBDC;
   --linea-fuerte:#D8C0A4; --arena-sutil:#FCF9F4;
   /* Tokens que el selector de tema necesita controlar. Hasta el 20-nov-2026
      estos valores estaban escritos en duro dentro de cada regla; se sacaron a
@@ -327,7 +335,13 @@ body.modo-cliente .main{max-width:920px;margin:0 auto;padding-top:30px}
 .lugar-num{font-size:12.5px;font-weight:800;line-height:1;flex-shrink:0;color:inherit}
 .lugar-nombre{font-size:9.5px;font-weight:600;line-height:1.1;color:inherit;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lugar.libre{color:var(--ok);border-color:var(--ok);background:var(--ok-bg)}
-.lugar.ocupado{color:var(--rojo);border-color:var(--rojo);background:var(--rojo-bg);cursor:not-allowed}
+.lugar.ocupado{color:var(--ocupado);border-color:var(--ocupado);background:var(--ocupado-bg);cursor:not-allowed}
+/* Fuera de servicio: aquí sí el rojo, que es lo que de verdad es una alarma. Las
+   rayas lo separan del resto sin depender del color, que es lo que hay que poder
+   distinguir de un vistazo desde el mostrador. */
+.lugar.bloqueado{color:var(--rojo);border-color:var(--rojo);background:var(--rojo-bg);cursor:not-allowed;
+  background-image:repeating-linear-gradient(135deg,transparent 0 5px,color-mix(in srgb,var(--rojo) 16%,transparent) 5px 10px)}
+.lugar.bloqueado .lugar-num{text-decoration:line-through;text-decoration-thickness:1.5px}
 .lugar.instructor{color:var(--azul);border-color:var(--azul);background:var(--azul-bg)}
 .lugar.instructor .lugar-num{font-size:15px}
 .lugar.clicable{cursor:pointer;transition:transform .12s,box-shadow .12s}

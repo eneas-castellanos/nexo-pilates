@@ -13,7 +13,7 @@ const nombreCorto = cl => { if (!cl) return ""; const p = cl.nombre.trim().split
 const escalaDe = (sala, mini, ancho) => (ancho || (mini ? ANCHO_MINI : ANCHO_PX)) / ((sala.plano || {}).ancho || 1);
 
 /** Un lugar del plano: cama del reformer o estación del área funcional. */
-function Lugar({ t, forma, p, ocupanteId, onElegir, mini }) {
+function Lugar({ t, forma, p, ocupanteId, onElegir, onCaido, mini }) {
   const esc = p.esc;
   const caja = { left: p.x * esc, top: p.y * esc, width: p.w * esc, height: p.h * esc };
   const base = "lugar " + forma + (p.lado === "der" ? " der" : "");
@@ -23,6 +23,32 @@ function Lugar({ t, forma, p, ocupanteId, onElegir, mini }) {
   // dibujada como cama dice más que un maniquí apretado dentro.
   const alto = forma === "estacion" ? Math.min(p.h * esc - (compacto ? 15 : 27), p.h * esc * 0.66) : 0;
   const fig = l => (alto > 13 ? <Maniqui lleno={l} alto={alto} /> : null);
+
+  // Fuera de servicio manda sobre todo lo demás: si la cama está descompuesta,
+  // da igual que alguien la tuviera apartada. Eso es justo lo que hay que ver.
+  const caido = p.inst ? null : q.bloqueoDe(t, p.sala_id, p.n);
+  if (caido) {
+    // Clicable solo donde se administra el estudio (`onCaido`). Al reservar no:
+    // ahí un lugar caído es un lugar que no está, y no hay nada que tocar.
+    // Si alguien la tenía apartada, su nombre es lo más importante de la
+    // pantalla: es a quien hay que mover antes de la clase. Taparlo con el
+    // motivo de la avería sería perder justo el dato que obliga a actuar.
+    const atrapada = ocupanteId ? (q.cliente(t, ocupanteId) || q.invitado(t, ocupanteId)) : null;
+    const tit = "Lugar " + p.n + " fuera de servicio — " + caido.motivo + (caido.nota ? ": " + caido.nota : "") + " · desde " + caido.desde
+      + (atrapada ? " · " + atrapada.nombre + " lo tiene apartado: hay que darle otro lugar" : "");
+    return onCaido ? (
+      <div role="button" tabIndex={0} className={base + " bloqueado clicable"} style={{ ...caja, cursor: "pointer" }}
+        title={tit + " · tócalo para regresarlo a servicio"} onClick={() => onCaido(p.n)}
+        onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onCaido(p.n); } }}>
+        {fig(!!atrapada)}<span className="lugar-num">{p.n}</span>
+        {!compacto && <span className="lugar-nombre">{atrapada ? "⚠ " + nombreCorto(atrapada) : caido.motivo}</span>}
+      </div>
+    ) : (
+      <div className={base + " bloqueado"} style={caja} title={tit}>
+        {fig(!!atrapada)}<span className="lugar-num">{p.n}</span>
+        {!compacto && <span className="lugar-nombre">{atrapada ? "⚠ " + nombreCorto(atrapada) : caido.motivo}</span>}
+      </div>);
+  }
 
   if (p.inst) return (
     <div className={base + " instructor"} style={caja} title="Lugar del instructor — no cuenta en el aforo">
@@ -59,7 +85,7 @@ function Lugar({ t, forma, p, ocupanteId, onElegir, mini }) {
  * Plano de un área del estudio, a escala. `ocupados` mapea lugar → id de persona.
  * Con `onElegir(lugar)` los lugares libres son clicables.
  */
-export function PlanoSala({ sala, ocupados = {}, onElegir, mini, ancho }) {
+export function PlanoSala({ sala, ocupados = {}, onElegir, onCaido, mini, ancho }) {
   const t = useAlmacen();
   if (!sala) return null;
   const pl = sala.plano || {};
@@ -69,8 +95,8 @@ export function PlanoSala({ sala, ocupados = {}, onElegir, mini, ancho }) {
     <div className={"plano" + (mini ? " mini" : "")} style={{ width: pl.ancho * esc, height: pl.alto * esc }}>
       {pl.pasillo && <div className="pasillo" style={{ left: pl.pasillo.x * esc, width: pl.pasillo.w * esc }}>{!mini && <span>Pasillo</span>}</div>}
       {(sala.posiciones || []).map(p => (
-        <Lugar key={p.inst ? "inst" : p.n} t={t} forma={forma} mini={mini} onElegir={onElegir}
-          p={{ ...p, esc }} ocupanteId={ocupados[String(p.n)]} />
+        <Lugar key={p.inst ? "inst" : p.n} t={t} forma={forma} mini={mini} onElegir={onElegir} onCaido={onCaido}
+          p={{ ...p, esc, sala_id: sala.id }} ocupanteId={ocupados[String(p.n)]} />
       ))}
     </div>
   );

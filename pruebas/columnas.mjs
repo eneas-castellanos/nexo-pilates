@@ -15,7 +15,7 @@
  */
 import { readFileSync } from "fs";
 
-const sql = ["supabase/01-schema.sql", "supabase/05-auth.sql", "supabase/07-invitaciones.sql", "supabase/10-acomodos.sql"]
+const sql = ["supabase/01-schema.sql", "supabase/05-auth.sql", "supabase/07-invitaciones.sql", "supabase/10-acomodos.sql", "supabase/11-bloqueos.sql"]
   .map(f => readFileSync(f, "utf8")).join("\n");
 
 const columnas = {};

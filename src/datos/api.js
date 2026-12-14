@@ -22,6 +22,15 @@ const ff = fmtFecha;
 
 const t = () => almacen.get();
 const ahora = () => new Date().toISOString();
+
+/* Un lugar fuera de servicio no se aparta, ni siquiera desde recepción: la
+ * cama no está. Devuelve el motivo si está caído, o null si se puede usar. */
+function fueraDeServicio(tb, claseId, lugar) {
+  if (!lugar) return null;
+  const c = tb.clases.find(x => x.id === claseId); if (!c) return null;
+  const b = q.bloqueoDe(tb, c.sala_id, lugar);
+  return b ? "El lugar " + lugar + " está fuera de servicio (" + b.motivo + "). Elige otro." : null;
+}
 const ok = (mensaje, extra) => ({ ok: true, mensaje, ...extra });
 const err = (error, extra) => ({ ok: false, error, ...extra });
 
@@ -130,6 +139,7 @@ export function preRegistrar(claseId, clienteId, lugar = null) {
   const tb = t();
   const cl = almacen.buscar("clases", claseId); if (!cl) return err("La clase no existe");
   if (lugar && q.lugaresOcupados(tb, claseId)[lugar]) return err("Ese lugar ya fue tomado, elige otro");
+  { const m = fueraDeServicio(tb, claseId, lugar); if (m) return err(m); }
   if (q.activos(tb, claseId).length >= cl.capacidad) return anotarEspera(claseId, clienteId);
   const ex = q.reservasDe(tb, claseId).find(r => r.cliente_id === clienteId);
   if (ex && ex.estado !== "cancelada") return err("Ya está en la clase");
@@ -149,6 +159,7 @@ export function agendarInvitado(claseId, invitadoId, lugar = null) {
   const max = q.config(tb).max_clases_invitado;
   if (q.clasesDeInvitado(tb, invitadoId) >= max) return err("Máximo " + max + " clases por invitado");
   if (lugar && q.lugaresOcupados(tb, claseId)[lugar]) return err("Ese lugar ya fue tomado, elige otro");
+  { const m = fueraDeServicio(tb, claseId, lugar); if (m) return err(m); }
   almacen.insertar("reservas", { id: uuid(), clase_id: claseId, cliente_id: null, invitado_id: invitadoId, compra_id: null, estado: "reservada", lugar, confirmada_ts: ahora(), cancelada_ts: null, cancelada_por: null, creado_en: ahora() });
   return ok(inv.nombre + " agendad@" + (lugar ? " · lugar " + lugar : "") + " — clase " + q.clasesDeInvitado(t(), invitadoId) + "/" + max);
 }
@@ -223,6 +234,7 @@ export function marcar(reservaId, estado) {
 export function elegirLugar(reservaId, lugar) {
   const r = almacen.buscar("reservas", reservaId); if (!r) return err("Reserva no encontrada");
   if (lugar && q.lugaresOcupados(t(), r.clase_id)[lugar]) return err("Ese lugar ya fue tomado, elige otro");
+  { const m = fueraDeServicio(t(), r.clase_id, lugar); if (m) return err(m); }
   almacen.actualizar("reservas", reservaId, { lugar });
   return ok("Lugar " + lugar + " asignado");
 }
@@ -992,6 +1004,51 @@ export function guardarAcomodo(id, { sala_id, nombre, posiciones }) {
   else almacen.insertar("acomodos", { id: uuid(), activo: true, creado_en: ahora(), ...fila });
   return ok("Acomodo guardado: " + nombre.trim() + " · " + n + " lugares");
 }
+/* ---------------------------------------------------------------
+ * Camas fuera de servicio
+ *
+ * Antes esto se hacía bajando a mano la capacidad de la clase. Es un número
+ * sin memoria: no dice qué cama, ni por qué, ni desde cuándo, y al día
+ * siguiente nadie se acuerda de volver a subirlo.
+ *
+ * Bloquear NO cancela las reservas que ya estaban en esa cama: eso es una
+ * decisión del estudio —a quién mover y a dónde—, no algo que deba pasar solo
+ * mientras alguien teclea «se rompió el reformer 3». Lo que sí hace es decir
+ * cuántas son, para que quien bloquea sepa a qué se enfrenta.
+ * --------------------------------------------------------------- */
+export function bloquearLugar({ sala_id, lugar, motivo, nota }) {
+  const tb = t();
+  const s = q.sala(tb, sala_id); if (!s) return err("Área no encontrada");
+  const n = Number(lugar);
+  if (!n || n < 1) return err("Di qué lugar se bloquea");
+  if (!limpio(motivo)) return err("Di por qué se bloquea: mantenimiento, falla…");
+  const lugares = ((s.plano || {}).posiciones || []).filter(p => !p.inst);
+  if (lugares.length && !lugares.some(p => Number(p.n) === n)) return err("El lugar " + n + " no existe en " + s.nombre);
+  if (q.bloqueoDe(tb, sala_id, n)) return err("El lugar " + n + " ya está fuera de servicio");
+
+  almacen.insertar("lugares_bloqueados", {
+    id: uuid(), sala_id, lugar: n, motivo: motivo.trim(),
+    nota: limpio(nota) ? nota.trim() : null,
+    desde: hoyStr(), liberado_en: null, creado_en: ahora(),
+  });
+
+  // Lo que quien bloquea necesita saber ahora, no mañana.
+  const futuras = tb.clases.filter(c => !c.cancelada && c.sala_id === sala_id && String(c.fecha) >= hoyStr()).map(c => c.id);
+  const afectadas = tb.reservas.filter(r => futuras.includes(r.clase_id) && Number(r.lugar) === n
+    && (r.estado === "reservada" || r.estado === "prereg")).length;
+  return ok("Lugar " + n + " de " + s.nombre + " fuera de servicio"
+    + (afectadas ? " · ojo: " + afectadas + " reserva(s) próxima(s) lo tienen apartado, hay que reubicarlas" : ""));
+}
+
+/** Vuelve a servicio. Queda el registro, con la fecha, para saber cuánto estuvo caído.
+ *  (No confundir con `liberarLugar`, que suelta el lugar de una reserva.) */
+export function liberarBloqueo(id) {
+  const b = almacen.buscar("lugares_bloqueados", id); if (!b) return err("Bloqueo no encontrado");
+  if (b.liberado_en) return err("Ese lugar ya había vuelto a servicio");
+  almacen.actualizar("lugares_bloqueados", id, { liberado_en: ahora() });
+  return ok("Lugar " + b.lugar + " de vuelta en servicio");
+}
+
 /* En qué área del estudio se dan las clases de esta categoría. */
 export function fijarAreaCategoria(categoriaId, salaId) {
   const c = almacen.buscar("categorias", categoriaId); if (!c) return err("Categoría no encontrada");

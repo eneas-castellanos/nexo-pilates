@@ -71,9 +71,12 @@ export const esperaDe = (t, claseId) => t.lista_espera.filter(e => e.clase_id ==
 export const personaDeReserva = (t, r) => (r.cliente_id ? cliente(t, r.cliente_id) : invitado(t, r.invitado_id));
 export function lugaresOcupados(t, claseId) { const m = {}; activos(t, claseId).forEach(r => { if (r.lugar) m[r.lugar] = r.cliente_id || r.invitado_id; }); return m; }
 export function primerLugarLibre(t, c) {
-  const s = sala(t, c.sala_id); if (!s) return null;
+  const s = salaDeClase(t, c) || sala(t, c.sala_id); if (!s) return null;
   const occ = lugaresOcupados(t, c.id);
-  const libre = (s.posiciones || []).find(p => !p.inst && !occ[String(p.n)]);
+  // Un lugar fuera de servicio no se reparte solo: a quien sale de la lista de
+  // espera no se le puede dar la cama descompuesta.
+  const caidos = bloqueosDe(t, c.sala_id).map(b => Number(b.lugar));
+  const libre = (s.posiciones || []).find(p => !p.inst && !occ[String(p.n)] && !caidos.includes(Number(p.n)));
   return libre ? String(libre.n) : null;
 }
 export const lugaresDeSala = s => (s ? (s.posiciones || []).filter(p => !p.inst).length : 0);
@@ -109,6 +112,33 @@ export function salaDeClase(t, clase) {
 
 /** Cuántos alumnos caben en esta clase según su acomodo (sin contar al instructor). */
 export const lugaresDeClase = (t, clase) => posicionesDeClase(t, clase).filter(p => !p.inst).length;
+
+/* Camas fuera de servicio.
+ *
+ * Un lugar apartado y un lugar descompuesto son cosas distintas y la app las
+ * trataba igual: bajando la capacidad a mano. Aquí el estudio dice qué cama,
+ * por qué y desde cuándo, y la app se encarga del resto. `liberado_en` nulo =
+ * sigue fuera de servicio, igual que `egresos.pagado_en`. */
+export const bloqueosDe = (t, salaId) =>
+  (t.lugares_bloqueados || []).filter(b => b.sala_id === salaId && !b.liberado_en);
+
+/** El bloqueo vivo de un lugar, o null. El número es el del plano del área. */
+export const bloqueoDe = (t, salaId, lugar) =>
+  (t.lugares_bloqueados || []).find(b => b.sala_id === salaId && Number(b.lugar) === Number(lugar) && !b.liberado_en) || null;
+
+/** El historial de un área, lo vivo primero y después lo ya resuelto. */
+export const historialBloqueos = (t, salaId) =>
+  (t.lugares_bloqueados || []).filter(b => b.sala_id === salaId)
+    .sort((a, b) => (a.liberado_en ? 1 : 0) - (b.liberado_en ? 1 : 0) || String(b.desde).localeCompare(String(a.desde)));
+
+/** Lugares de una clase que de verdad se pueden usar hoy: los suyos menos los caídos. */
+export function lugaresUtilesDeClase(t, clase) {
+  const todos = posicionesDeClase(t, clase).filter(p => !p.inst);
+  if (!clase || !clase.sala_id) return todos.length;
+  const caidos = bloqueosDe(t, clase.sala_id);
+  if (!caidos.length) return todos.length;
+  return todos.filter(p => !caidos.some(b => Number(b.lugar) === Number(p.n))).length;
+}
 
 /* El área donde se dan las clases de una categoría.
  *

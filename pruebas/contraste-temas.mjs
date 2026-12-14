@@ -23,7 +23,7 @@
  */
 import { LIENZOS, TONOS, derivarTema, contraste } from "../src/datos/tema.js";
 
-const SEMANTICOS = ["rojo", "ambar", "ok", "azul", "morado"];
+const SEMANTICOS = ["rojo", "ambar", "ok", "azul", "morado", "ocupado"];
 /** Lo elegible en el módulo de colores: automático más los seis tonos del manual. */
 const ELEGIBLES = ["auto", ...TONOS.map(x => x.id)];
 const nombreTono = id => (id === "auto" ? "automático" : TONOS.find(x => x.id === id).nombre);

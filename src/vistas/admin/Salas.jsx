@@ -7,6 +7,7 @@ import EditorAcomodo from "./EditorAcomodo.jsx";
 import { useAccion } from "../../ui/useAccion.js";
 import Icono from "../../ui/Icono.jsx";
 import Beta from "../../ui/Beta.jsx";
+import { fmtFecha } from "../../utiles.js";
 
 /* El plano del estudio.
  *
@@ -22,6 +23,23 @@ export default function Salas() {
   const ejecutar = useAccion();
   const [editando, setEditando] = useState(null);   // { sala, acomodo|null }
   const total = t.salas.reduce((s, x) => s + q.lugaresDeSala(x), 0);
+  const caidos = t.salas.reduce((s, x) => s + q.bloqueosDe(t, x.id).length, 0);
+
+  /* Tocar un lugar del plano lo saca de servicio, o lo regresa.
+   *
+   * Está aquí y no en una pantalla aparte porque es donde uno está mirando
+   * cuando se entera: «se rompió el reformer 3» se dice señalando la cama. */
+  function tocarLugar(sala, n) {
+    const b = q.bloqueoDe(t, sala.id, n);
+    if (b) {
+      if (confirm(`¿El lugar ${n} de ${sala.nombre} ya volvió a servicio?\n\nFuera desde el ${b.desde} por ${b.motivo}${b.nota ? ": " + b.nota : ""}.`))
+        ejecutar(api.liberarBloqueo, b.id);
+      return;
+    }
+    const motivo = prompt(`¿Por qué sale de servicio el lugar ${n} de ${sala.nombre}?\n\nPor ejemplo: mantenimiento, resorte roto, correa vencida.`, "Mantenimiento");
+    if (motivo === null) return;
+    ejecutar(api.bloquearLugar, { sala_id: sala.id, lugar: n, motivo, nota: null });
+  }
 
   if (editando) return (<>
     <div className="page-title">{editando.acomodo ? "Editar acomodo" : "Nuevo acomodo"}</div>
@@ -43,7 +61,7 @@ export default function Salas() {
                 <b>{s.nombre}</b>
                 <span>{q.lugaresDeSala(s)} {q.esReformer(s) ? "camas" : "estaciones"}{(s.posiciones || []).some(p => p.inst) ? " + instructor" : ""} · {(s.plano || {}).ancho} × {(s.plano || {}).alto} m · {programadas} clase(s) programadas</span>
               </div>
-              <PlanoSala sala={s} ancho={330} />
+              <PlanoSala sala={s} ancho={330} onElegir={n => tocarLugar(s, n)} onCaido={n => tocarLugar(s, n)} />
               <p className="area-nota">{(s.plano || {}).nota}</p>
             </div>
           );
@@ -52,9 +70,48 @@ export default function Salas() {
       <div className="leyenda" style={{ marginTop: 14 }}>
         <span className="chip ok">Lugar disponible</span>
         <span className="chip azul"><Icono n="instructor" /> Lugar del instructor — no cuenta en el aforo</span>
-        <span className="chip gris">Aforo base del estudio: {total} alumnos</span>
+        <span className="chip" style={{ color: "var(--rojo)", background: "var(--rojo-bg)" }}>Fuera de servicio</span>
+        <span className="chip gris">Aforo base: {total} alumnos{caidos ? " · " + caidos + " fuera de servicio, quedan " + (total - caidos) : ""}</span>
       </div>
+      <p className="area-nota" style={{ marginTop: 8 }}>
+        <Beta /> Toca una cama o una estación del plano para <b>sacarla de servicio</b> cuando se descompone,
+        y tócala otra vez cuando vuelva. Mientras esté caída nadie puede apartarla, ni desde recepción ni
+        desde el portal, y no hace falta bajar la capacidad de cada clase a mano.
+      </p>
     </div>
+
+    {t.salas.map(s => {
+      const hist = q.historialBloqueos(t, s.id);
+      if (!hist.length) return null;
+      return (
+        <div className="card" key={"bl" + s.id}>
+          <div className="beta-fila"><Beta /></div>
+          <h3>Fuera de servicio · {s.nombre}</h3>
+          <p className="page-sub" style={{ marginTop: 2 }}>
+            Queda el registro de cuánto estuvo caído cada aparato, que es lo que sirve
+            para decidir si uno se repara otra vez o se cambia.
+          </p>
+          <table className="tabla">
+            <thead><tr><th>Lugar</th><th>Motivo</th><th>Desde</th><th>Volvió</th><th></th></tr></thead>
+            <tbody>
+              {hist.map(b => (
+                <tr key={b.id}>
+                  <td><b>{b.lugar}</b></td>
+                  <td>{b.motivo}{b.nota ? <span style={{ color: "var(--gris)" }}> · {b.nota}</span> : null}</td>
+                  <td>{fmtFecha(b.desde)}</td>
+                  <td>{b.liberado_en
+                    ? <span className="chip ok">{fmtFecha(String(b.liberado_en).slice(0, 10))}</span>
+                    : <span className="chip" style={{ color: "var(--rojo)", background: "var(--rojo-bg)" }}>sigue fuera</span>}</td>
+                  <td style={{ textAlign: "right" }}>
+                    {!b.liberado_en && <button className="btn ghost" onClick={() => ejecutar(api.liberarBloqueo, b.id)}>Regresó a servicio</button>}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+    })}
 
     {t.salas.filter(q.esEditable).map(s => {
       const lista = q.acomodosDe(t, s.id);

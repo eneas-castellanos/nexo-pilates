@@ -16,6 +16,7 @@ export const LLAVES = {
   perfiles: "id",
   salas: "id",
   acomodos: "id",
+  lugares_bloqueados: "id",
   categorias: "id",
   tipos_clase: "id",
   clases: "id",

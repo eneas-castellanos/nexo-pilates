@@ -109,7 +109,7 @@ export const LIENZOS = [
       "--linea": "#EDE1D1", "--linea-fuerte": "#D8C0A4",
       "--gris": "#6E6159", "--terra": "#6E5B4A",
       "--rojo-bg": "#FAE6E1", "--ambar-bg": "#F9EEDB", "--ok-bg": "#EEF1E7",
-      "--azul-bg": "#E9EDF2", "--morado-bg": "#F7E7EA",
+      "--azul-bg": "#E9EDF2", "--morado-bg": "#F7E7EA", "--ocupado-bg": "#F6EBDC",
       "--barra-txt": "#F0E5DA", "--toast-bg": "#2A1319", "--toast-txt": "#FAF5EF",
       "--rojo-bg-hover": "#F5DCD5", "--morado-vivo": "#B05A72",
     },
@@ -152,10 +152,17 @@ export const TONOS = Object.entries(PALETA).map(([id, p]) => ({ id, ...p }));
 export const esAuto = v => !v || v === "auto";
 const tonoPorId = id => (PALETA[id] || PALETA.ciruela).hex;
 
-/* Bases de los cinco pares semánticos. Son señales de estado, no marca: se
- * conservan en todos los temas y solo se recalculan contra la superficie. */
+/* Bases de los seis pares semánticos. Son señales de estado, no marca: se
+ * conservan en todos los temas y solo se recalculan contra la superficie.
+ *
+ * `ocupado` es el único que sale de la paleta del manual: es Madera Miel
+ * oscurecido hasta que contrasta. Un lugar apartado se pintaba de rojo, y eso
+ * es una alarma (Eneas, 14-dic-2026): que una alumna aparte su lugar es la
+ * operación normal del estudio. El rojo se reserva para lo que sí es un
+ * problema, que es una cama fuera de servicio. */
 const SEMANTICOS = {
   rojo: "#B23A2B", ambar: "#8A6224", ok: "#5C6E44", azul: "#4A5A72", morado: "#93485C",
+  ocupado: "#8C5F33",
 };
 
 /**
@@ -292,6 +299,7 @@ export function derivarTema(idLienzo, opciones = {}) {
     "--ok": sem.ok, "--ok-bg": sem["ok-bg"],
     "--azul": sem.azul, "--azul-bg": sem["azul-bg"],
     "--morado": sem.morado, "--morado-bg": sem["morado-bg"],
+    "--ocupado": sem.ocupado, "--ocupado-bg": sem["ocupado-bg"],
     "--rojo-bg-hover": mezclar(sem.rojo, sem["rojo-bg"], 0.14),
     "--morado-vivo": oscuro ? mezclar("#FFFFFF", sem.morado, 0.18) : mezclar("#FFFFFF", sem.morado, 0.22),
     "--morado-halo": rgba(sem.morado, 0.5),
