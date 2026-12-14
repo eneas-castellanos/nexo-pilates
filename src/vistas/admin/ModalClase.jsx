@@ -176,7 +176,7 @@ export default function ModalClase({ claseId }) {
         </div>)}
 
       <table><thead><tr><th>Alumno</th><th>Estado</th><th></th></tr></thead><tbody>
-        {!res.length && <tr><td colSpan={3} className="vacio">Nadie agendado aún</td></tr>}
+        {!res.length && <tr><td colSpan={3} className="vacio">Nadie agendado todavía. Aparta un lugar con «Pre-registrar alumno», aquí arriba.</td></tr>}
         {res.map(r => {
           const per = q.personaDeReserva(t, r); if (!per) return null;
           const inv = r.invitado_id ? per : null; const anf = inv ? q.cliente(t, inv.alumno_id) : null;

@@ -23,7 +23,7 @@ export default function Cupones() {
     <div className="page-title">Cupones y promociones</div><div className="page-sub">Códigos de descuento aplicables en el Punto de venta y en la venta de paquetes</div>
     <div className="toolbar"><div className="esp" /><button className="btn" onClick={() => abrir(<ModalCupon />)}>+ Nuevo cupón</button></div>
     <div className="card"><table><thead><tr><th>Nombre</th><th>Código</th><th>Descuento</th><th>Vigencia</th><th>Políticas</th><th>Usos</th><th>Estado</th><th></th></tr></thead><tbody>
-      {!t.cupones.length && <tr><td colSpan={8} className="vacio">Sin cupones aún</td></tr>}
+      {!t.cupones.length && <tr><td colSpan={8} className="vacio">Sin cupones todavía. Crea el primero con el botón de arriba: un código de descuento se puede aplicar en el punto de venta y al vender un paquete.</td></tr>}
       {t.cupones.map(cu => <tr key={cu.id}><td><b>{cu.nombre}</b></td><td><span className="chip azul">{cu.codigo}</span></td>
         <td>{cu.tipo === "pct" ? cu.valor + "%" : fmtDinero(cu.valor)}</td>
         <td>{cu.desde ? fmtFecha(cu.desde) : "—"} → {cu.hasta ? fmtFecha(cu.hasta) : "sin límite"}</td>

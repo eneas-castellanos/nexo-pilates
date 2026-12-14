@@ -72,7 +72,7 @@ function ListaAlumnos({ c, t, ejecutar, onCerrar }) {
   const res = q.activos(t, c.id);
   return (
     <div className="card"><div className="seccion-titulo"><Icono n="alumnos" /> {q.nombreTipo(t, c)} — {fmtFecha(c.fecha)} {hm(c.hora)}</div>
-      {!res.length && <div className="vacio">Sin alumnos registrados</div>}
+      {!res.length && <div className="vacio">Nadie ha apartado lugar en esta clase todavía.</div>}
       {res.map(r => {
         const per = q.personaDeReserva(t, r); if (!per) return null;
         const inv = r.invitado_id ? per : null, anf = inv ? q.cliente(t, inv.alumno_id) : null;

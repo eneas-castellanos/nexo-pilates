@@ -15,7 +15,7 @@ export default function Avisos() {
     <div className="page-title">Avisos y noticias</div><div className="page-sub">Se publican en el portal del alumno y en la vista de catálogo — eventos, masterclass, cambios de horario…</div>
     <Politicas />
     <div className="toolbar"><div className="esp" /><button className="btn" onClick={() => abrir(<ModalAviso />)}>+ Publicar aviso</button></div>
-    {!lista.length && <div className="card"><div className="vacio">Sin avisos publicados</div></div>}
+    {!lista.length && <div className="card"><div className="vacio">Sin avisos publicados. Lo que escribas aquí lo ven los alumnos en su portal y en la pantalla del mostrador.</div></div>}
     {lista.map(n => <div className="card" key={n.id} style={{ opacity: n.activo ? 1 : 0.55 }}><div style={{ display: "flex", gap: 10, alignItems: "flex-start" }}>
       <div style={{ flex: 1 }}><b style={{ fontSize: 15.5 }}>{n.titulo}</b> {n.activo ? <span className="chip ok">Publicado</span> : <span className="chip gris">Oculto</span>}
         <div style={{ color: "var(--gris)", fontSize: 12.5, margin: "3px 0" }}>{fmtFecha(n.fecha)}</div><div style={{ fontSize: 14 }}>{n.texto}</div></div>

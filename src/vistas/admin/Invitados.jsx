@@ -21,7 +21,7 @@ export default function Invitados({ irA }) {
     <div className="page-title">Invitados</div><div className="page-sub">Personas que vienen acompañando a un alumno — con control de visitas</div>
     <div className="toolbar"><div className="esp" /><button className="btn" onClick={() => abrir(<ModalInvitado />)}>+ Nuevo invitado</button></div>
     <div className="card"><table><thead><tr><th>Invitado</th><th>Teléfono</th><th>Vinculado a</th><th>Clases</th><th>Última clase</th><th></th></tr></thead><tbody>
-      {!lista.length && <tr><td colSpan={6} className="vacio">Sin invitados registrados</td></tr>}
+      {!lista.length && <tr><td colSpan={6} className="vacio">Sin invitados todavía. Un invitado entra desde el pase de lista de una clase, como acompañante de una alumna.</td></tr>}
       {lista.map(i => { const al = q.cliente(t, i.alumno_id); const vis = t.reservas.filter(r => r.invitado_id === i.id && r.estado !== "cancelada").map(r => t.clases.find(c => c.id === r.clase_id)).filter(Boolean).sort((a, b) => b.fecha.localeCompare(a.fecha)); const n = vis.length; return (
         <tr key={i.id}><td><b>{i.nombre}</b> <span className={"chip " + (n >= max ? "rojo" : "azul")} title={`Clases agendadas (máximo ${max})`}><Icono n="clase" /> {n}/{max} clases</span></td>
           <td>{i.telefono || "—"}</td>

@@ -94,7 +94,7 @@ export default function PortalAlumno() {
       </div>
 
       <div className="card"><div className="seccion-titulo"><Icono n="pin" /> Mis próximas clases</div>
-        {!mias.length && <div className="vacio">No tienes clases reservadas</div>}
+        {!mias.length && <div className="vacio">No tienes clases reservadas. Elige una abajo y aparta tu lugar.</div>}
         {mias.map(({ cl, r, eIdx }) => { const col = q.colorInst(t, cl); return (
           <div className="alerta-item" key={cl.id}><div className="alerta-ico" style={{ ...parInstructor(col), fontWeight: 800, fontSize: 13 }}>{hm(cl.hora)}</div>
             <div className="txt"><b>{q.nombreTipo(t, cl)} {chipCat(q.nombreCategoria(t, cl))}{r && r.lugar ? ` · Lugar ${r.lugar}` : ""}</b><span>{fmtFecha(cl.fecha)} · {q.nombreInstructor(t, cl)}</span></div>
@@ -108,7 +108,7 @@ export default function PortalAlumno() {
       <MiComunidad cliente={c} />
 
       <div className="card"><div className="seccion-titulo"><Icono n="agenda" /> Reservar clase</div>
-        {!dias.length && <div className="vacio">Aún no hay clases publicadas</div>}
+        {!dias.length && <div className="vacio">Aún no hay clases publicadas. En cuanto el estudio abra el horario, aparecen aquí.</div>}
         {dias.map(({ i, fs, clases }) => (<div key={fs}>
           <div style={{ fontWeight: 700, fontSize: 13, margin: "12px 0 4px", color: "var(--gris)", textTransform: "uppercase", letterSpacing: 1 }}>{i === 0 ? "Hoy" : i === 1 ? "Mañana" : fmtFecha(fs)}</div>
           {clases.map(cl => { const col = q.colorInst(t, cl); const res = q.activos(t, cl.id); const lugares = cl.capacidad - res.length; const mia = res.find(x => x.cliente_id === c.id); const enEspera = q.esperaDe(t, cl.id).some(e => e.cliente_id === c.id);

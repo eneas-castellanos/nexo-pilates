@@ -127,7 +127,7 @@ export default function Salas() {
           <table className="tabla">
             <thead><tr><th>Acomodo</th><th>Lugares</th><th>Clases que lo usan</th><th /></tr></thead>
             <tbody>
-              {!lista.length && <tr><td colSpan={4} className="vacio">Todavía no hay acomodos</td></tr>}
+              {!lista.length && <tr><td colSpan={4} className="vacio">Todavía no hay acomodos. Un acomodo es cómo se reparten los lugares en el área funcional; crea uno para poder elegirlo desde el catálogo de clases.</td></tr>}
               {lista.map(a => {
                 const usos = t.clases.filter(c => c.acomodo_id === a.id && !c.cancelada).length;
                 return (

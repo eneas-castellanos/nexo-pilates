@@ -33,7 +33,7 @@ export default function Productos() {
     </div>
     <div className="toolbar"><div className="esp" /><button className="btn" onClick={() => abrir(<ModalProducto />)}>+ Nuevo producto</button></div>
     <div className="card"><table><thead><tr><th>Producto</th><th>Categoría</th><th>Costo <Beta /></th><th>Precio venta</th><th>Utilidad/u</th><th>Stock</th><th></th></tr></thead><tbody>
-      {!t.productos.length && <tr><td colSpan={7} className="vacio">Sin productos aún</td></tr>}
+      {!t.productos.length && <tr><td colSpan={7} className="vacio">Sin productos todavía. Agrega el primero para poder venderlo en el punto de venta y llevar su existencia.</td></tr>}
       {t.productos.map(p => { const ut = Number(p.precio) - Number(p.costo || 0), pct = p.precio > 0 ? Math.round(ut / p.precio * 100) : 0; return (
         <tr key={p.id}><td><div style={{ display: "flex", alignItems: "center", gap: 10 }}><ImgProducto p={p} px={38} /><b>{p.nombre}</b></div></td><td>{p.categoria || "—"}</td><td>{(() => { const n = q.entradasDe(t, p.id).length; return <span title={n ? "Promedio ponderado de " + n + (n === 1 ? " entrada" : " entradas") : "Capturado a mano: este producto no tiene entradas registradas"}>
             {fmtDinero(p.costo || 0)} {n ? <small style={{ color: "var(--gris)" }}>· {n}</small> : <small style={{ color: "var(--ambar)" }}>· a mano</small>}</span>; })()}</td><td>{fmtDinero(p.precio)}</td>
@@ -47,7 +47,7 @@ export default function Productos() {
       <p style={{ fontSize: 12, color: "var(--gris)", margin: "0 0 10px" }}>Lo que se le compra al proveedor. Sube las existencias y de aquí sale el costo de cada producto.
         <b> No es un gasto</b>: comprar mercancía cambia dinero por inventario, y el gasto nace al venderla. Por eso no aparece en egresos ni en la utilidad del P&amp;L.</p>
       <table><thead><tr><th>Fecha</th><th>Producto</th><th>Cant.</th><th>Costo/u</th><th>Total</th><th>Proveedor</th><th>Pagado</th><th></th></tr></thead><tbody>
-      {!entradas.length && <tr><td colSpan={8} className="vacio">Sin entradas registradas</td></tr>}
+      {!entradas.length && <tr><td colSpan={8} className="vacio">Sin entradas de mercancía. Registra una cuando compres producto: con eso el costo promedio se calcula solo y el inventario cuadra.</td></tr>}
       {entradas.map(c => { const pr = t.productos.find(x => x.id === c.producto_id); return <tr key={c.id}><td>{fmtFecha(c.fecha)}</td><td><b>{pr ? pr.nombre : "(producto eliminado)"}</b></td><td>{c.cantidad}</td><td>{fmtDinero(c.costo_unitario)}</td>
         <td><b>{fmtDinero(c.cantidad * c.costo_unitario)}</b></td><td>{c.proveedor || "—"}</td>
         <td><label className="chk-linea" title={c.pagado_en ? "Pagado el " + fmtFecha(c.pagado_en) : "Todavía se le debe al proveedor"}>

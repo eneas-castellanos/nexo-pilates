@@ -81,7 +81,7 @@ export default function ModalPerfil({ clienteId, pestana = "perfil" }) {
         {nFaltas >= 3 && <p className="chip rojo" style={{ marginBottom: 10 }}><Icono n="urgente" /> {nFaltas} faltas acumuladas</p>}
         {invs.length > 0 && <p style={{ fontSize: 13, marginBottom: 10 }}><Icono n="invitados" /> Invitados: {invs.map(i => <span key={i.id} className="chip azul" style={{ marginRight: 4 }}>{i.nombre} · {q.clasesDeInvitado(t, i.id)} clase(s)</span>)}</p>}
         <div className="seccion-titulo">Paquetes</div>
-        {!compras.length && <div className="vacio">Sin paquetes comprados</div>}
+        {!compras.length && <div className="vacio">Sin paquetes comprados. Véndele uno para que pueda reservar clases.</div>}
         {compras.slice(0, 5).map(co => {
           const saldo = q.saldoDe(t, co), pend = q.esPendiente(co), vig = q.esVigenteCompra(co);
           const congU = q.diasCongelados(co), congD = (co.congelamiento_dias || 0) - congU;

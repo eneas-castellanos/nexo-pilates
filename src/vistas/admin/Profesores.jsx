@@ -17,7 +17,7 @@ export default function Profesores() {
     <div className="page-title">Profesores</div><div className="page-sub">El equipo del estudio — sus especialidades salen del Catálogo de clases</div>
     <div className="toolbar"><div className="esp" /><button className="btn" onClick={() => abrir(<ModalProfesor />)}>+ Nuevo profesor</button></div>
     <div className="grid grid-2">
-      {!t.profesores.length && <div className="card"><div className="vacio">Aún no registras profesores</div></div>}
+      {!t.profesores.length && <div className="card"><div className="vacio">Aún no registras profesores. Da de alta al primero para poder asignarle clases en la agenda.</div></div>}
       {t.profesores.map(p => { const n = t.clases.filter(c => c.profesor_id === p.id && c.fecha.slice(0, 7) === mes).length; const esp = q.especialidadesDe(t, p); return (
         <div className="card" key={p.id}><div style={{ display: "flex", gap: 14, alignItems: "flex-start" }}><Avatar persona={p} px={52} />
           <div style={{ flex: 1 }}><b style={{ fontSize: 16 }}>{p.nombre}</b>

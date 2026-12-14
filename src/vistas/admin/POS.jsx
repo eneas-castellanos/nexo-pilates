@@ -71,7 +71,7 @@ export default function POS() {
         </div>
       </div>
       <div className="pos-ticket card"><div className="seccion-titulo"><Icono n="ticket" /> Ticket</div>
-        {!carrito.length && <div className="vacio">Ticket vacío</div>}
+        {!carrito.length && <div className="vacio">Ticket vacío. Toca un producto de la izquierda para agregarlo.</div>}
         {carrito.map((i, idx) => { const inf = info(i); return (
           <div className="pos-linea" key={i.tipo + i.id}><div style={{ flex: 1 }}><b>{inf.nombre}</b><div style={{ fontSize: 12, color: "var(--gris)" }}>{fmtDinero(inf.precio)} c/u</div></div>
             <div className="pos-cant"><button onClick={() => cambiarCant(idx, -1)}>−</button><span>{i.cantidad}</span><button onClick={() => cambiarCant(idx, 1)}>+</button></div>
