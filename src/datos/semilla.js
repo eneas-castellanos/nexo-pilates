@@ -47,6 +47,20 @@ export function semilla() {
   // Nace vacía a propósito: el estudio arranca con todo su equipo sirviendo.
   const lugares_bloqueados = [];
 
+  /* Dos equipos en un reto abierto, con las ocho alumnas repartidas.
+     Sin esto la pantalla de equipos sale vacía y no se puede ver si el marcador
+     cuenta bien. Son datos de demo, como todo lo de este archivo. */
+  const EQ_A = "eeeeeeee-0000-4000-8000-000000000001";
+  const EQ_B = "eeeeeeee-0000-4000-8000-000000000002";
+  const equipos = [
+    { id: EQ_A, nombre: "Las de la mañana", color: "#AA794D", desde: sumarDias(hoy, -28), hasta: null, creado_en: hoy },
+    { id: EQ_B, nombre: "Las de la tarde",  color: "#3B1C24", desde: sumarDias(hoy, -28), hasta: null, creado_en: hoy },
+  ];
+  const equipo_miembros = [1, 2, 3, 4, 5, 6, 7, 8].map((n, i) => ({
+    id: "eeeeeeee-1111-4000-8000-" + String(i + 1).padStart(12, "0"),
+    equipo_id: i % 2 === 0 ? EQ_A : EQ_B, cliente_id: ID.cli(n), creado_en: hoy,
+  }));
+
   const profesores = [
     { id: ID.prof(1), codigo: "2001", nombre: "Mariana López", especialidades: [ID.tipo(1), ID.tipo(2), ID.tipo(3)], telefono: "5215511110001", email: "mariana@nexo.local", fecha_nac: "1990-04-12", color: "#8F6338", bio: "Certificada en Pilates Reformer y Mat.", pago_tipo: "clase", pago_monto: 250, foto_path: null, activo: true, creado_en: hoy },
     { id: ID.prof(2), codigo: "2002", nombre: "Diego Ramírez", especialidades: [ID.tipo(5), ID.tipo(6)], telefono: "5215511110002", email: "diego@nexo.local", fecha_nac: "1988-09-03", color: "#8C4A5C", bio: "Entrenador funcional y TRX.", pago_tipo: "clase", pago_monto: 220, foto_path: null, activo: true, creado_en: hoy },
@@ -250,5 +264,5 @@ export function semilla() {
     preferencias: {}, creado_en: hoy,
   }));
 
-  return { negocios, compras_producto, politicas, categorias, tipos_clase, paquetes, salas, acomodos, lugares_bloqueados, profesores, clientes, clientes_clinico, clientes_zonas, clientes_alerta_salud, compras, pagos, clases, reservas, lista_espera, productos, ventas, egresos, cupones, cupon_usos: [], invitados, avisos, config, modulos, perfiles, perfiles_modulos: [], invitaciones: [], notificaciones_log: [] };
+  return { negocios, compras_producto, politicas, categorias, tipos_clase, paquetes, salas, acomodos, lugares_bloqueados, equipos, equipo_miembros, profesores, clientes, clientes_clinico, clientes_zonas, clientes_alerta_salud, compras, pagos, clases, reservas, lista_espera, productos, ventas, egresos, cupones, cupon_usos: [], invitados, avisos, config, modulos, perfiles, perfiles_modulos: [], invitaciones: [], notificaciones_log: [] };
 }

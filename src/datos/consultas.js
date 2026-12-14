@@ -1016,3 +1016,54 @@ export function movimientosRango(t, { desde, hasta, tipo = "", metodo = "", text
 
   return { filas, total: filas.reduce((s, m) => s + m.monto, 0) };
 }
+
+/* ---- Equipos que concursan (beta, 14-dic-2026) ----
+ *
+ * Un equipo es un grupo con fechas, no una etiqueta permanente de la persona:
+ * el reto de enero, las de la mañana contra las de la tarde. Por eso el
+ * marcador cuenta **solo las clases dadas dentro de las fechas del concurso**;
+ * lo que alguien hizo antes de entrar no es del equipo. Es la diferencia entre
+ * un marcador y una suma.
+ */
+export const equiposAbiertos = t => (t.equipos || []).filter(e => !e.hasta);
+export const equipo = (t, id) => (t.equipos || []).find(e => e.id === id) || null;
+export const miembrosDe = (t, equipoId) => (t.equipo_miembros || [])
+  .filter(m => m.equipo_id === equipoId)
+  .map(m => ({ ...m, c: cliente(t, m.cliente_id) }))
+  .filter(m => m.c);
+
+/** El equipo abierto de alguien, si está en uno. Nadie está en dos a la vez. */
+export const equipoDe = (t, clienteId) => {
+  const m = (t.equipo_miembros || []).find(x => x.cliente_id === clienteId && !(equipo(t, x.equipo_id) || {}).hasta);
+  return m ? equipo(t, m.equipo_id) : null;
+};
+
+export function marcadorEquipos(t) {
+  const porClase = new Map(t.clases.map(c => [c.id, c]));
+  return (t.equipos || []).map(e => {
+    const miembros = miembrosDe(t, e.id);
+    const ids = new Set(miembros.map(m => m.cliente_id));
+    let asistencias = 0;
+    t.reservas.forEach(r => {
+      if (r.estado !== "asistio" || !ids.has(r.cliente_id)) return;
+      const cl = porClase.get(r.clase_id);
+      if (!cl || cl.fecha < e.desde || (e.hasta && cl.fecha > e.hasta)) return;
+      asistencias++;
+    });
+    return {
+      ...e, miembros, integrantes: miembros.length, asistencias,
+      porPersona: miembros.length ? Math.round(asistencias / miembros.length * 10) / 10 : 0,
+      abierto: !e.hasta,
+    };
+  }).sort((a, b) => b.porPersona - a.porPersona || b.asistencias - a.asistencias || a.nombre.localeCompare(b.nombre));
+}
+
+/** Quién puede entrar a un equipo: nadie que ya esté en otro abierto. */
+export const libresParaEquipo = (t, equipoId) => t.clientes
+  .filter(c => c.activo !== false)
+  .filter(c => {
+    const e = equipoDe(t, c.id);
+    return !e || e.id === equipoId;
+  })
+  .filter(c => !(t.equipo_miembros || []).some(m => m.equipo_id === equipoId && m.cliente_id === c.id))
+  .sort((a, b) => a.nombre.localeCompare(b.nombre));

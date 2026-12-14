@@ -1076,3 +1076,68 @@ export function eliminarAcomodo(id) {
   almacen.eliminar("acomodos", id);
   return ok("Acomodo eliminado");
 }
+
+/* ---- Equipos que concursan (beta, 14-dic-2026) ----
+ *
+ * Un equipo tiene fechas porque es un concurso, no una categoría de la
+ * persona: cerrarlo no borra nada, deja el marcador como quedó. Y nadie está
+ * en dos equipos abiertos a la vez —competir contra uno mismo no es competir, y
+ * el marcador contaría dos veces la misma clase—, regla que también vive en el
+ * disparador de `12-comunidad.sql`, para que valga aunque alguien escriba por
+ * fuera de la aplicación.
+ */
+export function guardarEquipo({ id, nombre, color, desde }) {
+  if (!limpio(nombre)) return err("Ponle nombre al equipo");
+  if (id) {
+    const e = almacen.buscar("equipos", id); if (!e) return err("Equipo no encontrado");
+    almacen.actualizar("equipos", id, { nombre: nombre.trim(), color: color || null });
+    return ok("Equipo actualizado");
+  }
+  almacen.insertar("equipos", {
+    id: uuid(), nombre: nombre.trim(), color: color || null,
+    desde: desde || hoyStr(), hasta: null, creado_en: ahora(),
+  });
+  return ok("Equipo «" + nombre.trim() + "» creado");
+}
+
+/** Cierra el concurso. El marcador se congela como quedó; no se borra nada. */
+export function cerrarEquipo(id) {
+  const e = almacen.buscar("equipos", id); if (!e) return err("Equipo no encontrado");
+  if (e.hasta) return err("Ese equipo ya estaba cerrado");
+  almacen.actualizar("equipos", id, { hasta: hoyStr() });
+  return ok("«" + e.nombre + "» cerrado. El marcador queda como está.");
+}
+
+export function reabrirEquipo(id) {
+  const e = almacen.buscar("equipos", id); if (!e) return err("Equipo no encontrado");
+  if (!e.hasta) return err("Ese equipo ya está abierto");
+  almacen.actualizar("equipos", id, { hasta: null });
+  return ok("«" + e.nombre + "» vuelve a estar abierto");
+}
+
+export function borrarEquipo(id) {
+  const e = almacen.buscar("equipos", id); if (!e) return err("Equipo no encontrado");
+  (t().equipo_miembros || []).filter(m => m.equipo_id === id).forEach(m => almacen.borrar("equipo_miembros", m.id));
+  almacen.borrar("equipos", id);
+  return ok("Equipo eliminado");
+}
+
+export function sumarAEquipo(equipoId, clienteId) {
+  const tb = t();
+  const e = q.equipo(tb, equipoId); if (!e) return err("Equipo no encontrado");
+  const c = q.cliente(tb, clienteId); if (!c) return err("Alumno no encontrado");
+  if ((tb.equipo_miembros || []).some(m => m.equipo_id === equipoId && m.cliente_id === clienteId))
+    return err(c.nombre + " ya está en este equipo");
+  const otro = q.equipoDe(tb, clienteId);
+  if (otro && otro.id !== equipoId && !e.hasta)
+    return err(c.nombre + " ya está en «" + otro.nombre + "». Sácalo de ese primero.");
+  almacen.insertar("equipo_miembros", { id: uuid(), equipo_id: equipoId, cliente_id: clienteId, creado_en: ahora() });
+  return ok(c.nombre + " entra a «" + e.nombre + "»");
+}
+
+export function sacarDeEquipo(miembroId) {
+  const m = almacen.buscar("equipo_miembros", miembroId); if (!m) return err("No está en el equipo");
+  const c = q.cliente(t(), m.cliente_id);
+  almacen.borrar("equipo_miembros", miembroId);
+  return ok((c ? c.nombre : "Alumno") + " sale del equipo");
+}

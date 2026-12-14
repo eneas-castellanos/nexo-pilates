@@ -1,11 +1,13 @@
 import { useState } from "react";
 import { useAlmacen } from "../../datos/almacen.js";
 import * as q from "../../datos/consultas.js";
+import * as api from "../../datos/api.js";
+import { useAccion } from "../../ui/useAccion.js";
 import Avatar from "../../ui/Avatar.jsx";
 import Icono from "../../ui/Icono.jsx";
 import Ranking from "../../ui/Ranking.jsx";
 import { Indice, Stat } from "../../ui/Indice.jsx";
-import { hoyStr, fechaStr, fmtDinero, sumarDias } from "../../utiles.js";
+import { hoyStr, fmtFecha, fmtDinero, sumarDias } from "../../utiles.js";
 
 /* Comunidad: quién viene, quién lleva racha y cuánto cuestan las faltas.
  *
@@ -85,6 +87,9 @@ export default function Comunidad() {
     <div className="card">
       <RachasVivas />
     </div>
+
+    <Indice n={5} beta>Equipos que concursan</Indice>
+    <Equipos />
   </>);
 }
 
@@ -116,4 +121,91 @@ function RachasVivas() {
       quien no ha venido todavía aparece como «le falta», no como si ya hubiera fallado.
     </p>
   </>);
+}
+
+
+/* Los equipos que concursan entre sí.
+ *
+ * Es la parte de «comunidades» que Eneas pidió y la única de la gamificación
+ * que toca la base: una racha se deriva, un equipo hay que decidirlo.
+ *
+ * El marcador va **por persona**, no por total: un equipo de ocho siempre le
+ * ganaría a uno de cinco si se sumaran las clases a secas, y entonces el
+ * concurso lo decidiría el tamaño del equipo y no la constancia.
+ */
+function Equipos() {
+  const t = useAlmacen();
+  const ejecutar = useAccion();
+  const [nombre, setNombre] = useState("");
+  const [abierto, setAbierto] = useState(null);
+  const eqs = q.marcadorEquipos(t);
+  const vivos = eqs.filter(e => e.abierto);
+
+  return (<div className="card">
+    <p style={{ fontSize: 13.5, color: "var(--gris)", marginBottom: 14, lineHeight: 1.6 }}>
+      Un equipo es un concurso con fechas —el reto de enero, las de la mañana contra las de la tarde—, no una etiqueta permanente.
+      El marcador cuenta <b>por persona</b>: así no gana el equipo más grande, gana el más constante.
+    </p>
+
+    <div className="toolbar" style={{ marginBottom: 14 }}>
+      <input placeholder="Nombre del equipo nuevo" value={nombre} onChange={e => setNombre(e.target.value)}
+        style={{ maxWidth: 280 }} onKeyDown={e => { if (e.key === "Enter" && nombre.trim()) { ejecutar(api.guardarEquipo, { nombre }); setNombre(""); } }} />
+      <button className="btn" disabled={!nombre.trim()} onClick={() => { ejecutar(api.guardarEquipo, { nombre }); setNombre(""); }}>+ Crear equipo</button>
+      <div className="esp" />
+    </div>
+
+    {!eqs.length && <div className="vacio">Todavía no hay equipos. Crea dos y reparte a los alumnos: el marcador se arma solo con las asistencias que ya se marcan.</div>}
+
+    {vivos.length === 1 && <p style={{ fontSize: 13, color: "var(--ambar)", marginBottom: 12 }}>
+      <Icono n="info" /> Hay un solo equipo abierto. Un concurso necesita al menos dos.
+    </p>}
+
+    {eqs.map((e, i) => (
+      <div key={e.id} className={"equipo" + (e.abierto ? "" : " cerrado")}>
+        <div className="equipo-cab" onClick={() => setAbierto(abierto === e.id ? null : e.id)}>
+          <span className="equipo-pos">{e.abierto && vivos.length > 1 ? "#" + (vivos.findIndex(x => x.id === e.id) + 1) : "—"}</span>
+          <div style={{ flex: 1 }}>
+            <b style={{ fontSize: 15.5 }}>{e.nombre}</b>
+            {!e.abierto && <span className="chip gris" style={{ marginLeft: 7 }}>Cerrado el {fmtFecha(e.hasta)}</span>}
+            <div style={{ fontSize: 12.5, color: "var(--gris)", marginTop: 2 }}>
+              {e.integrantes} {e.integrantes === 1 ? "integrante" : "integrantes"} · desde el {fmtFecha(e.desde)}
+            </div>
+          </div>
+          <div style={{ textAlign: "right" }}>
+            <div style={{ fontFamily: "var(--display)", fontSize: 30, fontWeight: 500, lineHeight: 1 }}>{e.porPersona}</div>
+            <div style={{ fontSize: 10.5, color: "var(--gris)", textTransform: "uppercase", letterSpacing: .9 }}>clases por persona</div>
+          </div>
+          <span className="equipo-flecha">{abierto === e.id ? "−" : "+"}</span>
+        </div>
+
+        {abierto === e.id && <div className="equipo-cuerpo">
+          <div style={{ fontSize: 12.5, color: "var(--gris)", marginBottom: 10 }}>
+            {e.asistencias} asistencias en total dentro del periodo del concurso.
+          </div>
+          {!e.miembros.length && <div className="vacio" style={{ padding: "14px 0" }}>Nadie en este equipo todavía. Agrega a alguien abajo.</div>}
+          {e.miembros.map(m => (
+            <div className="alerta-item" key={m.id}>
+              <Avatar persona={m.c} px={30} />
+              <div className="txt" style={{ marginLeft: 9 }}><b>{m.c.nombre}</b><span>Racha de {q.rachaDe(t, m.c.id).actual} semanas</span></div>
+              <button className="btn mini ghost" onClick={() => ejecutar(api.sacarDeEquipo, m.id)}>Sacar</button>
+            </div>
+          ))}
+
+          <div className="toolbar" style={{ marginTop: 12 }}>
+            <select defaultValue="" onChange={ev => { if (ev.target.value) { ejecutar(api.sumarAEquipo, e.id, ev.target.value); ev.target.value = ""; } }} style={{ maxWidth: 260 }}>
+              <option value="">Agregar a alguien…</option>
+              {q.libresParaEquipo(t, e.id).map(c => <option key={c.id} value={c.id}>{c.nombre}</option>)}
+            </select>
+            <div className="esp" />
+            {e.abierto
+              ? <button className="btn sec mini" onClick={() => { if (confirm("Cerrar «" + e.nombre + "»? El marcador se queda como está y no se borra nada.")) ejecutar(api.cerrarEquipo, e.id); }}>Cerrar concurso</button>
+              : <button className="btn sec mini" onClick={() => ejecutar(api.reabrirEquipo, e.id)}>Reabrir</button>}
+            <button className="btn mini ghost" onClick={() => { if (confirm("¿Eliminar «" + e.nombre + "»? Esto sí borra el equipo y su marcador.")) ejecutar(api.borrarEquipo, e.id); }}>
+              <Icono n="borrar" t={15} />
+            </button>
+          </div>
+        </div>}
+      </div>
+    ))}
+  </div>);
 }

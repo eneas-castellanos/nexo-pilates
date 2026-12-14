@@ -157,5 +157,45 @@ console.log("\nLas banderas del pase de lista");
   comprueba("a quien ya asistió no se le reclama el paquete", q.banderasDe(t, t.reservas[0], t.clases[0]).some(x => x.k === "sincreditos"), false);
 }
 
+console.log("\nLos equipos que concursan");
+{
+  const t = estudio([
+    ["a", haceDias(2)], ["a", haceDias(3)], ["a", haceDias(4)],   // 3, equipo A
+    ["b", haceDias(2)],                                            // 1, equipo B
+    ["c", haceDias(2)], ["c", haceDias(3)],                        // 2, equipo B
+  ]);
+  t.equipos = [
+    { id: "eA", nombre: "Mañana", desde: haceDias(30), hasta: null },
+    { id: "eB", nombre: "Tarde",  desde: haceDias(30), hasta: null },
+  ];
+  t.equipo_miembros = [
+    { id: "m1", equipo_id: "eA", cliente_id: "a" },
+    { id: "m2", equipo_id: "eB", cliente_id: "b" },
+    { id: "m3", equipo_id: "eB", cliente_id: "c" },
+  ];
+  const m = q.marcadorEquipos(t);
+  comprueba("el equipo de una persona con 3 clases va a 3 por persona", m[0].porPersona, 3);
+  comprueba("el de dos personas con 3 entre las dos, a 1.5", m[1].porPersona, 1.5);
+  comprueba("gana el más constante, no el más grande", m[0].nombre, "Mañana");
+}
+{
+  // Lo que pasó ANTES de que arrancara el concurso no es del concurso.
+  const t = estudio([["a", haceDias(2)], ["a", haceDias(100)]]);
+  t.equipos = [{ id: "eA", nombre: "Reto", desde: haceDias(30), hasta: null }];
+  t.equipo_miembros = [{ id: "m1", equipo_id: "eA", cliente_id: "a" }];
+  comprueba("el marcador no cuenta lo anterior a las fechas del concurso", q.marcadorEquipos(t)[0].asistencias, 1);
+}
+{
+  const t = estudio([["a", haceDias(2)]]);
+  t.equipos = [
+    { id: "eA", nombre: "Abierto", desde: haceDias(30), hasta: null },
+    { id: "eB", nombre: "Cerrado", desde: haceDias(90), hasta: haceDias(40) },
+  ];
+  t.equipo_miembros = [{ id: "m1", equipo_id: "eA", cliente_id: "a" }];
+  comprueba("estar en un equipo abierto deja a alguien fuera de la lista de libres",
+    q.libresParaEquipo(t, "eB").some(c => c.id === "a"), false);
+  comprueba("pero sigue libre para su propio equipo", q.libresParaEquipo(t, "eA").length, 0);
+}
+
 console.log("\n" + (mal ? "✗ " + mal + " de " + (ok + mal) + " fallaron" : "✓ Las " + ok + " comprobaciones de comunidad pasan") + "\n");
 process.exit(mal ? 1 : 0);
