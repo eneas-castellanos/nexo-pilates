@@ -117,7 +117,18 @@ begin
       execute format('drop policy if exists %I on public.%I', p.policyname, t);
     end loop;
     execute format('alter table public.%I enable row level security', t);
-    execute format('alter table public.%I force row level security', t);
+    -- `force` alcanza también al dueño de la tabla. En 28 tablas eso es un
+    -- cinturón más; en `perfiles` y `modulos` rompería lo que el dueño tiene
+    -- que poder hacer: sembrar los módulos y, sobre todo, crear el perfil al
+    -- invitar a alguien —ese disparador corre sin `auth.uid()`, porque la
+    -- cuenta la está creando el panel y todavía no hay sesión—. Explicado al
+    -- detalle en `05-auth.sql`. Nadie que entre por la aplicación gana nada
+    -- con esto: `authenticated` sigue sujeto a las 66 políticas.
+    if t not in ('perfiles', 'modulos') then
+      execute format('alter table public.%I force row level security', t);
+    else
+      execute format('alter table public.%I no force row level security', t);
+    end if;
   end loop;
 end $$;
 

@@ -45,6 +45,29 @@ alter table perfiles add constraint perfil_coherente check (
   (rol = 'kiosko'     and cliente_id  is null     and profesor_id is null)
 );
 
+-- ------------------------------------------------------------
+-- `force` se queda en 28 tablas, no en 30.
+--
+-- `enable row level security` sujeta a todos los que entran por la aplicación,
+-- que siempre son el rol `authenticated`. `force` añade **al dueño de la
+-- tabla**, y ahí está el problema: el dueño es quien siembra desde el SQL
+-- Editor y, sobre todo, quien ejecuta el disparador que crea el perfil al
+-- invitar a alguien. Ese disparador corre sin `auth.uid()` —la cuenta la está
+-- creando el panel, todavía no hay sesión—, así que para las políticas no es
+-- nadie y su insert sería rechazado. Como la función traga el error para no
+-- tumbar el alta, el síntoma sería el peor posible: cuentas creadas sin
+-- perfil, en silencio, y nadie pudiendo entrar.
+--
+-- Quitar `force` de estas dos **no le abre nada a nadie que use la app**:
+-- `authenticated` sigue sujeto a las 66 políticas, y las 37 pruebas de la
+-- Etapa 3 entran por ahí, no como dueño. Lo que cambia es que el dueño de la
+-- base puede volver a administrar su base, que es lo normal en Postgres.
+-- ------------------------------------------------------------
+alter table perfiles no force row level security;
+alter table modulos  no force row level security;
+-- (`02-rls.sql` ya trae la misma excepción, para que volver a correrlo no
+--  deshaga esto en silencio.)
+
 -- Cómo se llama quien entra.
 --
 -- Un admin y el kiosko no son ni alumna ni instructor, así que su nombre no
@@ -96,9 +119,11 @@ create trigger al_invitar after insert on auth.users
 -- ------------------------------------------------------------
 -- Los módulos, que son los renglones del menú de administración.
 --
--- Las claves son las mismas que `GRUPOS` en `src/vistas/admin/Layout.jsx`:
--- la pantalla de accesos se genera del menú real, así que no puede ofrecer un
--- módulo que no existe ni olvidar uno nuevo.
+-- Claves y notas salen de `src/datos/modulos.js`, que es la fuente única: de
+-- ahí se arma también la barra lateral, así que la pantalla de accesos no
+-- puede ofrecer un módulo que no existe ni olvidarse de uno nuevo. Al agregar
+-- un módulo se toca ese archivo y se vuelve a correr este bloque, que es
+-- re-ejecutable.
 --
 -- Recordatorio de la regla, que es contraintuitiva a propósito: un módulo
 -- normal **lo ve todo el mundo salvo a quien se le quite** (ausencia de fila
@@ -107,26 +132,26 @@ create trigger al_invitar after insert on auth.users
 -- la ausencia.
 -- ------------------------------------------------------------
 insert into modulos (clave, nota) values
-  ('inicio',         'Resumen del día y alertas'),
-  ('agenda',         'Calendario de clases'),
-  ('recepcion',      'Llegadas: credencial y registro manual'),
-  ('clientes',       'Alumnos: ficha, expediente, paquetes'),
-  ('invitados',      'Invitados de las alumnas'),
-  ('profesores',     'Instructores y su nómina'),
-  ('catalogoClases', 'Categorías, subcategorías y créditos'),
-  ('paquetes',       'Paquetes de clases a la venta'),
-  ('salas',          'Áreas del estudio y posiciones'),
-  ('avisos',         'Avisos y el reglamento'),
-  ('pos',            'Punto de venta'),
-  ('productos',      'Catálogo y existencias'),
-  ('cupones',        'Promociones y su analítica'),
-  ('pagos',          'Pendientes e historial de cobros'),
-  ('egresos',        'Gastos del estudio'),
-  ('reportes',       'P&L, cartera, nómina, ventas'),
-  ('colores',        'Tema del escritorio'),
-  ('ajustes',        'Reglas del estudio, respaldo y demo'),
-  ('vistaAlumnos',   'El kiosko, como lo ve una alumna'),
-  ('usuarios',       'Quién entra y qué ve')
+  ('inicio',           'Resumen del día y alertas'),
+  ('agenda',           'Calendario de clases'),
+  ('recepcion',        'Llegadas: credencial y registro manual'),
+  ('clientes',         'Ficha, expediente, paquetes'),
+  ('invitados',        'Invitados de las alumnas'),
+  ('profesores',       'Instructores y su nómina'),
+  ('catalogoClases',   'Categorías, subcategorías y créditos'),
+  ('paquetes',         'Paquetes a la venta'),
+  ('salas',            'Áreas y posiciones'),
+  ('avisos',           'Avisos y el reglamento'),
+  ('pos',              'Ticket, cupón y existencias'),
+  ('productos',        'Catálogo y entradas de mercancía'),
+  ('cupones',          'Promociones y su analítica'),
+  ('pagos',            'Pendientes e historial de cobros'),
+  ('egresos',          'Gastos del estudio'),
+  ('reportes',         'P&L, cartera, nómina, ventas'),
+  ('vistaAlumnos',     'El kiosko, como lo ve una alumna'),
+  ('usuarios',         'Quién entra y qué ve'),
+  ('colores',          'Tema del escritorio'),
+  ('ajustes',          'Reglas del estudio, respaldo y demo')
 on conflict (clave) do update set nota = excluded.nota;
 
 select 'etapa 4 lista' as paso,
