@@ -99,6 +99,18 @@ declare
   pr uuid := nullif(new.raw_user_meta_data ->> 'profesor_id', '')::uuid;
   nom text := nullif(new.raw_user_meta_data ->> 'nombre', '');
 begin
+  -- Solo las cuentas **invitadas** traen su rol consigo. `raw_user_meta_data`
+  -- lo escribe quien pide la cuenta, así que con el registro público abierto
+  -- cualquiera podría pedirse una mandando `rol: "admin"`. `invited_at` solo
+  -- se llena en el flujo de invitación, que exige la llave secreta.
+  --
+  -- Esta guarda está repetida en `09-registro-cerrado.sql` a propósito, igual
+  -- que la excepción del `force` de la RLS: volver a correr este archivo no
+  -- puede deshacer un candado en silencio.
+  if new.invited_at is null then
+    return new;
+  end if;
+
   if r is null or r not in ('admin','instructor','alumno','kiosko') then
     return new;
   end if;

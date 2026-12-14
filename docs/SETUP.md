@@ -116,3 +116,14 @@ administra el sitio. Eso está en `src/services/supabase.js`.
 En Supabase, *Authentication → URL Configuration*, la **Site URL** debe ser
 `https://nexopfhub.netlify.app`. Es lo que hace que el enlace de recuperación de contraseña
 regrese al sitio; sin ella, quien olvide su contraseña se queda fuera.
+
+### El registro público va apagado (14-dic-2026)
+
+En *Authentication → Sign In / Providers → Email*, **"Allow new users to sign up" debe estar
+apagado**. Nadie se registra solo: a las alumnas las da de alta recepción.
+
+No es solo una regla de negocio. La llave publicable viaja dentro de la aplicación, y los datos
+que acompañan a un alta los escribe quien la pide; con el registro abierto, cualquiera podía
+pedirse una cuenta mandando `rol: "admin"` y el disparador se la creaba. Eso se cerró en los dos
+lados: el interruptor del panel y la guarda `invited_at` del disparador
+(`09-registro-cerrado.sql`, repetida en `05-auth.sql` para que volver a correrlo no la deshaga).
