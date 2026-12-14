@@ -7,6 +7,7 @@ import { useAccion } from "../../ui/useAccion.js";
 import { useModal } from "../../ui/Modal.jsx";
 import Avatar from "../../ui/Avatar.jsx";
 import Credencial, { imprimirCredencial, guardarCredencial } from "../../ui/Credencial.jsx";
+import ModalInvitar from "../../ui/ModalInvitar.jsx";
 import MapaCuerpo, { ListaZonas } from "../../ui/MapaCuerpo.jsx";
 import ModalCliente from "./ModalCliente.jsx";
 import ModalVenta from "./ModalVenta.jsx";
@@ -53,7 +54,8 @@ export default function ModalPerfil({ clienteId, pestana = "perfil" }) {
       <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 8 }}><Avatar persona={c} px={52} /><div>
         <h3 style={{ marginBottom: 2 }}>{c.nombre}</h3>
         <p style={p13}>{c.telefono || "Sin teléfono"} · {c.email || "Sin email"}</p>
-        <p style={p13}>Código de acceso: <b>{c.codigo || "—"}</b> <button className="btn mini sec" onClick={() => abrir(<ModalDatosAlta clienteId={clienteId} />)}><Icono n="correo" /> Enviar datos de alta</button></p>
+        <p style={p13}>Código de acceso: <b>{c.codigo || "—"}</b> <button className="btn mini sec" onClick={() => abrir(<ModalDatosAlta clienteId={clienteId} />)}><Icono n="correo" /> Enviar datos de alta</button>
+          {" "}<button className="btn mini sec" onClick={() => abrir(<ModalInvitar persona={{ rol: "alumno", nombre: c.nombre, email: c.email, telefono: c.telefono, cliente_id: c.id }} />)}><Icono n="candado" /> Invitar al portal</button></p>
         <p style={p13}>{c.fecha_nac ? <><Icono n="cumple" t={13} /> {fmtFecha(c.fecha_nac) + " " + c.fecha_nac.slice(0, 4)}</> : ""}{esCumple(c.fecha_nac) && <> · <b style={{ color: "var(--terra)" }}>¡Hoy es su cumpleaños!</b></>}</p>
         {(c.emer_nombre || c.emer_tel) && <p style={p13}><Icono n="emergencia" /> Emergencia: <b>{c.emer_nombre || ""}</b> {c.emer_tel || ""}</p>}
         {(c.lugar_nac || c.curp || c.rfc || c.cp || c.requiere_factura) && <p style={p13}>{c.lugar_nac ? c.lugar_nac : ""}{c.cp ? " · CP " + c.cp : ""}{c.curp && <> · CURP: <b>{c.curp}</b></>}{c.rfc && <> · RFC: <b>{c.rfc}</b></>}{c.requiere_factura && <> · <span className="chip azul"><Icono n="ticket" /> Requiere factura</span></>}</p>}

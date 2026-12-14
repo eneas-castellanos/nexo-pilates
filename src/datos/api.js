@@ -3,9 +3,14 @@
 // Cada función devuelve { ok, mensaje } o { ok:false, error }.
 import { almacen } from "./almacen.js";
 import * as q from "./consultas.js";
+import * as inv from "./invitaciones.js";
 import { uuid, hoyStr, sumarDias, fmtFecha, fmtDinero, claseDT, minsPara, horaDe, primerNombre } from "../utiles.js";
 import { LIENZOS, TONOS, esAuto } from "./tema.js";
 import { NEGOCIO } from "./estudio.js";
+
+/* Con backend o sin él. Hoy el sandbox es el único camino; la Etapa 5 cambia
+   este archivo entero por el adaptador de Supabase. */
+const MODO_SUPABASE = (import.meta.env.VITE_MODO || "local") === "supabase";
 
 /* Lo que se captura hoy es del estudio. Es el mismo valor que Postgres pone por
    omisión en `negocio_id`, escrito aquí para que el sandbox y la base no se
@@ -504,7 +509,9 @@ export function cancelarComoAlumno(reservaId) {
 /* ---- Profesores ---- */
 export function guardarProfesor(id, d) {
   if (!limpio(d.nombre)) return err("Nombre obligatorio");
-  const fila = { nombre: d.nombre.trim(), especialidades: d.especialidades || [], telefono: limpio(d.telefono), fecha_nac: limpio(d.fecha_nac), color: d.color || "#6b7d5e", bio: limpio(d.bio),
+  const correo = String(d.email || "").trim().toLowerCase();
+  if (correo && !inv.correoValido(correo)) return err("Ese correo no tiene forma de correo");
+  const fila = { nombre: d.nombre.trim(), especialidades: d.especialidades || [], telefono: limpio(d.telefono), email: correo || null, fecha_nac: limpio(d.fecha_nac), color: d.color || "#6b7d5e", bio: limpio(d.bio),
     pago_tipo: limpio(d.pago_tipo), pago_monto: parseFloat(d.pago_monto) || 0, foto_path: d.foto_path || null };
   if (id) almacen.actualizar("profesores", id, fila);
   else almacen.insertar("profesores", { id: uuid(), codigo: nuevoCodigo(), activo: true, creado_en: ahora(), ...fila });
@@ -873,4 +880,88 @@ export function moduloBeta(modulo, enBeta) {
   return ok(enBeta
     ? "En beta: ahora solo lo ve quien tú elijas"
     : "Fuera de beta: vuelve a verlo todo el mundo, salvo a quien se lo hayas quitado");
+}
+
+/* ---- Invitaciones (Eneas, 13-dic-2026) ----
+ *
+ * Invitar es crear la cuenta y mandarle a la persona un enlace de un solo uso
+ * para que ponga su contraseña. Sirve igual para un administrador, un
+ * instructor o una alumna: lo único que cambia es el rol que lleva dentro.
+ *
+ * **El enlace es la llave de la cuenta.** Quien lo abra entra. Por eso el
+ * destinatario nunca se teclea suelto: sale de la ficha de la persona, quien
+ * invita lo ve antes de mandar, y el enlace caduca.
+ *
+ * Quién lo genera: en producción, una Edge Function, porque crear una cuenta
+ * necesita la llave secreta de Supabase y esa **jamás** llega al navegador. En
+ * el sandbox no hay backend, así que el enlace se simula y se muestra en
+ * pantalla —el equivalente local que pide la regla de paridad del proyecto:
+ * aquí se puede ensayar el flujo completo sin mandar un solo mensaje—.
+ */
+
+const ROLES_INVITABLES = ["admin", "instructor", "alumno", "kiosko"];
+
+/**
+ * Deja lista una invitación: registra a quién va y devuelve el enlace.
+ *
+ * No manda nada. Mandarlo es el paso siguiente y lo hace una persona, desde el
+ * WhatsApp del estudio: ver `enlaceWhatsapp()` en `invitaciones.js`.
+ */
+export async function invitar({ rol, nombre, email, telefono, cliente_id = null, profesor_id = null, invitado_por = null }) {
+  if (!ROLES_INVITABLES.includes(rol)) return err("Ese rol no existe");
+  const correo = String(email || "").trim().toLowerCase();
+  if (!inv.correoValido(correo)) return err("Hace falta un correo válido: la cuenta se identifica con él");
+
+  const yaHay = (t().invitaciones || []).find(i => i.email === correo && !i.aceptada_en);
+  const quien = nombre || correo.split("@")[0];
+
+  if (MODO_SUPABASE) {
+    /* La cuenta la crea la Edge Function, no el navegador: para darla de alta
+       hace falta la llave secreta, y esa no puede viajar hasta aquí. La
+       función también comprueba que quien invita tenga derecho a hacerlo, así
+       que esta llamada no es la que decide nada. */
+    try {
+      const { supabase } = await import("../services/supabase.js");
+      const { data, error } = await supabase.functions.invoke("invitar", {
+        body: { rol, nombre: quien, email: correo, telefono, cliente_id, profesor_id, redirectTo: location.origin },
+      });
+      if (error) return err(error.message || "No se pudo preparar la invitación");
+      if (!data || !data.enlace) return err(data?.error || "La invitación no trajo enlace");
+      return {
+        ok: true, enlace: data.enlace, simulado: false, reenvio: !!data.reenvio,
+        mensaje: data.reenvio ? "Ya tenía cuenta: el enlace es para recuperar su contraseña" : "Invitación lista",
+      };
+    } catch (e) {
+      return err("No se pudo hablar con el servidor: " + (e.message || e));
+    }
+  }
+
+  /* Sandbox: un enlace que lleva a la misma pantalla de poner contraseña, con
+     una marca que dice que es de mentiras. Así se puede ver el flujo entero
+     —el mensaje, el número, el texto que le llega a la persona— sin backend y
+     sin mandarle nada a nadie. */
+  const token = uuid().replace(/-/g, "").slice(0, 24);
+  const enlace = `${location.origin}/#invitacion-de-prueba=${token}`;
+
+  almacen.insertar("invitaciones", {
+    id: uuid(), email: correo, rol, nombre: quien, telefono: telefono || null,
+    cliente_id, profesor_id, invitado_por,
+    creada_en: ahora(), enviada_via: null, aceptada_en: null,
+  });
+
+  return {
+    ok: true,
+    enlace,
+    simulado: true,
+    reenvio: !!yaHay,
+    mensaje: yaHay ? "Invitación nueva: la anterior sigue sin usarse" : "Invitación lista",
+  };
+}
+
+/** Deja escrito por dónde se mandó, que es lo que convierte la bitácora en útil. */
+export function marcarEnvioInvitacion(id, via) {
+  const i = (t().invitaciones || []).find(x => x.id === id);
+  if (!i) return err("Esa invitación ya no existe");
+  almacen.actualizar("invitaciones", id, { enviada_via: via, enviada_en: ahora() });
+  return ok(via === "whatsapp" ? "Anotado: se mandó por WhatsApp" : via === "correo" ? "Anotado: se mandó por correo" : "Enlace copiado");
 }

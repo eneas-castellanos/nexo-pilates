@@ -22,6 +22,8 @@ import { etiquetaModulo, TITULOS, MODULOS } from "../../datos/modulos.js";
 import { Seccion } from "../../ui/Indice.jsx";
 import Beta from "../../ui/Beta.jsx";
 import Icono from "../../ui/Icono.jsx";
+import ModalInvitar from "../../ui/ModalInvitar.jsx";
+import { useModal } from "../../ui/Modal.jsx";
 
 const GRUPO_DE = Object.fromEntries(MODULOS.map(m => [m.clave, m.grupo || "general"]));
 const TITULO_GRUPO = { ...TITULOS, general: "Siempre a la vista" };
@@ -30,6 +32,7 @@ const ORDEN = ["general", "personas", "estudio", "ventas", "finanzas", "sistema"
 export default function Usuarios() {
   const t = useAlmacen();
   const { sesion } = useSesion();
+  const { abrir } = useModal();
   const personas = q.perfilesDeAcceso(t);
   const [quien, setQuien] = useState(() => (personas.find(p => !p.es_super) || personas[0] || {}).id || null);
 
@@ -52,9 +55,16 @@ export default function Usuarios() {
     <div className="card">
       <Seccion ico="candado">Quién entra</Seccion>
       <p className="pol-guia">
-        Las cuentas se crean por invitación: la persona recibe un correo y pone su propia
-        contraseña. Aquí no se teclean contraseñas de nadie.
+        Las cuentas se crean por invitación: le llega un enlace —por WhatsApp o por correo— y
+        ella pone su propia contraseña. Aquí no se teclean contraseñas de nadie.
+        A los <b>instructores</b> se les invita desde <i>Profesores</i> y a las <b>alumnas</b> desde su ficha,
+        para que el correo y el teléfono salgan de ahí y no de la memoria.
       </p>
+      <div className="toolbar"><div className="esp" />
+        <button className="btn" onClick={() => abrir(<ModalInvitar persona={{ rol: "admin", nombre: "", email: "", telefono: "" }} />)}>
+          + Invitar a administración
+        </button>
+      </div>
       <table>
         <thead><tr><th>Quién</th><th>Entra como</th><th>Módulos</th><th /></tr></thead>
         <tbody>
@@ -72,9 +82,45 @@ export default function Usuarios() {
       </table>
     </div>
 
+    <Pendientes />
     {elegida && !elegida.es_super && <Accesos perfil={elegida} />}
     <Betas />
   </>);
+}
+
+/* A quién se invitó y todavía no entra.
+ *
+ * Un enlace de invitación caduca, así que esta lista es la que permite volver
+ * a mandarlo a tiempo; y si un correo quedó mal escrito, aquí se nota antes de
+ * que alguien pregunte por qué no puede entrar. Las aceptadas desaparecen
+ * solas: la base las marca cuando la persona confirma su correo. */
+function Pendientes() {
+  const t = useAlmacen(); const { abrir } = useModal();
+  const lista = q.invitacionesPendientes(t);
+  if (!lista.length) return null;
+  const COMO = { admin: "Administración", instructor: "Instructor", alumno: "Alumna", kiosko: "Kiosko" };
+  return (
+    <div className="card">
+      <Seccion ico="reloj">Invitaciones sin usar</Seccion>
+      <p className="pol-guia">Ya se les preparó el acceso y todavía no entran. El enlace caduca: si pasó un día, vale la pena mandarlo otra vez.</p>
+      <table>
+        <thead><tr><th>Quién</th><th>Entra como</th><th>Se mandó</th><th>Lo invitó</th><th /></tr></thead>
+        <tbody>
+          {lista.map(i => (
+            <tr key={i.id}>
+              <td><b>{i.nombre}</b><div style={{ color: "var(--gris)", fontSize: 12.5 }}>{i.email}</div></td>
+              <td><span className="chip gris">{COMO[i.rol] || i.rol}</span></td>
+              <td>{i.enviada_via ? <span className="chip ok">por {i.enviada_via}</span> : <span className="chip ambar">todavía no</span>}</td>
+              <td style={{ fontSize: 12.5 }}>{i.quienInvito}</td>
+              <td className="acciones">
+                <button className="btn mini sec" onClick={() => abrir(<ModalInvitar persona={{ rol: i.rol, nombre: i.nombre, email: i.email, telefono: i.telefono, cliente_id: i.cliente_id, profesor_id: i.profesor_id }} />)}>Mandar otra vez</button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
 }
 
 function Accesos({ perfil }) {

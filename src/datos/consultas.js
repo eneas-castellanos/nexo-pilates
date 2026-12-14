@@ -570,3 +570,17 @@ export function perfilesDeAcceso(t) {
     .map(p => ({ ...p, nombre: nom(p), quitados: (t.perfiles_modulos || []).filter(x => x.perfil_id === p.id && !x.puede_ver).length }))
     .sort((a, b) => (orden[a.rol] - orden[b.rol]) || (b.es_super - a.es_super) || a.nombre.localeCompare(b.nombre));
 }
+
+/* Invitaciones que todavía no usa nadie.
+ *
+ * Es la lista de «le dimos acceso y no ha entrado»: sirve para volver a
+ * mandar el enlace antes de que caduque, y para notar a tiempo que un correo
+ * quedó mal escrito. Las aceptadas se van solas, porque la base marca
+ * `aceptada_en` cuando la persona confirma. */
+export function invitacionesPendientes(t) {
+  const perfil = id => (t.perfiles || []).find(p => p.id === id) || null;
+  return (t.invitaciones || [])
+    .filter(i => !i.aceptada_en)
+    .map(i => ({ ...i, quienInvito: (perfil(i.invitado_por) || {}).nombre || "—" }))
+    .sort((a, b) => String(b.creada_en).localeCompare(String(a.creada_en)));
+}

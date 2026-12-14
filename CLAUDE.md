@@ -89,6 +89,7 @@ src/
   datos/
     tema.js          paleta del manual y derivación de los 6 temas de color (ver DESIGN.md)
     modulos.js       los 20 módulos del menú: fuente única de la barra lateral y de la tabla `modulos`
+    invitaciones.js  el número, el correo y el texto de una invitación (puro, con prueba propia)
     almacen.js       store reactivo (useSyncExternalStore) con las 30 tablas en snake_case, persistido en localStorage
     semilla.js       datos demo (UUIDs legibles: prefijo por tabla)
     consultas.js     lecturas derivadas puras: calcAlertas, compraActiva, datosPyL, estadoInstructor, conflictosDe…
@@ -96,7 +97,7 @@ src/
     archivos.js      fotos y permisos médicos: sandbox = data URL en *_path; Etapa 7 = Storage privado
     acceso-local.json  usuarios de desarrollo
   services/supabase.js   cliente Supabase (se usará en el adaptador de la Etapa 5)
-  ui/                Modal, Toast, Avatar, CampoFoto, CardsEstudio (avisos, políticas, hero), NavMeses, Credencial (QR de la alumna), MapaCuerpo (zonas del bloque clínico), Icono (76 iconos de línea), Indice (índice editorial: Indice, Seccion, Stat), useAccion (ejecuta api + toast)
+  ui/                ModalInvitar (invitar a cualquiera: admin, instructor o alumna), Modal, Toast, Avatar, CampoFoto, CardsEstudio (avisos, políticas, hero), NavMeses, Credencial (QR de la alumna), MapaCuerpo (zonas del bloque clínico), Icono (76 iconos de línea), Indice (índice editorial: Indice, Seccion, Stat), useAccion (ejecuta api + toast)
   vistas/
     Login.jsx (con recuperación de contraseña) · NuevaPassword.jsx (llegando del correo) · PortalAlumno.jsx (créditos, reservar con lugar, confirmar, cancelar, historial) · PortalProfesor.jsx (check-in, pase de lista con bandera de salud) · Kiosko.jsx (horario, equipo, productos)
     admin/Layout.jsx (sidebar con grupos plegables) · Inicio.jsx · Agenda.jsx (día/semana/mes/año/ocupación) · Recepcion.jsx (llegadas: escaneo de credencial y registro manual)
@@ -111,12 +112,15 @@ supabase/
   02-rls.sql         66 políticas por rol, 8 helpers security definer, 2 disparadores y 2 vistas
   03-salas.sql       las dos áreas del estudio y sus posiciones
   04-pruebas-rls.sql pruebas de la RLS por rol: siembra, 37 comprobaciones, limpieza
+  07-invitaciones.sql  el correo del instructor y la bitácora de invitaciones (correr después del 05)
+  functions/invitar/   Edge Function que crea la cuenta y devuelve el enlace; la llave secreta vive ahí y no sale
   05-auth.sql        Etapa 4: el rol `kiosko`, `perfiles.nombre`, el perfil que nace al invitar y los 20 módulos (la parte 1 corre sola)
   06-cuentas.sql     asigna los perfiles de los cuatro admins y del kiosko, por correo, después de crear las cuentas en el panel
   verificar-esquema.sql  cuenta lo que quedó en la base y dice qué falta o qué sobra
 pruebas/
   contraste-temas.mjs  `npm run prueba:temas`: falla si algún tema de color baja del contraste objetivo
   qr.mjs               `npm run prueba:qr`: estructura y huella del generador de QR
+  invitaciones.mjs     `npm run prueba:invitaciones`: los formatos de teléfono que la gente dicta de verdad
 docs/
   PLAN-FASE3.md      plan por etapas, arquitectura destino, decisiones abiertas
   PENDIENTES.md      lista viva de pendientes (backend, diseño, decisiones de negocio, higiene) — revisar al iniciar sesión
@@ -177,7 +181,7 @@ navegador es un estudio aparte y no hay prueba posible entre varias personas.
 7. Fotos y permisos médicos a Storage privado con URL firmada
 8. Notificaciones: Edge Function + pg_cron; correo por SMTP de Google Workspace (regla Artica, no Resend)
 
-Decisiones abiertas: WhatsApp manual asistido vs API; edición de perfil por instructores; plazo de retención del permiso médico; aviso de privacidad.
+Decisiones abiertas (la de WhatsApp quedó resuelta el 13-dic-2026: asistido); edición de perfil por instructores; plazo de retención del permiso médico; aviso de privacidad.
 
 ---
 
@@ -206,5 +210,6 @@ Decisiones abiertas: WhatsApp manual asistido vs API; edición de perfil por ins
 - **El reglamento se arma, no se escribe** (Eneas, 13-dic-2026): *«¿se puede crear una especie de configurador de políticas?»*. El texto que lee la alumna sale de las reglas que la app ya obedece —`config.min_cancela`, `config.min_confirma`, `config.max_clases_invitado`, `tipos_clase.costo_creditos`, la vigencia de los paquetes—, uno por renglón, en `RENGLONES` de `src/datos/consultas.js`. Antes era un párrafo a mano y se desfasaba al primer cambio de plazo: la pantalla de cancelar decía una cosa y el reglamento otra. **Lo que se guarda son decisiones, no el texto armado** (tabla `politicas`): si se guardara el texto, volvería a poder contradecir a la app. Un renglón derivado **sin fila se muestra** —ausencia = visible, como en `perfiles_modulos` para un módulo normal— y se escribe una fila solo para ocultarlo; los renglones **propios** del estudio (calcetas, vestimenta) llevan su texto y van después de los derivados, en el orden que fije el admin. Un derivado que **hoy no es verdad no se puede mostrar**: el de créditos aparece solo si algún tipo cuesta distinto de 1, el del ilimitado solo si el catálogo lo vende. Se configura en *Estudio → Avisos* y `config.politicas_manual` devuelve el párrafo libre de siempre, que nunca se borra. El **aviso de privacidad no va ahí**: es texto legal, con fecha y constancia de aceptación, y sigue pendiente.
 - **Quién ve qué** (Eneas, 13-dic-2026): el super admin reparte los módulos en *Sistema → Usuarios y accesos*. Los 20 módulos viven en `src/datos/modulos.js`, **fuente única**: de ahí salen la barra lateral y la tabla `modulos`, para que la pantalla de accesos no ofrezca un renglón que no existe ni olvide uno nuevo. Las dos reglas son **opuestas a propósito**: un módulo normal lo ve todo el mundo salvo a quien se le quite (ausencia de fila en `perfiles_modulos` = visible) y uno en **beta** no lo ve nadie salvo a quien se le dé. El reparto **no se reparte**: `usuarios` es del super admin y no aparece en la lista, porque quien lo tuviera podría quitárselo a los demás. Se lee con `q.puedeVer(t, sesion, clave)` y se escribe con `api.verModulo` / `api.editarModulo` / `api.moduloBeta`; cuando el estado pedido coincide con el de la ausencia, **se borra la fila** en vez de escribirla. **Esconder un renglón no es seguridad**: quita el botón, no el dato. Lo que protege es la RLS, y cada módulo apagado se apaga también en las políticas.
 - **Usuarios de desarrollo**: `src/datos/acceso-local.json` tiene cinco, y **dos son administradores a propósito** —uno super (`admin@nexo.local`) y otro no (`lorena@nexo.local`)—, porque el reparto de módulos no se puede probar con uno solo. Cada uno lleva `perfil_id`, el mismo uuid que siembra `semilla.js` en `perfiles`. El quinto es el kiosko. En producción los reemplaza Supabase Auth.
+- **Invitar a alguien** (Eneas, 13-dic-2026): *«me gustaría poder mandar el invite a su cuenta de WhatsApp… para cualquier usuario nuevo, ya sea admin, instructor o alumno»*. Un solo modal (`src/ui/ModalInvitar.jsx`) para los tres, abierto desde la ficha de la persona para que el correo y el teléfono salgan de ahí y no de la memoria. **El envío es asistido**: la app arma el mensaje y abre WhatsApp con el número puesto; quien está en recepción aprieta enviar desde el teléfono del estudio. Sin cuenta de Meta Business, sin plantillas que aprobar y sin costo por mensaje; el día que se quiera automático, lo único que cambia es quién aprieta enviar. **El correo es obligatorio** aunque el mensaje salga por WhatsApp: es con lo que Supabase identifica la cuenta. **El enlace es la llave de la cuenta**, así que no se guarda en ninguna tabla, se enseña el número antes de mandar y caduca en 24 horas; `telWhatsapp()` devuelve null en vez de adivinar, porque un dígito mal puesto no da error, se la entrega a un desconocido. Quién puede invitar lo decide la Edge Function `invitar`, no el botón: comprueba el token de quien llama y solo el super admin puede crear otro administrador.
 - **Costo de productos**: `productos.costo` es el **promedio ponderado de lo comprado**, que la app recalcula en cada entrada de `compras_producto`; nunca se teclea si el producto ya tiene entradas (`guardarProducto` ignora el campo en ese caso). Sin entradas conserva el costo capturado a mano, para no romper el catálogo que ya existía. El promedio se saca sobre **todas** las entradas, no sobre lo que queda en existencia: así borrar una entrada devuelve el costo exacto de antes. **Comprar mercancía no es un egreso**: cambia dinero por inventario, y el gasto nace al vender, donde ya está como costo de lo vendido (`ventas.costo_total`); meterlo también en `egresos` contaría el mismo dinero dos veces. Por eso vive en su propia tabla y el P&L lo muestra aparte, fuera de la utilidad, como salida de caja con su `pagado_en`.
 - Diseño minimalista. La identidad vigente es el manual `docs/IDENTIDAD NEXO.pdf` (20-nov-2026): Alabastro #FAF5EF, Blush Ballet #E8C1C5, Luz Champagne #F8D1AA, Madera Miel #AA794D, Ciruela Cacao #3B1C24 y Ónix Mate #241F20, con Cormorant para display y Montserrat para cuerpo. Todo el color entra por los tokens de `src/estilos.css`; el detalle y las excepciones están en `DESIGN.md`.

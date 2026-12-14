@@ -8,6 +8,7 @@ import Avatar from "../../ui/Avatar.jsx";
 import CampoFoto from "../../ui/CampoFoto.jsx";
 import { hoyStr, esCumple } from "../../utiles.js";
 import Icono from "../../ui/Icono.jsx";
+import ModalInvitar from "../../ui/ModalInvitar.jsx";
 
 export default function Profesores() {
   const t = useAlmacen(); const ejecutar = useAccion(); const { abrir } = useModal();
@@ -22,8 +23,8 @@ export default function Profesores() {
           <div style={{ flex: 1 }}><b style={{ fontSize: 16 }}>{p.nombre}</b>
             <div style={{ margin: "4px 0" }}>{esp.length ? esp.map(n2 => <span key={n2} className="chip gris" style={{ marginRight: 4 }}>{n2}</span>) : <span className="chip ambar">Sin especialidades</span>}</div>
             <div style={{ color: "var(--gris)", fontSize: 13 }}>{p.bio || ""}</div>
-            <div style={{ color: "var(--gris)", fontSize: 12.5, marginTop: 6 }}>{p.telefono || ""} · {n} clase(s) este mes · Código: <b>{p.codigo || "—"}</b>{esCumple(p.fecha_nac) ? " · ¡Hoy cumple!" : ""}</div></div>
-          <div className="acciones"><button className="btn mini ghost" onClick={() => abrir(<ModalProfesor profesorId={p.id} />)}><Icono n="editar" t={15} /></button><button className="btn mini ghost" onClick={() => { if (confirm("¿Eliminar profesor? Sus clases pasadas no se modifican.")) ejecutar(api.borrarProfesor, p.id); }}><Icono n="borrar" t={15} /></button></div></div></div>); })}
+            <div style={{ color: "var(--gris)", fontSize: 12.5, marginTop: 6 }}>{p.telefono || ""}{p.email ? " · " + p.email : ""} · {n} clase(s) este mes · Código: <b>{p.codigo || "—"}</b>{esCumple(p.fecha_nac) ? " · ¡Hoy cumple!" : ""}</div></div>
+          <div className="acciones"><button className="btn mini sec" title="Invitar a la aplicación" onClick={() => abrir(<ModalInvitar persona={{ rol: "instructor", nombre: p.nombre, email: p.email, telefono: p.telefono, profesor_id: p.id }} />)}><Icono n="candado" t={15} /></button><button className="btn mini ghost" onClick={() => abrir(<ModalProfesor profesorId={p.id} />)}><Icono n="editar" t={15} /></button><button className="btn mini ghost" onClick={() => { if (confirm("¿Eliminar profesor? Sus clases pasadas no se modifican.")) ejecutar(api.borrarProfesor, p.id); }}><Icono n="borrar" t={15} /></button></div></div></div>); })}
     </div>
   </>);
 }
@@ -31,7 +32,7 @@ export default function Profesores() {
 function ModalProfesor({ profesorId }) {
   const t = useAlmacen(); const ejecutar = useAccion(); const { cerrar } = useModal();
   const p = profesorId ? q.profesor(t, profesorId) : null;
-  const [d, setD] = useState({ nombre: p?.nombre || "", especialidades: p?.especialidades || [], telefono: p?.telefono || "", fecha_nac: p?.fecha_nac || "", color: p?.color || "#8F6338", bio: p?.bio || "", pago_tipo: p?.pago_tipo || "", pago_monto: p?.pago_monto || 0, foto_path: p?.foto_path || null });
+  const [d, setD] = useState({ nombre: p?.nombre || "", especialidades: p?.especialidades || [], telefono: p?.telefono || "", email: p?.email || "", fecha_nac: p?.fecha_nac || "", color: p?.color || "#8F6338", bio: p?.bio || "", pago_tipo: p?.pago_tipo || "", pago_monto: p?.pago_monto || 0, foto_path: p?.foto_path || null });
   const s = (k, v) => setD(x => ({ ...x, [k]: v }));
   const toggleEsp = id => s("especialidades", d.especialidades.includes(id) ? d.especialidades.filter(x => x !== id) : [...d.especialidades, id]);
   return (<>
@@ -43,6 +44,8 @@ function ModalProfesor({ profesorId }) {
         {!q.tiposDe(t, cg.id).length && <div style={{ fontSize: 12, color: "var(--gris)", marginTop: 4 }}>Sin subcategorías</div>}</div>)}</div></div></div>
     <div className="fila uno"><CampoFoto valor={d.foto_path} onChange={v => s("foto_path", v)} /></div>
     <div className="fila"><div><label>Teléfono</label><input value={d.telefono} onChange={e => s("telefono", e.target.value)} /></div><div><label>Color</label><input type="color" value={d.color} style={{ height: 42, padding: 4 }} onChange={e => s("color", e.target.value)} /></div></div>
+    <div className="fila uno"><div><label>Correo</label><input type="email" value={d.email} onChange={e => s("email", e.target.value)} placeholder="nombre@correo.mx" />
+      <p className="pol-nota">Con esto se le invita a la aplicación: es el nombre de su cuenta. No se publica en el kiosko.</p></div></div>
     <div className="fila"><div><label>Fecha de nacimiento</label><input type="date" value={d.fecha_nac} onChange={e => s("fecha_nac", e.target.value)} /></div><div><label>Código de acceso</label><input value={p ? p.codigo : "Se genera al guardar"} disabled style={{ background: "var(--arena)" }} /></div></div>
     <div className="fila"><div><label>Esquema de pago (solo administración)</label><select value={d.pago_tipo} onChange={e => s("pago_tipo", e.target.value)}><option value="">Sin definir</option><option value="clase">Por clase impartida</option><option value="mensual">Salario fijo mensual</option></select></div>
       <div><label>Monto ($ por clase o mensual)</label><input type="number" min={0} value={d.pago_monto} onChange={e => s("pago_monto", e.target.value)} /></div></div>
