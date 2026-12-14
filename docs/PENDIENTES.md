@@ -182,10 +182,12 @@ Demo de 57 minutos **con transcripción y grabación** de **Fitune** (`fitune.io
 Fitune mira hacia afuera —sitio web, app de marca, pasarela, campañas, prospectos, rachas— y su operación interna es la más floja de las tres: **no lleva inventario**, **no tiene credencial con QR** (el coach marca la asistencia a mano; Eneas lo preguntó y se lo dijeron) y no se le vio expediente clínico. Lo accionable:
 
 - [ ] **Tasa de asistencia del estudio, y su costo en dinero.** Fitune la muestra como cifra —318 reservas, 258 asistencias, 81.13%— y el vendedor hizo la cuenta que convence a un socio: 60 faltas × $420 = **$25,000 al mes que no se cobraron**. Nexo ya guarda cada reserva y cada falta y tiene el % por alumna; falta el del estudio y la traducción a pesos. No toca el esquema. (1-dic-2026)
-- [ ] **Correr `supabase/10-acomodos.sql`** en el SQL Editor. Crea la tabla `acomodos`, la columna
-  `clases.acomodo_id` y siembra los tres acomodos de arranque del área funcional. **Hasta que se
-  corra, el acomodo variable funciona solo en el sandbox**: contra Supabase la app pedirá una tabla
-  que no existe. Debe decir «acomodos listos · 3 · 1». (14-dic-2026)
+- [ ] **Correr `supabase/10-acomodos.sql`** en el SQL Editor. Son tres partes en un solo archivo: la
+  tabla `acomodos` con los tres acomodos de arranque, `clases.acomodo_id`, y —la segunda vez que
+  Eneas lo revisó— `tipos_clase.acomodo_id` y `categorias.sala_id`, que es donde de verdad vive
+  cuánta gente cabe. **Hasta que se corra, el acomodo variable funciona solo en el sandbox**:
+  contra Supabase la app pedirá columnas que no existen. Debe decir «acomodos listos · 3 · 1»,
+  «catálogo listo · 1» y «áreas por categoría · 2 · 0». (14-dic-2026)
 
 - [ ] **Gamificación: racha semanal y ranking visibles para la alumna.** **Lo pidió Eneas por su cuenta**, antes de que se lo enseñaran: «generar ahí como comunidades, que puedan estar concursando entre ellos». Fitune lleva racha actual, racha promedio y top 5. **Es excluyente del cargo por no-show**: son dos respuestas opuestas al mismo problema y no conviene construir las dos. Decisión de Juan Antonio y los socios. (1-dic-2026)
   **Preguntado de nuevo el 14-dic-2026**: Eneas preguntó qué había pasado con este módulo. No se

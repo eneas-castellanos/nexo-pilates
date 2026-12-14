@@ -2,6 +2,7 @@ import { useState, useRef } from "react";
 import * as api from "../../datos/api.js";
 import { useAccion } from "../../ui/useAccion.js";
 import Icono from "../../ui/Icono.jsx";
+import Maniqui from "../../ui/Maniqui.jsx";
 
 /* Editor del acomodo de un área: se arrastran los lugares sobre el plano.
  *
@@ -121,6 +122,7 @@ export default function EditorAcomodo({ sala, acomodo, onCerrar }) {
             className={"lugar estacion ea-lugar" + (p.inst ? " instructor" : " libre") + (sel === i ? " ea-sel" : "")}
             style={{ left: p.x * esc, top: p.y * esc, width: p.w * esc, height: p.h * esc }}
             title={p.inst ? "Lugar del instructor" : "Lugar " + p.n}>
+            {!p.inst && p.h * esc > 30 && <Maniqui alto={Math.min(p.h * esc - 16, p.h * esc * 0.64)} />}
             <span className="lugar-num">{p.inst ? <Icono n="instructor" t={14} /> : p.n}</span>
           </div>
         ))}

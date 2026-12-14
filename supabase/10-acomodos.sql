@@ -82,3 +82,42 @@ select 'acomodos listos'                                              as estado,
        (select count(*) from acomodos)                                as acomodos,
        (select count(*) from information_schema.columns
          where table_name = 'clases' and column_name = 'acomodo_id')  as columna_en_clases;
+
+-- ------------------------------------------------------------
+-- SEGUNDA PARTE (14-dic-2026) — el acomodo vive en el catálogo
+--
+-- Eneas, al revisar la primera versión: «ya cuando hago la agenda ya pongo el
+-- catálogo de clases y ya viene con la gente que cabe». Tiene razón, y hay un
+-- argumento más fuerte que la comodidad: el cupo estaba en la categoría
+-- (`categorias.cupo`), pero el estudio no piensa en categorías, piensa en
+-- clases —«Mat caben 10», «Tabata 12», «baile 9 parejas»—, y eso son
+-- subcategorías. El dato estaba guardado un nivel más arriba de donde se
+-- decide. Es el mismo criterio por el que `costo_creditos` vive aquí.
+--
+-- `clases.acomodo_id` se queda: la agenda hereda el del tipo y se puede
+-- cambiar para un día suelto, que es la excepción, no la regla.
+-- ------------------------------------------------------------
+alter table tipos_clase add column if not exists acomodo_id uuid references acomodos(id) on delete set null;
+
+create index if not exists tipos_clase_acomodo on tipos_clase (acomodo_id) where acomodo_id is not null;
+
+select 'catálogo listo' as estado,
+       (select count(*) from information_schema.columns
+         where table_name = 'tipos_clase' and column_name = 'acomodo_id') as columna_en_tipos;
+
+-- En qué área se dan las clases de cada categoría. Faltaba, y por eso el
+-- catálogo llegó a ofrecer un acomodo de baile a una clase de reformer, donde
+-- las camas están atornilladas al piso. Una categoría se da siempre en la
+-- misma área —eso es lo que la hace una categoría—, así que el dato vive ahí
+-- y la agenda lo hereda.
+alter table categorias add column if not exists sala_id uuid references salas(id) on delete set null;
+
+update categorias set sala_id = '00000000-0000-4000-8000-5a1a00000001'
+  where sala_id is null and nombre ilike '%reformer%';
+update categorias set sala_id = '00000000-0000-4000-8000-5a1a00000002'
+  where sala_id is null and nombre ilike '%funcional%';
+
+select 'áreas por categoría' as estado,
+       count(*) filter (where sala_id is not null) as con_area,
+       count(*) filter (where sala_id is null)     as sin_area
+  from categorias;

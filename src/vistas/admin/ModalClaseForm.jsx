@@ -21,7 +21,7 @@ export default function ModalClaseForm({ fecha, claseId }) {
   const [f, setF] = useState(() => ({
     fecha: ec ? ec.fecha : (fecha || hoyStr()), hora: ec ? hm(ec.hora) : "09:00",
     categoria_id: catInicial, tipo_id: ec ? ec.tipo_id : (q.tiposDe(t, catInicial)[0] || {}).id || "",
-    profesor_id: ec ? ec.profesor_id || "" : "", sala_id: ec ? ec.sala_id || "" : "", acomodo_id: ec ? ec.acomodo_id || "" : "",
+    profesor_id: ec ? ec.profesor_id || "" : "", sala_id: ec ? ec.sala_id || "" : ((q.areaDeCategoria(t, catInicial) || {}).id || ""), acomodo_id: ec ? ec.acomodo_id || "" : ((q.acomodoDeTipo(t, (q.tiposDe(t, catInicial)[0] || {}).id) || {}).id || ""),
     capacidad: ec ? ec.capacidad : q.cupoDe(t, catInicial), repetir: 1,
   }));
   const tipos = q.tiposDe(t, f.categoria_id);
@@ -38,7 +38,23 @@ export default function ModalClaseForm({ fecha, claseId }) {
   const calificados = useMemo(() => { const c = t.profesores.filter(p => p.activo !== false && (p.especialidades || []).includes(f.tipo_id)); return c.length ? c : t.profesores.filter(p => p.activo !== false); }, [t.profesores, f.tipo_id]);
   const set = (k, v) => setF(x => ({ ...x, [k]: v }));
 
-  function cambiarCategoria(id) { const ts = q.tiposDe(t, id); setF(x => ({ ...x, categoria_id: id, tipo_id: (ts[0] || {}).id || "", capacidad: Math.min(x.capacidad, q.cupoDe(t, id)) || q.cupoDe(t, id) })); }
+  function cambiarCategoria(id) { const ts = q.tiposDe(t, id); const t0 = (ts[0] || {}).id || "";
+    const a = q.acomodoDeTipo(t, t0);
+    const n = a ? (a.posiciones || []).filter(p => !p.inst).length : null;
+    // El área sale de la categoría: las clases de Reformer se dan en el
+    // reformer. Quien agenda ya no lo elige, salvo que quiera cambiarlo.
+    const ar = q.areaDeCategoria(t, id);
+    setF(x => ({ ...x, categoria_id: id, tipo_id: t0, sala_id: ar ? ar.id : x.sala_id, acomodo_id: a ? a.id : "", capacidad: n || Math.min(x.capacidad, q.cupoDe(t, id)) || q.cupoDe(t, id) })); }
+  // Elegir el tipo de clase trae su acomodo: es ahí, en el catálogo, donde el
+  // estudio decidió cuánta gente cabe. Quien agenda no tiene que acordarse.
+  function cambiarTipo(id) {
+    const a = q.acomodoDeTipo(t, id);
+    setF(x => {
+      if (!a) return { ...x, tipo_id: id, acomodo_id: "" };
+      const n = (a.posiciones || []).filter(p => !p.inst).length;
+      return { ...x, tipo_id: id, acomodo_id: a.id, capacidad: n };
+    });
+  }
   function cambiarSala(id) { const s = q.sala(t, id); setF(x => ({ ...x, sala_id: id, acomodo_id: "", capacidad: s ? Math.min(q.lugaresDeSala(s), cupo) : x.capacidad })); }
   function cambiarAcomodo(id) {
     const a = id ? q.acomodo(t, id) : null;
@@ -59,7 +75,7 @@ export default function ModalClaseForm({ fecha, claseId }) {
       <div className="fila"><div><label>Fecha</label><input type="date" value={f.fecha} onChange={e => set("fecha", e.target.value)} /></div><div><label>Hora</label><input type="time" value={f.hora} onChange={e => set("hora", e.target.value)} /></div></div>
       <div className="fila">
         <div><label>Categoría</label><select value={f.categoria_id} onChange={e => cambiarCategoria(e.target.value)}>{t.categorias.map(cg => <option key={cg.id} value={cg.id}>{cg.nombre} (cupo {cg.cupo})</option>)}</select></div>
-        <div><label>Tipo de clase (catálogo)</label><select value={f.tipo_id} onChange={e => set("tipo_id", e.target.value)}>{tipos.length ? tipos.map(x => <option key={x.id} value={x.id}>{x.nombre}{q.costoDeTipo(t, x.id) !== 1 ? " · " + q.costoDeTipo(t, x.id) + " créditos" : ""}</option>) : <option value="">— agrega tipos en Catálogo clases —</option>}</select></div>
+        <div><label>Tipo de clase (catálogo)</label><select value={f.tipo_id} onChange={e => cambiarTipo(e.target.value)}>{tipos.length ? tipos.map(x => <option key={x.id} value={x.id}>{x.nombre}{q.costoDeTipo(t, x.id) !== 1 ? " · " + q.costoDeTipo(t, x.id) + " créditos" : ""}</option>) : <option value="">— agrega tipos en Catálogo clases —</option>}</select></div>
       </div>
       <div className="fila">
         <div><label>Instructor(a) — con esa especialidad</label><select value={f.profesor_id} onChange={e => set("profesor_id", e.target.value)}><option value="">Sin asignar</option>{calificados.map(p => <option key={p.id} value={p.id}>{p.nombre}</option>)}</select></div>
@@ -67,12 +83,12 @@ export default function ModalClaseForm({ fecha, claseId }) {
       </div>
       {area && q.esEditable(area) && acomodos.length > 0 && (
         <div className="fila uno"><div>
-          <label>Acomodo del salón <Beta /></label>
+          <label>Acomodo del salón, solo para este día <Beta /></label>
           <select value={f.acomodo_id} onChange={e => cambiarAcomodo(e.target.value)}>
             <option value="">El de siempre ({q.lugaresDeSala(area)} estaciones)</option>
             {acomodos.map(a => <option key={a.id} value={a.id}>{a.nombre} — {(a.posiciones || []).filter(p => !p.inst).length} lugares</option>)}
           </select>
-          <p style={{ fontSize: 11.5, color: "var(--gris)", marginTop: 5 }}>Para una clase de baile nadie se acuesta y caben más personas de pie. Los acomodos se arman en <i>Estudio → Áreas del estudio</i>.</p>
+          <p style={{ fontSize: 11.5, color: "var(--gris)", marginTop: 5 }}>Viene puesto desde el <i>Catálogo de clases</i>. Cámbialo solo si este día en concreto va a ser distinto.</p>
         </div></div>
       )}
       <div className="fila uno"><div><label>Capacidad {acElegido ? `(tope: ${lugaresAc} lugares de ${acElegido.nombre})` : area ? `(tope: ${lugares(area)} de ${area.nombre})` : `(tope: cupo de la categoría, ${cupo})`}</label><input type="number" min={1} max={Math.max(tope, ec ? ec.capacidad : 0)} value={f.capacidad} onChange={e => set("capacidad", e.target.value)} /><p style={{ fontSize: 11.5, color: "var(--gris)", marginTop: 5 }}>{acElegido ? "Los lugares los pone el acomodo. Baja la capacidad solo si vas a dejar alguno fuera de servicio." : "Los lugares del estudio son fijos. Baja la capacidad solo si vas a dejar lugares fuera de servicio."}</p></div></div>

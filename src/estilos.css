@@ -569,3 +569,12 @@ body.modo-cliente .main{max-width:920px;margin:0 auto;padding-top:30px}
 .ea-lugar{cursor:grab;user-select:none;touch-action:none}
 .ea-lugar:active{cursor:grabbing}
 .ea-lugar.ea-sel{outline:2.5px solid var(--acento);outline-offset:2px;z-index:5}
+/* El maniquí hereda el color del estado del lugar (libre, ocupado, instructor),
+   así que sigue a los seis temas sin un solo color escrito aquí. */
+.maniqui{display:block;flex-shrink:0}
+.lugar.estacion .maniqui{margin-bottom:1px}
+/* El acomodo de un tipo de clase, dentro de su chip del catálogo */
+.acomodo-tipo{font-size:10.5px;font-family:inherit;color:inherit;background:transparent;
+  border:1px solid currentColor;border-radius:5px;padding:1px 3px;margin-left:4px;max-width:124px;
+  opacity:.8;cursor:pointer}
+.acomodo-tipo:hover{opacity:1}

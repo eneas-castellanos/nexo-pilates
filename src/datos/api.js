@@ -992,10 +992,30 @@ export function guardarAcomodo(id, { sala_id, nombre, posiciones }) {
   else almacen.insertar("acomodos", { id: uuid(), activo: true, creado_en: ahora(), ...fila });
   return ok("Acomodo guardado: " + nombre.trim() + " · " + n + " lugares");
 }
+/* En qué área del estudio se dan las clases de esta categoría. */
+export function fijarAreaCategoria(categoriaId, salaId) {
+  const c = almacen.buscar("categorias", categoriaId); if (!c) return err("Categoría no encontrada");
+  const s = salaId ? q.sala(t(), salaId) : null;
+  almacen.actualizar("categorias", categoriaId, { sala_id: s ? s.id : null });
+  return ok(s ? c.nombre + " se da en " + s.nombre : c.nombre + " sin área fija");
+}
+
+/* El acomodo que trae puesto un tipo de clase. Es aquí, y no en cada clase,
+ * donde se decide cuánta gente cabe: Mat son 10 acostadas y baile 9 parejas,
+ * y eso no cambia según el día. La agenda lo hereda. */
+export function fijarAcomodoTipo(tipoId, acomodoId) {
+  const x = almacen.buscar("tipos_clase", tipoId); if (!x) return err("Subcategoría no encontrada");
+  const a = acomodoId ? q.acomodo(t(), acomodoId) : null;
+  almacen.actualizar("tipos_clase", tipoId, { acomodo_id: a ? a.id : null });
+  return ok(a ? x.nombre + ": " + a.nombre + " · " + (a.posiciones || []).filter(p => !p.inst).length + " lugares"
+              : x.nombre + " vuelve al cupo de su categoría");
+}
 export function eliminarAcomodo(id) {
   const tb = t();
   const usos = tb.clases.filter(c => c.acomodo_id === id && !c.cancelada).length;
   if (usos) return err("No se puede borrar: " + usos + " clase(s) lo están usando. Quítaselo primero o cancélalas.");
+  const tipos = tb.tipos_clase.filter(x => x.acomodo_id === id);
+  if (tipos.length) return err("No se puede borrar: lo usa " + tipos.map(x => x.nombre).join(", ") + " en el catálogo. Quítaselo primero.");
   almacen.eliminar("acomodos", id);
   return ok("Acomodo eliminado");
 }

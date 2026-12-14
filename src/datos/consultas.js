@@ -110,6 +110,35 @@ export function salaDeClase(t, clase) {
 /** Cuántos alumnos caben en esta clase según su acomodo (sin contar al instructor). */
 export const lugaresDeClase = (t, clase) => posicionesDeClase(t, clase).filter(p => !p.inst).length;
 
+/* El área donde se dan las clases de una categoría.
+ *
+ * Faltaba, y por eso el catálogo ofrecía un acomodo de baile a una clase de
+ * reformer, donde las camas están atornilladas al piso. Una categoría se da
+ * siempre en la misma área —eso es lo que la hace una categoría—, así que el
+ * dato vive aquí y la agenda lo hereda. */
+export const areaDeCategoria = (t, categoriaId) => {
+  const c = categoria(t, categoriaId);
+  return c && c.sala_id ? sala(t, c.sala_id) : null;
+};
+
+/* El acomodo que trae puesto un tipo de clase.
+ *
+ * Aquí es donde vive la decisión, y no en cada clase de la agenda (Eneas,
+ * 14-dic-2026): *«ya cuando hago la agenda ya pongo el catálogo de clases y ya
+ * viene con la gente que cabe»*. Mat son 10 acostadas, Tabata 12, baile 9
+ * parejas: eso es una propiedad de la clase, no del día en que se da. La agenda
+ * hereda esto y solo se toca para una excepción. */
+export const acomodoDeTipo = (t, tipoId) => {
+  const x = tipoClase(t, tipoId);
+  return x && x.acomodo_id ? acomodo(t, x.acomodo_id) : null;
+};
+
+/** Cuántos caben en una clase de este tipo: su acomodo, o el cupo de la categoría. */
+export function cupoDeTipo(t, tipoId, categoriaId) {
+  const a = acomodoDeTipo(t, tipoId);
+  return a ? (a.posiciones || []).filter(p => !p.inst).length : cupoDe(t, categoriaId);
+}
+
 /** Un área cuyo acomodo se puede editar: hoy, la funcional. */
 export const esEditable = s => !!s && !!(s.plano || {}).editable;
 export const esReformer = s => !!s && s.tipo === "reformer";

@@ -22,8 +22,8 @@ export function semilla() {
   const anio = Number(hoy.slice(0, 4));
 
   const categorias = [
-    { id: ID.cat(1), nombre: "Pilates Reformer", cupo: 10 },
-    { id: ID.cat(2), nombre: "Funcional", cupo: 10 },
+    { id: ID.cat(1), nombre: "Pilates Reformer", cupo: 10, sala_id: SALA_REFORMER },
+    { id: ID.cat(2), nombre: "Funcional", cupo: 10, sala_id: SALA_FUNCIONAL },
   ];
   // `costo_creditos` en 1 = un crédito es una clase, como siempre. El estudio
   // pone costos distintos desde el catálogo cuando quiera abaratar un área.

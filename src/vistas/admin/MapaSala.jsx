@@ -2,6 +2,7 @@ import { useAlmacen } from "../../datos/almacen.js";
 import * as q from "../../datos/consultas.js";
 import { fmtFecha, hm } from "../../utiles.js";
 import Icono from "../../ui/Icono.jsx";
+import Maniqui from "../../ui/Maniqui.jsx";
 
 // El plano se dibuja a escala desde las medidas en metros de datos/estudio.js: cada lugar
 // se coloca por coordenada, no por casilla de rejilla, para que se vea como el estudio.
@@ -17,6 +18,11 @@ function Lugar({ t, forma, p, ocupanteId, onElegir, mini }) {
   const caja = { left: p.x * esc, top: p.y * esc, width: p.w * esc, height: p.h * esc };
   const base = "lugar " + forma + (p.lado === "der" ? " der" : "");
   const compacto = mini || p.w * esc < 60; // en cajas angostas solo cabe el número
+  // La figura va solo en el área funcional: ahí el lugar es un hueco donde
+  // alguien se para. Una cama de reformer es un aparato, ancho y bajo, y
+  // dibujada como cama dice más que un maniquí apretado dentro.
+  const alto = forma === "estacion" ? Math.min(p.h * esc - (compacto ? 15 : 27), p.h * esc * 0.66) : 0;
+  const fig = l => (alto > 13 ? <Maniqui lleno={l} alto={alto} /> : null);
 
   if (p.inst) return (
     <div className={base + " instructor"} style={caja} title="Lugar del instructor — no cuenta en el aforo">
@@ -31,7 +37,7 @@ function Lugar({ t, forma, p, ocupanteId, onElegir, mini }) {
     return (
       <div className={base + " ocupado"} style={caja}
         title={(per ? per.nombre : "Ocupado") + (inv ? " — Invitado de " + (anfitrion ? anfitrion.nombre : "—") : "")}>
-        <span className="lugar-num">{p.n}</span>
+        {fig(true)}<span className="lugar-num">{p.n}</span>
         {!compacto && <span className="lugar-nombre">{inv && <Icono n="invitados" t={12} />}{inv ? " " : ""}{nombreCorto(per) || "Ocupado"}</span>}
       </div>);
   }
@@ -40,12 +46,12 @@ function Lugar({ t, forma, p, ocupanteId, onElegir, mini }) {
     <div role="button" tabIndex={0} className={base + " libre clicable"} style={caja} title={"Apartar el lugar " + p.n}
       onClick={() => onElegir(String(p.n))}
       onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onElegir(String(p.n)); } }}>
-      <span className="lugar-num">{p.n}</span>{!compacto && <span className="lugar-nombre">Libre</span>}
+      {fig(false)}<span className="lugar-num">{p.n}</span>{!compacto && <span className="lugar-nombre">Libre</span>}
     </div>);
 
   return (
     <div className={base + " libre"} style={caja} title={"Lugar " + p.n + " — libre"}>
-      <span className="lugar-num">{p.n}</span>{!compacto && <span className="lugar-nombre">Libre</span>}
+      {fig(false)}<span className="lugar-num">{p.n}</span>{!compacto && <span className="lugar-nombre">Libre</span>}
     </div>);
 }
 
