@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>Nexo Pilates — Guía para cargar el estudio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --alabastro:#FAF5EF; --blush:#E8C1C5; --champagne:#F8D1AA;
+  --madera:#AA794D; --ciruela:#3B1C24; --onix:#241F20;
+  --gris:#6E6159; --linea:#E6DDD3;
+  --display:'Cormorant',Georgia,serif; --cuerpo:'Montserrat',-apple-system,sans-serif;
+}
+@page{size:A4;margin:17mm 16mm 16mm}
+@page:first{margin:0}
+*{box-sizing:border-box}
+body{font-family:var(--cuerpo);font-size:10.3pt;line-height:1.62;color:var(--onix);margin:0;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+/* ---------- portada ---------- */
+.portada{height:297mm;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;page-break-after:always;background:var(--alabastro);margin:0;padding:0 30mm}
+.portada .marca{width:116px;margin-bottom:30px}
+.portada h1{font-family:var(--display);font-size:52pt;font-weight:600;letter-spacing:1px;margin:0;color:var(--ciruela);line-height:1.02}
+.portada .sub{font-family:var(--display);font-size:20pt;font-style:italic;color:var(--madera);margin:8px 0 34px}
+.portada .filete{width:62px;height:2.5px;background:var(--madera);border-radius:2px;margin-bottom:34px}
+.portada .quien{font-size:9.6pt;letter-spacing:.4px;color:var(--gris);line-height:1.9}
+.portada .quien b{color:var(--onix);font-weight:600}
+.portada .pie{margin-top:46px;font-size:8.2pt;letter-spacing:1.6px;text-transform:uppercase;color:var(--gris)}
+
+/* ---------- estructura ---------- */
+h2{font-family:var(--display);font-size:25pt;font-weight:600;color:var(--ciruela);margin:0 0 3px;
+  letter-spacing:.3px;page-break-after:avoid;line-height:1.14}
+h2 .num{display:block;font-family:var(--cuerpo);font-size:8pt;font-weight:700;letter-spacing:2.4px;
+  color:var(--madera);text-transform:uppercase;margin-bottom:5px}
+h2 + .entrada{color:var(--gris);font-size:10.4pt;margin:0 0 17px;padding-bottom:13px;
+  border-bottom:1px solid var(--linea);page-break-after:avoid}
+h3{font-family:var(--cuerpo);font-size:11pt;font-weight:700;color:var(--ciruela);margin:19px 0 6px;
+  page-break-after:avoid;letter-spacing:.1px}
+h4{font-family:var(--cuerpo);font-size:9.6pt;font-weight:700;color:var(--madera);margin:15px 0 4px;
+  text-transform:uppercase;letter-spacing:1.1px;page-break-after:avoid}
+p{margin:0 0 9px}
+.seccion{page-break-before:always}
+b,strong{font-weight:600;color:var(--ciruela)}
+em{font-style:italic;color:var(--madera);font-weight:500}
+
+/* ---------- índice ---------- */
+.indice{page-break-after:always}
+.indice ol{list-style:none;padding:0;margin:22px 0 0;counter-reset:s}
+.indice li{counter-increment:s;padding:9px 0;border-bottom:1px solid var(--linea);display:flex;gap:13px;align-items:baseline}
+.indice li::before{content:counter(s,decimal-leading-zero);font-size:8.6pt;font-weight:700;color:var(--madera);letter-spacing:1px;min-width:24px}
+.indice .t{font-weight:600;font-size:10.6pt}
+.indice .d{color:var(--gris);font-size:9.3pt;margin-left:auto;text-align:right;max-width:56%}
+
+/* ---------- piezas ---------- */
+figure{margin:14px 0 16px;page-break-inside:avoid}
+figure img{width:100%;border:1px solid var(--linea);border-radius:7px;display:block}
+figcaption{font-size:8.7pt;color:var(--gris);margin-top:6px;font-style:italic;text-align:center}
+
+.nota{background:var(--alabastro);border-left:3px solid var(--madera);padding:11px 14px;margin:13px 0;
+  font-size:9.7pt;page-break-inside:avoid;border-radius:0 6px 6px 0}
+.nota .tit{font-weight:700;color:var(--ciruela);display:block;margin-bottom:3px;font-size:9.2pt;
+  text-transform:uppercase;letter-spacing:1px}
+.ojo{background:#FDF2F3;border-left:3px solid #B23A2B}
+.ojo .tit{color:#B23A2B}
+
+ul,ol.pasos{margin:7px 0 11px;padding-left:19px}
+li{margin-bottom:5px}
+ol.pasos{counter-reset:p;list-style:none;padding-left:0}
+ol.pasos li{counter-increment:p;padding-left:30px;position:relative;margin-bottom:9px}
+ol.pasos li::before{content:counter(p);position:absolute;left:0;top:0;width:20px;height:20px;
+  background:var(--ciruela);color:var(--alabastro);border-radius:50%;font-size:8.6pt;font-weight:700;
+  display:flex;align-items:center;justify-content:center}
+
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:9.5pt;page-break-inside:avoid}
+th{text-align:left;font-size:8.2pt;text-transform:uppercase;letter-spacing:1.1px;color:var(--madera);
+  border-bottom:1.5px solid var(--madera);padding:6px 9px 5px;font-weight:700}
+td{padding:7px 9px;border-bottom:1px solid var(--linea);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td:first-child{font-weight:600;color:var(--ciruela);white-space:nowrap}
+
+.chip{display:inline-block;background:var(--champagne);color:var(--onix);border-radius:20px;
+  padding:1px 9px;font-size:8.4pt;font-weight:600;letter-spacing:.3px}
+.chip.b{background:var(--blush)}
+.cierre{margin-top:26px;padding-top:15px;border-top:1px solid var(--linea);font-size:9.2pt;color:var(--gris);text-align:center}
+
+/* Tabla de campos: la columna del nombre más angosta y el campo en negrita */
+table.campos td:first-child{width:31%;white-space:normal}
+table.campos td:nth-child(2){color:var(--onix)}
+.ej{background:#F7F2EA;border:1px solid var(--linea);border-radius:7px;padding:11px 14px;margin:12px 0;
+  font-size:9.6pt;page-break-inside:avoid}
+.ej .tit{font-size:8.2pt;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--madera);
+  display:block;margin-bottom:5px}
+.ej code{font-family:var(--cuerpo);font-weight:600;color:var(--ciruela);background:#fff;
+  border:1px solid var(--linea);border-radius:4px;padding:1px 6px;font-size:9.2pt}
+.dos{display:flex;gap:16px}.dos>div{flex:1}
+</style>
+</head>
+<body>
+
+
+<div class="portada">
+  <img class="marca" src="img/logo.svg" alt="Nexo Pilates">
+  <h1>Cargar el estudio</h1>
+  <div class="sub">Clases, precios, paquetes y reglas, campo por campo</div>
+  <div class="filete"></div>
+  <div class="quien">
+    Guía de configuración inicial<br>
+    <b>Nexo Pilates</b> · Administración
+  </div>
+  <div class="pie">Diciembre 2026 · Versión 2.0 · Artica Digital</div>
+</div>
+
+<div class="indice">
+  <h2><span class="num">Contenido</span>En qué orden y por qué</h2>
+  <p class="entrada">Cada cosa se apoya en la anterior. Si se salta un paso, el siguiente va a pedir algo que todavía no existe.</p>
+  <ol>
+    <li><span class="t">Antes de teclear nada</span><span class="d">Tres decisiones que conviene tomar en papel</span></li>
+    <li><span class="t">Catálogo de clases</span><span class="d">Categorías, cupo y tipos de clase</span></li>
+    <li><span class="t">Profesores</span><span class="d">Incluido lo que se le paga a cada uno</span></li>
+    <li><span class="t">Paquetes</span><span class="d">Lo que la alumna compra</span></li>
+    <li><span class="t">Productos</span><span class="d">Y por qué el costo no se teclea dos veces</span></li>
+    <li><span class="t">Cupones</span><span class="d">Promociones con fecha y tope</span></li>
+    <li><span class="t">Áreas del estudio</span><span class="d">Ya están. Qué significan los números</span></li>
+    <li><span class="t">Las reglas del estudio</span><span class="d">Cuatro números que cambian cómo se comporta todo</span></li>
+    <li><span class="t">Avisos y reglamento</span><span class="d">Lo último, porque se arma con lo anterior</span></li>
+    <li><span class="t">Revisión final</span><span class="d">Cómo saber que quedó bien antes de abrir</span></li>
+  </ol>
+</div>
+
+<div class="seccion">
+<h2><span class="num">Paso 00</span>Antes de teclear nada</h2>
+<p class="entrada">Tres decisiones que cuesta menos tomar en papel que deshacer en la aplicación.</p>
+
+<h3>1. ¿Cuántas personas caben en cada clase?</h3>
+<p>El cupo <b>no se pone clase por clase</b>: se pone en la categoría, y todas las clases de esa categoría lo heredan. Si el Reformer son diez camas, el cupo del Reformer es 10 y ya.</p>
+
+<h3>2. ¿Todas las clases cuestan lo mismo?</h3>
+<p>Casi siempre sí: una clase del paquete es una clase, sea cual sea. Déjenlo así y la aplicación hablará de <em>clases</em> en todas las pantallas.</p>
+<p>Si algún día quieren que un taller o una privada gasten más de una, se le pone un número mayor y la aplicación empieza a hablar de <em>créditos</em>, sola, en todos lados. Es un cambio visible para las alumnas, así que conviene decidirlo a propósito y no por accidente.</p>
+
+<h3>3. ¿Se devuelve la clase a quien cancela?</h3>
+<p>Esta es la que más discusiones genera después, y por eso conviene acordarla ahora entre los tres. Hay tres posturas razonables:</p>
+<table>
+<tr><th>Postura</th><th>Qué se teclea</th></tr>
+<tr><td>Nunca se devuelve</td><td><code>0</code>. Cancelar gasta la clase, se avise cuando se avise.</td></tr>
+<tr><td>Se devuelve si avisa con tiempo</td><td>Los minutos de anticipación: <code>120</code> son dos horas, <code>720</code> doce.</td></tr>
+<tr><td>Caso por caso</td><td><code>0</code>, y recepción devuelve a mano cuando lo juzgue.</td></tr>
+</table>
+<p>La tercera existe siempre: aunque el plazo haya pasado, recepción puede devolver el crédito de forma explícita. La diferencia es si la regla la aplica el sistema o una persona.</p>
+
+<div class="nota">
+  <span class="tit">Lo que se captura, se queda</span>
+  No hay modo de ensayo. Si quieren practicar, hagan una categoría llamada «Prueba», jueguen ahí y bórrenla. Lo que no conviene es inventar precios de paquetes «para ver cómo se ve»: en cuanto alguien le venda uno a una alumna, ese precio ya está en la contabilidad.
+</div>
+</div>
+
+<div class="seccion">
+<h2><span class="num">Paso 01</span>Catálogo de clases</h2>
+<p class="entrada">Lo primero de todo. Sin esto no se puede crear ni una clase en la agenda.</p>
+
+<figure><img src="img/catalogo.jpg" alt="Catálogo de clases"><figcaption>Dos categorías, cada una con su cupo y sus tipos de clase</figcaption></figure>
+
+<p>Hay dos niveles y conviene no confundirlos:</p>
+
+<table class="campos">
+<tr><th>Nivel</th><th>Qué es</th></tr>
+<tr><td>Categoría</td><td>El tipo de instalación o disciplina: <em>Pilates Reformer</em>, <em>Funcional</em>, <em>Barre</em>. Lleva el <b>cupo máximo</b>.</td></tr>
+<tr><td>Subcategoría</td><td>La clase concreta que aparece en la agenda y que la alumna reserva: <em>Full Body</em>, <em>Abdomen</em>, <em>Piernas y Glúteo</em>.</td></tr>
+</table>
+
+<h3>Crear una categoría</h3>
+<p>Hasta abajo de la pantalla, en <em>Nueva categoría padre</em>: se escribe el nombre, se pone el cupo máximo y se aprieta <em>+ Categoría</em>.</p>
+
+<table class="campos">
+<tr><th>Campo</th><th>Qué poner</th></tr>
+<tr><td>Nombre</td><td>Obligatorio. No se puede repetir, ni siquiera cambiando mayúsculas.</td></tr>
+<tr><td>Cupo máx.</td><td>Cuántas personas caben. Si se deja vacío, queda en <b>10</b>.</td></tr>
+</table>
+
+<h3>Crear las clases de esa categoría</h3>
+<p>Dentro de cada categoría hay un campo <em>Nueva subcategoría de…</em>. Se escribe el nombre y se aprieta <em>+ Agregar</em>. Tampoco se pueden repetir dentro de la misma categoría.</p>
+
+<p>Cada subcategoría nace con un <b>cr</b> de 1, que es lo que cuesta en el paquete. Ese número se cambia con el lápiz solo si quieren que esa clase gaste más de una.</p>
+
+<div class="ej">
+  <span class="tit">Ejemplo de un catálogo típico</span>
+  <b>Pilates Reformer</b> — cupo <code>10</code> → Full Body, Abdomen, Piernas y Glúteo, Espalda/Pecho y Brazos<br>
+  <b>Funcional</b> — cupo <code>10</code> → KettleBell Full Body, TRX<br>
+  <i>Los nombres y el cupo son de ejemplo: pongan los suyos.</i>
+</div>
+
+<div class="nota ojo">
+  <span class="tit">Borrar una categoría o una clase no es inofensivo</span>
+  Si ya hay clases programadas de ese tipo, o alumnas que las reservaron, se queda sin piso el historial. Para una clase que dejan de dar, lo sano es no volver a programarla, no borrarla.
+</div>
+</div>
+
+<div class="seccion">
+<h2><span class="num">Paso 02</span>Profesores</h2>
+<p class="entrada">Va antes que los paquetes porque de aquí sale la nómina.</p>
+
+<figure><img src="img/profesor-form.jpg" alt="Alta de profesor"><figcaption>El alta de un instructor. Las especialidades salen del catálogo que acaban de cargar</figcaption></figure>
+
+<table class="campos">
+<tr><th>Campo</th><th>Qué poner</th></tr>
+<tr><td>Nombre</td><td>Lo único obligatorio.</td></tr>
+<tr><td>Especialidades</td><td>Las clases que puede dar, palomeadas del catálogo. Al programar una clase, la aplicación propone a quien la sepa dar.</td></tr>
+<tr><td>Foto</td><td>Opcional. Se ve en la pantalla del mostrador y en el portal de la alumna.</td></tr>
+<tr><td>Teléfono</td><td>Para los mensajes de WhatsApp desde la ficha.</td></tr>
+<tr><td>Color</td><td>Con el que aparecen sus clases en la agenda. Conviene que sean bien distintos entre sí.</td></tr>
+<tr><td>Correo</td><td>Con esto se le dará acceso a la aplicación. No se publica en el kiosko.</td></tr>
+<tr><td>Fecha de nacimiento</td><td>Opcional.</td></tr>
+<tr><td>Código de acceso</td><td>No se teclea: se genera al guardar.</td></tr>
+<tr><td>Esquema de pago</td><td><em>Por clase impartida</em> o <em>Salario fijo mensual</em>. Solo lo ve administración.</td></tr>
+<tr><td>Monto</td><td>Lo que se le paga por clase, o al mes, según el esquema.</td></tr>
+<tr><td>Bio corta</td><td>Visible para las alumnas. Dos renglones bastan.</td></tr>
+</table>
+
+<div class="nota">
+  <span class="tit">El esquema de pago es lo que hace funcionar la nómina</span>
+  Si queda en <em>Sin definir</em>, el reporte de pago al personal no va a saber cuánto se le debe. Se puede llenar después, pero entonces hay que revisar los meses ya pasados a mano.
+</div>
+
+<p>El correo no es obligatorio hoy, pero sin él no se le puede dar acceso cuando las invitaciones funcionen. Conviene pedírselo desde ahora.</p>
+</div>
+
+<div class="seccion">
+<h2><span class="num">Paso 03</span>Paquetes</h2>
+<p class="entrada">Lo que la alumna compra. Aquí se define el precio del estudio.</p>
+
+<figure><img src="img/paquete-form.jpg" alt="Alta de paquete"><figcaption>Cinco campos, y cada uno cambia lo que la alumna recibe</figcaption></figure>
+
+<table class="campos">
+<tr><th>Campo</th><th>Qué poner</th></tr>
+<tr><td>Nombre</td><td>Obligatorio, y es lo que la alumna va a ver. <em>Paquete 8 clases</em>, <em>Mensual ilimitado</em>.</td></tr>
+<tr><td># de clases</td><td>Cuántas trae. <b>999 significa ilimitado</b>, y no es un número grande cualquiera: la aplicación lo trata distinto.</td></tr>
+<tr><td>Precio</td><td>En pesos, sin signo. Vacío queda en 0.</td></tr>
+<tr><td>Vigencia (días)</td><td>Desde que se activa. Vacío queda en <b>30</b>.</td></tr>
+<tr><td>Congelamiento</td><td>Cuántos días se puede pausar por viaje o enfermedad. <code>0</code> si no lo permiten.</td></tr>
+</table>
+
+<h3>Qué significa «ilimitado» de verdad</h3>
+<p>Un paquete de 999 no descuenta clases al reservar. La alumna reserva las que quiera mientras esté vigente, y como no gasta nada, tampoco hay nada que devolverle si cancela. La aplicación lo sabe y no le promete devoluciones que no existen.</p>
+
+<h3>La vigencia se cuenta desde que se activa, no desde que se paga</h3>
+<p>Si alguien compra hoy un paquete y lo deja pendiente de pago, la vigencia arranca cuando se cobra. Así nadie pierde días por un retraso en el pago.</p>
+
+<div class="ej">
+  <span class="tit">Un abanico de paquetes que suele funcionar</span>
+  <code>Clase suelta</code> — 1 clase · 7 días · sin congelamiento<br>
+  <code>Paquete 4</code> — 4 clases · 30 días · 7 de congelamiento<br>
+  <code>Paquete 8</code> — 8 clases · 45 días · 15 de congelamiento<br>
+  <code>Mensual ilimitado</code> — 999 clases · 30 días · 0 de congelamiento<br>
+  <i>Las cantidades son de ejemplo. Los precios son decisión del estudio y no los pone nadie más.</i>
+</div>
+
+<div class="nota">
+  <span class="tit">Subir un precio no cambia lo ya vendido</span>
+  Editar un paquete cambia lo que cuesta <b>de hoy en adelante</b>. Quien ya lo compró conserva lo que pagó y las clases que le quedan. Por eso no hace falta inventar un paquete nuevo cada vez que suben los precios.
+</div>
+</div>
+
+<div class="seccion">
+<h2><span class="num">Paso 04</span>Productos</h2>
+<p class="entrada">Solo si venden algo en el mostrador. Se puede dejar para después.</p>
+
+<figure><img src="img/productos.jpg" alt="Productos"><figcaption>El catálogo, con el costo promedio y la utilidad de cada producto</figcaption></figure>
+
+<table class="campos">
+<tr><th>Campo</th><th>Qué poner</th></tr>
+<tr><td>Nombre</td><td>Obligatorio. <em>Calcetas antiderrapantes</em>.</td></tr>
+<tr><td>Categoría</td><td>Para agrupar en el punto de venta: <em>Ropa</em>, <em>Bebidas</em>, <em>Accesorios</em>.</td></tr>
+<tr><td>Precio</td><td>A cuánto se vende.</td></tr>
+<tr><td>Costo</td><td>Solo la primera vez. Después lo calcula la aplicación.</td></tr>
+<tr><td>Stock</td><td>Cuántas piezas hay ahora.</td></tr>
+<tr><td>Foto</td><td>Opcional, se ve en el punto de venta.</td></tr>
+</table>
+
+<h3>Por qué el costo deja de poder teclearse</h3>
+<p>En cuanto registran la primera <b>entrada de mercancía</b>, el campo de costo deja de aceptar lo que se le escriba: la aplicación lo calcula como el promedio de lo que de verdad han comprado. Si el proveedor sube el precio a la mitad del año, el costo se mueve solo y la utilidad sigue siendo cierta.</p>
+
+<p>Las entradas se registran con el botón <em>Entrada</em> de cada producto, con la cantidad, el costo unitario, la fecha y el proveedor.</p>
+
+<div class="nota">
+  <span class="tit">Las compras de mercancía no van en Egresos</span>
+  Es la confusión más común. Comprar inventario no es un gasto: es cambiar dinero por cosas que todavía valen. El gasto nace cuando se vende, y ahí ya lo cuenta la aplicación como costo de lo vendido. Si además lo capturan en Egresos, ese dinero se cuenta dos veces y la utilidad del mes sale peor de lo que fue.
+</div>
+</div>
+
+<div class="seccion">
+<h2><span class="num">Paso 05</span>Cupones</h2>
+<p class="entrada">Opcional. Se pueden crear el día que haga falta una promoción.</p>
+
+<table class="campos">
+<tr><th>Campo</th><th>Qué poner</th></tr>
+<tr><td>Nombre</td><td>Para ustedes: <em>Promoción de cumpleaños</em>.</td></tr>
+<tr><td>Código</td><td>Lo que teclea quien cobra. Se guarda en mayúsculas y no se puede repetir.</td></tr>
+<tr><td>Tipo</td><td>Porcentaje o monto fijo.</td></tr>
+<tr><td>Valor</td><td><code>15</code> con tipo porcentaje es 15%. Con tipo monto, son 15 pesos.</td></tr>
+<tr><td>Vigente desde / hasta</td><td>Si se deja <em>hasta</em> vacío, no caduca.</td></tr>
+<tr><td>Límite de usos</td><td><code>0</code> es ilimitado.</td></tr>
+<tr><td>Una vez por alumno</td><td>Para que nadie lo use dos veces.</td></tr>
+<tr><td>Solo en cumpleaños</td><td>Solo funciona en el mes de cumpleaños de quien lo usa.</td></tr>
+</table>
+
+<p>Un cupón se puede apagar sin borrarlo. Eso conserva el historial de quién lo usó, que es lo que después dice si la promoción sirvió de algo.</p>
+</div>
+
+<div class="seccion">
+<h2><span class="num">Paso 06</span>Áreas del estudio</h2>
+<p class="entrada">No hay que cargarlas: ya están. Pero conviene entender qué dicen.</p>
+
+<figure><img src="img/areas.jpg" alt="Áreas del estudio"><figcaption>Las dos áreas, con sus lugares numerados tal como están en el salón</figcaption></figure>
+
+<p>El estudio es un rectángulo partido en dos: a la izquierda el <b>Pilates Reformer</b>, con diez camas, cinco de cada lado del pasillo; a la derecha el <b>área funcional</b>, con diez estaciones más el lugar del instructor.</p>
+
+<p>Estos números son los que ve la alumna cuando elige dónde quiere ponerse, y los que recepción usa para saber a dónde mandarla. Por eso están numerados igual que en el salón.</p>
+
+<div class="nota">
+  <span class="tit">Esto no se edita desde la aplicación</span>
+  Son las instalaciones, no una configuración. Si algún día cambia el acomodo —se mueve una cama, se abre otro salón—, hay que avisarnos para ajustarlo. No es algo que se pueda romper por accidente desde una pantalla.
+</div>
+
+<p>El lugar del instructor no cuenta en el aforo: por eso el área funcional dice once personas pero diez lugares reservables.</p>
+</div>
+
+<div class="seccion">
+<h2><span class="num">Paso 07</span>Las reglas del estudio</h2>
+<p class="entrada">Cuatro números que cambian cómo se comporta la aplicación entera.</p>
+
+<figure><img src="img/reglas.jpg" alt="Reglas del estudio"><figcaption>Están en Sistema → Respaldo, arriba de todo</figcaption></figure>
+
+<table class="campos">
+<tr><th>Regla</th><th>Qué hace</th></tr>
+<tr><td>Confirmar hasta</td><td>Minutos antes de la clase hasta los que la alumna puede confirmar que viene. Pasado ese momento, su pre-registro ya no se puede confirmar solo.</td></tr>
+<tr><td>Check-in instructor</td><td>Con cuánta anticipación el instructor puede registrar su llegada. Si no lo hace, la clase aparece en el inicio como pendiente.</td></tr>
+<tr><td>Clases máx. por invitado</td><td>Cuántas veces puede venir alguien como invitado antes de tener que darse de alta.</td></tr>
+<tr><td>Plazo para cancelar con devolución</td><td>El de la decisión del principio. En <code>0</code> nunca se devuelve.</td></tr>
+</table>
+
+<h3>El enlace de la aplicación</h3>
+<p>Abajo hay un campo con la dirección de la aplicación, que se incluye en el mensaje de bienvenida que se le manda a cada alumna nueva. <b>Revísenlo</b>: tiene que decir exactamente</p>
+<div class="ej"><code>https://nexopfhub.netlify.app</code></div>
+<p>Si quedó una dirección vieja, las alumnas recibirán una liga que no lleva a ningún lado.</p>
+
+<div class="nota">
+  <span class="tit">Cambiar el plazo de cancelación reescribe el reglamento</span>
+  No hay que tocar el texto del reglamento después: se actualiza solo. Es el motivo de que esté hecho así.
+</div>
+</div>
+
+<div class="seccion">
+<h2><span class="num">Paso 08</span>Avisos y reglamento</h2>
+<p class="entrada">Hasta el final, porque se arma con todo lo anterior.</p>
+
+<p>En <em>Estudio → Avisos</em> hay dos cosas distintas.</p>
+
+<h3>Los avisos</h3>
+<p>Mensajes con fecha que la alumna ve en su portal y en la pantalla del mostrador: un cambio de horario, un taller, el cierre de un puente. Se publican, se apagan y se borran.</p>
+
+<h3>El configurador del reglamento</h3>
+<p>Abajo de la misma pantalla. Cada renglón del reglamento que la alumna lee sale de una regla que la aplicación ya obedece, y se decide cuáles mostrar:</p>
+
+<ul>
+<li>El plazo para cancelar, con los minutos que tecleen.</li>
+<li>Hasta cuándo se puede confirmar.</li>
+<li>Cuántas clases puede venir un invitado.</li>
+<li>La vigencia de los paquetes.</li>
+<li>Lo del ilimitado, <b>solo si venden un paquete ilimitado</b>.</li>
+<li>Lo de los créditos, <b>solo si alguna clase cuesta distinto de 1</b>.</li>
+</ul>
+
+<p>Los dos últimos no se pueden encender si no son verdad: la aplicación no deja publicar una regla que no aplica.</p>
+
+<p>Después van los <b>renglones propios</b> del estudio, que sí se escriben: calcetas antiderrapantes, llegar diez minutos antes, qué pasa si se llega tarde. Se ordenan como quieran.</p>
+
+<div class="nota ojo">
+  <span class="tit">El aviso de privacidad no es esto</span>
+  El reglamento dice cómo funciona el estudio. El aviso de privacidad es otra cosa: un texto legal, con fecha, sobre qué datos personales guardan y para qué, que la alumna tiene que aceptar. La aplicación guarda CURP, tipo de sangre, alergias y lesiones, así que hace falta. <b>Todavía no existe</b> y conviene no capturar expedientes clínicos de alumnas reales hasta que esté.
+</div>
+</div>
+
+<div class="seccion">
+<h2><span class="num">Paso 09</span>Revisión final</h2>
+<p class="entrada">Cómo saber que quedó bien antes de empezar a dar de alta alumnas.</p>
+
+<p>Si pueden hacer esto de corrido, el estudio está cargado:</p>
+
+<ol class="pasos">
+  <li><b>Programen una clase de prueba</b> en la agenda, para mañana. Si el formulario les deja elegir tipo, instructor y área sin quejarse, los tres catálogos están bien.</li>
+  <li><b>Den de alta una alumna de prueba</b> con su nombre.</li>
+  <li><b>Véndanle un paquete</b> y cóbrenlo. Debe aparecer en <em>Ventas → Pagos</em>.</li>
+  <li><b>Resérvenle la clase.</b> Su contador de clases debe bajar en uno.</li>
+  <li><b>Cancélenla.</b> Fíjense si el crédito volvió o no: eso les confirma que la regla del plazo quedó como la acordaron.</li>
+  <li><b>Borren la clase y la alumna de prueba.</b> Todo lo demás se queda.</li>
+</ol>
+
+<p>Ese recorrido toca casi todo lo que cargaron. Si alguno de los seis pasos se atora, ahí está lo que falta.</p>
+
+<h3>Si algo se atoró</h3>
+<p>El mensaje de error suele decir exactamente qué falta —«Nombre obligatorio», «su paquete no alcanza para esta clase»—. Si sale una <b>barra roja arriba</b>, es otra cosa: eso quiere decir que el cambio no se guardó en el servidor, y ahí sí conviene mandarnos el texto completo.</p>
+
+<div class="cierre">
+  Nexo Pilates · Cargar el estudio · Diciembre 2026<br>
+  Desarrollo: Artica Digital · eneas@artica.digital
+</div>
+</div>
+
+</body>
+</html>

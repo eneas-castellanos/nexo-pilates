@@ -1,12 +1,30 @@
-# Manual de uso — cómo se hace
+# Los manuales — cómo se hacen
 
-El PDF que se les manda a los socios sale de `manual.html`, que es la fuente. Para regenerarlo
+Son dos documentos, para dos momentos distintos:
+
+| Fuente | PDF | Para qué |
+|---|---|---|
+| `manual.html` | Manual de uso | Cómo funciona la aplicación, ya cargada. Se lee una vez. |
+| `guia.html` | Cargar el estudio | Campo por campo, para la configuración inicial. Se tiene al lado mientras se captura. |
+
+Los dos comparten los estilos: `guia.html` copia la cabecera de `manual.html`. Si se cambia el
+diseño, hay que cambiarlo en los dos.
+
+El PDF sale de la fuente HTML. Para regenerarlo
 después de editar el texto:
 
 ```bash
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --disable-gpu \
   --no-pdf-header-footer --virtual-time-budget=9000 \
   --print-to-pdf="Manual de uso - Nexo Pilates.pdf" "file://$PWD/manual.html"
+```
+
+Y lo mismo con `guia.html` → `Guia - Cargar el estudio.pdf`:
+
+```bash
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --disable-gpu \
+  --no-pdf-header-footer --virtual-time-budget=9000 \
+  --print-to-pdf="Guia - Cargar el estudio.pdf" "file://$PWD/guia.html"
 ```
 
 Se hace con Chrome y no con una herramienta de PDF porque el manual usa **la tipografía y la
