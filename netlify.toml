@@ -1,0 +1,61 @@
+# Cómo se publica Nexo Pilates.
+#
+# Esto vive en el repositorio a propósito. Antes la configuración estaba solo
+# en el panel de Netlify, y eso tiene un problema: si alguien la cambia o se
+# vuelve a conectar el sitio, nadie se entera hasta que la aplicación sale mal
+# publicada. Lo que está escrito aquí gana sobre el panel y viaja con el
+# código, así que una copia del repositorio se publica igual que esta.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # **El modo con el que se compila.** Sin esto, la aplicación sale en modo
+  # sandbox: cada navegador guardaría su propio estudio y tres personas
+  # capturando a la vez no verían lo mismo, creyendo que sí. Es el error más
+  # caro posible aquí, porque no da señal: todo *parece* funcionar.
+  VITE_MODO = "supabase"
+
+  # Netlify elige una versión de Node vieja si nadie dice cuál. Vite 8 pide una
+  # moderna, y un build que falla por esto no dice por qué de forma obvia.
+  NODE_VERSION = "22"
+
+# Las otras dos variables —`VITE_SUPABASE_URL` y `VITE_SUPABASE_LLAVE_PUBLICA`—
+# **no van aquí**, van en el panel de Netlify. No es por secreto: la llave
+# publicable viaja dentro de la aplicación de todos modos y lo que protege los
+# datos es la RLS. Es para poder apuntar a otro proyecto de Supabase —uno de
+# pruebas, por ejemplo— sin tocar el código ni publicar de nuevo.
+
+# La aplicación es de una sola página y no usa rutas, pero un enlace viejo o un
+# dedazo en la barra de direcciones daría un 404 de Netlify, que se ve como si
+# el sitio estuviera caído. Esto hace que cualquier dirección entre a la
+# aplicación.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Encabezados de seguridad.
+#
+# `DENY` impide que el sitio se muestre dentro de un marco en otra página, que
+# es como se engaña a alguien para que haga clic donde no cree. Aquí importa
+# más que en un sitio cualquiera: quien entra trae sesión de administración.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), payment=()"
+
+# La cámara **no** se apaga: recepción la usa para leer la credencial de la
+# alumna, y el navegador ya le pide permiso a quien está ahí.
+
+# Los archivos con huella en el nombre nunca cambian de contenido, así que se
+# pueden guardar para siempre. `index.html` no, o el navegador seguiría
+# sirviendo la versión anterior después de publicar.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

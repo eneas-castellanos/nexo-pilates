@@ -91,3 +91,28 @@ Mientras `VITE_MODO` sea `local`, la app guarda todo en el navegador aunque la b
 exista: el adaptador que la usa se escribe en la Etapa 5. Por eso levantar la base no
 cambia nada de lo que se ve, y no hay prisa por publicar.
 
+## Cómo se publica (13-dic-2026)
+
+La configuración del despliegue vive en **`netlify.toml`**, versionado, no solo en el panel.
+Antes estaba únicamente en el panel, y eso tiene un problema: si alguien la cambia o se
+reconecta el sitio, nadie se entera hasta que la aplicación sale mal publicada.
+
+Lo que fija el archivo: el comando (`npm run build`), la carpeta (`dist`), **`VITE_MODO=supabase`**,
+la versión de Node, el redirect de una sola página y los encabezados de seguridad.
+
+Lo que **tiene** que estar en el panel de Netlify, porque no va en el repositorio:
+
+| Variable | Valor |
+|---|---|
+| `VITE_SUPABASE_URL` | la URL del proyecto |
+| `VITE_SUPABASE_LLAVE_PUBLICA` | la llave publicable |
+
+No es por secreto —la llave publicable viaja dentro de la aplicación y lo que protege los datos
+es la RLS—: es para poder apuntar a otro proyecto de Supabase sin tocar el código.
+
+Si faltan, el sitio **no se queda en blanco**: dice qué variable falta y que avisen a quien
+administra el sitio. Eso está en `src/services/supabase.js`.
+
+En Supabase, *Authentication → URL Configuration*, la **Site URL** debe ser
+`https://nexopfhub.netlify.app`. Es lo que hace que el enlace de recuperación de contraseña
+regrese al sitio; sin ella, quien olvide su contraseña se queda fuera.
