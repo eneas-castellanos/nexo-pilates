@@ -2,10 +2,11 @@ import { useState, useEffect } from "react";
 import { ProveedorSesion, useSesion } from "./auth/sesion.jsx";
 import { ProveedorToast } from "./ui/Toast.jsx";
 import { ProveedorModal } from "./ui/Modal.jsx";
-import { useAlmacen } from "./datos/almacen.js";
+import { useAlmacen, useEstadoAlmacen, almacen, ES_LOCAL } from "./datos/almacen.js";
 import { calcAlertas, colores as leerColores, puedeVer } from "./datos/consultas.js";
 import { CLAVES } from "./datos/modulos.js";
 import { aplicarTema } from "./datos/tema.js";
+import Icono from "./ui/Icono.jsx";
 import Login from "./vistas/Login.jsx";
 import NuevaPassword from "./vistas/NuevaPassword.jsx";
 import Layout from "./vistas/admin/Layout.jsx";
@@ -80,9 +81,38 @@ function Admin() {
   );
 }
 
+/* Cada cuánto se vuelve a mirar la base.
+ *
+ * La aplicación es colaborativa: alguien más está capturando al mismo tiempo
+ * desde el mostrador o desde su casa. Un minuto es suficiente para un estudio
+ * —no es un tablero de bolsa— y no castiga la batería de la tableta. Lo que
+ * de verdad impide que dos personas se peleen un lugar no es esto, es el
+ * candado de la base. */
+const CADA = 60_000;
+
 function Raiz() {
   const { sesion, cargando, poniendoPassword } = useSesion();
   const t = useAlmacen();
+  const est = useEstadoAlmacen();
+  const perfilId = sesion ? sesion.perfil_id : null;
+
+  /* Traer el estudio al entrar, y soltarlo al salir: quien use esta
+     computadora después no hereda lo que vio el anterior. */
+  useEffect(() => {
+    if (ES_LOCAL) return;
+    if (perfilId) almacen.conectar();
+    else almacen.desconectar();
+  }, [perfilId]);
+
+  /* Lo que capturan los demás. También al volver a la pestaña, que es cuando
+     de verdad importa: se vuelve del teléfono y se quiere ver lo de ahora. */
+  useEffect(() => {
+    if (ES_LOCAL || !perfilId) return;
+    const reloj = setInterval(() => almacen.refrescar(), CADA);
+    const alVolver = () => { if (document.visibilityState === "visible") almacen.refrescar(); };
+    document.addEventListener("visibilitychange", alVolver);
+    return () => { clearInterval(reloj); document.removeEventListener("visibilitychange", alVolver); };
+  }, [perfilId]);
   const esAdmin = sesion && sesion.rol === "admin";
   // Los colores son una preferencia del estudio (tabla `config`), no del
   // navegador: se aplican en cuanto el almacén los trae y valen para los tres
@@ -97,13 +127,35 @@ function Raiz() {
      escritorio: viene a poner su contraseña. Primero eso. */
   if (poniendoPassword) return <main className="main"><NuevaPassword /></main>;
   if (!sesion) return <main className="main"><Login /></main>;
+  /* Con sesión pero sin datos todavía: las pantallas dan por hecho que las
+     tablas están, y una a medio traer se vería como un estudio vacío. */
+  if (!est.listo) return <main className="main"><div className="card" style={{ maxWidth: 460, margin: "80px auto" }}>
+    <div className="vacio">{est.error ? "No se pudo traer el estudio" : "Trayendo el estudio…"}</div>
+    {est.error && <p className="pol-nota" style={{ textAlign: "center" }}>{est.error}</p>}
+    {est.error && <div className="pie"><button className="btn" onClick={() => almacen.conectar()}>Reintentar</button></div>}
+  </div></main>;
   if (sesion.rol === "alumno") return <main className="main"><PortalAlumno /></main>;
   if (sesion.rol === "instructor") return <main className="main"><PortalProfesor /></main>;
   /* El kiosko tiene cuenta propia (decisión de Eneas, 13-dic-2026): la tableta
      del mostrador entra con un rol que solo alcanza horario, equipo y
      productos, y no con la sesión de administración. */
   if (sesion.rol === "kiosko") return <main className="main"><Kiosko /></main>;
-  return <Admin />;
+  return <><AvisoGuardado /><Admin /></>;
+}
+
+/* Cuando algo no se guardó, se dice. Es la contraparte honesta de que la
+ * pantalla responda al instante: si el cambio se pintó y luego la base lo
+ * rechazó, callarlo dejaría a alguien creyendo que cobró un pago que no
+ * existe. */
+function AvisoGuardado() {
+  const est = useEstadoAlmacen();
+  if (!est.aviso) return null;
+  return (
+    <div className="aviso-guardado">
+      <Icono n="alerta" t={16} /> <span>{est.aviso}</span>
+      <button className="btn mini sec" onClick={() => almacen.descartarAviso()}>Entendido</button>
+    </div>
+  );
 }
 
 export default function App() {

@@ -529,3 +529,10 @@ body.modo-cliente .main{max-width:920px;margin:0 auto;padding-top:30px}
    no lleva a ninguna dirección: ejecuta algo aquí mismo. */
 .btn-enlace{background:none;border:0;padding:0;font:inherit;color:var(--acento);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 .btn-enlace:hover{opacity:.78}
+
+/* Aviso de que algo no se guardó. Va fijo arriba y por encima de todo: si la
+   pantalla ya pintó el cambio y la base lo rechazó, enterarse no puede
+   depender de en qué pantalla estabas. */
+.aviso-guardado{position:fixed;top:0;left:0;right:0;z-index:9000;display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap;
+  padding:10px 16px;background:var(--rojo-bg);color:var(--rojo);font-size:13.5px;font-weight:600;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.aviso-guardado .btn{flex-shrink:0}
