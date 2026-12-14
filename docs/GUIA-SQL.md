@@ -30,6 +30,19 @@ está hecho, nos saltamos el paso. Lo que sigue asume el caso completo.
 
 ---
 
+## El atajo: los cuatro de un jalón
+
+Si no quieres pegar cuatro veces, está `supabase/correr-10-13.sql`: los cuatro
+archivos en orden y la tabla de comprobación al final, de un solo pegado. El
+resultado son **25 renglones**, uno más que el verificador suelto —el 25 dice
+cuántas categorías quedaron con área asignada, pregunta que allá no cabe porque
+tronaría si lo corres antes del 10—.
+
+Todo corre en una transacción, así que si algo falla no se aplica nada: te
+quedas como estabas y se vuelve a intentar sin pensarlo. Lo que pierdes es
+saber **cuál** de los cuatro falló, y por eso los pasos de abajo siguen siendo
+la forma recomendada si algo sale mal.
+
 ## Paso 1 — `supabase/10-acomodos.sql`
 
 Los acomodos del área funcional, y dónde vive cuánta gente cabe.
