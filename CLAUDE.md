@@ -106,7 +106,10 @@ src/
     admin/Clientes.jsx · ModalPerfil.jsx (ficha, clínico, paquetes, historial) · ModalCliente.jsx (alta/edición, 3 tablas) · ModalVenta.jsx (cupones) · ModalesCompra.jsx (cobro, editar compra/pagos, datos de alta)
 supabase/
   01-schema.sql      esquema normalizado Fase 3: 30 tablas, UUIDs, FKs
-  02-rls.sql         políticas RLS por rol (44), helpers security definer, grants por columna
+  02-rls.sql         66 políticas por rol, 8 helpers security definer, 2 disparadores y 2 vistas
+  03-salas.sql       las dos áreas del estudio y sus posiciones
+  04-pruebas-rls.sql pruebas de la RLS por rol: siembra, 37 comprobaciones, limpieza
+  verificar-esquema.sql  cuenta lo que quedó en la base y dice qué falta o qué sobra
 pruebas/
   contraste-temas.mjs  `npm run prueba:temas`: falla si algún tema de color baja del contraste objetivo
   qr.mjs               `npm run prueba:qr`: estructura y huella del generador de QR
@@ -158,7 +161,12 @@ navegador es un estudio aparte y no hay prueba posible entre varias personas.
 
 1. Andamio Vite + variables de entorno + modo sandbox — **hecha (20-sep-2026)**: capa de datos local, sesión, Inicio, Agenda y modal de clase portados
 2. Esquema (`01-schema.sql`) en Supabase + datos semilla
-3. RLS (`02-rls.sql`) **validada con pruebas** por rol, no a ojo
+3. RLS (`02-rls.sql`) **validada con pruebas** por rol, no a ojo: las pruebas son
+   `04-pruebas-rls.sql`, que entra como anónimo, alumna, instructor y admin y comprueba
+   37 cosas. **Sin columnas recortadas con `grant`**: en Supabase todos entran como
+   `authenticated`, así que un recorte por columna le pega igual al admin. Lo que un rol
+   no debe ver se le quita por fila, y lo que sí necesita de una tabla que no le toca se
+   le da por vista (`alumnos_de_mis_clases`, `profesores_publico`).
 4. Supabase Auth (admin/instructores por invitación; alumnos con verificación por correo). **Cuatro administradores** (Eneas, 13-dic-2026): Lorena, Juan Antonio, Roberto y Eneas, que entra como **super admin**. Los cuatro correos ya están, en `docs/PENDIENTES.md`; no inventar ninguno ni sustituirlos. Va junto con el **acceso por módulos**: el super admin decide qué ve cada quien, en administración y en el portal. Los módulos salen de `GRUPOS` en `src/vistas/admin/Layout.jsx`, para que la pantalla no se desfase del menú. **Apagar un renglón del menú no es seguridad**: lo que protege es la RLS y los grants por columna, así que cada módulo apagado se apaga también en las políticas y se prueba en la Etapa 3. Detalle y forma propuesta en `docs/PENDIENTES.md` → *Acceso por módulos*
 5. Capa de datos: una función por entidad, muere `db`/`guardar()`/`fusionar()`
 6. Vistas por rol — **hecha (20-sep-2026)**: las 16 vistas de administración y los 3 portales están portados conservando la UI. Los portales solo consultan lo que el RLS permitirá a su rol (alumno: lo propio + catálogo público; instructor: sus clases, nombre/teléfono/lugar/bandera de salud de sus alumnos). Ya no existe el flujo "código como contraseña" ni el cambio de contraseña en el portal: eso lo hará Supabase Auth (Etapa 4). Las "visitas" de invitados ya no son una lista aparte: son sus reservas (`reservas.invitado_id`).
