@@ -122,7 +122,7 @@ etapa: hasta que yo los cuente, la Etapa 2 no se cierra.
 
 ### El archivo que NO se corre todavía
 
-`supabase/02-rls.sql` son las 55 políticas de acceso. **No lo corras.** Enciende la
+`supabase/02-rls.sql` son las 66 políticas de acceso. **No lo corras.** Enciende la
 seguridad por fila en las 30 tablas y, como todavía no existe Supabase Auth, dejaría la
 base cerrada para todos, incluida la app. Es la Etapa 3 y va con sus pruebas por rol,
 porque una política con un `or` de más abre todo sin dar ninguna señal.

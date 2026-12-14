@@ -47,7 +47,7 @@ parece a nada de lo que viene. No hay nada que migrar: los datos de hoy son demo
    |---|---|---|---|
    | 1 | `supabase/01-schema.sql` | las 30 tablas, 3 enums, la vista de profesores, los 2 buckets privados y la fila única de `config` | ahora |
    | 2 | `supabase/03-salas.sql` | las dos áreas del estudio con sus ids fijos | ahora, justo después |
-   | 3 | `supabase/02-rls.sql` | las 44 políticas de acceso | **Etapa 3**, con sus pruebas, no ahora |
+   | 3 | `supabase/02-rls.sql` | las 66 políticas de acceso | **Etapa 3**, con sus pruebas, no ahora |
 
    `01` y `03` son idempotentes: se pueden volver a correr sin romper nada. `02` no se
    corre todavía a propósito: enciende RLS en las 30 tablas y, sin Auth, deja la base

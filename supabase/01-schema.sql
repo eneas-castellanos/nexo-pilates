@@ -165,7 +165,7 @@ create or replace view profesores_publico as
 --
 -- `es_super` es el super admin (Eneas, 13-dic-2026): el único que reparte el
 -- acceso por módulos. Es bandera y no un cuarto valor de `rol_usuario` a
--- propósito: las 44 políticas de 02-rls.sql preguntan por `rol = 'admin'` y así
+-- propósito: las políticas de 02-rls.sql preguntan por `rol = 'admin'` y así
 -- ninguna cambia. Quién puede encenderla lo cuida un disparador en 02-rls.sql,
 -- porque una política es por renglón y esto es por columna: sin él, cualquier
 -- admin se haría super a sí mismo y el reparto de módulos sería decorativo.

@@ -90,6 +90,8 @@ drop trigger if exists perfiles_super on perfiles;
 create trigger perfiles_super before insert or update on perfiles
   for each row execute function solo_super_reparte_super();
 
+revoke execute on function solo_super_reparte_super from public, anon;
+
 -- ------------------------------------------------------------
 -- Activar RLS en absolutamente todo
 -- ------------------------------------------------------------
@@ -165,19 +167,42 @@ create policy clientes_alumno_edita on clientes
   for update to authenticated
   using (id = mi_cliente_id()) with check (id = mi_cliente_id());
 
--- El instructor ve solo a quien tiene en sus clases, y solo
--- columnas no sensibles (ver GRANT de columnas más abajo).
-create policy clientes_instructor_lee on clientes
-  for select to authenticated
-  using (auth_rol() = 'instructor' and es_mi_alumno(id));
-
--- Restricción a nivel de COLUMNA: aunque la fila sea visible, el
--- instructor no puede seleccionar CURP, RFC ni datos fiscales.
-revoke select on clientes from authenticated;
-grant select (id, codigo, nombre, telefono, email, fecha_nac,
-              emer_nombre, emer_tel, foto_path, activo)
-  on clientes to authenticated;
+-- El instructor NO lee esta tabla. Ni una fila, ni una columna.
+--
+-- Aquí estuvo el error que encontró la prueba de la Etapa 3: antes había una
+-- política que le dejaba ver a sus alumnos y un `grant` por columna para
+-- taparle CURP y RFC. El `grant` por columna no distingue instructor de
+-- admin —en Supabase todo el mundo entra como `authenticated`—, así que
+-- recortaba la tabla para TODOS: el admin se quedaba sin CURP, sin RFC, sin
+-- datos de facturación y sin notas, y nadie, ni la propia alumna, podía leer
+-- `qr_token`, que es lo que lleva la credencial. Seis pantallas rotas por una
+-- medida pensada para una sola.
+--
+-- Lo que el instructor necesita se lo da la vista `alumnos_de_mis_clases`,
+-- más abajo: columnas elegidas a mano, filas filtradas por sus clases. La
+-- tabla queda para el admin y para la dueña de la ficha.
 grant select on clientes to service_role;
+
+-- Campos que no son de la alumna aunque la ficha sea suya: su código, el
+-- token de su credencial y la baja. Una política es por renglón y esto es por
+-- columna, así que va con disparador. Mismo patrón que `perfiles.es_super`.
+create or replace function clientes_campos_reservados() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  if auth.uid() is null or es_admin() then return new; end if;
+  if new.codigo is distinct from old.codigo
+     or new.qr_token is distinct from old.qr_token
+     or new.activo is distinct from old.activo then
+    raise exception 'El código, la credencial y la baja los cambia administración';
+  end if;
+  return new;
+end $$;
+
+drop trigger if exists clientes_reservados on clientes;
+create trigger clientes_reservados before update on clientes
+  for each row execute function clientes_campos_reservados();
+
+revoke execute on function clientes_campos_reservados from public, anon;
 
 -- ------------------------------------------------------------
 -- clientes_clinico — el bloque más sensible. Admin y el propio
@@ -213,20 +238,47 @@ create policy alerta_lectura on clientes_alerta_salud
 
 -- ------------------------------------------------------------
 -- profesores — la nómina (pago_tipo, pago_monto) es solo de admin.
+-- Mismo arreglo que en `clientes`: el recorte por columna cegaba también al
+-- admin, que es quien paga la nómina desde *Reportes → Pago al personal*.
+-- La tabla queda para el admin y para el propio instructor —que tiene todo
+-- el derecho de ver cuánto gana—; la agenda lee la vista `profesores_publico`.
 -- ------------------------------------------------------------
 create policy profesores_admin on profesores
   for all to authenticated using (es_admin()) with check (es_admin());
-create policy profesores_lectura on profesores
-  for select to authenticated using (activo or es_admin());
+create policy profesores_lee_propio on profesores
+  for select to authenticated using (id = mi_profesor_id());
 create policy profesores_edita_propio on profesores
   for update to authenticated
   using (id = mi_profesor_id()) with check (id = mi_profesor_id());
 
-revoke select on profesores from authenticated;
-grant select (id, codigo, nombre, especialidades, telefono, fecha_nac,
-              color, bio, foto_path, activo)
-  on profesores to authenticated;
 grant select on profesores to service_role;
+
+-- ------------------------------------------------------------
+-- Las dos vistas que sustituyen a los `grant` por columna.
+--
+-- Son `security_invoker = false`, es decir, se ejecutan con los permisos de
+-- quien las creó y por eso no vuelven a pasar por la RLS de la tabla: el
+-- filtro lo pone la vista misma, en su `where`. Lo que no está en el `select`
+-- no existe para quien la consulta, y eso no depende de acordarse de nada.
+-- ------------------------------------------------------------
+
+-- Lo que el instructor ve de sus alumnos: nombre para pasar lista, teléfono
+-- por si hay que avisarle algo, foto para reconocerla. Nada más. El expediente
+-- clínico sigue estando en otra tabla a la que no entra, y la bandera de salud
+-- la saca de `clientes_alerta_salud`, que sí puede leer.
+create or replace view alumnos_de_mis_clases with (security_invoker = false) as
+  select id, codigo, nombre, telefono, foto_path, activo
+  from clientes
+  where es_mi_alumno(id);
+
+-- Quién imparte qué, para pintar la agenda. Sin nómina.
+create or replace view profesores_publico with (security_invoker = false) as
+  select id, codigo, nombre, especialidades, color, bio, foto_path, activo
+  from profesores
+  where activo or es_admin();
+
+revoke all on alumnos_de_mis_clases, profesores_publico from public, anon;
+grant select on alumnos_de_mis_clases, profesores_publico to authenticated;
 
 -- ------------------------------------------------------------
 -- Catálogo del estudio — lectura para todos, escritura admin.
@@ -322,29 +374,42 @@ create policy cupon_usos_admin on cupon_usos
 create policy cupon_usos_alumno_lee on cupon_usos
   for select to authenticated using (cliente_id = mi_cliente_id());
 
--- Cupones: el alumno necesita validar un código al canjearlo,
--- pero no debe poder listar el catálogo completo de promociones.
+-- Cupones: el alumno necesita validar un código al canjearlo, pero no debe
+-- poder listar el catálogo completo de promociones.
+--
+-- Esa frase estaba escrita aquí desde el principio y la política de abajo
+-- hacía lo contrario: dejaba leer *todos* los cupones vigentes, que es la
+-- lista de promociones entera. Validar un código es preguntar por uno; una
+-- política de select no sabe distinguir las dos cosas, así que el que
+-- pregunta no es el `select`, es esta función.
 create policy cupones_admin on cupones
   for all to authenticated using (es_admin()) with check (es_admin());
-create policy cupones_alumno_vigentes on cupones
-  for select to authenticated
-  using (activo
-         and (desde is null or desde <= current_date)
-         and (hasta is null or hasta >= current_date));
 
--- Dónde vale cada cupón. Sigue a `cupones`, no a `negocios`: el alumno que está
--- canjeando necesita saber si su código sirve en la cafetería, y eso es parte de
--- validar el código. Pero solo lo lee de un cupón que ya pudo ver, y la lista
--- completa de promociones sigue siendo del admin.
+create or replace function cupon_por_codigo(cod text)
+returns table (id uuid, nombre text, codigo text, tipo tipo_cupon,
+               valor numeric, una_vez_por_alumno boolean, solo_cumple boolean,
+               negocios uuid[])
+language sql stable security definer set search_path = public as $$
+  select c.id, c.nombre, c.codigo, c.tipo, c.valor,
+         c.una_vez_por_alumno, c.solo_cumple,
+         coalesce(array(select cn.negocio_id from cupon_negocios cn
+                        where cn.cupon_id = c.id), '{}')
+  from cupones c
+  where upper(c.codigo) = upper(trim(cod))
+    and c.activo
+    and (c.desde is null or c.desde <= current_date)
+    and (c.hasta is null or c.hasta >= current_date)
+    and (c.limite is null or c.usados < c.limite)
+$$;
+
+revoke execute on function cupon_por_codigo from public, anon;
+grant execute on function cupon_por_codigo to authenticated;
+
+-- Dónde vale cada cupón. La tabla queda para administración: el alumno recibe
+-- los negocios dentro de la respuesta de `cupon_por_codigo`, del cupón que ya
+-- escribió, y no de una lista que pueda recorrer.
 create policy cupon_negocios_admin on cupon_negocios
   for all to authenticated using (es_admin()) with check (es_admin());
-create policy cupon_negocios_leer on cupon_negocios
-  for select to authenticated
-  using (exists (select 1 from cupones c
-                 where c.id = cupon_negocios.cupon_id
-                   and c.activo
-                   and (c.desde is null or c.desde <= current_date)
-                   and (c.hasta is null or c.hasta >= current_date)));
 
 -- ------------------------------------------------------------
 -- Invitados — el alumno gestiona los que él invitó.
