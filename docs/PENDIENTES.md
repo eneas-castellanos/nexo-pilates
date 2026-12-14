@@ -182,6 +182,13 @@ Demo de 57 minutos **con transcripción y grabación** de **Fitune** (`fitune.io
 Fitune mira hacia afuera —sitio web, app de marca, pasarela, campañas, prospectos, rachas— y su operación interna es la más floja de las tres: **no lleva inventario**, **no tiene credencial con QR** (el coach marca la asistencia a mano; Eneas lo preguntó y se lo dijeron) y no se le vio expediente clínico. Lo accionable:
 
 - [ ] **Tasa de asistencia del estudio, y su costo en dinero.** Fitune la muestra como cifra —318 reservas, 258 asistencias, 81.13%— y el vendedor hizo la cuenta que convence a un socio: 60 faltas × $420 = **$25,000 al mes que no se cobraron**. Nexo ya guarda cada reserva y cada falta y tiene el % por alumna; falta el del estudio y la traducción a pesos. No toca el esquema. (1-dic-2026)
+> **Los SQL esperan a que Eneas esté en la computadora** (14-dic-2026, dicho desde el celular):
+> *«no tengo acceso al SQL… déjalo pendiente hasta que te diga que ya estoy en la computadora»*.
+> Son tres y van en orden: **10** (acomodos, catálogo y `categorias.sala_id`), **11** (camas fuera
+> de servicio) y los de la Etapa 4 que siguen pendientes. Mientras tanto todo lo nuevo funciona
+> **solo en el sandbox**; contra Supabase la app pediría tablas y columnas que no existen, así que
+> no publicar nada de esto hasta que se corran.
+
 - [ ] **Correr `supabase/11-bloqueos.sql`** en el SQL Editor. Crea `lugares_bloqueados`, que es
   cómo se saca de servicio una cama descompuesta. Correrlo después del 10. Debe decir
   «bloqueos listos · 1 · 2». (14-dic-2026)
