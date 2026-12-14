@@ -3,6 +3,7 @@ import * as q from "../../datos/consultas.js";
 import { fmtFecha, hm } from "../../utiles.js";
 import Icono from "../../ui/Icono.jsx";
 import Maniqui from "../../ui/Maniqui.jsx";
+import Cama from "../../ui/Cama.jsx";
 
 // El plano se dibuja a escala desde las medidas en metros de datos/estudio.js: cada lugar
 // se coloca por coordenada, no por casilla de rejilla, para que se vea como el estudio.
@@ -15,39 +16,55 @@ const escalaDe = (sala, mini, ancho) => (ancho || (mini ? ANCHO_MINI : ANCHO_PX)
 /** Un lugar del plano: cama del reformer o estación del área funcional. */
 function Lugar({ t, forma, p, ocupanteId, onElegir, onCaido, mini }) {
   const esc = p.esc;
-  const caja = { left: p.x * esc, top: p.y * esc, width: p.w * esc, height: p.h * esc };
+  const esCama = forma === "cama";
+  const compacto = mini || p.w * esc < 60;   // en cajas angostas solo cabe el número
+
+  /* El nombre va DEBAJO de la cama, no encima (Eneas, 14-dic-2026): *«el
+   * nombre no lo pongas sobre la imagen porque no se ve bien»*. Tenía razón:
+   * sobre el dibujo del aparato, el texto compite con los rieles y los
+   * resortes. Cabe porque entre una cama y la siguiente hay 38 cm de piso
+   * libre, que a la escala del plano son unos 15 píxeles. */
+  const rotulo = esCama && !compacto;
+  const caja = { left: p.x * esc, top: p.y * esc, width: p.w * esc, height: p.h * esc + (rotulo ? 15 : 0) };
   const base = "lugar " + forma + (p.lado === "der" ? " der" : "");
-  const compacto = mini || p.w * esc < 60; // en cajas angostas solo cabe el número
-  // La figura va solo en el área funcional: ahí el lugar es un hueco donde
-  // alguien se para. Una cama de reformer es un aparato, ancho y bajo, y
-  // dibujada como cama dice más que un maniquí apretado dentro.
-  const alto = forma === "estacion" ? Math.min(p.h * esc - (compacto ? 15 : 27), p.h * esc * 0.66) : 0;
-  const fig = l => (alto > 13 ? <Maniqui lleno={l} alto={alto} /> : null);
+
+  // En el área funcional el lugar es un hueco donde alguien se para, así que
+  // ahí va el maniquí de pie. En el reformer la persona va acostada, y eso lo
+  // dibuja la propia cama.
+  const altoFig = esCama ? 0 : Math.min(p.h * esc - (compacto ? 15 : 27), p.h * esc * 0.66);
+  const fig = ll => (altoFig > 13 ? <Maniqui lleno={ll} alto={altoFig} /> : null);
+
+  /** El interior de un lugar, igual para los cuatro estados. */
+  const cuerpo = (ocupada, etiqueta) => esCama ? (<>
+    <div className="cama-caja" style={{ height: p.h * esc }}>
+      <Cama ocupada={ocupada} espejo={p.lado === "der"} simple={compacto} />
+      {!rotulo && <span className="lugar-num cama-num">{p.n}</span>}
+    </div>
+    {rotulo && <div className="cama-pie"><b>{p.n}</b>{etiqueta ? <> · {etiqueta}</> : null}</div>}
+  </>) : (<>
+    {fig(ocupada)}<span className="lugar-num">{p.n}</span>
+    {!compacto && <span className="lugar-nombre">{etiqueta}</span>}
+  </>);
 
   // Fuera de servicio manda sobre todo lo demás: si la cama está descompuesta,
   // da igual que alguien la tuviera apartada. Eso es justo lo que hay que ver.
   const caido = p.inst ? null : q.bloqueoDe(t, p.sala_id, p.n);
   if (caido) {
-    // Clicable solo donde se administra el estudio (`onCaido`). Al reservar no:
-    // ahí un lugar caído es un lugar que no está, y no hay nada que tocar.
     // Si alguien la tenía apartada, su nombre es lo más importante de la
     // pantalla: es a quien hay que mover antes de la clase. Taparlo con el
     // motivo de la avería sería perder justo el dato que obliga a actuar.
     const atrapada = ocupanteId ? (q.cliente(t, ocupanteId) || q.invitado(t, ocupanteId)) : null;
     const tit = "Lugar " + p.n + " fuera de servicio — " + caido.motivo + (caido.nota ? ": " + caido.nota : "") + " · desde " + caido.desde
       + (atrapada ? " · " + atrapada.nombre + " lo tiene apartado: hay que darle otro lugar" : "");
+    const dentro = cuerpo(!!atrapada, atrapada ? "⚠ " + nombreCorto(atrapada) : caido.motivo);
+    // Clicable solo donde se administra el estudio (`onCaido`). Al reservar no:
+    // ahí un lugar caído es un lugar que no está, y no hay nada que tocar.
     return onCaido ? (
       <div role="button" tabIndex={0} className={base + " bloqueado clicable"} style={{ ...caja, cursor: "pointer" }}
         title={tit + " · tócalo para regresarlo a servicio"} onClick={() => onCaido(p.n)}
-        onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onCaido(p.n); } }}>
-        {fig(!!atrapada)}<span className="lugar-num">{p.n}</span>
-        {!compacto && <span className="lugar-nombre">{atrapada ? "⚠ " + nombreCorto(atrapada) : caido.motivo}</span>}
-      </div>
+        onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onCaido(p.n); } }}>{dentro}</div>
     ) : (
-      <div className={base + " bloqueado"} style={caja} title={tit}>
-        {fig(!!atrapada)}<span className="lugar-num">{p.n}</span>
-        {!compacto && <span className="lugar-nombre">{atrapada ? "⚠ " + nombreCorto(atrapada) : caido.motivo}</span>}
-      </div>);
+      <div className={base + " bloqueado"} style={caja} title={tit}>{dentro}</div>);
   }
 
   if (p.inst) return (
@@ -63,8 +80,7 @@ function Lugar({ t, forma, p, ocupanteId, onElegir, onCaido, mini }) {
     return (
       <div className={base + " ocupado"} style={caja}
         title={(per ? per.nombre : "Ocupado") + (inv ? " — Invitado de " + (anfitrion ? anfitrion.nombre : "—") : "")}>
-        {fig(true)}<span className="lugar-num">{p.n}</span>
-        {!compacto && <span className="lugar-nombre">{inv && <Icono n="invitados" t={12} />}{inv ? " " : ""}{nombreCorto(per) || "Ocupado"}</span>}
+        {cuerpo(true, <>{inv && <Icono n="invitados" t={12} />}{inv ? " " : ""}{nombreCorto(per) || "Ocupado"}</>)}
       </div>);
   }
 
@@ -72,12 +88,12 @@ function Lugar({ t, forma, p, ocupanteId, onElegir, onCaido, mini }) {
     <div role="button" tabIndex={0} className={base + " libre clicable"} style={caja} title={"Apartar el lugar " + p.n}
       onClick={() => onElegir(String(p.n))}
       onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onElegir(String(p.n)); } }}>
-      {fig(false)}<span className="lugar-num">{p.n}</span>{!compacto && <span className="lugar-nombre">Libre</span>}
+      {cuerpo(false, "Libre")}
     </div>);
 
   return (
     <div className={base + " libre"} style={caja} title={"Lugar " + p.n + " — libre"}>
-      {fig(false)}<span className="lugar-num">{p.n}</span>{!compacto && <span className="lugar-nombre">Libre</span>}
+      {cuerpo(false, "Libre")}
     </div>);
 }
 
