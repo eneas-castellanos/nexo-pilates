@@ -46,6 +46,27 @@ Lista viva. Se actualiza al cerrar cada punto (fecha entre paréntesis = cuándo
 - [x] **Etapa 2 cerrada el 13-dic-2026.** El esquema corrió en el proyecto que ya existía (`nidcjjdvmiznzodhwqrq`, organización Eneas, plan Pro), no en uno nuevo: se comprobó que estaba vivo y vacío, así que crear otro habría sido trabajo de más. Eneas corrió `01-schema.sql` con **Run and enable RLS** —el botón del SQL Editor—, luego `03-salas.sql`, y el verificador devolvió los **siete renglones en OK**: 30 tablas, 3 enums, 37 llaves foráneas, 57 índices, 2 buckets privados, 2 áreas del estudio y la fila de config.
   **Lo que apareció de paso**: la cuenta daba 31 y la tabla de más era `estado`, el monolito jsonb de la Fase 2, **sin RLS y legible con la llave publicable** — 5 clientes con teléfono, 4 con bloque clínico y 3 con contraseña guardada, capturados a mano en agosto de 2026. Eneas confirmó que eran pruebas suyas y se borró (`drop table public.estado`). La copia que se bajó para contarla se eliminó enseguida. Lección para el blueprint: **correr un esquema nuevo sobre un proyecto viejo no deja el proyecto limpio**, y lo que sobra puede ser justo lo que no tiene políticas.
   **Cerrado el mismo día**: `.env` y `.env.produccion.local` quedaron con `VITE_SUPABASE_URL`, `VITE_SUPABASE_LLAVE_PUBLICA` —el nombre que el código lee; antes decía `VITE_SUPABASE_ANON_KEY` y no lo leía nadie— y `VITE_MODO=local`, los dos ignorados por git. En Netlify están las tres con el mismo valor y se borró la `VITE_SUPABASE_ANON_KEY` vieja. La llave sigue siendo la del formato antiguo (`eyJ…`), que Supabase retira a principios de 2027: cambiarla por una `sb_publishable_…` es trabajo de la Etapa 5, en los tres lugares a la vez.
+- [x] **Etapa 3 cerrada el 13-dic-2026: la RLS está probada, no revisada.** `02-rls.sql`
+  corrido y `04-pruebas-rls.sql` con **37 de 37 en OK**. Entra como anónimo, alumna,
+  instructor y admin con `auth.uid()` de verdad —tres usuarios en `auth.users`, borrados
+  al final— y comprueba qué alcanza cada uno. Más la prueba del rol anónimo desde fuera,
+  con la llave publicable: las 30 tablas, las 2 vistas y `cupon_por_codigo` responden
+  `42501 permission denied`, y un intento de alta también.
+  **Tres errores que la revisión encontró antes de que tocaran la base**, y que leer el
+  archivo asintiendo no habría encontrado:
+  1. El **recorte por columna** (`revoke select … grant select (cols)`) no distingue roles:
+     en Supabase todos entran como `authenticated`, así que cegaba igual al admin. Dejaba
+     sin CURP, RFC, facturación ni notas a quien las captura, sin nómina a quien la paga y
+     sin `qr_token` a nadie, incluida la dueña de la credencial. Se cambió por la vista
+     `alumnos_de_mis_clases`, y el instructor dejó de leer `clientes` por completo.
+  2. La política de **cupones** decía en su comentario que el alumno no debía listar las
+     promociones y hacía justo lo contrario. Ahora valida su código con `cupon_por_codigo`.
+  3. La **alumna** podía escribir su propio `codigo`, `qr_token` y `activo` al editar su
+     ficha. Lo impide un disparador, como el de `es_super`.
+  **Lo que queda pendiente de esta etapa**, para cuando se decida: separar *qué
+  administrador atiende qué negocio* en las políticas de ventas, egresos, productos y
+  cupones; hoy todos ven todo, como siempre. Y volver a correr el `04` cada vez que se
+  toque una política: para eso el `02` ya es re-ejecutable.
 - [x] Prompt 02 · Test Pack: `02-test-pack.md`, cinco pruebas alrededor de la Etapa 2, sin ejecutar. (20-sep-2026)
 - [ ] Prompts 03 Guardrails → 04 Runbook → 05 Registro → 06 Prueba controlada → 07 Incidentes → 08 Release Gate. (20-sep-2026)
 

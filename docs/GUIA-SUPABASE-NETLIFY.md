@@ -120,12 +120,15 @@ veredicto en `OK` o `REVISAR`.
 **Copia los siete renglones y pégamelos en el chat.** Esa es la lectura de vuelta de la
 etapa: hasta que yo los cuente, la Etapa 2 no se cierra.
 
-### El archivo que NO se corre todavía
+### El archivo de las políticas (ya corrido)
 
-`supabase/02-rls.sql` son las 66 políticas de acceso. **No lo corras.** Enciende la
-seguridad por fila en las 30 tablas y, como todavía no existe Supabase Auth, dejaría la
-base cerrada para todos, incluida la app. Es la Etapa 3 y va con sus pruebas por rol,
-porque una política con un `or` de más abre todo sin dar ninguna señal.
+`supabase/02-rls.sql` son las 66 políticas de acceso. Se corrió el **13-dic-2026** y
+después `04-pruebas-rls.sql`, que entra como anónimo, alumna, instructor y admin y
+comprueba 37 cosas: **37 de 37 en OK**. Esa segunda parte no es un trámite — una política
+con un `or` de más abre todo sin dar ninguna señal, y leer el archivo no lo detecta.
+
+Mientras no exista Auth (Etapa 4), la base solo se abre desde el SQL Editor. Es lo
+esperado: con la llave publicable, las 30 tablas niegan el acceso.
 
 ## 1.3 Sacar la URL y la llave publicable
 

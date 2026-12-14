@@ -47,11 +47,17 @@ parece a nada de lo que viene. No hay nada que migrar: los datos de hoy son demo
    |---|---|---|---|
    | 1 | `supabase/01-schema.sql` | las 30 tablas, 3 enums, la vista de profesores, los 2 buckets privados y la fila única de `config` | ahora |
    | 2 | `supabase/03-salas.sql` | las dos áreas del estudio con sus ids fijos | ahora, justo después |
-   | 3 | `supabase/02-rls.sql` | las 66 políticas de acceso | **Etapa 3**, con sus pruebas, no ahora |
+   | 3 | `supabase/02-rls.sql` | las 66 políticas de acceso, 10 funciones, 2 disparadores y 1 vista | corrido el 13-dic-2026 |
+   | 4 | `supabase/04-pruebas-rls.sql` | nada: comprueba. 37 pruebas por rol, en tres partes | después del 02, cada vez que se toquen las políticas |
 
-   `01` y `03` son idempotentes: se pueden volver a correr sin romper nada. `02` no se
-   corre todavía a propósito: enciende RLS en las 30 tablas y, sin Auth, deja la base
-   cerrada para todos. Primero se comprueba que el esquema quedó bien.
+   Los cuatro se pueden volver a correr sin romper nada: el `02` empieza borrando las
+   políticas de las 30 tablas antes de recrearlas, y el `04` siembra con `on conflict do
+   nothing` y limpia lo suyo al final.
+
+   Mientras no exista Supabase Auth (Etapa 4), la base queda cerrada para todos salvo
+   desde el SQL Editor. Eso es lo correcto y es justo lo que se comprobó: con la llave
+   publicable, las 30 tablas, las 2 vistas y la función de cupones contestan
+   `42501 permission denied`.
 3. **Pasar a Claude la URL y la llave publicable** (botón *Connect*, o *Settings → API
    Keys*): la `sb_publishable_…`, que es la que viaja al navegador. **La `sb_secret_…`
    jamás**: esa vive solo en las variables de la Edge Function (Etapa 8). Supabase retira

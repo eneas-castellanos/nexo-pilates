@@ -160,8 +160,8 @@ desarrollar sin backend, **no** un modo de operación: mientras la app corra as�
 navegador es un estudio aparte y no hay prueba posible entre varias personas.
 
 1. Andamio Vite + variables de entorno + modo sandbox — **hecha (20-sep-2026)**: capa de datos local, sesión, Inicio, Agenda y modal de clase portados
-2. Esquema (`01-schema.sql`) en Supabase + datos semilla
-3. RLS (`02-rls.sql`) **validada con pruebas** por rol, no a ojo: las pruebas son
+2. Esquema (`01-schema.sql`) en Supabase — **hecha (13-dic-2026)**: 30 tablas, 3 enums, 37 llaves foráneas, 57 índices, los 2 buckets privados y las 2 áreas, verificadas leyendo la base de vuelta con `verificar-esquema.sql`
+3. RLS (`02-rls.sql`) **validada con pruebas** por rol, no a ojo — **hecha (13-dic-2026)**, 37 de 37 en OK: las pruebas son
    `04-pruebas-rls.sql`, que entra como anónimo, alumna, instructor y admin y comprueba
    37 cosas. **Sin columnas recortadas con `grant`**: en Supabase todos entran como
    `authenticated`, así que un recorte por columna le pega igual al admin. Lo que un rol
