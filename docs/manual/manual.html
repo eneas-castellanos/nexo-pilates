@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>Nexo Pilates — Manual de uso</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --alabastro:#FAF5EF; --blush:#E8C1C5; --champagne:#F8D1AA;
+  --madera:#AA794D; --ciruela:#3B1C24; --onix:#241F20;
+  --gris:#6E6159; --linea:#E6DDD3;
+  --display:'Cormorant',Georgia,serif; --cuerpo:'Montserrat',-apple-system,sans-serif;
+}
+@page{size:A4;margin:17mm 16mm 16mm}
+@page:first{margin:0}
+*{box-sizing:border-box}
+body{font-family:var(--cuerpo);font-size:10.3pt;line-height:1.62;color:var(--onix);margin:0;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+/* ---------- portada ---------- */
+.portada{height:297mm;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;page-break-after:always;background:var(--alabastro);margin:0;padding:0 30mm}
+.portada .marca{width:116px;margin-bottom:30px}
+.portada h1{font-family:var(--display);font-size:52pt;font-weight:600;letter-spacing:1px;margin:0;color:var(--ciruela);line-height:1.02}
+.portada .sub{font-family:var(--display);font-size:20pt;font-style:italic;color:var(--madera);margin:8px 0 34px}
+.portada .filete{width:62px;height:2.5px;background:var(--madera);border-radius:2px;margin-bottom:34px}
+.portada .quien{font-size:9.6pt;letter-spacing:.4px;color:var(--gris);line-height:1.9}
+.portada .quien b{color:var(--onix);font-weight:600}
+.portada .pie{margin-top:46px;font-size:8.2pt;letter-spacing:1.6px;text-transform:uppercase;color:var(--gris)}
+
+/* ---------- estructura ---------- */
+h2{font-family:var(--display);font-size:25pt;font-weight:600;color:var(--ciruela);margin:0 0 3px;
+  letter-spacing:.3px;page-break-after:avoid;line-height:1.14}
+h2 .num{display:block;font-family:var(--cuerpo);font-size:8pt;font-weight:700;letter-spacing:2.4px;
+  color:var(--madera);text-transform:uppercase;margin-bottom:5px}
+h2 + .entrada{color:var(--gris);font-size:10.4pt;margin:0 0 17px;padding-bottom:13px;
+  border-bottom:1px solid var(--linea);page-break-after:avoid}
+h3{font-family:var(--cuerpo);font-size:11pt;font-weight:700;color:var(--ciruela);margin:19px 0 6px;
+  page-break-after:avoid;letter-spacing:.1px}
+h4{font-family:var(--cuerpo);font-size:9.6pt;font-weight:700;color:var(--madera);margin:15px 0 4px;
+  text-transform:uppercase;letter-spacing:1.1px;page-break-after:avoid}
+p{margin:0 0 9px}
+.seccion{page-break-before:always}
+b,strong{font-weight:600;color:var(--ciruela)}
+em{font-style:italic;color:var(--madera);font-weight:500}
+
+/* ---------- índice ---------- */
+.indice{page-break-after:always}
+.indice ol{list-style:none;padding:0;margin:22px 0 0;counter-reset:s}
+.indice li{counter-increment:s;padding:9px 0;border-bottom:1px solid var(--linea);display:flex;gap:13px;align-items:baseline}
+.indice li::before{content:counter(s,decimal-leading-zero);font-size:8.6pt;font-weight:700;color:var(--madera);letter-spacing:1px;min-width:24px}
+.indice .t{font-weight:600;font-size:10.6pt}
+.indice .d{color:var(--gris);font-size:9.3pt;margin-left:auto;text-align:right;max-width:56%}
+
+/* ---------- piezas ---------- */
+figure{margin:14px 0 16px;page-break-inside:avoid}
+figure img{width:100%;border:1px solid var(--linea);border-radius:7px;display:block}
+figcaption{font-size:8.7pt;color:var(--gris);margin-top:6px;font-style:italic;text-align:center}
+
+.nota{background:var(--alabastro);border-left:3px solid var(--madera);padding:11px 14px;margin:13px 0;
+  font-size:9.7pt;page-break-inside:avoid;border-radius:0 6px 6px 0}
+.nota .tit{font-weight:700;color:var(--ciruela);display:block;margin-bottom:3px;font-size:9.2pt;
+  text-transform:uppercase;letter-spacing:1px}
+.ojo{background:#FDF2F3;border-left:3px solid #B23A2B}
+.ojo .tit{color:#B23A2B}
+
+ul,ol.pasos{margin:7px 0 11px;padding-left:19px}
+li{margin-bottom:5px}
+ol.pasos{counter-reset:p;list-style:none;padding-left:0}
+ol.pasos li{counter-increment:p;padding-left:30px;position:relative;margin-bottom:9px}
+ol.pasos li::before{content:counter(p);position:absolute;left:0;top:0;width:20px;height:20px;
+  background:var(--ciruela);color:var(--alabastro);border-radius:50%;font-size:8.6pt;font-weight:700;
+  display:flex;align-items:center;justify-content:center}
+
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:9.5pt;page-break-inside:avoid}
+th{text-align:left;font-size:8.2pt;text-transform:uppercase;letter-spacing:1.1px;color:var(--madera);
+  border-bottom:1.5px solid var(--madera);padding:6px 9px 5px;font-weight:700}
+td{padding:7px 9px;border-bottom:1px solid var(--linea);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td:first-child{font-weight:600;color:var(--ciruela);white-space:nowrap}
+
+.chip{display:inline-block;background:var(--champagne);color:var(--onix);border-radius:20px;
+  padding:1px 9px;font-size:8.4pt;font-weight:600;letter-spacing:.3px}
+.chip.b{background:var(--blush)}
+.cierre{margin-top:26px;padding-top:15px;border-top:1px solid var(--linea);font-size:9.2pt;color:var(--gris);text-align:center}
+</style>
+</head>
+<body>
+
+<div class="portada">
+  <img class="marca" src="img/logo.svg" alt="Nexo Pilates">
+  <h1>Manual de uso</h1>
+  <div class="sub">La aplicación del estudio</div>
+  <div class="filete"></div>
+  <div class="quien">
+    Para <b>Lorena</b>, <b>Juan Antonio</b> y <b>Roberto</b><br>
+    Administración de Nexo Pilates
+  </div>
+  <div class="pie">Diciembre 2026 · Versión 2.0 · Artica Digital</div>
+</div>
+
+<div class="indice">
+  <h2><span class="num">Contenido</span>Qué hay en este manual</h2>
+  <p class="entrada">Las primeras tres secciones alcanzan para empezar a usar la aplicación hoy. Las demás se leen cuando hagan falta.</p>
+  <ol>
+    <li><span class="t">Cómo entrar</span><span class="d">La liga, su cuenta y qué hacer si se olvida la contraseña</span></li>
+    <li><span class="t">Antes de nada: cargar el estudio</span><span class="d">El orden importa, y hay uno solo que funciona</span></li>
+    <li><span class="t">La pantalla de inicio</span><span class="d">Lo que hay que atender hoy</span></li>
+    <li><span class="t">La agenda y las clases</span><span class="d">Crear, repetir, pasar lista</span></li>
+    <li><span class="t">El mostrador</span><span class="d">Quién llegó y cómo se registra</span></li>
+    <li><span class="t">Las alumnas</span><span class="d">Ficha, expediente clínico y credencial</span></li>
+    <li><span class="t">Paquetes y clases</span><span class="d">Qué se descuenta, cuándo se devuelve</span></li>
+    <li><span class="t">Vender y cobrar</span><span class="d">Punto de venta, productos y pagos</span></li>
+    <li><span class="t">El dinero del estudio</span><span class="d">Gastos, nómina y estado de resultados</span></li>
+    <li><span class="t">Avisos y reglamento</span><span class="d">Lo que la alumna lee, armado solo</span></li>
+    <li><span class="t">Quién ve qué</span><span class="d">Repartir los módulos entre ustedes</span></li>
+    <li><span class="t">Lo que todavía no funciona</span><span class="d">Para que no lo busquen</span></li>
+    <li><span class="t">Qué ve la alumna y qué ve el instructor</span><span class="d">Las otras dos puertas de la aplicación</span></li>
+    <li><span class="t">Cuando algo falle</span><span class="d">Qué mandarnos para poder arreglarlo</span></li>
+  </ol>
+</div>
+
+<div class="seccion">
+<h2><span class="num">Sección 01</span>Cómo entrar</h2>
+<p class="entrada">La aplicación vive en internet. No hay nada que instalar.</p>
+
+<p>Se entra desde cualquier navegador, en <b>nexopfhub.netlify.app</b>. Funciona igual en la computadora del estudio, en la de su casa, en el celular y en la tableta del mostrador.</p>
+
+<p>Su usuario es <b>su correo electrónico</b>, el mismo al que les llegó este manual. La contraseña se las mandó Eneas por WhatsApp.</p>
+
+<h3>Lo importante de entender el primer día</h3>
+<p>Todo lo que uno captura, los demás lo ven. No hay copias ni versiones: hay un solo estudio, guardado en un servidor, y las tres cuentas miran lo mismo. Si Lorena da de alta una alumna por la mañana, Juan Antonio la encuentra por la tarde desde su casa sin que nadie tenga que mandar nada.</p>
+
+<p>Eso también quiere decir que <b>lo que se borra, se borra para todos</b>. No hay papelera.</p>
+
+<h3>Si se olvida la contraseña</h3>
+<p>En la pantalla de entrada hay un enlace, <em>¿Olvidaste tu contraseña?</em>. Se teclea el correo y llega un mensaje con una liga para poner una nueva. La liga sirve una vez y caduca.</p>
+
+<div class="nota">
+  <span class="tit">La aplicación nunca pide la contraseña por WhatsApp ni por correo</span>
+  Si alguna vez reciben un mensaje que parece del estudio pidiéndoles su contraseña, no es de la aplicación. Nadie de Artica se las va a pedir nunca, y nosotros no podemos verlas.
+</div>
+
+<h3>Cerrar sesión</h3>
+<p>Hasta abajo del menú de la izquierda. Es importante en la tableta del mostrador, que está a la vista de cualquiera: quien quede dentro de esa sesión puede hacer todo lo que puede hacer su dueño.</p>
+</div>
+
+<div class="seccion">
+<h2><span class="num">Sección 02</span>Antes de nada: cargar el estudio</h2>
+<p class="entrada">El estudio arranca vacío a propósito. Nadie inventó sus precios ni sus clases por ustedes.</p>
+
+<p>Hay un orden que importa, porque cada cosa se apoya en la anterior. Si lo saltan, la aplicación les va a pedir algo que todavía no existe.</p>
+
+<ol class="pasos">
+  <li><b>Catálogo de clases.</b> Primero las categorías —Reformer, Mat, lo que el estudio venda— y dentro de cada una sus subcategorías, que son los tipos de clase que aparecen en la agenda. <em>Estudio → Catálogo clases</em>.</li>
+  <li><b>Profesores.</b> Cada instructor con su nombre, su teléfono, su correo y lo que se le paga por clase. Ese último dato es el que alimenta la nómina. <em>Personas → Profesores</em>.</li>
+  <li><b>Paquetes.</b> Lo que una alumna puede comprar: cuántas clases trae, cuánto cuesta y en cuántos días vence. <em>Estudio → Paquetes de clases</em>.</li>
+  <li><b>Productos</b>, si venden algo en el mostrador: calcetas, agua, playeras. <em>Ventas → Productos</em>.</li>
+  <li><b>Alumnas.</b> Ya con lo anterior cargado, cada alta puede comprar un paquete el mismo día. <em>Personas → Alumnos</em>.</li>
+  <li><b>Clases en la agenda.</b> Hasta el final, porque una clase necesita un tipo, un instructor y un área. <em>Agenda → Nueva clase</em>.</li>
+</ol>
+
+<p>Las <b>áreas del estudio</b> ya están cargadas con sus dos salones y sus lugares. Si cambian de acomodo, se editan en <em>Estudio → Áreas del estudio</em>.</p>
+
+<div class="nota">
+  <span class="tit">Carguen datos de verdad desde el primer día</span>
+  Lo que capturen se queda: es el estudio real, no una prueba que luego se borra. Si cargan precios inventados «para probar», alguien va a tener que limpiarlos después, y limpiar reservas y pagos ya enlazados cuesta más trabajo del que parece.
+</div>
+</div>
+
+<div class="seccion">
+<h2><span class="num">Sección 03</span>La pantalla de inicio</h2>
+<p class="entrada">Lo que hay que atender hoy, sin tener que buscarlo.</p>
+
+<figure><img src="img/inicio.jpg" alt="Pantalla de inicio"><figcaption>La pantalla de inicio, con el día, el mes y lo que hay que comunicar</figcaption></figure>
+
+<p>Arriba, <b>el día de hoy</b>: faltas recientes, asistencias que nadie marcó, clases de la jornada y cuánto dinero está por cobrar. Son los cuatro números que deciden si hay que hacer una llamada.</p>
+
+<p>En medio, <b>el mes en números</b>: ingresos, egresos, utilidad y cuántas alumnas tienen paquete activo.</p>
+
+<p>Abajo, <b>lo que hay que comunicar</b>: cumpleaños del mes, paquetes por vencer, pagos pendientes. Cada renglón trae su botón de WhatsApp, que abre la conversación con el mensaje ya escrito. <b>Nada se manda solo</b>: ustedes aprietan enviar.</p>
+
+<h3>El número rojo junto a «Inicio»</h3>
+<p>Es la cuenta de cosas que piden atención. Baja cuando se atienden, no cuando se leen.</p>
+</div>
+
+<div class="seccion">
+<h2><span class="num">Sección 04</span>La agenda y las clases</h2>
+<p class="entrada">El corazón de la operación. Todo lo demás cuelga de aquí.</p>
+
+<figure><img src="img/agenda.jpg" alt="Agenda semanal"><figcaption>La semana. Cada color es un instructor; el número dice cuántos lugares quedan</figcaption></figure>
+
+<p>Se puede ver por <b>día, semana, mes, año u ocupación</b>. La vista de ocupación es la que dice qué horarios se llenan y cuáles no: sirve para decidir qué clase mover o quitar.</p>
+
+<h3>Crear clases</h3>
+<p>El botón <em>+ Nueva clase</em> pide el tipo, el instructor, el área, el día y la hora. Se pueden crear varias de un golpe: si la clase se repite los lunes y miércoles durante ocho semanas, se captura una vez.</p>
+
+<h3>Pasar lista</h3>
+<p>Al hacer clic en una clase se abre su detalle, que es donde pasa casi todo.</p>
+
+<figure><img src="img/clase.jpg" alt="Detalle de una clase"><figcaption>El detalle de una clase: pre-registro, invitados y la lista con su estado</figcaption></figure>
+
+<p>Una reserva pasa por estos estados:</p>
+
+<table>
+<tr><th>Estado</th><th>Qué significa</th></tr>
+<tr><td>Pre-registro</td><td>Está apartada pero sin confirmar. El crédito ya se descontó.</td></tr>
+<tr><td>Confirmada</td><td>La alumna dijo que sí viene.</td></tr>
+<tr><td>Asistió</td><td>Vino. Se marca al terminar la clase.</td></tr>
+<tr><td>Faltó</td><td>No vino y no avisó. Cuenta como falta en su historial.</td></tr>
+<tr><td>Cancelada</td><td>Avisó. Si se le devuelve el crédito depende de la regla del estudio.</td></tr>
+</table>
+
+<p>Si la clase se llena, las demás entran en <b>lista de espera</b>. Cuando alguien cancela, se sube a la primera de la fila desde esa misma pantalla.</p>
+
+<h3>Invitados</h3>
+<p>Una alumna puede traer a alguien. El invitado se agenda desde aquí y tiene un tope de clases: pasado ese número, hay que darlo de alta como alumna. El tope se configura en <em>Sistema → Respaldo → Reglas del estudio</em>.</p>
+
+<div class="nota">
+  <span class="tit">Marcar la asistencia no es opcional</span>
+  De ahí salen las faltas, las alertas de inasistencia y la nómina del instructor. Una clase sin lista pasada aparece en el inicio como pendiente, y no se arregla sola.
+</div>
+</div>
+
+<div class="seccion">
+<h2><span class="num">Sección 05</span>El mostrador</h2>
+<p class="entrada">Registrar quién llegó, en dos segundos y sin preguntar el nombre.</p>
+
+<figure><img src="img/recepcion.jpg" alt="Pantalla de recepción"><figcaption>Recepción: la cámara a la izquierda, los que faltan por llegar a la derecha</figcaption></figure>
+
+<p>Cada alumna tiene una <b>credencial con código QR</b> en su teléfono. Se escanea con la cámara y la llegada queda registrada con su hora exacta.</p>
+
+<p>Hay tres maneras de registrar una llegada, y las tres valen igual:</p>
+
+<table>
+<tr><th>Cómo</th><th>Cuándo se usa</th></tr>
+<tr><td>Escanear</td><td>Lo normal. La alumna muestra su credencial.</td></tr>
+<tr><td>Por código</td><td>Si trae el teléfono descargado. Se teclea su código de cuatro dígitos.</td></tr>
+<tr><td>De la lista</td><td>Se aprieta <em>Llegó</em> junto a su nombre.</td></tr>
+</table>
+
+<p>Si la cámara no se puede usar —el navegador no la deja, o la tableta no tiene—, la pantalla lo dice y quedan las otras dos.</p>
+
+<h3>La credencial</h3>
+<p>Se genera desde la ficha de cada alumna, en la pestaña <em>Credencial</em>, y se le manda como imagen. En el celular se abre directo la hoja de compartir, así que se le puede enviar por WhatsApp sin pasos de más.</p>
+
+<p>Si una alumna pierde el teléfono o le preocupa que alguien tenga su credencial, se puede <b>regenerar</b>: la anterior deja de servir en ese momento.</p>
+</div>
+
+<div class="seccion">
+<h2><span class="num">Sección 06</span>Las alumnas</h2>
+<p class="entrada">La ficha completa de cada persona, y la parte delicada que no todos ven.</p>
+
+<figure><img src="img/alumnos.jpg" alt="Lista de alumnos"><figcaption>La lista: quién tiene paquete activo, cuántas clases le quedan y cuándo vence</figcaption></figure>
+
+<p>La lista se busca por nombre, teléfono o código. Cada renglón dice de un vistazo si tiene paquete y cuánto le queda, que es lo que suele preguntarse en el mostrador.</p>
+
+<h3>El alta</h3>
+<p>Al dar de alta a alguien se piden sus datos de contacto, los de facturación si los quiere, y su <b>historia clínica</b>. Terminado el alta, la aplicación abre directo su credencial para mandársela.</p>
+
+<figure><img src="img/ficha.jpg" alt="Ficha de una alumna"><figcaption>La ficha, con la historia clínica y el mapa del cuerpo</figcaption></figure>
+
+<h3>El mapa del cuerpo</h3>
+<p>Las lesiones, dolores y cirugías se marcan sobre una figura, de frente y de espalda. Cada marca lleva su lado, su tipo y una nota.</p>
+
+<div class="nota">
+  <span class="tit">Izquierda y derecha son las de ella, no las del dibujo</span>
+  De frente, el lado derecho de la alumna se ve a la izquierda de la pantalla. Es la convención médica y es fácil equivocarse el primer día.
+</div>
+
+<p>Los campos de texto de lesiones y operaciones <b>siguen sirviendo</b>: el mapa dice dónde, el texto dice cuándo y cómo.</p>
+
+<h3>Lo que el instructor ve y lo que no</h3>
+<p>El expediente clínico es información sensible y está protegida por ley. <b>El instructor no entra al expediente.</b> Lo que ve es una bandera: <em>«Evitar carga en columna lumbar»</em>, por ejemplo. Suficiente para cuidar a la alumna en el salón, sin exponer su historia médica.</p>
+
+<p>Esto no es una opción del menú que alguien pueda encender: está en el servidor, y por eso vale aunque el instructor entre desde su propio teléfono.</p>
+</div>
+
+<div class="seccion">
+<h2><span class="num">Sección 07</span>Paquetes y clases</h2>
+<p class="entrada">Qué se descuenta al reservar, y en qué casos vuelve.</p>
+
+<h3>Vender un paquete</h3>
+<p>Desde la lista de alumnas, botón <em>Vender paquete</em>, o desde su ficha. Se elige el paquete, se aplica un cupón si lo hay, y se decide si se cobra ahora o queda a deber. Si queda a deber, aparece en <em>Ventas → Pagos</em> como pendiente y en el inicio como dinero por cobrar.</p>
+
+<h3>Qué descuenta una reserva</h3>
+<p>Cada clase reservada descuenta <b>una clase</b> del paquete activo. Si algún día quieren que una clase especial cueste más que otra —un taller, una privada—, se le puede poner un costo distinto en el catálogo; a partir de ahí la aplicación empieza a hablar de <em>créditos</em> en vez de clases, en todas las pantallas, sola.</p>
+
+<div class="nota">
+  <span class="tit">Una clase se paga de un solo paquete</span>
+  Si a una alumna le quedan 2 clases en un paquete y 3 en otro, no se suman. Para reservar algo que cuesta 4, necesita un paquete que alcance por sí solo. Es a propósito: mezclar vigencias y precios de dos compras distintas haría imposible saber qué se consumió de dónde.
+</div>
+
+<h3>Cancelar: el punto que más dudas genera</h3>
+<p>Que el crédito vuelva o no al cancelar <b>lo decide el estudio</b>, no el sistema. Se configura en <em>Sistema → Respaldo → Reglas del estudio</em>, en minutos de anticipación.</p>
+
+<table>
+<tr><th>Si el plazo está en</th><th>Pasa esto</th></tr>
+<tr><td>0 (como viene)</td><td>Nunca se devuelve. Cancelar descuenta la clase, se avise con el tiempo que se avise.</td></tr>
+<tr><td>120, por ejemplo</td><td>Quien cancela con más de dos horas recupera su clase. Quien cancela después, no.</td></tr>
+</table>
+
+<p>Y hay una salida manual: <b>recepción siempre puede devolver el crédito</b>, aunque el plazo ya haya pasado. Es una decisión explícita, se toma en la pantalla de cancelar y queda registrada. Para la alumna que avisó por una urgencia de verdad.</p>
+
+<p>El <b>paquete ilimitado</b> no gasta clases al reservar, así que tampoco hay nada que devolverle. La aplicación lo sabe y no le promete devoluciones que no existen.</p>
+
+<h3>Congelar</h3>
+<p>Un paquete se puede congelar los días que el paquete permita: la vigencia se recorre. Es para viajes y enfermedades, y queda registrado en la compra.</p>
+</div>
+
+<div class="seccion">
+<h2><span class="num">Sección 08</span>Vender y cobrar</h2>
+<p class="entrada">El mostrador, el inventario y el dinero que entra.</p>
+
+<figure><img src="img/pos.jpg" alt="Punto de venta"><figcaption>Punto de venta: se toca el artículo y se arma el ticket</figcaption></figure>
+
+<p>Se venden <b>productos</b> y también <b>paquetes de clases</b>, desde la misma pantalla. Se puede aplicar un cupón, elegir la forma de pago y asignar la venta a una alumna o dejarla como venta al público.</p>
+
+<p>Un producto agotado aparece en gris y no se puede vender. Las existencias bajan solas con cada venta.</p>
+
+<h3>Entradas de mercancía</h3>
+<p>Cuando llega mercancía nueva se registra en <em>Ventas → Productos</em>, con lo que costó. La aplicación recalcula sola el <b>costo promedio</b> de ese producto, y de ahí sale la utilidad real de cada venta. No hay que teclear el costo a mano: si se hiciera, se perdería la cuenta en cuanto el proveedor cambiara de precio.</p>
+
+<div class="nota">
+  <span class="tit">Comprar mercancía no es un gasto</span>
+  Es cambiar dinero por inventario. El gasto nace cuando se vende, y ahí ya está contado como costo de lo vendido. Por eso las compras de mercancía no se capturan en Egresos: hacerlo contaría el mismo dinero dos veces y la utilidad saldría mal.
+</div>
+
+<h3>Pagos</h3>
+<p>En <em>Ventas → Pagos</em> está lo que falta por cobrar y el historial de lo cobrado. Un pago mal capturado se puede corregir o eliminar, y la compra se recalcula.</p>
+</div>
+
+<div class="seccion">
+<h2><span class="num">Sección 09</span>El dinero del estudio</h2>
+<p class="entrada">Qué se gastó, qué se pagó, y cuánto quedó de verdad.</p>
+
+<figure><img src="img/reportes.jpg" alt="Reportes"><figcaption>El estado de resultados, con sus dos columnas</figcaption></figure>
+
+<h3>Egresos: dos pasos a propósito</h3>
+<p>Registrar un gasto y pagarlo son dos momentos distintos, y la aplicación los separa:</p>
+
+<table>
+<tr><td>Fecha</td><td>Cuándo se causó el gasto. La renta de diciembre es de diciembre, se pague cuando se pague.</td></tr>
+<tr><td>Pagado</td><td>Cuándo salió el dinero. Vacío quiere decir que todavía se debe.</td></tr>
+</table>
+
+<p>Entre uno y otro está lo que el estudio debe. Por eso el estado de resultados muestra <b>dos columnas</b>, <em>estimado</em> y <em>pagado</em>: la primera dice cómo le fue al negocio ese mes, la segunda cuánto dinero salió de la caja.</p>
+
+<p>Los ingresos no llevan ese par porque ya son dinero cobrado. Así, la utilidad con egresos pagados es flujo real y no una mezcla de criterios.</p>
+
+<h3>Nómina</h3>
+<p>En <em>Finanzas → Reportes → Pago al personal</em> está lo que se le debe a cada instructor según las clases que de verdad impartió. Al pagarle se palomea ahí, y el egreso queda marcado como pagado.</p>
+
+<p>Esto es otra razón para marcar la asistencia: una clase sin lista pasada no entra en la nómina.</p>
+
+<h3>Los demás reportes</h3>
+<ul>
+<li><b>Histórico</b> — cómo va el estudio mes contra mes.</li>
+<li><b>Cartera</b> — quién debe y desde cuándo.</li>
+<li><b>Ventas</b> — qué productos se mueven.</li>
+<li><b>Cancelaciones</b> — quién cancela seguido y a qué horas.</li>
+</ul>
+</div>
+
+<div class="seccion">
+<h2><span class="num">Sección 10</span>Avisos y reglamento</h2>
+<p class="entrada">Lo que la alumna lee, sin que nadie tenga que redactarlo dos veces.</p>
+
+<p>En <em>Estudio → Avisos</em> se publican los mensajes que la alumna ve en su portal y en la pantalla del mostrador: un cambio de horario, un taller, el cierre de un puente.</p>
+
+<h3>El reglamento se arma solo</h3>
+<p>Esto es distinto a lo que suele esperarse. El reglamento <b>no se escribe</b>: sale de las reglas que la aplicación ya obedece. Si el plazo de cancelación es de dos horas, el renglón del reglamento dice dos horas. Si mañana lo cambian a cuatro, el reglamento dice cuatro sin que nadie lo toque.</p>
+
+<p>Antes de hacerlo así, el texto era un párrafo escrito a mano, y se desfasaba al primer cambio: la pantalla de cancelar decía una cosa y el reglamento otra. Ahora no pueden contradecirse.</p>
+
+<p>De cada renglón automático se decide si se muestra o no. Y se pueden añadir los <b>propios del estudio</b> —calcetas antiderrapantes, llegar diez minutos antes, vestimenta—, que sí llevan su texto y van después.</p>
+
+<div class="nota ojo">
+  <span class="tit">El aviso de privacidad no está aquí, y hace falta</span>
+  La aplicación guarda CURP, tipo de sangre, alergias y lesiones. Son datos personales sensibles bajo la ley mexicana, y para tratarlos se necesita un aviso de privacidad con su fecha y la constancia de que la alumna lo aceptó. Está pendiente. Mientras no exista, conviene no capturar el expediente clínico de alumnas reales.
+</div>
+</div>
+
+<div class="seccion">
+<h2><span class="num">Sección 11</span>Quién ve qué</h2>
+<p class="entrada">Los tres entran como administradores, pero no todos tienen que ver todo.</p>
+
+<p>En <em>Sistema → Usuarios y accesos</em> se reparten los módulos. Por ejemplo, que solo quien lleva las cuentas vea Reportes y Egresos.</p>
+
+<p>Hay dos reglas, y son opuestas a propósito:</p>
+
+<table>
+<tr><th>Tipo de módulo</th><th>Quién lo ve</th></tr>
+<tr><td>Normal</td><td>Todos, salvo a quien se le quite.</td></tr>
+<tr><td>En beta</td><td>Nadie, salvo a quien se le dé.</td></tr>
+</table>
+
+<p>La segunda sirve para estrenar algo con una sola persona antes de soltarlo a todos.</p>
+
+<div class="nota">
+  <span class="tit">Esconder un renglón del menú no es seguridad</span>
+  Quitarle Reportes a alguien le quita el botón, no el dato. Para lo que de verdad hay que proteger —el expediente clínico, por ejemplo— la protección está en el servidor y no depende del menú. Repartir módulos sirve para que cada quien vea lo suyo y la pantalla no estorbe, no para guardar secretos entre ustedes.
+</div>
+
+<p>El propio módulo de accesos no se puede repartir: lo tiene una sola cuenta. Si cualquiera pudiera entrar ahí, podría quitarle los permisos a los demás.</p>
+</div>
+
+<div class="seccion">
+<h2><span class="num">Sección 12</span>Lo que todavía no funciona</h2>
+<p class="entrada">Para que no lo busquen ni piensen que lo están haciendo mal.</p>
+
+<h3>Invitar por WhatsApp</h3>
+<p>El botón existe en la ficha de cada persona y <b>todavía no sirve</b>. Falta una pieza del servidor. Mientras tanto, las cuentas nuevas las crea Eneas y manda las contraseñas.</p>
+<p>Esto solo afecta a quien necesite <em>entrar</em> a la aplicación. Dar de alta una alumna, venderle un paquete y reservarle clases funciona hoy sin ningún problema; lo que no se le puede dar todavía es su acceso al portal.</p>
+
+<h3>Los avisos automáticos</h3>
+<p>La aplicación detecta faltas, paquetes por vencer y pagos pendientes, y arma el mensaje. <b>Pero no lo manda sola</b>: hay que apretar el botón de WhatsApp. El envío automático está planeado, no hecho.</p>
+
+<h3>La credencial en la cartera del teléfono</h3>
+<p>La credencial se manda como imagen. Meterla en Apple Wallet se evaluó y se dejó para después por costo.</p>
+
+<h3>Lo que ven al mismo tiempo</h3>
+<p>Si Lorena captura algo mientras Juan Antonio tiene la pantalla abierta, él lo verá <b>en menos de un minuto</b>, o de inmediato si cambia de pantalla o recarga. No es instantáneo al segundo, y para un estudio alcanza. Lo que sí está garantizado es que dos personas no pueden apartar el mismo lugar: eso lo impide el servidor.</p>
+</div>
+
+<div class="seccion">
+<h2><span class="num">Sección 13</span>Qué ve la alumna y qué ve el instructor</h2>
+<p class="entrada">La misma aplicación tiene tres puertas, y cada una abre a algo distinto.</p>
+
+<h3>La alumna</h3>
+<p>Entra con su correo y ve <b>solo lo suyo</b>: cuántas clases le quedan, cuándo vence su paquete, las clases disponibles para reservar —eligiendo su lugar en el salón—, confirmar, cancelar, su historial y su credencial.</p>
+<p>No ve a las demás alumnas, ni los precios de costo, ni nada del dinero del estudio.</p>
+
+<h3>El instructor</h3>
+<p>Ve <b>sus</b> clases. Registra su llegada al estudio, pasa lista y ve de cada alumna su nombre, su teléfono, su lugar y la bandera de salud si la tiene. No entra al expediente clínico ni a nada administrativo.</p>
+
+<h3>La pantalla del mostrador</h3>
+<p>La tableta de recepción tiene su propia cuenta, distinta de las de ustedes. Muestra el horario del día, el equipo y los productos, y no puede hacer nada más. Es a propósito: esa pantalla está a la vista de cualquiera que pase, así que lo que puede hacer lo decide el servidor y no un menú escondido.</p>
+<p>Esa misma vista se puede abrir desde su cuenta, en <em>Sistema → Vista alumnos</em>, para revisar cómo se ve.</p>
+</div>
+
+<div class="seccion">
+<h2><span class="num">Sección 14</span>Cuando algo falle</h2>
+<p class="entrada">Van a encontrar cosas. Para eso es esta etapa.</p>
+
+<p>Si algo no se guarda, la aplicación <b>lo dice</b>: aparece una barra roja arriba con el motivo. Eso es importante, porque la pantalla responde al instante y pinta el cambio antes de que el servidor confirme; si el servidor lo rechaza, la barra es la que avisa.</p>
+
+<h3>Qué mandarnos</h3>
+<p>Con estas cuatro cosas casi siempre se puede reproducir el problema:</p>
+<ul>
+<li>En qué pantalla estaban.</li>
+<li>Qué apretaron.</li>
+<li>Qué esperaban que pasara y qué pasó.</li>
+<li>Si salió la barra roja, su texto completo.</li>
+</ul>
+
+<p>Una captura de pantalla vale por las cuatro.</p>
+
+<h3>Antes de reportar, una cosa que arregla la mitad de los casos</h3>
+<p>Recargar la página. Si tienen la pestaña abierta desde hace horas, puede que estén viendo una versión vieja de la aplicación: recargar trae la de ahora y lo que capturaron los demás.</p>
+
+<div class="nota">
+  <span class="tit">Mientras prueban, el estudio es de verdad</span>
+  No hay un modo de ensayo: lo que capturen queda. Eso es bueno —el trabajo de estas semanas no se tira— pero conviene recordarlo antes de borrar algo para ver qué pasa.
+</div>
+
+<div class="cierre">
+  Nexo Pilates · Manual de uso · Diciembre 2026<br>
+  Desarrollo: Artica Digital · eneas@artica.digital
+</div>
+</div>
+
+</body>
+</html>
