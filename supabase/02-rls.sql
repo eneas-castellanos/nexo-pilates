@@ -93,10 +93,16 @@ create trigger perfiles_super before insert or update on perfiles
 revoke execute on function solo_super_reparte_super from public, anon;
 
 -- ------------------------------------------------------------
--- Activar RLS en absolutamente todo
+-- Activar RLS en absolutamente todo, y dejar la mesa limpia primero.
+--
+-- El borrado previo es lo que permite volver a correr este archivo tantas
+-- veces como haga falta mientras se afinan las políticas: sin él, el segundo
+-- intento muere en el primer `create policy` con «ya existe», y uno acaba
+-- borrando a mano lo que debería borrar el script. Solo toca las políticas de
+-- estas 30 tablas; no barre nada que no sea suyo.
 -- ------------------------------------------------------------
 do $$
-declare t text;
+declare t text; p record;
 begin
   foreach t in array array[
     'clientes','clientes_clinico','clientes_zonas','clientes_alerta_salud','profesores','perfiles',
@@ -106,6 +112,10 @@ begin
     'notificaciones_log',
     'modulos','perfiles_modulos','negocios','compras_producto','politicas'
   ] loop
+    for p in select policyname from pg_policies
+             where schemaname = 'public' and tablename = t loop
+      execute format('drop policy if exists %I on public.%I', p.policyname, t);
+    end loop;
     execute format('alter table public.%I enable row level security', t);
     execute format('alter table public.%I force row level security', t);
   end loop;
@@ -266,16 +276,18 @@ grant select on profesores to service_role;
 -- por si hay que avisarle algo, foto para reconocerla. Nada más. El expediente
 -- clínico sigue estando en otra tabla a la que no entra, y la bandera de salud
 -- la saca de `clientes_alerta_salud`, que sí puede leer.
-create or replace view alumnos_de_mis_clases with (security_invoker = false) as
+drop view if exists alumnos_de_mis_clases;
+create view alumnos_de_mis_clases with (security_invoker = false) as
   select id, codigo, nombre, telefono, foto_path, activo
   from clientes
   where es_mi_alumno(id);
 
--- Quién imparte qué, para pintar la agenda. Sin nómina.
-create or replace view profesores_publico with (security_invoker = false) as
-  select id, codigo, nombre, especialidades, color, bio, foto_path, activo
-  from profesores
-  where activo or es_admin();
+-- `profesores_publico` —quién imparte qué, para pintar la agenda, sin nómina—
+-- no se crea aquí: ya existe desde `01-schema.sql`, y de ahí sale. Aquí solo
+-- se le ponen los permisos. Intentar redefinirla desde este archivo fue un
+-- error que la base rechazó de inmediato: `create or replace view` no cambia
+-- los nombres de las columnas de una vista que ya existe. Que exista en el
+-- esquema es lo correcto: una vista es estructura, no permiso.
 
 revoke all on alumnos_de_mis_clases, profesores_publico from public, anon;
 grant select on alumnos_de_mis_clases, profesores_publico to authenticated;
@@ -431,6 +443,11 @@ create policy notif_admin on notificaciones_log
 -- Storage — fotos y permisos médicos
 -- ------------------------------------------------------------
 -- Convención de ruta: '<cliente_id>/<archivo>'
+drop policy if exists fotos_admin      on storage.objects;
+drop policy if exists fotos_propias    on storage.objects;
+drop policy if exists permisos_admin   on storage.objects;
+drop policy if exists permisos_propios on storage.objects;
+
 create policy fotos_admin on storage.objects
   for all to authenticated
   using (bucket_id = 'fotos' and es_admin())
