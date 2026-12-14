@@ -78,10 +78,10 @@ insert into clientes_alerta_salud (cliente_id, tiene_restriccion, nota_breve) va
 
 -- Dinero de la alumna que entra.
 insert into compras (id, cliente_id, nombre_paquete, clases_total, precio) values
-  ('c0rr0000-0000-4000-8000-000000000001', 'c1c10000-0000-4000-8000-000000000001',
+  ('c04a0000-0000-4000-8000-000000000001', 'c1c10000-0000-4000-8000-000000000001',
    'rls-prueba-paquete', 10, 1500) on conflict (id) do nothing;
 insert into pagos (id, compra_id, monto, metodo) values
-  ('9a600000-0000-4000-8000-000000000001', 'c0rr0000-0000-4000-8000-000000000001', 1500, 'efectivo')
+  ('9a600000-0000-4000-8000-000000000001', 'c04a0000-0000-4000-8000-000000000001', 1500, 'efectivo')
   on conflict (id) do nothing;
 
 insert into cupones (id, nombre, codigo, tipo, valor) values
@@ -323,7 +323,7 @@ drop function if exists rls_cuantos(text);
 
 delete from reservas  where id = '4e5e0000-0000-4000-8000-000000000001';
 delete from pagos     where id = '9a600000-0000-4000-8000-000000000001';
-delete from compras   where id = 'c0rr0000-0000-4000-8000-000000000001';
+delete from compras   where id = 'c04a0000-0000-4000-8000-000000000001';
 delete from clases    where id = 'c1a50000-0000-4000-8000-000000000001';
 delete from tipos_clase where id = '71700000-0000-4000-8000-000000000001';
 delete from categorias  where id = 'ca700000-0000-4000-8000-000000000001';
