@@ -791,3 +791,86 @@ export function registrarNomina(profesorId, mes, monto) {
   almacen.insertar("egresos", { ...DEL_ESTUDIO, id: uuid(), fecha: hoyStr(), categoria: "Nómina", monto, metodo: "Transferencia", concepto, creado_en: ahora() });
   return ok("Registrado en egresos");
 }
+
+/* ---- Acceso por módulos (Eneas, 13-dic-2026) ----
+ *
+ * El super admin decide quién ve qué. Dos avisos antes de tocar esto:
+ *
+ * 1. **Esconder un renglón del menú no es seguridad.** Lo que protege de
+ *    verdad es la RLS. Quitarle *Reportes* a alguien le quita el botón, no la
+ *    capacidad de pedir el dato: eso se le quita en las políticas, y se prueba
+ *    con `supabase/04-pruebas-rls.sql`.
+ * 2. El **super admin no se toca a sí mismo**: si pudiera quitarse módulos o
+ *    quitarse el super, el estudio podría quedarse sin nadie que reparta los
+ *    accesos y habría que entrar a la base a arreglarlo.
+ */
+
+const perfilDe = id => (t().perfiles || []).find(p => p.id === id) || null;
+const filaAcceso = (perfilId, modulo) =>
+  (t().perfiles_modulos || []).find(x => x.perfil_id === perfilId && x.modulo === modulo) || null;
+
+/* `perfiles_modulos` tiene llave compuesta y `modulos` se indexa por `clave`:
+   ninguna de las dos entra por `almacen.actualizar`, que busca `id`. */
+const ponerAcceso = (perfilId, modulo, campos) => {
+  almacen.eliminarDonde("perfiles_modulos", x => x.perfil_id === perfilId && x.modulo === modulo);
+  almacen.insertar("perfiles_modulos", { perfil_id: perfilId, modulo, puede_ver: true, puede_editar: true, ...campos });
+};
+const quitarAcceso = (perfilId, modulo) =>
+  almacen.eliminarDonde("perfiles_modulos", x => x.perfil_id === perfilId && x.modulo === modulo);
+
+/**
+ * Enciende o apaga un módulo para una persona.
+ *
+ * Cuando el estado pedido coincide con el que da la ausencia de fila, **se
+ * borra la fila** en vez de escribirla. Así no hay dos maneras de decir lo
+ * mismo, y un módulo que deja de ser beta no se queda con permisos fósiles
+ * repartidos uno por uno.
+ */
+export function verModulo(perfilId, modulo, ve) {
+  const p = perfilDe(perfilId);
+  if (!p) return err("Ese perfil no existe");
+  if (p.es_super) return err("El super admin ve todos los módulos: es quien los reparte");
+  if (!(t().modulos || []).some(m => m.clave === modulo)) return err("Ese módulo no existe");
+
+  const porOmision = !q.moduloEnBeta(t(), modulo);   // lo que pasaría sin fila
+  const fila = filaAcceso(perfilId, modulo);
+  if (ve === porOmision) {
+    quitarAcceso(perfilId, modulo);
+    return ok(ve ? "Módulo visible" : "Módulo oculto");
+  }
+  ponerAcceso(perfilId, modulo, { puede_ver: ve, puede_editar: ve && (fila ? !!fila.puede_editar : true) });
+  return ok(ve ? "Módulo visible" : "Módulo oculto");
+}
+
+/** Dejar un módulo en solo lectura para alguien. Sin ver no hay editar. */
+export function editarModulo(perfilId, modulo, edita) {
+  const p = perfilDe(perfilId);
+  if (!p) return err("Ese perfil no existe");
+  if (p.es_super) return err("El super admin edita todos los módulos");
+  if (!q.puedeVer(t(), { perfil_id: perfilId, es_super: false }, modulo)) return err("Primero hay que dejarle ver el módulo");
+
+  const fila = filaAcceso(perfilId, modulo);
+  const verPorOmision = !q.moduloEnBeta(t(), modulo);
+  if (edita && verPorOmision && (!fila || fila.puede_ver)) {
+    quitarAcceso(perfilId, modulo);   // ver y editar es justo lo que da la ausencia
+    return ok("Puede editar");
+  }
+  ponerAcceso(perfilId, modulo, { puede_ver: fila ? !!fila.puede_ver : verPorOmision, puede_editar: edita });
+  return ok(edita ? "Puede editar" : "Solo lectura");
+}
+
+/**
+ * Marca un módulo como beta, o le quita la marca.
+ *
+ * Esto **invierte quién lo ve**: un módulo normal lo ve todo el mundo salvo a
+ * quien se le quite; uno en beta no lo ve nadie salvo a quien se le dé. Por eso
+ * no es una etiqueta decorativa y por eso lo enciende solo el super admin.
+ */
+export function moduloBeta(modulo, enBeta) {
+  const m = (t().modulos || []).find(x => x.clave === modulo);
+  if (!m) return err("Ese módulo no existe");
+  almacen.upsertPor("modulos", "clave", modulo, { en_beta: !!enBeta, nota: m.nota, desde: m.desde, actualizado_en: ahora() });
+  return ok(enBeta
+    ? "En beta: ahora solo lo ve quien tú elijas"
+    : "Fuera de beta: vuelve a verlo todo el mundo, salvo a quien se lo hayas quitado");
+}

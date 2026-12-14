@@ -45,6 +45,16 @@ alter table perfiles add constraint perfil_coherente check (
   (rol = 'kiosko'     and cliente_id  is null     and profesor_id is null)
 );
 
+-- Cómo se llama quien entra.
+--
+-- Un admin y el kiosko no son ni alumna ni instructor, así que su nombre no
+-- vive en ninguna otra tabla del estudio: sin esta columna, la pantalla de
+-- accesos tendría que llamarlos a todos «Administración» y el super admin no
+-- sabría a quién le está quitando un módulo. Va en `perfiles` y no se lee de
+-- `auth.users`, que solo alcanza la llave secreta y es de la autenticación,
+-- no del negocio.
+alter table perfiles add column if not exists nombre text;
+
 -- ------------------------------------------------------------
 -- El perfil nace al invitar, no al entrar.
 --
@@ -64,12 +74,13 @@ declare
   r text := nullif(new.raw_user_meta_data ->> 'rol', '');
   cl uuid := nullif(new.raw_user_meta_data ->> 'cliente_id', '')::uuid;
   pr uuid := nullif(new.raw_user_meta_data ->> 'profesor_id', '')::uuid;
+  nom text := nullif(new.raw_user_meta_data ->> 'nombre', '');
 begin
   if r is null or r not in ('admin','instructor','alumno','kiosko') then
     return new;
   end if;
-  insert into perfiles (id, rol, cliente_id, profesor_id)
-  values (new.id, r::rol_usuario, cl, pr)
+  insert into perfiles (id, rol, nombre, cliente_id, profesor_id)
+  values (new.id, r::rol_usuario, coalesce(nom, split_part(new.email, '@', 1)), cl, pr)
   on conflict (id) do nothing;
   return new;
 exception when others then

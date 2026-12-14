@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useAlmacen } from "../datos/almacen.js";
+import { useSesion } from "../auth/sesion.jsx";
 import * as q from "../datos/consultas.js";
 import { parInstructor } from "../datos/tema.js";
 import Avatar from "../ui/Avatar.jsx";
@@ -8,8 +9,19 @@ import { ImgProducto } from "./admin/POS.jsx";
 import { hoyStr, fechaStr, fmtFecha, fmtDinero, ahoraHM, hm } from "../utiles.js";
 import Icono from "../ui/Icono.jsx";
 
-/** Vista de alumnos (kiosko de recepción): horario, equipo y productos. Solo datos públicos. */
+/* Vista de alumnos (kiosko de recepción): horario, equipo y productos. Solo
+ * datos públicos.
+ *
+ * Se llega aquí por dos caminos distintos:
+ *   · el admin pulsa *Sistema → Vista alumnos* y vuelve con el mismo botón;
+ *   · la tableta del mostrador entra con la cuenta del kiosko, que tiene su
+ *     propio rol (Eneas, 13-dic-2026) y no alcanza nada más. Ahí el botón del
+ *     pie cierra la sesión, que es lo único que cabe hacer.
+ */
 export default function Kiosko({ salir }) {
+  const { salir: cerrarSesion } = useSesion();
+  const volver = salir || cerrarSesion;
+  const etiqueta = salir ? "Acceso administrador" : "Cerrar sesión";
   const t = useAlmacen();
   const [tab, setTab] = useState("clases");
   const hoy = hoyStr(), ahora = ahoraHM();
@@ -47,7 +59,7 @@ export default function Kiosko({ salir }) {
           <div style={{ fontSize: 12, color: "var(--gris)" }}>Adquiérelo en recepción</div></div>)}
       </div>}
       <CardPoliticas />
-      <div className="pie-cliente"><button onClick={salir}><Icono n="ajustes" /> Acceso administrador</button></div>
+      <div className="pie-cliente"><button onClick={volver}><Icono n={salir ? "ajustes" : "salir"} /> {etiqueta}</button></div>
     </>
   );
 }

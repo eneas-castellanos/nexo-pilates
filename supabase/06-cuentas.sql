@@ -20,8 +20,14 @@
 -- el super admin se transfiere a Juan Antonio y esa cuenta se retira sin
 -- arrastrar nada personal.
 -- ------------------------------------------------------------
-insert into perfiles (id, rol, es_super)
-select u.id, 'admin'::rol_usuario, (u.email = 'eneas@artica.digital')
+insert into perfiles (id, rol, es_super, nombre)
+select u.id, 'admin'::rol_usuario, (u.email = 'eneas@artica.digital'),
+       case u.email
+         when 'eneas@artica.digital'        then 'Eneas Castellanos'
+         when 'lorena.plata.m@gmail.com'    then 'Lorena Plata'
+         when 'juangonzalezplata@gmail.com' then 'Juan Antonio González'
+         when 'yosoyjrparadox@gmail.com'    then 'Roberto'
+       end
 from auth.users u
 where u.email in (
   'eneas@artica.digital',          -- Eneas · super admin
@@ -31,7 +37,8 @@ where u.email in (
 )
 on conflict (id) do update
   set rol = 'admin',
-      es_super = excluded.es_super;
+      es_super = excluded.es_super,
+      nombre = coalesce(perfiles.nombre, excluded.nombre);
 
 -- ------------------------------------------------------------
 -- El kiosko.
@@ -45,11 +52,11 @@ on conflict (id) do update
 -- estudio. No ve alumnas, ni reservas, ni dinero. Si se llevan la tableta, se
 -- llevan una tableta.
 -- ------------------------------------------------------------
-insert into perfiles (id, rol)
-select u.id, 'kiosko'::rol_usuario
+insert into perfiles (id, rol, nombre)
+select u.id, 'kiosko'::rol_usuario, 'Kiosko del estudio'
 from auth.users u
 where u.email = 'kiosko@nexopfhub.com'
-on conflict (id) do update set rol = 'kiosko';
+on conflict (id) do update set rol = 'kiosko', nombre = 'Kiosko del estudio';
 
 -- ------------------------------------------------------------
 -- Quién quedó dado de alta. Si alguien sale con «falta la cuenta», es que

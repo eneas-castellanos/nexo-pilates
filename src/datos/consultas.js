@@ -488,3 +488,85 @@ export function politicasPublicadas(t) {
   if (cfg.politicas_manual) return { manual: true, texto: (cfg.politicas || "").trim(), lineas: [] };
   return { manual: false, texto: "", lineas: renglonesPolitica(t).filter(r => r.aplica && r.visible).map(r => r.texto) };
 }
+
+/* ---- Acceso por módulos (Eneas, 13-dic-2026) ----
+ *
+ * Quién ve qué en la aplicación de administración. Dos reglas opuestas a
+ * propósito, y conviene tenerlas presentes porque la intuición falla con la
+ * segunda:
+ *
+ *   · un módulo **normal** lo ve todo el mundo salvo a quien se le quite
+ *     — ausencia de fila en `perfiles_modulos` = visible;
+ *   · un módulo **en beta** no lo ve nadie salvo a quien se le dé
+ *     — ausencia de fila = oculto.
+ *
+ * La asimetría es la que hace falta: un módulo que ya existe no debería
+ * desaparecerle a nadie porque el super admin no haya pasado por la pantalla,
+ * y uno que se está estrenando no debería aparecerle a todos por lo mismo.
+ *
+ * Y la advertencia que no se puede perder de vista: **esconder un renglón del
+ * menú no es seguridad**. Lo que de verdad protege es la RLS. Esto decide qué
+ * se pinta, no qué se puede pedir.
+ */
+
+/** La fila de `perfiles_modulos` de este perfil para este módulo, si existe. */
+const filaModulo = (t, perfilId, clave) =>
+  (t.perfiles_modulos || []).find(x => x.perfil_id === perfilId && x.modulo === clave) || null;
+
+export const moduloEnBeta = (t, clave) =>
+  !!((t.modulos || []).find(m => m.clave === clave) || {}).en_beta;
+
+/** ¿Este perfil ve este módulo? El super admin lo ve todo, siempre. */
+export function puedeVer(t, sesion, clave) {
+  if (!sesion) return false;
+  /* El reparto de accesos es del super admin y de nadie más: no se puede
+     regalar, porque quien lo tuviera podría quitárselo a todos los demás. Por
+     eso no se decide con una fila de `perfiles_modulos` como los otros. */
+  if (clave === "usuarios") return !!sesion.es_super;
+  if (sesion.es_super) return true;
+  const fila = filaModulo(t, sesion.perfil_id, clave);
+  if (fila) return !!fila.puede_ver;
+  return !moduloEnBeta(t, clave);
+}
+
+/** ¿Puede además escribir? Solo tiene sentido donde ya puede ver. */
+export function puedeEditar(t, sesion, clave) {
+  if (!puedeVer(t, sesion, clave)) return false;
+  if (sesion.es_super) return true;
+  const fila = filaModulo(t, sesion.perfil_id, clave);
+  return fila ? !!fila.puede_editar : true;
+}
+
+/** Los módulos de un perfil, con su estado, para pintar la pantalla de accesos. */
+export function accesosDe(t, perfilId) {
+  const esSuper = !!((t.perfiles || []).find(p => p.id === perfilId) || {}).es_super;
+  // `usuarios` no se reparte: es del super admin y punto (ver `puedeVer`).
+  return (t.modulos || []).filter(m => m.clave !== "usuarios").map(m => {
+    const fila = filaModulo(t, perfilId, m.clave);
+    const ver = esSuper ? true : fila ? !!fila.puede_ver : !m.en_beta;
+    return {
+      clave: m.clave, en_beta: !!m.en_beta, nota: m.nota,
+      ve: ver,
+      edita: esSuper ? true : ver && (fila ? !!fila.puede_editar : true),
+      explicito: !!fila,
+      bloqueado: esSuper,
+    };
+  });
+}
+
+/** Las personas que entran a la aplicación, para la pantalla de accesos. */
+export function perfilesDeAcceso(t) {
+  /* El nombre de una alumna o de un instructor vive en su tabla, y ahí manda:
+     si se corrige en su ficha, aquí se ve corregido. El de un admin y el del
+     kiosko no está en ninguna otra parte, y por eso `perfiles` tiene su propia
+     columna `nombre`. */
+  const nom = p => {
+    if (p.rol === "alumno") return ((t.clientes || []).find(c => c.id === p.cliente_id) || {}).nombre || p.nombre || "Alumna";
+    if (p.rol === "instructor") return ((t.profesores || []).find(f => f.id === p.profesor_id) || {}).nombre || p.nombre || "Instructor";
+    return p.nombre || (p.rol === "kiosko" ? "Kiosko del estudio" : "Administración");
+  };
+  const orden = { admin: 0, instructor: 1, kiosko: 2, alumno: 3 };
+  return (t.perfiles || [])
+    .map(p => ({ ...p, nombre: nom(p), quitados: (t.perfiles_modulos || []).filter(x => x.perfil_id === p.id && !x.puede_ver).length }))
+    .sort((a, b) => (orden[a.rol] - orden[b.rol]) || (b.es_super - a.es_super) || a.nombre.localeCompare(b.nombre));
+}

@@ -1,19 +1,27 @@
 import { useState } from "react";
 import { useSesion } from "../../auth/sesion.jsx";
+import { useAlmacen } from "../../datos/almacen.js";
+import { puedeVer } from "../../datos/consultas.js";
+import { GRUPOS, MODULOS_SISTEMA } from "../../datos/modulos.js";
 import Icono from "../../ui/Icono.jsx";
 
-// [id de vista, etiqueta, icono de src/ui/Icono.jsx]
-export const GRUPOS = [
-  { g: "personas", titulo: "Personas", items: [["recepcion", "Recepción", "recepcion"], ["clientes", "Alumnos", "alumnos"], ["invitados", "Invitados", "invitados"], ["profesores", "Profesores", "profesores"]] },
-  { g: "estudio", titulo: "Estudio", items: [["catalogoClases", "Catálogo clases", "catalogo"], ["paquetes", "Paquetes de Clases", "paquetes"], ["salas", "Áreas del estudio", "areas"], ["avisos", "Avisos", "avisos"]] },
-  { g: "ventas", titulo: "Ventas", items: [["pos", "Punto de venta", "pos"], ["productos", "Productos", "productos"], ["cupones", "Cupones", "cupones"], ["pagos", "Pagos", "pagos"]] },
-  { g: "finanzas", titulo: "Finanzas", items: [["egresos", "Egresos", "egresos"], ["reportes", "Reportes", "reportes"]] },
-];
+/* El menú sale de `src/datos/modulos.js`, que es la misma lista con la que se
+   siembra la tabla `modulos` de la base. Así la pantalla de accesos no puede
+   ofrecer un renglón que no existe ni olvidarse de uno nuevo.
+
+   Lo que aquí se esconde es el botón, no el dato: quien sepa pedirlo lo
+   obtiene igual si la RLS no se lo niega. Esta es la comodidad; la seguridad
+   está en Postgres. */
+export { GRUPOS };
 
 function leerGrupos() { try { return JSON.parse(localStorage.getItem("nexoMenuGrupos") || "{}"); } catch { return {}; } }
 
 export default function Layout({ vista, irA, totalAlertas, onVistaAlumnos, children }) {
-  const { salir } = useSesion();
+  const { salir, sesion } = useSesion();
+  const tablas = useAlmacen();
+  const ve = clave => puedeVer(tablas, sesion, clave);
+  const grupos = GRUPOS.map(gr => ({ ...gr, items: gr.items.filter(([id]) => ve(id)) })).filter(gr => gr.items.length);
+  const sistema = MODULOS_SISTEMA.filter(m => ve(m.clave));
   const [abierto, setAbierto] = useState(false);
   const [plegados, setPlegados] = useState(leerGrupos);
 
@@ -23,8 +31,8 @@ export default function Layout({ vista, irA, totalAlertas, onVistaAlumnos, child
   }
   function nav(v) {
     // Acordeón: al entrar a una vista de un grupo se abre ese grupo y se pliegan los demás
-    const grupo = GRUPOS.find(gr => gr.items.some(([id]) => id === v));
-    if (grupo) { const n = {}; GRUPOS.forEach(gr => { n[gr.g] = gr.g !== grupo.g; }); n.sistema = plegados.sistema; setPlegados(n); localStorage.setItem("nexoMenuGrupos", JSON.stringify(n)); }
+    const grupo = grupos.find(gr => gr.items.some(([id]) => id === v));
+    if (grupo) { const n = {}; grupos.forEach(gr => { n[gr.g] = gr.g !== grupo.g; }); n.sistema = plegados.sistema; setPlegados(n); localStorage.setItem("nexoMenuGrupos", JSON.stringify(n)); }
     setAbierto(false); irA(v);
   }
   const btn = (id, contenido) => <button key={id} className={"nav-btn" + (vista === id ? " active" : "")} onClick={() => nav(id)}>{contenido}</button>;
@@ -50,23 +58,25 @@ export default function Layout({ vista, irA, totalAlertas, onVistaAlumnos, child
         </div>
         <button className="hamb" aria-label="Menú" onClick={() => setAbierto(a => !a)}><Icono n="menu" t={22} /></button>
         <div className="lema">Donde la tensión se convierte en placer</div>
-        {btn("inicio", <><Icono n="inicio" /> Inicio {totalAlertas ? <span className="badge">{totalAlertas}</span> : null}</>)}
-        {nav2("agenda", "Agenda", "agenda")}
-        {GRUPOS.map(gr => (
+        {ve("inicio") && btn("inicio", <><Icono n="inicio" /> Inicio {totalAlertas ? <span className="badge">{totalAlertas}</span> : null}</>)}
+        {ve("agenda") && nav2("agenda", "Agenda", "agenda")}
+        {grupos.map(gr => (
           <div className={"nav-grupo" + (plegados[gr.g] ? " plegado" : "")} key={gr.g}>
             <button className="nav-grupo-tit" type="button" onClick={() => togglePlegado(gr.g)}>{gr.titulo} <span className="flecha">▾</span></button>
             <div className="nav-grupo-items">{gr.items.map(([id, tx, ico]) => nav2(id, tx, ico))}</div>
           </div>
         ))}
         <div className="nav-esp" style={{ flex: 1 }} />
-        <div className={"nav-grupo" + (plegados.sistema ? " plegado" : "")}>
-          <button className="nav-grupo-tit" type="button" onClick={() => togglePlegado("sistema")}>Sistema <span className="flecha">▾</span></button>
-          <div className="nav-grupo-items">
-            <button className="nav-btn" onClick={() => { setAbierto(false); onVistaAlumnos(); }}><Icono n="ojo" /> Vista alumnos</button>
-            {nav2("colores", "Colores", "colores")}
-            {nav2("ajustes", "Respaldo", "ajustes")}
+        {sistema.length > 0 && (
+          <div className={"nav-grupo" + (plegados.sistema ? " plegado" : "")}>
+            <button className="nav-grupo-tit" type="button" onClick={() => togglePlegado("sistema")}>Sistema <span className="flecha">▾</span></button>
+            <div className="nav-grupo-items">
+              {sistema.map(m => (m.clave === "vistaAlumnos"
+                ? <button key={m.clave} className="nav-btn" onClick={() => { setAbierto(false); onVistaAlumnos(); }}><Icono n={m.ico} /> {m.etiqueta}</button>
+                : nav2(m.clave, m.etiqueta, m.ico)))}
+            </div>
           </div>
-        </div>
+        )}
         <button className="nav-btn" onClick={salir}><Icono n="salir" /> Cerrar sesión</button>
         <div id="syncEstado" style={{ fontSize: 11, letterSpacing: ".8px", textAlign: "center", padding: "8px 4px 2px", color: "var(--barra-tenue)", display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>
           {import.meta.env.VITE_MODO === "local" || !import.meta.env.VITE_MODO

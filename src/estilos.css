@@ -523,3 +523,9 @@ body.modo-cliente .main{max-width:920px;margin:0 auto;padding-top:30px}
 .costo-cr input{width:42px;padding:1px 3px;font-family:inherit;font-size:11.5px;font-weight:700;text-align:center;color:var(--tinta);background:var(--blanco);border:1px solid var(--linea-fuerte);border-radius:7px;appearance:textfield}
 .costo-cr input:focus{border-color:var(--tinta);box-shadow:none;outline:none}
 .costo-cr input::-webkit-outer-spin-button,.costo-cr input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+
+/* Botón que se lee como enlace: para las salidas secundarias de un formulario
+   —recuperar la contraseña, volver atrás—. Es un `button` y no un `a` porque
+   no lleva a ninguna dirección: ejecuta algo aquí mismo. */
+.btn-enlace{background:none;border:0;padding:0;font:inherit;color:var(--acento);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.btn-enlace:hover{opacity:.78}

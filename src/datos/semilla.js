@@ -1,6 +1,8 @@
 // Datos semilla del sandbox (demo). Fechas relativas a hoy para que la demo siempre esté viva.
 import { hoyStr, sumarDias, deStr, fechaStr } from "../utiles.js";
 import { salasFijas, SALA_REFORMER, SALA_FUNCIONAL, NEGOCIO } from "./estudio.js";
+import { MODULOS } from "./modulos.js";
+import acceso from "./acceso-local.json";
 
 const id = (p, n) => `00000000-0000-4000-8000-${p}${String(n).padStart(8, "0")}`;
 // Prefijos de 4 hex por tabla para que los UUID demo sean legibles
@@ -221,5 +223,20 @@ export function semilla() {
     { id: ID.pol(2), clave: null, texto: "Uso de calcetas antiderrapantes obligatorio en Reformer.", visible: true, orden: 2, actualizado_en: hoy },
   ];
 
-  return { negocios, compras_producto, politicas, categorias, tipos_clase, paquetes, salas, profesores, clientes, clientes_clinico, clientes_zonas, clientes_alerta_salud, compras, pagos, clases, reservas, lista_espera, productos, ventas, egresos, cupones, cupon_usos: [], invitados, avisos, config, perfiles: [], notificaciones_log: [] };
+  /* Los módulos son los renglones del menú, y salen de `modulos.js` para que
+     la pantalla de accesos no se desfase de la barra lateral. Ninguno nace en
+     beta: «beta» lo enciende el super admin cuando estrena algo, y entonces
+     deja de verlo todo el mundo para verlo solo quien él diga. */
+  const modulos = MODULOS.map(m => ({ clave: m.clave, en_beta: false, nota: m.nota, desde: hoy, actualizado_en: hoy }));
+
+  /* Un perfil por usuario de desarrollo. En producción los escribe el
+     disparador `perfil_al_invitar` con lo que diga la invitación; aquí se
+     siembran para poder probar el reparto de módulos sin backend. */
+  const perfiles = acceso.usuarios.map(u => ({
+    id: u.perfil_id, rol: u.rol, es_super: !!u.es_super, nombre: u.nombre,
+    cliente_id: u.cliente_id || null, profesor_id: u.profesor_id || null,
+    preferencias: {}, creado_en: hoy,
+  }));
+
+  return { negocios, compras_producto, politicas, categorias, tipos_clase, paquetes, salas, profesores, clientes, clientes_clinico, clientes_zonas, clientes_alerta_salud, compras, pagos, clases, reservas, lista_espera, productos, ventas, egresos, cupones, cupon_usos: [], invitados, avisos, config, modulos, perfiles, perfiles_modulos: [], notificaciones_log: [] };
 }

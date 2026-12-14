@@ -6,11 +6,25 @@ import Icono from "../ui/Icono.jsx";
 export const APP_VERSION = "v2.0-fase3";
 
 export default function Login() {
-  const { entrar, usuariosDemo } = useSesion();
+  const { entrar, recuperar, usuariosDemo } = useSesion();
   const toast = useToast();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [cargando, setCargando] = useState(false);
+  const [olvide, setOlvide] = useState(false);
+
+  /* Mandar el enlace de recuperación. Diga lo que diga el servidor, a la
+     persona se le responde lo mismo: si la respuesta cambiara según si el
+     correo existe, esta pantalla serviría para averiguar quién es alumna del
+     estudio sin tener cuenta. */
+  async function pedirEnlace(e) {
+    e.preventDefault();
+    setCargando(true);
+    const r = await recuperar(email);
+    setCargando(false);
+    toast(r.ok ? r.mensaje : r.error);
+    if (r.ok) setOlvide(false);
+  }
 
   async function enviar(e, mail = email, pass = password) {
     if (e) e.preventDefault();
@@ -25,6 +39,18 @@ export default function Login() {
     <div className="login-wrap">
       <div className="hero-cliente"><img src="/logo.svg" alt="Nexo Pilates" /><div className="lema-c">Donde la tensión se convierte en placer</div></div>
       <div className="grid grid-2" style={{ maxWidth: 760, margin: "0 auto" }}>
+        {olvide ? (
+        <form className="card" onSubmit={pedirEnlace}>
+          <div className="seccion-titulo"><Icono n="correo" /> Recuperar tu contraseña</div>
+          <p style={{ color: "var(--gris)", fontSize: 13.5, marginBottom: 12 }}>Escribe el correo con el que entras al estudio y te mandamos un enlace para que pongas una nueva.</p>
+          <label>Correo electrónico</label>
+          <input type="email" autoComplete="username" value={email} onChange={e => setEmail(e.target.value)} placeholder="tu@correo.mx" />
+          <button className="btn" type="submit" disabled={cargando} style={{ width: "100%", marginTop: 12 }}>Mandarme el enlace</button>
+          <p style={{ fontSize: 12.5, color: "var(--gris)", marginTop: 10, textAlign: "center" }}>
+            <button type="button" className="btn-enlace" onClick={() => setOlvide(false)}>Volver a iniciar sesión</button>
+          </p>
+        </form>
+        ) : (
         <form className="card" onSubmit={enviar}>
           <div className="seccion-titulo"><Icono n="candado" /> Iniciar sesión</div>
           <p style={{ color: "var(--gris)", fontSize: 13.5, marginBottom: 12 }}>Alumnos: reserva tus clases. Instructores: registra tu llegada y pasa lista. Administración: gestión completa del estudio.</p>
@@ -34,8 +60,11 @@ export default function Login() {
           <label>Contraseña</label>
           <input type="password" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} placeholder="••••••••" />
           <button className="btn" type="submit" disabled={cargando} style={{ width: "100%", marginTop: 12 }}>Entrar</button>
-          <p style={{ fontSize: 12.5, color: "var(--gris)", marginTop: 10, textAlign: "center" }}>¿Olvidaste tu contraseña? Pide en recepción que te envíen un enlace de recuperación.</p>
+          <p style={{ fontSize: 12.5, color: "var(--gris)", marginTop: 10, textAlign: "center" }}>
+            <button type="button" className="btn-enlace" onClick={() => setOlvide(true)}>¿Olvidaste tu contraseña?</button>
+          </p>
         </form>
+        )}
         {esSandbox && (
           <div className="card">
             <div className="seccion-titulo"><Icono n="demo" /> Sandbox — usuarios de prueba</div>
