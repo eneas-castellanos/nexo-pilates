@@ -9,6 +9,7 @@ import Avatar from "../ui/Avatar.jsx";
 import { HeroPortal } from "../ui/CardsEstudio.jsx";
 import { hoyStr, fmtFecha, esCumple, claseYaPaso, hm, primerNombre } from "../utiles.js";
 import Icono from "../ui/Icono.jsx";
+import Banderas from "../ui/Banderas.jsx";
 
 const CHIPS = { prereg: <span className="chip azul">Pre-registro</span>, reservada: <span className="chip ok">Confirmada</span>, asistio: <span className="chip ok">Asistió</span>, falta: <span className="chip rojo">Faltó</span> };
 
@@ -76,11 +77,10 @@ function ListaAlumnos({ c, t, ejecutar, onCerrar }) {
       {res.map(r => {
         const per = q.personaDeReserva(t, r); if (!per) return null;
         const inv = r.invitado_id ? per : null, anf = inv ? q.cliente(t, inv.alumno_id) : null;
-        const al = r.cliente_id ? q.alertaSaludDe(t, r.cliente_id) : null;
         return (<div className="alerta-item" key={r.id}><Avatar persona={per} px={34} />
           <div className="txt" style={{ marginLeft: 8 }}><b>{per.nombre}{esCumple(per.fecha_nac) && <> <Icono n="cumple" t={14} /></>}{inv && <> <span className="chip azul"><Icono n="invitados" /> Inv. de {anf ? primerNombre(anf.nombre) : "—"}</span></>}</b>
             <span>{r.lugar ? "Lugar " + r.lugar : ""}{per.telefono ? (r.lugar ? " · " : "") + per.telefono : ""}</span>
-            {al && al.tiene_restriccion && <span style={{ color: "var(--ambar)", fontWeight: 600 }}><Icono n="alerta" /> {al.nota_breve || "Restricción física — consultar"}</span>}</div>
+            <span><Banderas reserva={r} clase={c} soloSalud /></span></div>
           {CHIPS[r.estado]}
           <div className="acciones">{r.estado !== "asistio" && <button className="btn mini" onClick={() => ejecutar(api.marcar, r.id, "asistio")}>Asistió</button>}
             {r.estado !== "falta" && <button className="btn mini peligro" onClick={() => ejecutar(api.marcar, r.id, "falta")}>Faltó</button>}</div></div>);

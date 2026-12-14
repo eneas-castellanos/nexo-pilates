@@ -7,6 +7,7 @@ import Avatar from "../../ui/Avatar.jsx";
 import { crearLector, puedeEscanear } from "../../lectorqr.js";
 import { hm, horaDe } from "../../utiles.js";
 import Icono from "../../ui/Icono.jsx";
+import Banderas from "../../ui/Banderas.jsx";
 
 /* Dos segundos y medio de resultado en pantalla antes de volver a escanear:
    lo suficiente para que la alumna lo lea y para no registrar dos veces. */
@@ -150,7 +151,7 @@ export default function Recepcion() {
             <div className="lista-fila" key={r.id}>
               <Avatar persona={persona} px={34} />
               <div className="txt">
-                <b>{persona.nombre}</b>
+                <b>{persona.nombre}<Banderas reserva={r} clase={c} /></b>
                 <span>{hm(c.hora)} · {q.nombreTipo(t, c)}{r.lugar ? " · lugar " + r.lugar : ""}{r.cliente_id ? "" : " · invitado"}</span>
               </div>
               <button className="btn mini" onClick={() => ejecutar(api.checkInReserva, r.id, "manual")}>Llegó</button>

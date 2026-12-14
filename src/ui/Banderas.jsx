@@ -19,7 +19,7 @@ export default function Banderas({ reserva, clase, soloSalud = false }) {
   return (<>
     {bs.map(b => (
       <span key={b.k} className={"chip " + b.tono} title={b.dice} style={{ marginLeft: 5 }}>
-        <Icono n={b.ico} /> {b.txt}
+        <Icono n={b.ico} /> {b.txt}{b.detalle ? " · " + b.detalle : ""}
       </span>
     ))}
   </>);

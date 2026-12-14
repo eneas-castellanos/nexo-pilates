@@ -1001,7 +1001,9 @@ export function banderasDe(t, r, clase) {
   if (!c) return b;
 
   const salud = alertaSaludDe(t, r.cliente_id);
-  if (salud && salud.tiene_restriccion) b.push({ k: "salud", tono: "rojo", ico: "clinico", txt: "Cuidado de salud", dice: salud.nota_breve || "Tiene una restricción registrada" });
+  // La nota va en `detalle` y se pinta en el renglón, no solo en el título:
+  // en la tableta del mostrador nadie puede pasar el ratón por encima.
+  if (salud && salud.tiene_restriccion) b.push({ k: "salud", tono: "rojo", ico: "clinico", txt: "Cuidado de salud", detalle: salud.nota_breve || null, dice: salud.nota_breve || "Tiene una restricción registrada" });
 
   // Doble reserva: apartada dos veces a la misma hora del mismo día.
   if (clase) {
