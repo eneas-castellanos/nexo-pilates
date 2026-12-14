@@ -79,7 +79,7 @@ export default function Login() {
           </div>
         )}
       </div>
-      <p style={{ textAlign: "center", fontSize: 10.5, color: "var(--gris)", opacity: 0.6, marginTop: 16 }}>{APP_VERSION}{esSandbox ? " · sandbox" : ""}</p>
+      <p style={{ textAlign: "center", fontSize: 10.5, color: "var(--gris)", opacity: 0.6, marginTop: 16 }}>{APP_VERSION}{esSandbox ? " · sandbox" : " · conectado al estudio"}</p>
     </div>
   );
 }
