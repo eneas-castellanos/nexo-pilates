@@ -757,7 +757,49 @@ export function rachaDe(t, cid) {
  * porque lo contrario inventa una diferencia que no existe y la segunda se
  * sentiría pasada por alto sin razón.
  */
-export function rankingComunidad(t, desde = null) {
+/* ---- Quién sale en el ranking, y cómo (beta, 14-dic-2026) ----
+ *
+ * Que una alumna aparezca ante OTRAS alumnas con su nombre es tratamiento de
+ * un dato personal. La LFPDPPP pide que el consentimiento sea previo,
+ * informado y revocable, así que **quien no ha decidido no aparece**: el
+ * silencio de alguien no es un permiso.
+ *
+ * Esto no limita al estudio, que ve su ranking completo con nombres porque lo
+ * necesita para operar. Lo que se consiente es que *las demás* te vean.
+ */
+export const MODOS_RANKING = [
+  { clave: "nombre",  etiqueta: "Con mi nombre",        dice: "Las demás te ven como «{completo}», con tu foto." },
+  { clave: "inicial", etiqueta: "Solo mi nombre de pila", dice: "Las demás te ven como «{corto}», sin foto. Sigues concursando igual." },
+  { clave: "no",      etiqueta: "Prefiero no aparecer",  dice: "No sales en el ranking de nadie. Tu racha, tus insignias y tu posición las sigues viendo tú." },
+];
+
+/** El nombre recortado, el mismo que arma la vista `ranking_publico`. */
+export function nombreCorto(nombre = "") {
+  const [pila, ap] = String(nombre).trim().split(/\s+/);
+  return ap ? pila + " " + ap[0] + "." : pila || "";
+}
+
+/** Cómo se le ve a alguien en el ranking que miran las demás. */
+export function comoSaleEnRanking(c) {
+  const m = c && c.ranking_consentimiento;
+  if (m === "nombre") return { sale: true, nombre: c.nombre, foto: c.foto_path || null };
+  if (m === "inicial") return { sale: true, nombre: nombreCorto(c.nombre), foto: null };
+  return { sale: false, nombre: null, foto: null };   // 'no', y también quien no ha decidido
+}
+
+/** ¿Todavía no se le ha preguntado? Entonces le toca la tarjeta del portal. */
+export const faltaDecidirRanking = c => !c || !c.ranking_consentimiento;
+
+/** Cuántas ya decidieron, para que el estudio sepa si vale la pena publicarlo. */
+export function consentimientoRanking(t) {
+  const act = t.clientes.filter(c => c.activo !== false);
+  const cuenta = m => act.filter(c => (c.ranking_consentimiento || null) === m).length;
+  return { total: act.length, nombre: cuenta("nombre"), inicial: cuenta("inicial"), no: cuenta("no"), pendientes: cuenta(null) };
+}
+
+/* `publico` cambia quién lo mira: el estudio ve a todas, una alumna solo a
+   quien consintió, y con el nombre que esa persona eligió. */
+export function rankingComunidad(t, desde = null, publico = false) {
   const porClase = new Map(t.clases.map(c => [c.id, c]));
   const cuenta = new Map();
   t.reservas.forEach(r => {
@@ -768,7 +810,16 @@ export function rankingComunidad(t, desde = null) {
   });
 
   const filas = [...cuenta.entries()]
-    .map(([id, n]) => { const c = cliente(t, id); return c ? { c, asistencias: n, racha: rachaDe(t, id).actual } : null; })
+    .map(([id, n]) => {
+      const c = cliente(t, id);
+      if (!c) return null;
+      if (!publico) return { c, asistencias: n, racha: rachaDe(t, id).actual, como: null };
+      // Para una alumna, el nombre y la foto salen ya recortados: lo que no
+      // debe ver, no se le entrega. La racha se omite —dice a qué ritmo viene
+      // alguien, y eso es más de lo que otra alumna necesita saber—.
+      const como = comoSaleEnRanking(c);
+      return como.sale ? { c: { ...c, nombre: como.nombre, foto_path: como.foto }, asistencias: n, racha: null, como } : null;
+    })
     .filter(Boolean)
     .sort((a, b) => b.asistencias - a.asistencias || b.racha - a.racha || a.c.nombre.localeCompare(b.c.nombre));
 

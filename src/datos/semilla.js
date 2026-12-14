@@ -72,10 +72,17 @@ export function semilla() {
   /* Por dónde llegó cada quien. Repartido a propósito para que el reporte de
      captación tenga canales que comparar: con todos en «instagram» la tabla
      sale de un renglón y no se ve si la retención se calcula bien. */
+  const RANKING_DEMO = ["nombre", "nombre", "inicial", "nombre", "no", "nombre", "inicial", "nombre", "", ""];
   const ORIGEN_DEMO = ["instagram", "recomendacion", "instagram", "paso", "instagram", "recomendacion", "google", "instagram", "evento", ""];
   const clientes = nombres.map((nombre, i) => ({
     id: ID.cli(i + 1), codigo: String(1001 + i), nombre,
     origen: ORIGEN_DEMO[i] || null,
+    /* Las cuatro respuestas posibles a «¿quieres salir en el ranking?», para
+       poder ver que el portal y el ranking público se comportan bien con cada
+       una. Nulo = todavía no se le pregunta, y es el estado en el que nace
+       cualquiera: el silencio no es un permiso. */
+    ranking_consentimiento: RANKING_DEMO[i] || null,
+    ranking_consentimiento_ts: RANKING_DEMO[i] ? sumarDias(hoy, -30) + "T10:00:00" : null,
     origen_detalle: ORIGEN_DEMO[i] === "recomendacion" ? "Vino con una amiga" : null,
     telefono: "52155123450" + String(i).padStart(2, "0"), email: nombre.toLowerCase().replace(/[^a-z]+/g, ".") + "@correo.mx",
     fecha_nac: `${1985 + i}-0${(i % 9) + 1}-${String(3 + i * 2).padStart(2, "0")}`,

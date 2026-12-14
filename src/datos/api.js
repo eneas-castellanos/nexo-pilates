@@ -1152,3 +1152,18 @@ export function sacarDeEquipo(miembroId) {
   almacen.borrar("equipo_miembros", miembroId);
   return ok((c ? c.nombre : "Alumno") + " sale del equipo");
 }
+
+/* ---- El consentimiento del ranking (beta, 14-dic-2026) ----
+ *
+ * Lo teclea la propia alumna desde su portal, no recepción: un consentimiento
+ * que otro da por ti no es consentimiento. La fecha es la constancia, y por
+ * eso se sobrescribe al cambiar de opinión en vez de borrarse — demostrar que
+ * se pidió es obligación del estudio, no de la persona.
+ */
+export function decidirRanking(cliente_id, modo) {
+  if (!["nombre", "inicial", "no"].includes(modo)) return err("Elige una de las tres opciones");
+  const c = t().clientes.find(x => x.id === cliente_id);
+  if (!c) return err("No encontré a esa persona");
+  almacen.actualizar("clientes", cliente_id, { ranking_consentimiento: modo, ranking_consentimiento_ts: ahora() });
+  return ok(modo === "no" ? "Listo, no vas a aparecer en el ranking" : "Listo, así te van a ver las demás");
+}

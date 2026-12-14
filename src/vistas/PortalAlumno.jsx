@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useSesion } from "../auth/sesion.jsx";
 import { useAlmacen } from "../datos/almacen.js";
 import * as q from "../datos/consultas.js";
@@ -153,6 +154,10 @@ function MiComunidad({ cliente: c }) {
   const ins = q.insigniasDe(t, c.id);
   const ganadas = ins.filter(i => i.ganada).length;
   const mes = hoyStr().slice(0, 7) + "-01";
+  // Quien no ha decidido no ve el ranking de las demás: pedirles su nombre a
+  // ellas y no dar el tuyo no es un trato parejo, y la pregunta se vuelve una
+  // decisión de verdad en vez de un trámite que se salta.
+  const falta = q.faltaDecidirRanking(c);
 
   return (
     <div className="card">
@@ -184,7 +189,74 @@ function MiComunidad({ cliente: c }) {
       <div style={{ fontSize: 12, color: "var(--gris)", textTransform: "uppercase", letterSpacing: 1, marginBottom: 10 }}>
         El ranking del mes
       </div>
-      <Ranking desde={mes} tope={5} yo={c.id} />
+      {falta
+        ? <div className="vacio" style={{ marginBottom: 0 }}>
+            Para ver a las demás primero hay que decidir si tú quieres aparecer. Es la pregunta de aquí arriba.
+          </div>
+        : <Ranking desde={mes} tope={5} yo={c.id} publico />}
+
+      <MiPrivacidadRanking cliente={c} />
+    </div>
+  );
+}
+
+/* ---- Si salgo o no en el ranking de las demás (beta, 14-dic-2026) ----
+ *
+ * Eneas, 14-dic-2026: la gamificación es opcional, y la mezcla de las tres
+ * formas es lo que da cumplimiento a la ley de protección de datos.
+ *
+ * Que otra alumna vea tu nombre es tratamiento de un dato personal, así que el
+ * consentimiento tiene que ser **previo** (se pregunta antes de que aparezcas),
+ * **informado** (se dice exactamente qué van a ver) y **revocable** (se cambia
+ * cuando quieras, aquí mismo). Mientras no contestes **no apareces**: el
+ * silencio no es un permiso.
+ *
+ * La tercera opción es la que hace que esto no mate al módulo: con «solo mi
+ * nombre de pila» sigues concursando y sumando para tu equipo, nada más que
+ * nadie te identifica. Proteger tu privacidad no te cuesta dejar de jugar.
+ */
+function MiPrivacidadRanking({ cliente: c }) {
+  const [abierto, setAbierto] = useState(false);
+  const ejecutar = useAccion();
+  const modo = c.ranking_consentimiento || null;
+  const falta = !modo;
+  const elegir = m => ejecutar(api.decidirRanking, c.id, m);
+
+  const opciones = (
+    <div style={{ display: "grid", gap: 10, marginTop: 14 }}>
+      {q.MODOS_RANKING.map(o => (
+        <button key={o.clave} onClick={() => elegir(o.clave)}
+          className={"opcion-privacidad" + (modo === o.clave ? " elegida" : "")}>
+          <b>{o.etiqueta}</b>
+          <span>{o.dice.replace("{completo}", c.nombre).replace("{corto}", q.nombreCorto(c.nombre))}</span>
+        </button>
+      ))}
+    </div>
+  );
+
+  if (falta) return (
+    <div className="aviso-privacidad">
+      <div className="seccion-titulo" style={{ marginTop: 0 }}><Icono n="candado" /> ¿Quieres salir en el ranking? <Beta /></div>
+      <p>
+        El estudio lleva un ranking de constancia y las alumnas se ven entre sí. <b>Tú decides si apareces</b>,
+        y lo puedes cambiar cuando quieras desde aquí. Mientras no contestes, no sales en el de nadie.
+      </p>
+      <p style={{ marginTop: 8 }}>
+        Tu racha, tus insignias y tu propia posición las ves siempre, decidas lo que decidas: eso es tuyo
+        y no lo ve ninguna otra alumna.
+      </p>
+      {opciones}
+    </div>
+  );
+
+  return (
+    <div style={{ marginTop: 16, paddingTop: 14, borderTop: "1px solid var(--arena)" }}>
+      <button className="btn txt" onClick={() => setAbierto(a => !a)} style={{ padding: 0, fontSize: 13 }}>
+        <Icono n="candado" t={13} />{" "}
+        {modo === "nombre" ? "Sales con tu nombre" : modo === "inicial" ? "Sales como " + q.nombreCorto(c.nombre) : "No sales en el ranking"}
+        {" "}· cambiar
+      </button>
+      {abierto && opciones}
     </div>
   );
 }

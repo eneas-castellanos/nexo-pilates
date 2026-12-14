@@ -662,3 +662,23 @@ body.modo-cliente .main{max-width:920px;margin:0 auto;padding-top:30px}
 .equipo.cerrado .equipo-pos{color:var(--gris)}
 .equipo-flecha{font-size:18px;font-weight:700;color:var(--gris);width:18px;text-align:center}
 .equipo-cuerpo{padding:0 18px 14px;border-top:1px solid var(--linea)}
+
+/* ---- Si salgo o no en el ranking (beta, 14-dic-2026) ----
+   La pregunta se ve como lo que es: una decisión que hay que tomar, no un
+   ajuste escondido en un menú. Por eso ocupa su propia caja la primera vez y
+   se encoge a un renglón una vez contestada. */
+.aviso-privacidad {
+  margin-top: 18px; padding: 16px 18px;
+  background: var(--arena); border: 1px solid var(--linea); border-radius: 12px;
+}
+.aviso-privacidad p { font-size: 13.5px; line-height: 1.65; color: var(--gris); margin: 0; }
+.opcion-privacidad {
+  display: block; width: 100%; text-align: left; cursor: pointer;
+  padding: 11px 14px; border-radius: 10px;
+  border: 1px solid var(--linea); background: var(--blanco);
+  font-family: inherit; transition: border-color .15s, background .15s;
+}
+.opcion-privacidad:hover { border-color: var(--acento); }
+.opcion-privacidad b { display: block; font-size: 14px; color: var(--tinta); margin-bottom: 3px; }
+.opcion-privacidad span { display: block; font-size: 12.5px; line-height: 1.55; color: var(--gris); }
+.opcion-privacidad.elegida { border-color: var(--acento); background: var(--acento-bg); }

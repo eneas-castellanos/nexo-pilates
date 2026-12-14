@@ -36,11 +36,63 @@
 -- elige cuál mirar: un mes es el periodo de un concurso y un año el del
 -- reconocimiento, y con los dos se cubren los dos usos sin volver a consultar.
 -- ------------------------------------------------------------
+-- ------------------------------------------------------------
+-- 1.a · El consentimiento para salir en el ranking
+--
+-- Que una alumna aparezca ante OTRAS alumnas con su nombre es tratamiento de
+-- un dato personal, y la LFPDPPP pide que sea previo, informado y revocable.
+-- No basta con poder apagarlo después: hay que preguntarlo antes.
+--
+-- Por eso **nulo = todavía no decide = no aparece**, que es lo contrario de la
+-- convención del resto del proyecto (en `perfiles_modulos`, la ausencia de
+-- fila significa «sí se ve»). La diferencia es a propósito y es justo la que
+-- pide la ley: el silencio de alguien no es un permiso.
+--
+--   null      todavía no se le pregunta, o no ha contestado → no aparece
+--   'nombre'  aparece con su nombre completo y su foto
+--   'inicial' aparece como «Ana T.», sin foto: participa sin exponerse
+--   'no'      no aparece ante nadie más
+--
+-- `..._ts` es la constancia: cuándo lo decidió. Sin fecha, el consentimiento no
+-- se puede demostrar, y demostrarlo es obligación de quien trata los datos, no
+-- de la persona. Por eso es fecha y no sólo el valor, igual que `pagado_en`.
+--
+-- Esto **no limita al estudio**. El responsable del tratamiento ve su ranking
+-- completo, con nombres, porque lo necesita para operar y tiene base legítima
+-- para hacerlo. Lo que se consiente aquí es que *las demás alumnas* te vean.
+alter table clientes add column if not exists ranking_consentimiento    text;
+alter table clientes add column if not exists ranking_consentimiento_ts timestamptz;
+
+do $$ begin
+  alter table clientes add constraint clientes_ranking_consentimiento_ck
+    check (ranking_consentimiento in ('nombre', 'inicial', 'no'));
+exception when duplicate_object then null; end $$;
+
+comment on column clientes.ranking_consentimiento is
+  'Si aparece ante otras alumnas en el ranking. Nulo = no ha decidido = no aparece.';
+comment on column clientes.ranking_consentimiento_ts is
+  'Cuándo lo decidió. Es la constancia del consentimiento, y por eso no se borra al cambiar de opinión: se sobrescribe con la fecha nueva.';
+
+
+-- ------------------------------------------------------------
+-- 1.b · El ranking que una alumna sí puede ver
+--
+-- El recorte del nombre se hace **aquí y no en la aplicación**. Si la vista
+-- entregara el nombre completo y el JSX lo cortara al pintarlo, el apellido
+-- estaría viajando al navegador de otra persona y bastaría abrir la consola
+-- para leerlo. Lo mismo con la foto: identifica tanto como el nombre, así que
+-- quien pide discreción tampoco la manda.
 create or replace view ranking_publico as
   select
     c.id,
-    c.nombre,
-    c.foto_path,
+    case c.ranking_consentimiento
+      when 'nombre' then c.nombre
+      else split_part(c.nombre, ' ', 1) || ' ' ||
+           left(coalesce(nullif(split_part(c.nombre, ' ', 2), ''), ''), 1) ||
+           case when split_part(c.nombre, ' ', 2) <> '' then '.' else '' end
+    end                                                                           as nombre,
+    case when c.ranking_consentimiento = 'nombre' then c.foto_path end             as foto_path,
+    (c.ranking_consentimiento = 'nombre')                                          as con_nombre,
     count(*) filter (where cl.fecha >= date_trunc('month', current_date)::date)  as asistencias_mes,
     count(*) filter (where cl.fecha >= date_trunc('year',  current_date)::date)  as asistencias_anio,
     count(*)                                                                      as asistencias_total
@@ -48,7 +100,8 @@ create or replace view ranking_publico as
   join reservas r on r.cliente_id = c.id and r.estado = 'asistio'
   join clases   cl on cl.id = r.clase_id
   where c.activo
-  group by c.id, c.nombre, c.foto_path;
+    and c.ranking_consentimiento in ('nombre', 'inicial')   -- nulo y 'no' quedan fuera
+  group by c.id, c.nombre, c.foto_path, c.ranking_consentimiento;
 
 -- Quien entra a la aplicación la puede leer; el anónimo no, como todo lo demás.
 revoke all on ranking_publico from public, anon;

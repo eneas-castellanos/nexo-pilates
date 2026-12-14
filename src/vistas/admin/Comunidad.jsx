@@ -78,9 +78,11 @@ export default function Comunidad() {
     <Indice n={3} beta>El ranking</Indice>
     <div className="card">
       <p style={{ fontSize: 13.5, color: "var(--gris)", marginBottom: 12 }}>
-        Por clases a las que sí vinieron, {etiqueta}. Los alumnos lo ven igual en su portal, con su propio renglón resaltado.
+        Por clases a las que sí vinieron, {etiqueta}. Este es el del estudio y sale completo;
+        el que ven los alumnos entre sí solo trae a quien aceptó aparecer.
       </p>
       <Ranking desde={desde} tope={15} />
+      <ConsentimientoRanking t={t} />
     </div>
 
     <Indice n={4} beta>Quién lleva más racha</Indice>
@@ -208,4 +210,32 @@ function Equipos() {
       </div>
     ))}
   </div>);
+}
+
+
+/* ---- Quién aceptó aparecer ante las demás (beta, 14-dic-2026) ----
+ *
+ * El estudio ve este ranking completo porque lo necesita para operar y es el
+ * responsable del tratamiento. Lo que las alumnas consienten es que *las otras
+ * alumnas* las vean, y eso lo decide cada una en su portal.
+ *
+ * Este renglón existe para que recepción sepa si ya vale la pena presumir el
+ * ranking, o si todavía casi nadie ha contestado. **No trae un botón para
+ * decidir por ellas**: un consentimiento que otro da por ti no es
+ * consentimiento, y tenerlo a la mano invita a usarlo.
+ */
+function ConsentimientoRanking({ t }) {
+  const c = q.consentimientoRanking(t);
+  if (!c.total) return null;
+  const aceptaron = c.nombre + c.inicial;
+
+  return (
+    <div style={{ marginTop: 16, paddingTop: 14, borderTop: "1px solid var(--arena)", fontSize: 13, color: "var(--gris)", lineHeight: 1.7 }}>
+      <b style={{ color: "var(--tinta)" }}>{aceptaron} de {c.total}</b> aceptaron aparecer ante las demás
+      {c.inicial > 0 && <> —{c.inicial} solo con su nombre de pila—</>}
+      {c.no > 0 && <>, {c.no === 1 ? "una prefirió" : c.no + " prefirieron"} no salir</>}
+      {c.pendientes > 0 && <> y a <b style={{ color: "var(--tinta)" }}>{c.pendientes}</b> todavía no {c.pendientes === 1 ? "se le" : "se les"} pregunta: la pregunta {c.pendientes === 1 ? "le sale sola la próxima vez que entre" : "les sale sola la próxima vez que entren"} a su portal</>}.
+      {" "}Lo decide cada quien desde su portal, y se puede cambiar cuando quiera.
+    </div>
+  );
 }

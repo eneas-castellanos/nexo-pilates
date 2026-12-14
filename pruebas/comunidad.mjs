@@ -237,5 +237,47 @@ console.log("\nLa conversión de las clases de prueba");
   comprueba("la recomendación trae uno y lo retiene", [o[1].origen, o[1].total, o[1].retencion], ["recomendacion", 1, 100]);
 }
 
+console.log("\nQuién sale en el ranking de las demás");
+{
+  comprueba("el nombre corto es nombre de pila y la inicial", q.nombreCorto("Ana Torres"), "Ana T.");
+  comprueba("sin apellido no inventa una inicial", q.nombreCorto("Ana"), "Ana");
+  comprueba("con dos nombres toma la segunda palabra, que es lo que se ve", q.nombreCorto("Miguel Ángel Cruz"), "Miguel Á.");
+
+  const con = n => ({ id: "x", nombre: "Ana Torres", foto_path: "f.jpg", ranking_consentimiento: n });
+  comprueba("quien da su nombre sale entero y con foto",
+    [q.comoSaleEnRanking(con("nombre")).nombre, q.comoSaleEnRanking(con("nombre")).foto], ["Ana Torres", "f.jpg"]);
+  comprueba("quien pide discreción sale recortada y SIN foto",
+    [q.comoSaleEnRanking(con("inicial")).nombre, q.comoSaleEnRanking(con("inicial")).foto], ["Ana T.", null]);
+  comprueba("quien dijo que no, no sale", q.comoSaleEnRanking(con("no")).sale, false);
+  comprueba("y quien no ha contestado tampoco: el silencio no es permiso",
+    q.comoSaleEnRanking(con(null)).sale, false);
+  comprueba("a quien no ha contestado se le pregunta", q.faltaDecidirRanking(con(null)), true);
+  comprueba("a quien ya dijo que no, no se le vuelve a preguntar", q.faltaDecidirRanking(con("no")), false);
+}
+{
+  // El ranking del estudio y el de las alumnas no son el mismo.
+  const t = estudio([]);
+  t.clientes = [
+    { id: "a", nombre: "Ana Torres",   activo: true, ranking_consentimiento: "nombre" },
+    { id: "b", nombre: "Bruno Salas",  activo: true, ranking_consentimiento: "inicial" },
+    { id: "c", nombre: "Cris Medina",  activo: true, ranking_consentimiento: "no" },
+    { id: "d", nombre: "Dalia Ortega", activo: true, ranking_consentimiento: null },
+  ];
+  const hoyL = fechaStr(hoy);
+  t.clases = [{ id: "k1", fecha: hoyL, hora: "09:00", tipo_id: "t1", estado: "programada" }];
+  t.reservas = ["a", "b", "c", "d"].map((cid, i) => ({ id: "r" + i, clase_id: "k1", cliente_id: cid, estado: "asistio" }));
+
+  comprueba("el estudio ve a las cuatro", q.rankingComunidad(t, null).length, 4);
+  const pub = q.rankingComunidad(t, null, true);
+  comprueba("una alumna solo ve a las dos que aceptaron", pub.length, 2);
+  comprueba("y las ve con el nombre que cada una eligió",
+    pub.map(f => f.c.nombre).sort(), ["Ana Torres", "Bruno S."]);
+  comprueba("el apellido de quien pidió discreción no viaja al portal",
+    pub.some(f => /Salas/.test(f.c.nombre)), false);
+  comprueba("ni su foto", pub.find(f => /Bruno/.test(f.c.nombre)).c.foto_path, null);
+  comprueba("la racha no sale en el ranking de las alumnas",
+    pub.every(f => f.racha === null), true);
+}
+
 console.log("\n" + (mal ? "✗ " + mal + " de " + (ok + mal) + " fallaron" : "✓ Las " + ok + " comprobaciones de comunidad pasan") + "\n");
 process.exit(mal ? 1 : 0);
