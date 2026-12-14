@@ -197,33 +197,29 @@ Fitune mira hacia afuera —sitio web, app de marca, pasarela, campañas, prospe
 
 - [x] **Tasa de asistencia y su costo — construida (14-dic-2026).** En *Comunidad* y en el encabezado de *Reportes*. El precio de referencia sale del paquete más caro dividido entre sus créditos; sin paquetes no se inventa un número y la cifra en pesos no se muestra. *Lo de abajo es como estaba anotado.*
 - [ ] ~~**Tasa de asistencia**~~ (anotación original): Fitune la muestra como cifra —318 reservas, 258 asistencias, 81.13%— y el vendedor hizo la cuenta que convence a un socio: 60 faltas × $420 = **$25,000 al mes que no se cobraron**. Nexo ya guarda cada reserva y cada falta y tiene el % por alumna; falta el del estudio y la traducción a pesos. No toca el esquema. (1-dic-2026)
-> **El paso a paso para correrlos está en `docs/GUIA-SQL.md`** (14-dic-2026), escrito para
-> hacerse de una sentada: el orden, lo que debe decir cada archivo y las dos cosas del panel
-> que no son SQL. Empieza y termina corriendo `supabase/verificar-pendientes.sql`, que dice
-> en 24 renglones qué falta y qué ya está, **sin tronar aunque no exista nada**.
+> **CORRIDOS Y COMPROBADOS (14-dic-2026).** Los cuatro —10, 11, 12 y 13— se corrieron de un
+> solo pegado con `supabase/correr-10-13.sql`, y la tabla del final devolvió **25 de 25 en OK**,
+> leyendo la base y no de memoria. Con esto la base tiene todo lo que la aplicación pide: ya no
+> hay nada que funcione «solo en el sandbox» por falta de tablas o columnas.
+>
+> El paso a paso sigue en `docs/GUIA-SQL.md`, por si hay que rehacerlo en otro proyecto.
 >
 > *Pedido original (14-dic-2026, desde el celular): «no tengo acceso al SQL… déjalo pendiente
-> hasta que te diga que ya estoy en la computadora».*
-> Van **en este orden, y son cuatro** (14-dic-2026, después de correr el verificador: la Etapa 4
-> resultó estar hecha y el 07, el 08 y el 09 también): **10** (acomodos, catálogo y
-> `categorias.sala_id`), **11** (camas fuera de servicio), **12** (la vista `ranking_publico`, el
-> consentimiento y los equipos) y **13** (origen del alumno, tipo de plan y clase de prueba). Mientras tanto todo lo nuevo funciona **solo en el sandbox**; contra Supabase
-> la app pediría tablas y columnas que no existen, así que no publicar nada de esto hasta que se
-> corran.
+> hasta que te diga que ya estoy en la computadora».* Se levantó ese mismo día.
 >
-> **El 12 no es opcional si el ranking va a verse.** La RLS deja que una alumna lea solo su propia
-> fila de `clientes`: sin esa vista, el ranking contra Postgres sale con un renglón, el suyo. El
-> sandbox lo pinta bien porque ahí no hay RLS, y eso engaña.
+> **Lo que el renglón 25 dejó ver**: `categorías con área asignada · 0 · 0`. No es que falten
+> áreas: **no hay ni una categoría en la base**. El catálogo del estudio está vacío, así que el
+> `update` del 10 que asigna el área sola por nombre («reformer», «funcional») no encontró a
+> quién asignársela. **Al cargar el catálogo hay que elegir el área a mano** en *Catálogo de
+> clases*, en el selector de cada categoría (`api.fijarAreaCategoria`). Sin área, el catálogo
+> llega a ofrecer un acomodo de baile a una clase de reformer. Lo mismo vale para el acomodo de
+> cada subcategoría y para `tipos_clase.costo_creditos`, que nacen en su valor de siempre.
 
-- [ ] **Correr `supabase/11-bloqueos.sql`** en el SQL Editor. Crea `lugares_bloqueados`, que es
-  cómo se saca de servicio una cama descompuesta. Correrlo después del 10. Debe decir
-  «bloqueos listos · 1 · 2». (14-dic-2026)
-- [ ] **Correr `supabase/10-acomodos.sql`** en el SQL Editor. Son tres partes en un solo archivo: la
-  tabla `acomodos` con los tres acomodos de arranque, `clases.acomodo_id`, y —la segunda vez que
-  Eneas lo revisó— `tipos_clase.acomodo_id` y `categorias.sala_id`, que es donde de verdad vive
-  cuánta gente cabe. **Hasta que se corra, el acomodo variable funciona solo en el sandbox**:
-  contra Supabase la app pedirá columnas que no existen. Debe decir «acomodos listos · 3 · 1»,
-  «catálogo listo · 1» y «áreas por categoría · 2 · 0». (14-dic-2026)
+- [x] **Los cuatro SQL corridos (14-dic-2026)**: `10-acomodos` (la tabla `acomodos` con los tres
+  de arranque, `clases.acomodo_id`, `tipos_clase.acomodo_id` y `categorias.sala_id`),
+  `11-bloqueos` (`lugares_bloqueados`, cómo se saca de servicio una cama descompuesta),
+  `12-comunidad` (la vista `ranking_publico`, el consentimiento y los equipos) y `13-captacion`
+  (origen, tipo de plan y clase de prueba). Comprobado renglón por renglón.
 
 - [x] **Gamificación: racha semanal y ranking visibles para la alumna — construida (14-dic-2026).** Eneas decidió ese día que **los nombres se ven**: las alumnas y los alumnos se encuentran entre sí, no solo su propia posición. Racha, ranking e insignias se derivan de `reservas` y no tocaron la base; los **equipos que concursan** sí, y están en `12-comunidad.sql` junto con la vista `ranking_publico`, que es lo que hace posible ver los nombres sin abrir `clientes` entera. Vive en *Personas → Comunidad* y en el portal del alumno. 35 comprobaciones en `npm run prueba:comunidad`. **Participar es opcional (14-dic-2026)**: Eneas preguntó si la gamificación era opcional y no lo era, así que se construyó el consentimiento — previo, informado y revocable, con las tres respuestas de `q.MODOS_RANKING` y la constancia en `clientes.ranking_consentimiento_ts`. Quien no decide no aparece. Esto **cubre el ranking, no el aviso de privacidad general**, que sigue pendiente y es el único punto con riesgo legal abierto. **Queda abierto**: decidir si además se castiga la falta (ver abajo) — por ahora se premia, que es lo que esto hace.
   *Lo de abajo es como estaba anotado.*

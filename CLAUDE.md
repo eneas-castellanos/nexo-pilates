@@ -40,8 +40,10 @@ operación**. Mientras la app corra así, cada navegador es un estudio aparte: d
 pueden probar nada juntas y la misma persona no se encuentra a sí misma al cambiar de equipo.
 
 **Lo que desbloquea esto**: Etapa 2 (esquema) → 3 (RLS probada) → 4 (Auth) → 5 (adaptador).
-Está detenido en el paso 1 de la Etapa 2: crear el proyecto de Supabase. Ver
-`docs/PENDIENTES.md`, que lleva el estado al día.
+**Las cinco etapas están hechas (14-dic-2026)**, y los SQL de diciembre —del 07 al 13— corridos
+y comprobados contra la base con `supabase/verificar-pendientes.sql`: 25 de 25 en OK. Lo que
+queda del backend no es esquema, son dos cosas del panel: el *Site URL* de Authentication y
+desplegar la Edge Function `invitar`. Ver `docs/PENDIENTES.md`, que lleva el estado al día.
 
 ## Dos versiones del proyecto
 
