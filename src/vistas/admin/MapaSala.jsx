@@ -124,7 +124,7 @@ export function SelectorLugar({ clase, persona, esInvitado, onElegir, onCancelar
       <p style={{ color: "var(--gris)", fontSize: 13, marginBottom: 4 }}>{s ? s.nombre : ""} · {fmtFecha(clase.fecha)} {hm(clase.hora)} · {q.nombreInstructor(t, clase)}</p>
       <p style={{ color: "var(--gris)", fontSize: 12.5, marginBottom: 12 }}>Reservando para <b>{persona ? persona.nombre : ""}{esInvitado ? " (invitado)" : ""}</b> — los lugares ocupados muestran quién estará ahí, por si quieres quedar cerca de alguien 😉</p>
       <MapaSala clase={clase} onElegir={onElegir} />
-      <div className="leyenda" style={{ marginTop: 10 }}><span className="chip ok">Verde: libre — tócalo para apartarlo</span><span className="chip rojo">Rojo: ocupado (con nombre)</span></div>
+      <div className="leyenda" style={{ marginTop: 10 }}><span className="chip ok">Libre — tócalo para apartarlo</span><span className="chip" style={{ color: "var(--ocupado)", background: "var(--ocupado-bg)" }}>Apartado (con nombre)</span><span className="chip" style={{ color: "var(--rojo)", background: "var(--rojo-bg)" }}>Fuera de servicio</span></div>
       <div className="pie"><button className="btn sec" onClick={() => onElegir(q.primerLugarLibre(t, clase))}>Asignación automática</button>
         <button className="btn ghost" onClick={onCancelar}>Cancelar</button></div>
     </>
