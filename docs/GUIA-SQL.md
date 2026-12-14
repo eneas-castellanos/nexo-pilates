@@ -100,9 +100,16 @@ vista `conversion_pruebas`.
 
 ---
 
-## Paso 5 — Lo de la Etapa 4, **solo si el Paso 0 lo pidió**
+## Paso 5 — Lo de la Etapa 4 · **ya no aplica (14-dic-2026)**
 
-Si los renglones «Etapa 4» del verificador ya salieron en `OK`, sáltate este paso
+**Comprobado y cerrado**: el verificador devolvió los cuatro roles, `perfiles.nombre` y los
+cinco perfiles con cuenta. La Etapa 4 estaba hecha y el pendiente estaba desfasado. El único
+renglón de ese grupo que salió en `FALTA` fue «los 21 módulos · 20 de 21», y el que falta es
+`comunidad`, que lo siembra el Paso 3: no es un pendiente aparte.
+
+*Lo de abajo queda escrito por si alguna vez hay que rehacer esto en otro proyecto.*
+
+Si los renglones «Etapa 4» del verificador salen en `OK`, sáltate este paso
 entero: quiere decir que las cuentas y los perfiles ya están.
 
 Si salieron en `FALTA`, va en este orden y **no se puede desordenar**:

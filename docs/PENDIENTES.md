@@ -36,19 +36,24 @@ Lista viva. Se actualiza al cerrar cada punto (fecha entre paréntesis = cuándo
   **Decidido ese día, por él**: envío **asistido** (la app arma el mensaje y abre WhatsApp; quien atiende aprieta enviar desde el teléfono del estudio) y **correo obligatorio** para tener cuenta. Lo segundo es una restricción de Supabase Auth, no una preferencia: la cuenta se identifica con el correo. Quien no quiera dar correo sigue usando el estudio sin portal, reservando en recepción.
   **Por qué asistido y no la API de Meta**: la API cuesta centavos por mensaje (~0.0085 USD por mensaje de utilidad en México), pero pide cuenta de Meta Business verificada, un número dedicado que deja de servir en la app normal de WhatsApp, y plantillas aprobadas una por una. El trámite tarda días o semanas. El asistido funciona hoy y deja hecho casi todo lo que la API necesitaría después: lo único que cambia es quién aprieta enviar.
   **Hecho**: `src/datos/invitaciones.js` (número, correo y texto, con `npm run prueba:invitaciones`), `src/ui/ModalInvitar.jsx`, botón en la ficha del alumno, en Profesores y en *Usuarios y accesos*, lista de invitaciones sin usar, `profesores.email` (no existía: un instructor no tenía dónde guardar correo), y la bitácora `invitaciones`.
-  **Falta, y lo hace Eneas**: correr `supabase/07-invitaciones.sql` y desplegar la Edge Function `supabase/functions/invitar` (Supabase → Edge Functions → Deploy a new function → pegar el archivo; no necesita variables).
+  **`07-invitaciones.sql` ya corrió** (comprobado el 14-dic-2026 con `verificar-pendientes.sql`: la bitácora `invitaciones` y `profesores.email` están en la base).
+  **Falta, y lo hace Eneas**: desplegar la Edge Function `supabase/functions/invitar` (Supabase → Edge Functions → Deploy a new function → pegar el archivo; no necesita variables). Mientras no esté, el botón de invitar da 404.
   **Lo que queda abierto**: el texto del mensaje no es configurable todavía —está en `invitaciones.js`—; si el estudio quiere redactarlo a su manera, va donde el reglamento, que es configuración y no código.
 
 - [x] **Etapa 5 · Publicada el 14-dic-2026.** El sitio corre contra Postgres. Comprobado en `https://nexopfhub.netlify.app`: el bundle publicado es idéntico byte por byte al que se probó en local, no lleva los usuarios del sandbox, el único token que viaja declara rol `anon` (la llave publicable) y `localStorage` no tiene ninguna clave del estudio. El pie del login dice «conectado al estudio».
   **Lo que queda abierto de esta etapa**: el refresco es cada minuto, no tiempo real; la Edge Function `invitar` sigue sin desplegar (da 404), así que el botón de invitar no funciona todavía.
 
+- [x] **`08-concurrencia.sql` corrido** (comprobado el 14-dic-2026): el índice `reservas_lugar_unico` está en la base, así que dos personas capturando a la vez ya no pueden quedarse con la misma cama.
+
 - [x] **El registro público estaba abierto — cerrado el 14-dic-2026.** Con la llave publicable, que viaja en la aplicación, cualquiera podía registrarse mandando `rol: "admin"` y entrar como administrador. Cerrado en los dos lados: el interruptor del panel (comprobado desde fuera: `disable_signup` en true) y la guarda `invited_at` del disparador (`09-registro-cerrado.sql`, repetida en `05-auth.sql`). Las cinco cuentas son las esperadas, sin intrusos.
 
-- [ ] **Etapa 4 · Supabase Auth — la aplicación está lista; falta la base y las cuentas (13-dic-2026).**
-  **Ojo (14-dic-2026)**: no está claro desde aquí si esto ya se corrió. La Etapa 5 se publicó y
-  Eneas entró con su cuenta real, lo que solo es posible con las cuentas creadas y los perfiles
-  asignados, así que este renglón puede estar desfasado. **Lo resuelve `verificar-pendientes.sql`**:
-  sus cuatro renglones «Etapa 4» dicen si falta algo. Si salen en OK, este punto está cerrado.
+- [x] **Etapa 4 · Supabase Auth — cerrada. Comprobado el 14-dic-2026 leyendo la base**, no de memoria:
+  `verificar-pendientes.sql` devolvió los cuatro roles del enum, `perfiles.nombre` y **cinco perfiles
+  con cuenta**, los cinco esperados. Este renglón llevaba días diciendo que faltaba, y era mentira:
+  se corrió en algún momento del 14-dic y nadie lo tachó. La Etapa 5 publicada ya lo delataba —Eneas
+  entró con su cuenta real, cosa imposible sin perfiles asignados—, pero hasta el verificador nadie
+  lo comprobó. **Lección**: un pendiente que depende del estado de la base se cierra leyendo la base.
+  Lo de abajo es lo que había que hacer, y ya está hecho.
   **Hecho**: `src/auth/sesion.jsx` tiene los dos caminos con la misma forma (sandbox y Supabase Auth: entrar, salir, enlace de recuperación, poner contraseña), el login recupera contraseña, `NuevaPassword.jsx` recibe a quien llega del correo, el kiosko entra con su propio rol, y el acceso por módulos funciona de punta a punta en *Sistema → Usuarios y accesos* (probado con dos administradores en el sandbox: quitar Reportes a uno y marcar Cupones en beta cambian su menú, y las dos reglas son opuestas a propósito).
   **Falta, y lo hace Eneas**:
   1. correr `supabase/05-auth.sql` — **la parte 1 sola** (Postgres no deja usar un valor de enum recién creado en la misma transacción), esperar el *Success*, y luego la parte 2;
@@ -199,10 +204,10 @@ Fitune mira hacia afuera —sitio web, app de marca, pasarela, campañas, prospe
 >
 > *Pedido original (14-dic-2026, desde el celular): «no tengo acceso al SQL… déjalo pendiente
 > hasta que te diga que ya estoy en la computadora».*
-> Van **en este orden**, y ya son cinco: **10** (acomodos, catálogo y `categorias.sala_id`),
-> **11** (camas fuera de servicio), **12** (la vista `ranking_publico` y los equipos que
-> concursan), **13** (origen del alumno, tipo de plan y clase de prueba) y los de la Etapa 4 que
-> siguen pendientes. Mientras tanto todo lo nuevo funciona **solo en el sandbox**; contra Supabase
+> Van **en este orden, y son cuatro** (14-dic-2026, después de correr el verificador: la Etapa 4
+> resultó estar hecha y el 07, el 08 y el 09 también): **10** (acomodos, catálogo y
+> `categorias.sala_id`), **11** (camas fuera de servicio), **12** (la vista `ranking_publico`, el
+> consentimiento y los equipos) y **13** (origen del alumno, tipo de plan y clase de prueba). Mientras tanto todo lo nuevo funciona **solo en el sandbox**; contra Supabase
 > la app pediría tablas y columnas que no existen, así que no publicar nada de esto hasta que se
 > corran.
 >

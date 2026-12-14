@@ -46,6 +46,8 @@ select x.revisa, x.hay, x.esperado,
     (select count(*) from pg_enum e join pg_type ty on ty.oid = e.enumtypid where ty.typname = 'rol_usuario'),                                     4 union all
   select 6, 'Etapa 4 · perfiles.nombre',
     (select count(*) from information_schema.columns where table_schema = 'public' and table_name = 'perfiles' and column_name = 'nombre'),         1 union all
+  -- Si éste sale 20 de 21, el que falta es `comunidad` y lo siembra el 12:
+  -- no es un pendiente aparte de la Etapa 4.
   select 7, 'Etapa 4 · los 21 módulos',
     (select count(*) from modulos),                                                                                                              21 union all
   select 8, 'Etapa 4 · perfiles con cuenta',
