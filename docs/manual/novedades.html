@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>Nexo Pilates — Lo nuevo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --alabastro:#FAF5EF; --blush:#E8C1C5; --champagne:#F8D1AA;
+  --madera:#AA794D; --ciruela:#3B1C24; --onix:#241F20;
+  --gris:#6E6159; --linea:#E6DDD3;
+  --display:'Cormorant',Georgia,serif; --cuerpo:'Montserrat',-apple-system,sans-serif;
+}
+@page{size:A4;margin:17mm 16mm 16mm}
+@page:first{margin:0}
+*{box-sizing:border-box}
+body{font-family:var(--cuerpo);font-size:10.3pt;line-height:1.62;color:var(--onix);margin:0;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+/* ---------- portada ---------- */
+.portada{height:297mm;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;page-break-after:always;background:var(--alabastro);margin:0;padding:0 30mm}
+.portada .marca{width:116px;margin-bottom:30px}
+.portada h1{font-family:var(--display);font-size:52pt;font-weight:600;letter-spacing:1px;margin:0;color:var(--ciruela);line-height:1.02}
+.portada .sub{font-family:var(--display);font-size:20pt;font-style:italic;color:var(--madera);margin:8px 0 34px}
+.portada .filete{width:62px;height:2.5px;background:var(--madera);border-radius:2px;margin-bottom:34px}
+.portada .quien{font-size:9.6pt;letter-spacing:.4px;color:var(--gris);line-height:1.9}
+.portada .quien b{color:var(--onix);font-weight:600}
+.portada .pie{margin-top:46px;font-size:8.2pt;letter-spacing:1.6px;text-transform:uppercase;color:var(--gris)}
+
+/* ---------- estructura ---------- */
+h2{font-family:var(--display);font-size:25pt;font-weight:600;color:var(--ciruela);margin:0 0 3px;
+  letter-spacing:.3px;page-break-after:avoid;line-height:1.14}
+h2 .num{display:block;font-family:var(--cuerpo);font-size:8pt;font-weight:700;letter-spacing:2.4px;
+  color:var(--madera);text-transform:uppercase;margin-bottom:5px}
+h2 + .entrada{color:var(--gris);font-size:10.4pt;margin:0 0 17px;padding-bottom:13px;
+  border-bottom:1px solid var(--linea);page-break-after:avoid}
+h3{font-family:var(--cuerpo);font-size:11pt;font-weight:700;color:var(--ciruela);margin:19px 0 6px;
+  page-break-after:avoid;letter-spacing:.1px}
+h4{font-family:var(--cuerpo);font-size:9.6pt;font-weight:700;color:var(--madera);margin:15px 0 4px;
+  text-transform:uppercase;letter-spacing:1.1px;page-break-after:avoid}
+p{margin:0 0 9px}
+.seccion{page-break-before:always}
+b,strong{font-weight:600;color:var(--ciruela)}
+em{font-style:italic;color:var(--madera);font-weight:500}
+
+/* ---------- índice ---------- */
+.indice{page-break-after:always}
+.indice ol{list-style:none;padding:0;margin:22px 0 0;counter-reset:s}
+.indice li{counter-increment:s;padding:9px 0;border-bottom:1px solid var(--linea);display:flex;gap:13px;align-items:baseline}
+.indice li::before{content:counter(s,decimal-leading-zero);font-size:8.6pt;font-weight:700;color:var(--madera);letter-spacing:1px;min-width:24px}
+.indice .t{font-weight:600;font-size:10.6pt}
+.indice .d{color:var(--gris);font-size:9.3pt;margin-left:auto;text-align:right;max-width:56%}
+
+/* ---------- piezas ---------- */
+figure{margin:14px 0 16px;page-break-inside:avoid}
+figure img{width:100%;border:1px solid var(--linea);border-radius:7px;display:block}
+figcaption{font-size:8.7pt;color:var(--gris);margin-top:6px;font-style:italic;text-align:center}
+figure.chica img{width:74%;margin:0 auto}
+
+.nota{background:var(--alabastro);border-left:3px solid var(--madera);padding:11px 14px;margin:13px 0;
+  font-size:9.7pt;page-break-inside:avoid;border-radius:0 6px 6px 0}
+.nota .tit{font-weight:700;color:var(--ciruela);display:block;margin-bottom:3px;font-size:9.2pt;
+  text-transform:uppercase;letter-spacing:1px}
+.ojo{background:#FDF2F3;border-left:3px solid #B23A2B}
+.ojo .tit{color:#B23A2B}
+
+ul,ol.pasos{margin:7px 0 11px;padding-left:19px}
+li{margin-bottom:5px}
+ol.pasos{counter-reset:p;list-style:none;padding-left:0}
+ol.pasos li{counter-increment:p;padding-left:30px;position:relative;margin-bottom:9px}
+ol.pasos li::before{content:counter(p);position:absolute;left:0;top:0;width:20px;height:20px;
+  background:var(--ciruela);color:var(--alabastro);border-radius:50%;font-size:8.6pt;font-weight:700;
+  display:flex;align-items:center;justify-content:center}
+
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:9.5pt;page-break-inside:avoid}
+th{text-align:left;font-size:8.2pt;text-transform:uppercase;letter-spacing:1.1px;color:var(--madera);
+  border-bottom:1.5px solid var(--madera);padding:6px 9px 5px;font-weight:700}
+td{padding:7px 9px;border-bottom:1px solid var(--linea);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td:first-child{font-weight:600;color:var(--ciruela);white-space:nowrap}
+
+.chip{display:inline-block;background:var(--champagne);color:var(--onix);border-radius:20px;
+  padding:1px 9px;font-size:8.4pt;font-weight:600;letter-spacing:.3px}
+.chip.b{background:var(--blush)}
+.cierre{margin-top:26px;padding-top:15px;border-top:1px solid var(--linea);font-size:9.2pt;color:var(--gris);text-align:center}
+</style>
+</head>
+<body>
+<div class="portada">
+  <img class="marca" src="img/logo.svg" alt="Nexo Pilates">
+  <h1>Lo nuevo</h1>
+  <div class="sub">Lo que se construyó en diciembre</div>
+  <div class="filete"></div>
+  <div class="quien">
+    Para <b>Lorena</b>, <b>Juan Antonio</b> y <b>Roberto</b><br>
+    Administración de Nexo Pilates
+  </div>
+  <div class="pie">14 de diciembre de 2026 · Versión 2.0 · Artica Digital</div>
+</div>
+
+<div class="indice">
+  <h2><span class="num">Contenido</span>Qué trae este documento</h2>
+  <p class="entrada">Nueve funciones nuevas. Este documento <em>no reemplaza al manual de uso</em>: lo acompaña. Lo que ya estaba explicado ahí no se repite aquí.</p>
+  <ol>
+    <li><span class="t">Qué quiere decir «beta»</span><span class="d">Por qué casi todo lo de aquí lleva esa etiqueta</span></li>
+    <li><span class="t">Comunidad</span><span class="d">La constancia de las alumnas y lo que cuestan las faltas</span></li>
+    <li><span class="t">El ranking</span><span class="d">Se ven los nombres, y por eso se pregunta antes</span></li>
+    <li><span class="t">Equipos que concursan</span><span class="d">Un reto con fechas, no una etiqueta</span></li>
+    <li><span class="t">Lo que el mostrador ve sin abrir la ficha</span><span class="d">Salud, deudas, dobles reservas</span></li>
+    <li><span class="t">El área funcional cambia según la clase</span><span class="d">Diez tapetes o nueve parejas de baile</span></li>
+    <li><span class="t">Camas fuera de servicio</span><span class="d">Un reformer descompuesto deja de apartarse solo</span></li>
+    <li><span class="t">De dónde sale la gente</span><span class="d">Y si la clase de prueba se volvió alumna</span></li>
+    <li><span class="t">Cuatro reportes nuevos</span><span class="d">Demanda, ocupación, frecuencia y uno a la medida</span></li>
+    <li><span class="t">Lo que todavía falta</span><span class="d">Para que no lo busquen, y lo que esto no cubre</span></li>
+  </ol>
+</div>
+
+<div class="seccion">
+<h2><span class="num">Sección 01</span>Qué quiere decir «beta»</h2>
+<p class="entrada">Van a ver ese recuadro por toda la aplicación. No es un error.</p>
+
+<p>Desde que empezaron las pruebas con ustedes, <b>todo lo que entra nuevo queda marcado</b> con un recuadro ámbar que dice <span class="chip">beta</span>. Sirve para una sola cosa: que al abrir una pantalla sepan de un vistazo qué parte ya conocían y qué parte acaba de aparecer.</p>
+
+<p>Es distinto de los demás letreritos de la aplicación. Los de colores —<em>pre-registrado</em>, <em>confirmada</em>, <em>faltó</em>— dicen <b>cómo va algo</b>. El de beta dice <b>desde cuándo existe</b>.</p>
+
+<div class="nota">
+  <span class="tit">Lo que esperamos de ustedes</span>
+  Si algo marcado así no se entiende, está de más o cuenta mal, <b>es justo lo que queremos saber</b>. La etiqueta se quita cuando ustedes digan que ya la vieron y funciona, no sola.
+</div>
+
+<p>Hay un segundo uso, más técnico: un módulo entero puede estar en beta, y entonces <b>no lo ve nadie salvo a quien se le dé</b>. Es al revés de lo normal —un módulo normal lo ven todos salvo a quien se le quite—, y sirve para enseñarle algo a una sola persona antes de abrirlo. Eso se maneja desde <em>Sistema → Usuarios y accesos</em>.</p>
+</div>
+
+<div class="seccion">
+<h2><span class="num">Sección 02</span>Comunidad</h2>
+<p class="entrada">Una pantalla nueva en <em>Personas → Comunidad</em>, que contesta qué tan constante es la gente y cuánto cuesta que no venga.</p>
+
+<figure>
+  <img src="img/n-comunidad.jpg" alt="La pantalla de Comunidad">
+  <figcaption>Comunidad, con los cuatro períodos arriba: este mes, 90 días, este año, desde siempre.</figcaption>
+</figure>
+
+<h3>La racha</h3>
+<p>Cuenta <b>semanas seguidas viniendo al menos una vez</b>, de lunes a domingo. Una clase por semana basta, no dos: quien viene cada martes religiosamente es exactamente la clienta que el estudio quiere, y con cualquier otro criterio nunca aparecería.</p>
+
+<p>Quien todavía no viene esta semana <b>no ha faltado: le falta venir</b>. La racha sigue viva hasta el domingo. Romperle el contador el lunes sería castigarla por algo que aún puede hacer.</p>
+
+<h3>Lo que cuestan las faltas</h3>
+<p>Es la cuenta que un socio entiende de inmediato: tantas faltas sin avisar, por el precio de la clase, igual a <b>tanto dinero que el estudio no cobró</b>. El precio de referencia sale del paquete más caro dividido entre sus clases; si no hay paquetes cargados, la cifra en pesos no se inventa y no se muestra.</p>
+
+<div class="nota">
+  <span class="tit">Ojo con cómo se lee</span>
+  La clase se descuenta del paquete al reservar, así que ese dinero <b>ya entró</b>. Lo que la cifra dice es cuánto cupo del estudio se quedó vacío habiendo sido pagado: el lugar que otra persona no pudo tomar.
+</div>
+
+<h3>Las insignias</h3>
+<p>Son nueve y la alumna las ve en su portal: primera clase, 10, 25, 50 y 100 clases, un mes seguido, tres meses, madrugadora —diez clases antes de las ocho— y un mes sin faltar. Las que no ha ganado se ven apagadas, con el avance debajo, porque <b>una medalla que no se ve no motiva a nadie</b>.</p>
+
+<p>Nada de esto se captura: la racha, el ranking y las insignias <b>se calculan</b> de las asistencias que ustedes ya marcan. No hay un dato más que llenar.</p>
+</div>
+
+<div class="seccion">
+<h2><span class="num">Sección 03</span>El ranking</h2>
+<p class="entrada">Las alumnas se ven entre ellas, no solo su propia posición. Eso es un dato personal, y por eso se pregunta antes.</p>
+
+<figure>
+  <img src="img/n-ranking.jpg" alt="El ranking del estudio, completo">
+  <figcaption>El ranking que ve el estudio, con todos los nombres, y debajo cuántas ya decidieron.</figcaption>
+</figure>
+
+<h3>Los empates comparten lugar</h3>
+<p>Dos alumnas con 11 clases son <b>las dos cuartas</b>, y la siguiente es la sexta. Lo contrario inventaría una diferencia que no existe.</p>
+
+<h3>Se pregunta antes de que aparezca</h3>
+<p>Que otra alumna vea tu nombre es tratamiento de un dato personal. La ley mexicana pide que el consentimiento sea <b>previo</b>, <b>informado</b> y <b>revocable</b>, y las tres cosas están resueltas en una sola tarjeta del portal.</p>
+
+<figure>
+  <img src="img/n-pregunta.jpg" alt="La pregunta del ranking en el portal de la alumna">
+  <figcaption>La pregunta sale en el portal <em>antes</em> de que la alumna aparezca en el ranking de nadie.</figcaption>
+</figure>
+
+<p>Son tres respuestas, y cada una le dice con su propio nombre puesto qué van a ver las demás:</p>
+
+<table>
+  <tr><td>Con mi nombre</td><td>Aparece completa, con su foto.</td></tr>
+  <tr><td>Solo mi nombre de pila</td><td>Aparece como «Ana T.», sin foto. <b>Sigue concursando igual</b> y sumando para su equipo; simplemente nadie la identifica.</td></tr>
+  <tr><td>Prefiero no aparecer</td><td>No sale en el ranking de nadie. Su racha, sus insignias y su posición las sigue viendo ella.</td></tr>
+</table>
+
+<p>Mientras no conteste, <b>no aparece</b>. El silencio no es un permiso. Y quien no ha contestado <b>tampoco ve a las demás</b>: pedir el nombre de otras sin dar el tuyo no sería parejo.</p>
+
+<figure>
+  <img src="img/n-portal.jpg" alt="El portal de la alumna, con su racha, sus insignias y el ranking">
+  <figcaption>El portal de Ana. Carla eligió «solo mi nombre de pila», y por eso sale como <em>Carla M.</em></figcaption>
+</figure>
+
+<div class="nota">
+  <span class="tit">Lo que ustedes sí ven</span>
+  <b>El estudio ve el ranking completo, siempre</b>, con nombres y apellidos. Ustedes son el responsable del tratamiento y lo necesitan para operar. Lo que se consiente es que la vean <em>las otras alumnas</em>.
+</div>
+
+<div class="nota ojo">
+  <span class="tit">No hay botón para decidir por ellas</span>
+  En Comunidad verán cuántas ya contestaron, pero no hay forma de contestar en su lugar. Un consentimiento que otro da por ti no es consentimiento, y tenerlo a la mano invita a usarlo.
+</div>
+</div>
+
+<div class="seccion">
+<h2><span class="num">Sección 04</span>Equipos que concursan</h2>
+<p class="entrada">«El reto de enero», «las de la mañana contra las de la tarde». Un concurso con fechas, no una etiqueta permanente.</p>
+
+<figure>
+  <img src="img/n-equipos.jpg" alt="Los equipos y su marcador">
+  <figcaption>Dos equipos abiertos, con su marcador por persona.</figcaption>
+</figure>
+
+<h3>El marcador cuenta por persona</h3>
+<p>Si se sumaran las clases a secas, un equipo de ocho siempre le ganaría a uno de cinco y el concurso lo decidiría el tamaño, no la constancia. Dividido entre sus integrantes, <b>gana el equipo más constante</b>.</p>
+
+<h3>Solo cuenta lo que pasó dentro de las fechas</h3>
+<p>Lo que una alumna hizo antes de entrar al equipo no es del equipo. Esa es la diferencia entre un marcador y una suma.</p>
+
+<h3>Nadie en dos equipos abiertos a la vez</h3>
+<p>La aplicación no lo deja, y la base de datos tampoco: la regla está escrita en los dos lados, para que valga aunque alguien intente escribirla por fuera.</p>
+
+<p>Cerrar un equipo <b>no borra nada</b>: congela el marcador como quedó.</p>
+</div>
+
+<div class="seccion">
+<h2><span class="num">Sección 05</span>Lo que el mostrador ve sin abrir la ficha</h2>
+<p class="entrada">Cinco avisos que aparecen junto al nombre, en la lista de llegadas y en el pase de lista.</p>
+
+<figure>
+  <img src="img/n-recepcion.jpg" alt="Recepción, con los avisos junto a cada nombre">
+  <figcaption>Recepción. Paola llega sin paquete vigente; Ana tiene una restricción de salud y además cumple años.</figcaption>
+</figure>
+
+<table>
+  <tr><td>Cuidado de salud</td><td>Tiene una restricción registrada, y <b>se lee la nota ahí mismo</b>, sin abrir nada.</td></tr>
+  <tr><td>Sin paquete</td><td>Reservó y su paquete venció: <b>esa clase no está pagada</b>. Hay que cobrarle antes de que entre.</td></tr>
+  <tr><td>Doble reserva</td><td>Está apartada dos veces a la misma hora. Casi siempre es un error de captura, y deja un lugar muerto.</td></tr>
+  <tr><td>Debe $X</td><td>Tiene un saldo pendiente de algún paquete.</td></tr>
+  <tr><td>Primera clase</td><td>Nunca ha venido, o apenas lleva una o dos. Es a quien hay que presentarle el estudio.</td></tr>
+</table>
+
+<p>Las dos primeras evitan un problema que hoy se descubre tarde: a la alumna sin paquete se le cobra cuando ya se fue, y la restricción de salud se recuerda a media clase.</p>
+
+<div class="nota">
+  <span class="tit">El instructor ve una sola</span>
+  En el portal del instructor aparece <b>únicamente la de salud</b>. Ni deudas, ni paquetes. Es el mismo límite que le pone la base de datos: la pantalla no le enseña más de lo que le toca.
+</div>
+</div>
+
+<div class="seccion">
+<h2><span class="num">Sección 06</span>El área funcional cambia según la clase</h2>
+<p class="entrada">Las camas del reformer están atornilladas al piso. El área funcional no tiene nada fijo, y eso ahora se nota.</p>
+
+<figure class="chica">
+  <img src="img/editor-acomodo.jpg" alt="El editor de acomodos del área funcional">
+  <figcaption>El acomodo «Baile · 18 de pie», dibujado arrastrando los lugares.</figcaption>
+</figure>
+
+<p>En una clase de baile nadie se acuesta, así que <b>caben muchas más personas de pie que tapetes caben en el suelo</b>. Antes el área funcional estaba clavada en diez lugares y la única salida era bajar a mano el cupo de la clase.</p>
+
+<p>Ahora los acomodos son una lista —«Funcional · 10 estaciones», «Baile · 18 de pie», «Circuito · 6 estaciones»— y se dibujan arrastrando los lugares con el dedo en la tableta. Al guardar <b>se renumeran solos</b>: la alumna ve «lugar 7», y con saltos no encontraría el suyo.</p>
+
+<h3>Cuánta gente cabe se decide en el catálogo</h3>
+<p>El dato bajó a donde se decide. En <em>Catálogo de clases</em>, cada subcategoría dice <b>qué acomodo usa</b> —y con eso, cuánta gente cabe— y cada categoría dice <b>en qué área se da</b>. La agenda hereda las dos cosas al elegir la clase.</p>
+
+<div class="nota">
+  <span class="tit">Si no tocan nada, nada cambia</span>
+  Una clase sin acomodo elegido se comporta exactamente como antes. Todo esto es opcional: empieza a existir cuando ustedes lo usan.
+</div>
+</div>
+
+<div class="seccion">
+<h2><span class="num">Sección 07</span>Camas fuera de servicio</h2>
+<p class="entrada">Un reformer descompuesto deja de poder apartarse, y queda escrito desde cuándo.</p>
+
+<figure>
+  <img src="img/n-areas.jpg" alt="El plano del reformer con una cama fuera de servicio">
+  <figcaption>La cama 3 está fuera de servicio por un resorte roto. Abajo el aviso: hay reservas próximas que la tenían apartada.</figcaption>
+</figure>
+
+<p>Esto no existía. Lo único que había era bajar a mano la capacidad de la clase, que es <b>un número sin memoria</b>: no dice qué cama, ni por qué, ni desde cuándo, y al día siguiente nadie se acuerda de volver a subirlo.</p>
+
+<h3>Se saca tocándola en el plano</h3>
+<p>En <em>Estudio → Áreas del estudio</em> se toca la cama y se escribe el motivo —«resorte roto», «mantenimiento»—. Queda rayada y con su motivo a la vista, y el aforo de abajo se ajusta solo: <em>20 alumnos · 1 fuera de servicio, quedan 19</em>. Se regresa a servicio tocándola otra vez.</p>
+
+<p>Mientras esté caída, <b>nadie puede apartarla</b>: ni el mostrador, ni la alumna desde su portal, ni el reparto automático de la lista de espera.</p>
+
+<div class="nota ojo">
+  <span class="tit">Bloquear no cancela las reservas que ya estaban</span>
+  A quién mover es decisión de ustedes, no de la aplicación. Lo que sí hace es avisarles cuántas reservas próximas tienen esa cama apartada, y <b>no esconder el nombre</b> de quien se quedó en la cama rota: es justo a quien hay que reubicar.
+</div>
+</div>
+
+<div class="seccion">
+<h2><span class="num">Sección 08</span>De dónde sale la gente</h2>
+<p class="entrada">Cuánto cuesta traer a alguien y cuántos se quedan. Hoy toda la captación del estudio sale de Instagram, y no había forma de comprobarlo.</p>
+
+<figure class="chica">
+  <img src="img/n-captacion.jpg" alt="El reporte de captación">
+  <figcaption><em>Reportes → De dónde sale la gente</em>, ordenado por retención.</figcaption>
+</figure>
+
+<h3>Al dar de alta a una alumna se pregunta por dónde llegó</h3>
+<p>Instagram, me recomendaron, pasó por el local, la buscó en Google, Facebook, un evento o clase muestra, otro. Algunas piden un detalle —qué publicación, quién la recomendó—, porque sin eso el dato no sirve para decidir nada.</p>
+
+<h3>La tabla se ordena por retención, no por conteo</h3>
+<p>Un canal que trae veinte y retiene dos <b>es peor</b> que uno que trae cinco y retiene cuatro. El conteo dice cuánta gente entró; la retención, cuánta se quedó.</p>
+
+<h3>La clase de prueba</h3>
+<p>El estudio vive de ellas y no había forma de medir cuántas convierten. Ahora un paquete se puede marcar como <b>clase de prueba</b> en <em>Paquetes</em>, y el reporte dice cuántas se vendieron, cuántas se volvieron alumnas y el porcentaje.</p>
+
+<p>Que una prueba haya convertido <b>no se captura</b>: convirtió si después de ella hay una compra que no es de prueba. Guardarlo a mano obligaría a acordarse de ponerlo, y el día que a alguien se le olvide el número mentiría.</p>
+
+<h3>Qué clase de plan es cada paquete</h3>
+<p>Paquete de N clases, ilimitado, suscripción o clase de prueba. El ilimitado ya se podía vender; lo que faltaba era poder <b>decir</b> qué es, para contarlo aparte. La suscripción marca el plan y avisa que toca cobrar otra vez: cobrarlo solo necesita pasarela bancaria.</p>
+</div>
+
+<div class="seccion">
+<h2><span class="num">Sección 09</span>Cuatro reportes nuevos</h2>
+<p class="entrada">Todos en <em>Reportes</em>, todos sacados de datos que ya estaban.</p>
+
+<figure>
+  <img src="img/n-demanda.jpg" alt="Demanda por día y hora, ocupación por tipo y frecuencia de visita">
+  <figcaption>Tres de los cuatro, uno tras otro.</figcaption>
+</figure>
+
+<table>
+  <tr><td>Demanda por día y hora</td><td>Qué tan llenas van las clases, en una cuadrícula: más oscuro, más llena. Abajo dice cuál es la hora más buscada y cuál la más floja, que es la que hay que mover o abaratar.</td></tr>
+  <tr><td>Ocupación por tipo</td><td>Qué disciplina llena y cuál no. Sirve para decidir qué se programa más y qué menos.</td></tr>
+  <tr><td>Frecuencia de visita</td><td>Cuántas veces al mes viene en promedio cada alumno, y cuántos pagaron y no han venido — que son los que están a punto de irse.</td></tr>
+  <tr><td>Reporte a la medida</td><td>El dinero que entró, acotado por fechas, concepto, forma de pago o persona, y descargable.</td></tr>
+</table>
+
+<p>Además, la <b>tasa de asistencia</b> del estudio entero quedó en el encabezado de Reportes y en Comunidad, con su traducción a pesos.</p>
+</div>
+
+<div class="seccion">
+<h2><span class="num">Sección 10</span>Lo que todavía falta</h2>
+<p class="entrada">Para que no lo busquen, y para que quede claro qué no cubre lo de arriba.</p>
+
+<h3>Del lado de ustedes, nada</h3>
+<p>Todo lo de este documento está construido y probado. No hay nada que capturar para que empiece a funcionar, salvo dos cosas opcionales: los <b>acomodos</b> del área funcional, si quieren usar otros, y el <b>origen</b> de las alumnas que ya están dadas de alta, que nació vacío.</p>
+
+<h3>Lo que sigue sin funcionar</h3>
+<ul>
+  <li><b>El botón de invitar</b> arma el mensaje de WhatsApp pero todavía no crea la cuenta. Falta un paso de instalación.</li>
+  <li><b>Los avisos no se mandan solos.</b> Las alertas se ven en pantalla; el correo automático es la siguiente etapa.</li>
+  <li><b>No hay cobro en línea.</b> Todo se cobra en el mostrador y se registra ahí.</li>
+  <li><b>La credencial no entra a la cartera del teléfono.</b> Quedó aplazada por costo; funciona como código en pantalla.</li>
+</ul>
+
+<div class="nota ojo">
+  <span class="tit">Lo que esto no cubre</span>
+  El permiso del ranking es <b>solo del ranking</b>. El <b>aviso de privacidad general</b> del estudio sigue pendiente, y es el único punto con riesgo legal abierto: la aplicación ya captura CURP, tipo de sangre, alergias, lesiones y permisos médicos, y eso pide un aviso de privacidad con su constancia de aceptación. Es una decisión de ustedes, no un desarrollo.
+</div>
+
+<h3>Una decisión que sigue en el aire</h3>
+<p>Lo de arriba <b>premia la constancia</b>. La otra escuela es <b>castigar la falta</b> con un cargo en dinero. Conviene elegir una: hacer las dos a la vez manda mensajes contrarios. Vale la pena saber de dónde se parte: hoy la clase se descuenta al reservar y cancelar no la devuelve, avise la alumna o no, así que <b>la regla vigente ya es más dura</b> que la multa que cobran algunos estudios.</p>
+
+<div class="cierre">
+  Nexo Pilates &amp; Functional Hub · Documento preparado por Artica Digital<br>
+  14 de diciembre de 2026 · Dudas: eneas@artica.digital
+</div>
+</div>
+
+</body>
+</html>

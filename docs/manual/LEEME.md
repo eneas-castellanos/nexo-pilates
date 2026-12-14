@@ -1,14 +1,20 @@
 # Los manuales — cómo se hacen
 
-Son dos documentos, para dos momentos distintos:
+Son tres documentos, para tres momentos distintos:
 
 | Fuente | PDF | Para qué |
 |---|---|---|
 | `manual.html` | Manual de uso | Cómo funciona la aplicación, ya cargada. Se lee una vez. |
 | `guia.html` | Cargar el estudio | Campo por campo, para la configuración inicial. Se tiene al lado mientras se captura. |
+| `novedades.html` | Lo nuevo de diciembre | Lo que se construyó después del manual. **No lo reemplaza: lo acompaña.** |
 
-Los dos comparten los estilos: `guia.html` copia la cabecera de `manual.html`. Si se cambia el
-diseño, hay que cambiarlo en los dos.
+Los tres comparten los estilos: `guia.html` y `novedades.html` copian la cabecera de
+`manual.html`. Si se cambia el diseño, hay que cambiarlo en los tres.
+
+`novedades.html` es un documento **con fecha**, no una lista viva: describe lo que entró el
+14-dic-2026. Lo que venga después va en otro documento con su propia fecha, no dentro de éste;
+así cada uno sigue siendo verdad el día que se mandó. Lo que ya se dio por conocido se mueve
+al manual de uso.
 
 El PDF sale de la fuente HTML. Para regenerarlo
 después de editar el texto:
@@ -19,7 +25,7 @@ después de editar el texto:
   --print-to-pdf="Manual de uso - Nexo Pilates.pdf" "file://$PWD/manual.html"
 ```
 
-Y lo mismo con `guia.html` → `Guia - Cargar el estudio.pdf`:
+Y lo mismo con los otros dos:
 
 ```bash
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --disable-gpu \
@@ -27,11 +33,18 @@ Y lo mismo con `guia.html` → `Guia - Cargar el estudio.pdf`:
   --print-to-pdf="Guia - Cargar el estudio.pdf" "file://$PWD/guia.html"
 ```
 
+```bash
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --disable-gpu \
+  --no-pdf-header-footer --virtual-time-budget=9000 \
+  --print-to-pdf="Novedades - Lo nuevo de diciembre.pdf" "file://$PWD/novedades.html"
+```
+
 Se hace con Chrome y no con una herramienta de PDF porque el manual usa **la tipografía y la
 paleta del manual de marca** —Cormorant y Montserrat, los seis tonos—, y eso se escribe en CSS.
 Las fuentes se bajan de Google Fonts al generar, así que hace falta internet.
 
-Las capturas de `img/` salieron del **sandbox**, no de producción: los nombres y los montos son
+Las capturas de `novedades.html` llevan el prefijo `n-` para distinguirlas. Las de `img/`
+salieron del **sandbox**, no de producción: los nombres y los montos son
 de la semilla de desarrollo. Es a propósito, para no publicar datos de alumnas reales en un
 documento que circula por WhatsApp. Si se vuelven a tomar, que sea del sandbox.
 
