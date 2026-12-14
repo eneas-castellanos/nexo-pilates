@@ -635,3 +635,20 @@ body.modo-cliente .main{max-width:920px;margin:0 auto;padding-top:30px}
 .racha-caja{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .racha-num{font-family:var(--display);font-size:52px;font-weight:500;line-height:1;color:var(--ambar)}
 .racha-num.cero{color:var(--gris)}
+
+/* Mapa de calor de la demanda (beta, 14-dic-2026).
+   La intensidad entra por `--i` en línea, que es un número, no un color: el
+   tono sale del acento del tema, así que la rejilla sigue a los seis lienzos. */
+.calor{width:100%;border-collapse:separate;border-spacing:3px;table-layout:fixed}
+.calor th{font-size:11px;font-weight:600;color:var(--gris);text-transform:uppercase;letter-spacing:.8px;padding:4px 0;text-align:center;border:none}
+.calor-hora{text-align:right!important;padding-right:9px!important;width:58px;font-variant-numeric:tabular-nums}
+.calor-celda{text-align:center;font-size:11.5px;font-weight:600;padding:9px 2px;border-radius:7px;
+  background:color-mix(in srgb, var(--acento) calc(var(--i) * 100%), var(--blanco));
+  color:color-mix(in srgb, var(--tinta) calc(40% + var(--i) * 60%), var(--gris));
+  font-variant-numeric:tabular-nums}
+.calor-celda.sin{background:var(--crema);border:1px dashed var(--linea)}
+
+/* Barra de filtros del reporte a la medida (beta, 14-dic-2026). */
+.filtros{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:14px}
+.filtros > div{min-width:135px}
+.filtros label{margin-bottom:4px}

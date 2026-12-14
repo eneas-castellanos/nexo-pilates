@@ -8,6 +8,7 @@ import { MapaSala, SelectorLugar } from "./MapaSala.jsx";
 import ModalClaseForm from "./ModalClaseForm.jsx";
 import { fmtFecha, hm, horaDe, claseYaPaso, waLink, primerNombre, minsPara, enPalabras } from "../../utiles.js";
 import Icono from "../../ui/Icono.jsx";
+import Banderas from "../../ui/Banderas.jsx";
 import Beta from "../../ui/Beta.jsx";
 
 /** Detalle de clase: reservas, pase de lista, lista de espera, invitados. */
@@ -181,7 +182,7 @@ export default function ModalClase({ claseId }) {
           const inv = r.invitado_id ? per : null; const anf = inv ? q.cliente(t, inv.alumno_id) : null;
           const vencida = q.preregVencida(t, c, r) && !paso;
           return (<tr key={r.id}>
-            <td><b>{per.nombre}</b>{inv && <> <span className="chip azul"><Icono n="invitados" /> Invitado de {anf ? primerNombre(anf.nombre) : "—"} · {q.clasesDeInvitado(t, inv.id)}/{cfg.max_clases_invitado}</span></>}{r.lugar && <> <span className="chip gris">Lugar {r.lugar}</span></>}</td>
+            <td><b>{per.nombre}</b>{inv && <> <span className="chip azul"><Icono n="invitados" /> Invitado de {anf ? primerNombre(anf.nombre) : "—"} · {q.clasesDeInvitado(t, inv.id)}/{cfg.max_clases_invitado}</span></>}{r.lugar && <> <span className="chip gris">Lugar {r.lugar}</span></>}<Banderas reserva={r} clase={c} /></td>
             <td>{chips(r)}</td>
             <td><div className="acciones">
               {r.estado === "prereg" && <>

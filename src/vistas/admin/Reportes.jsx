@@ -5,7 +5,7 @@ import * as api from "../../datos/api.js";
 import { useAccion } from "../../ui/useAccion.js";
 import { useToast } from "../../ui/Toast.jsx";
 import NavMeses, { mesLabel } from "../../ui/NavMeses.jsx";
-import { hoyStr, fmtFecha, fmtDinero, fmtTs, claseYaPaso, hm, METODOS, MESES } from "../../utiles.js";
+import { hoyStr, fmtFecha, fmtDinero, fmtTs, claseYaPaso, hm, sumarDias, METODOS, MESES, DIAS } from "../../utiles.js";
 import Icono from "../../ui/Icono.jsx";
 import { Seccion, Stat } from "../../ui/Indice.jsx";
 import Beta from "../../ui/Beta.jsx";
@@ -26,6 +26,8 @@ export default function Reportes() {
   t.reservas.forEach(r => { if (!idsMes.has(r.clase_id) || r.estado === "cancelada") return; resTotal++; if (!r.cliente_id) return; porAlumno[r.cliente_id] = porAlumno[r.cliente_id] || { a: 0, f: 0 }; if (r.estado === "asistio") { asis++; porAlumno[r.cliente_id].a++; } if (r.estado === "falta") { faltas++; porAlumno[r.cliente_id].f++; } });
   const p = q.datosPyL(t, mes);
   const ocup = cupoTotal ? Math.round(resTotal / cupoTotal * 100) : 0;
+  const desdeMes = mes + "-01";
+  const asisMes = q.asistenciaEstudio(t, desdeMes);
   const ranking = Object.entries(porAlumno).map(([id, v]) => ({ c: q.cliente(t, id), ...v })).filter(x => x.c).sort((x, y) => (y.a + y.f) - (x.a + x.f));
 
   return (<>
@@ -35,7 +37,8 @@ export default function Reportes() {
       <Stat n={1} tono="ok" num={fmtDinero(p.ingresos)} lbl="Ingresos del mes" sub={fmtDinero(p.ingP) + " en productos"} />
       <Stat n={2} num={clasesMes.length} lbl="Clases impartidas" />
       <Stat n={3} num={ocup + "%"} lbl="Ocupación promedio" />
-      <Stat n={4} tono={faltas ? "warn" : "ok"} num={asis + " / " + faltas} lbl="Asistencias / Faltas" />
+      <Stat n={4} tono={faltas ? "warn" : "ok"} num={asis + " / " + faltas} lbl="Asistencias / Faltas"
+        sub={asisMes.perdido ? fmtDinero(asisMes.perdido) + " en lugares vacíos ya pagados" : undefined} />
     </div>
     <PyL t={t} mes={mes} p={p} toast={toast} />
     <Historico t={t} mes={mes} setMes={setMes} />
@@ -43,7 +46,11 @@ export default function Reportes() {
     <PagoPersonal t={t} mes={mes} ejecutar={ejecutar} />
     <Ventas t={t} mes={mes} toast={toast} />
     <Cancelaciones t={t} mes={mes} />
-    <div className="card"><Seccion n={9}>Asistencia por alumno — {MESES[m - 1]} {anio}</Seccion>
+    <ReporteLibre t={t} mes={mes} />
+    <Demanda t={t} />
+    <OcupacionTipo t={t} mes={mes} />
+    <Frecuencia t={t} mes={mes} />
+    <div className="card"><Seccion n={13}>Asistencia por alumno — {MESES[m - 1]} {anio}</Seccion>
       <table><thead><tr><th>Alumno</th><th>Asistió</th><th>Faltó</th><th>% asistencia</th><th></th></tr></thead><tbody>
         {!ranking.length && <tr><td colSpan={5} className="vacio">Sin datos este mes</td></tr>}
         {ranking.map(x => { const tot = x.a + x.f, pct = tot ? Math.round(x.a / tot * 100) : 0; return <tr key={x.c.id}><td><b>{x.c.nombre}</b></td><td>{x.a}</td><td>{x.f ? <span className="chip rojo">{x.f}</span> : 0}</td><td>{pct}%</td><td><div className="barra"><i style={{ width: pct + "%" }} /></div></td></tr>; })}
@@ -200,4 +207,168 @@ function Cancelaciones({ t, mes }) {
         {dets.map(({ cl, r }) => { const c2 = q.cliente(t, r.cliente_id); return c2 && <tr key={r.id}><td><b>{c2.nombre}</b></td><td>{q.nombreTipo(t, cl)}</td><td>{fmtFecha(cl.fecha)} {hm(cl.hora)}</td><td>{fmtTs(r.cancelada_ts)}</td><td>{r.cancelada_por || "—"}</td></tr>; })}
       </tbody></table><p style={{ fontSize: 13, marginTop: 10 }}><b>Total: {dets.length} cancelación(es)</b></p></>}
   </div>);
+}
+
+
+/* ---- Mapa de calor de la demanda (beta, 14-dic-2026) ----
+ *
+ * Contesta la pregunta que un estudio recién abierto se hace cada mes: a qué
+ * hora abrir una clase nueva. Lo traen tres de las cuatro herramientas que se
+ * evaluaron, y en Nexo salía gratis porque las reservas ya están guardadas.
+ *
+ * Mide **lugares apartados contra lugares ofrecidos**, no clases dadas: una
+ * clase llena de 4 personas y una vacía de 20 no dicen lo mismo, y contarlas
+ * igual las haría parecer iguales.
+ *
+ * Mira los últimos 90 días, no el mes elegido: con un mes la rejilla se llena
+ * de huecos y una semana rara pesa demasiado.
+ */
+function Demanda({ t }) {
+  const d = q.demandaPorHora(t, sumarDias(hoyStr(), -90));
+  if (!d.filas.length) return (
+    <div className="card"><Seccion n={10} beta>Demanda por día y hora</Seccion>
+      <div className="vacio">Todavía no hay clases pasadas suficientes. Cuando el estudio lleve algunas semanas de operación, aquí se ve a qué horas se llena y a cuáles conviene abrir una clase nueva.</div>
+    </div>);
+
+  const celda = (dow, h) => d.filas.find(f => f.dow === dow && f.h === h);
+  const dows = [1, 2, 3, 4, 5, 6, 0];   // la semana del estudio empieza en lunes
+  const mejor = d.filas.reduce((a, b) => (b.pct > (a ? a.pct : -1) ? b : a), null);
+  const peor = d.filas.filter(f => f.clases >= 2).reduce((a, b) => (b.pct < (a ? a.pct : 999) ? b : a), null);
+
+  return (
+    <div className="card"><Seccion n={10} beta>Demanda por día y hora</Seccion>
+      <p style={{ fontSize: 13.5, color: "var(--gris)", marginBottom: 14 }}>
+        Qué tan llenas van las clases en los últimos 90 días. Más oscuro, más llena.
+      </p>
+      <table className="calor">
+        <thead><tr><th /><>{dows.map(w => <th key={w}>{DIAS[w]}</th>)}</></tr></thead>
+        <tbody>
+          {d.horas.map(h => <tr key={h}>
+            <th className="calor-hora">{h}:00</th>
+            {dows.map(w => { const c = celda(w, h); return (
+              <td key={w} className={"calor-celda" + (c ? "" : " sin")}
+                style={c ? { "--i": Math.max(0.08, c.pct / 100) } : undefined}
+                title={c ? c.clases + " clases · " + c.res + " de " + c.cap + " lugares" : "No hay clase a esta hora"}>
+                {c ? c.pct + "%" : ""}
+              </td>); })}
+          </tr>)}
+        </tbody>
+      </table>
+      {mejor && <p style={{ fontSize: 13, marginTop: 14, lineHeight: 1.7 }}>
+        La hora más buscada es el <b>{DIAS[mejor.dow]} a las {mejor.h}:00</b>, al {mejor.pct}% de su cupo.
+        {peor && peor.pct < mejor.pct && <> La más floja, el <b>{DIAS[peor.dow]} a las {peor.h}:00</b>, al {peor.pct}%: ahí hay horario que mover o precio que bajar.</>}
+      </p>}
+    </div>
+  );
+}
+
+/* Ocupación por tipo de clase: cuál llena y cuál se queda vacía.
+   Lo confirmaron tres de las cuatro herramientas evaluadas. */
+function OcupacionTipo({ t, mes }) {
+  const filas = q.ocupacionPorTipo(t, mes + "-01");
+  return (
+    <div className="card"><Seccion n={11} beta>Ocupación por tipo de clase</Seccion>
+      {!filas.length ? <div className="vacio">No hay clases dadas este mes. Elige otro mes arriba, o espera a que pase la primera clase.</div> : <>
+        <table><thead><tr><th>Tipo de clase</th><th>Clases</th><th>Lugares tomados</th><th>Ocupación</th><th /></tr></thead><tbody>
+          {filas.map(f => <tr key={f.tipo_id}>
+            <td><b>{f.nombre}</b></td>
+            <td>{f.clases}</td>
+            <td>{f.res} de {f.cap}</td>
+            <td><b>{f.pct}%</b></td>
+            <td style={{ width: 160 }}><div className="barra"><i style={{ width: f.pct + "%" }} /></div></td>
+          </tr>)}
+        </tbody></table>
+        {filas.length > 1 && <p style={{ fontSize: 13, color: "var(--gris)", marginTop: 12, lineHeight: 1.6 }}>
+          <b>{filas[0].nombre}</b> es la que más se llena ({filas[0].pct}%) y <b>{filas[filas.length - 1].nombre}</b> la que menos ({filas[filas.length - 1].pct}%).
+        </p>}
+      </>}
+    </div>
+  );
+}
+
+/* Frecuencia de visita: dice si las alumnas vienen o nada más pagan.
+   No es la misma pregunta que contesta la cartera. */
+function Frecuencia({ t, mes }) {
+  const f = q.frecuenciaVisita(t, mes + "-01");
+  return (
+    <div className="card"><Seccion n={12} beta>Frecuencia de visita</Seccion>
+      {!f.filas.length ? <div className="vacio">Nadie tiene paquete vigente ahora mismo. Esta cifra mira solo a quien está pagando: quien dejó de venir hace meses no es baja frecuencia, es baja.</div> : <>
+        <div className="grid grid-4" style={{ marginBottom: 14 }}>
+          <Stat n={1} num={f.promedio} lbl="Visitas por alumno en el mes" />
+          <Stat n={2} num={f.filas.length} lbl="Alumnos con paquete vigente" />
+          <Stat n={3} tono={f.sinVenir ? "warn" : "ok"} num={f.sinVenir} lbl="Pagaron y no han venido" />
+        </div>
+        <table><thead><tr><th>Alumno</th><th>Visitas este mes</th><th /></tr></thead><tbody>
+          {f.filas.slice(0, 15).map(x => <tr key={x.c.id}>
+            <td><b>{x.c.nombre}</b></td>
+            <td>{x.visitas || <span className="chip ambar">Ninguna</span>}</td>
+            <td style={{ width: 160 }}><div className="barra"><i style={{ width: Math.min(100, x.visitas * 12) + "%" }} /></div></td>
+          </tr>)}
+        </tbody></table>
+        {f.sinVenir > 0 && <p style={{ fontSize: 13, color: "var(--gris)", marginTop: 12, lineHeight: 1.6 }}>
+          Hay <b>{f.sinVenir}</b> con paquete pagado que no ha venido este mes. Son a quienes conviene llamar antes de que el paquete venza: el reclamo llega después.
+        </p>}
+      </>}
+    </div>
+  );
+}
+
+
+/* ---- Reporte a la medida (beta, 14-dic-2026) ----
+ *
+ * Nexo ya exportaba a CSV, pero el reporte venía armado: el mes entero, todo
+ * junto. Lo que faltaba era acotarlo —estas fechas, este método, esta persona—,
+ * que es como se contesta una pregunta concreta sin pasar por Excel.
+ *
+ * Arranca con el mes que esté elegido arriba, para que no haya que teclear dos
+ * fechas antes de ver nada.
+ */
+function ReporteLibre({ t, mes }) {
+  const finMes = () => { const [a, m] = mes.split("-").map(Number); return mes + "-" + String(new Date(a, m, 0).getDate()).padStart(2, "0"); };
+  const [f, setF] = useState({ desde: mes + "-01", hasta: finMes(), tipo: "", metodo: "", texto: "" });
+  const { filas, total } = q.movimientosRango(t, f);
+  const pon = (k, v) => setF({ ...f, [k]: v });
+
+  return (
+    <div className="card"><Seccion n={9} beta>Reporte a la medida</Seccion>
+      <p style={{ fontSize: 13.5, color: "var(--gris)", marginBottom: 14 }}>
+        El dinero que entró, acotado como quieras. Lo que se vea aquí es lo que sale en el archivo.
+      </p>
+      <div className="filtros">
+        <div><label>Desde</label><input type="date" value={f.desde} onChange={e => pon("desde", e.target.value)} /></div>
+        <div><label>Hasta</label><input type="date" value={f.hasta} onChange={e => pon("hasta", e.target.value)} /></div>
+        <div><label>Concepto</label><select value={f.tipo} onChange={e => pon("tipo", e.target.value)}>
+          <option value="">Todo</option><option>Clases/Paquetes</option><option>Productos</option></select></div>
+        <div><label>Forma de pago</label><select value={f.metodo} onChange={e => pon("metodo", e.target.value)}>
+          <option value="">Todas</option>{METODOS.map(x => <option key={x}>{x}</option>)}</select></div>
+        <div style={{ flex: 1, minWidth: 180 }}><label>Alumno o producto</label>
+          <input placeholder="Escribe un nombre" value={f.texto} onChange={e => pon("texto", e.target.value)} /></div>
+      </div>
+
+      <div className="toolbar" style={{ marginTop: 4 }}>
+        <b style={{ fontSize: 15 }}>{filas.length} movimiento{filas.length === 1 ? "" : "s"} · {fmtDinero(total)}</b>
+        <div className="esp" />
+        <button className="btn sec mini" disabled={!filas.length}
+          onClick={() => csv([["Fecha", "Concepto", "Detalle", "Alumno", "Forma de pago", "Cantidad", "Monto"],
+            ...filas.map(m => [m.fecha, m.tipo, m.concepto, m.cliente, m.metodo, m.cantidad, m.monto])],
+            "nexo-reporte-" + f.desde + "-a-" + f.hasta + ".csv")}>
+          <Icono n="exportar" /> Descargar CSV
+        </button>
+      </div>
+
+      <table><thead><tr><th>Fecha</th><th>Concepto</th><th>Alumno</th><th>Forma de pago</th><th style={der}>Monto</th></tr></thead><tbody>
+        {!filas.length && <tr><td colSpan={5} className="vacio">Ningún movimiento con estos filtros. Prueba ampliando las fechas o quitando la forma de pago.</td></tr>}
+        {filas.slice(0, 60).map(m => <tr key={m.id}>
+          <td>{fmtFecha(m.fecha)}</td>
+          <td><b>{m.concepto}</b> <span className="chip gris">{m.tipo === "Productos" ? "Producto" : "Paquete"}</span>{m.cantidad > 1 && <> ×{m.cantidad}</>}</td>
+          <td>{m.cliente}</td>
+          <td>{m.metodo}</td>
+          <td style={der}><b>{fmtDinero(m.monto)}</b></td>
+        </tr>)}
+      </tbody></table>
+      {filas.length > 60 && <p style={{ fontSize: 12.5, color: "var(--gris)", marginTop: 10 }}>
+        Se muestran los 60 más recientes. El archivo los lleva todos ({filas.length}).
+      </p>}
+    </div>
+  );
 }

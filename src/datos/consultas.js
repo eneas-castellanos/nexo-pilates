@@ -1,5 +1,5 @@
 // Lecturas derivadas sobre el conjunto de tablas `t` (puras, sin efectos).
-import { hoyStr, fechaStr, deStr, claseYaPaso, minsPara, claseDT, sumarDias, enPalabras } from "../utiles.js";
+import { hoyStr, fechaStr, deStr, claseYaPaso, minsPara, claseDT, sumarDias, enPalabras, esCumple } from "../utiles.js";
 
 export const config = t => (t.config && t.config[0]) || { min_confirma: 5, min_instructor: 30, max_clases_invitado: 2, min_cancela: 0, politicas: "", tema: "alabastro", tema_acento: null, tema_barra: null };
 
@@ -926,4 +926,93 @@ export function frecuenciaVisita(t, desde) {
     promedio: filas.length ? Math.round(total / filas.length * 10) / 10 : 0,
     sinVenir: filas.filter(f => !f.visitas).length,
   };
+}
+
+/* ---- Banderas del pase de lista (beta, 14-dic-2026) ----
+ *
+ * Lo que recepción necesita saber de un vistazo cuando alguien llega, sin
+ * abrir su ficha. Hasta hoy solo estaba la de salud; las demás se calculan con
+ * lo que ya está en la base, así que esto no tocó el esquema.
+ *
+ * Dos de ellas evitan un problema que hoy se descubre tarde: **sin créditos**
+ * —alguien reservó con paquete y el paquete ya venció, así que la clase no
+ * está pagada— y **doble reserva** —la misma persona apartada en dos clases a
+ * la misma hora, que casi siempre es un error de captura y deja un lugar
+ * muerto—.
+ *
+ * El orden importa: primero lo que detiene a alguien en el mostrador (salud,
+ * deuda, créditos), luego lo que es bueno saber (nueva, cumpleaños).
+ */
+export function banderasDe(t, r, clase) {
+  const b = [];
+  if (!r.cliente_id) return b;
+  const c = cliente(t, r.cliente_id);
+  if (!c) return b;
+
+  const salud = alertaSaludDe(t, r.cliente_id);
+  if (salud && salud.tiene_restriccion) b.push({ k: "salud", tono: "rojo", ico: "clinico", txt: "Cuidado de salud", dice: salud.nota_breve || "Tiene una restricción registrada" });
+
+  // Doble reserva: apartada dos veces a la misma hora del mismo día.
+  if (clase) {
+    const choque = t.reservas.filter(x => x.cliente_id === r.cliente_id && x.id !== r.id && x.estado !== "cancelada")
+      .map(x => t.clases.find(cl => cl.id === x.clase_id))
+      .filter(cl => cl && cl.id !== clase.id && cl.fecha === clase.fecha && cl.hora === clase.hora && !cl.cancelada);
+    if (choque.length) b.push({ k: "doble", tono: "rojo", ico: "alerta", txt: "Doble reserva", dice: "Está apartada también en " + nombreTipo(t, choque[0]) + " a la misma hora" });
+  }
+
+  // Sin créditos: reservó, y hoy no tiene paquete que cubra la clase.
+  const costo = clase ? costoDeClase(t, clase) : 1;
+  if (r.estado !== "asistio" && r.estado !== "falta" && !compraActiva(t, r.cliente_id, costo))
+    // «Sin clases» se leería como «no tiene clases agendadas», que es lo
+    // contrario de lo que pasa: tiene una y no está pagada.
+    b.push({ k: "sincreditos", tono: "rojo", ico: "paquetes", txt: usaCreditos(t) ? "Sin créditos" : "Sin paquete", dice: "No tiene paquete vigente que cubra esta clase — cóbrale antes de que entre" });
+
+  // Deuda: algún paquete comprado con saldo sin liquidar.
+  const deuda = comprasDe(t, r.cliente_id).reduce((s, co) => s + Math.max(0, saldoDe(t, co)), 0);
+  if (deuda > 0) b.push({ k: "deuda", tono: "ambar", ico: "dinero", txt: "Debe $" + deuda.toLocaleString("es-MX"), dice: "Tiene un saldo pendiente de pago" });
+
+  // Alumna nueva: es de las primeras tres veces que viene.
+  const idas = asistenciasDe(t, r.cliente_id).length;
+  if (idas <= 2) b.push({ k: "nueva", tono: "azul", ico: "destello", txt: idas === 0 ? "Primera clase" : "Apenas empieza", dice: idas === 0 ? "Nunca ha venido: preséntale el estudio" : "Lleva " + idas + " clase(s)" });
+
+  if (esCumple(c.fecha_nac)) b.push({ k: "cumple", tono: "ok", ico: "cumple", txt: "Hoy cumple años", dice: "Felicítala" });
+
+  return b;
+}
+
+/* ---- Reporte a la medida (beta, 14-dic-2026) ----
+ *
+ * Nexo ya exportaba a CSV, pero el reporte venía armado: el mes entero, todo
+ * junto. Lo que faltaba era poder acotarlo —estas fechas, este método de pago,
+ * esta persona— que es como se contesta una pregunta concreta sin abrir Excel.
+ *
+ * Se arma sobre `pagos` y `ventas`, que es donde está el dinero que de verdad
+ * entró. No incluye lo facturado-y-no-cobrado a propósito: mezclarlos daría una
+ * cifra que no es ni lo uno ni lo otro.
+ */
+export function movimientosRango(t, { desde, hasta, tipo = "", metodo = "", texto = "" } = {}) {
+  const dentro = f => !!f && (!desde || f >= desde) && (!hasta || f <= hasta);
+  const busca = texto.trim().toLowerCase();
+  const movs = [];
+
+  t.pagos.forEach(p => {
+    if (!dentro(p.fecha)) return;
+    const co = t.compras.find(c => c.id === p.compra_id);
+    const cl = co && cliente(t, co.cliente_id);
+    movs.push({ id: p.id, fecha: p.fecha, tipo: "Clases/Paquetes", concepto: co ? co.nombre_paquete : "Paquete", cliente: cl ? cl.nombre : "—", metodo: p.metodo || "—", cantidad: 1, monto: Number(p.monto) });
+  });
+
+  t.ventas.forEach(v => {
+    if (!dentro(v.fecha)) return;
+    const cl = v.cliente_id ? cliente(t, v.cliente_id) : null;
+    movs.push({ id: v.id, fecha: v.fecha, tipo: "Productos", concepto: v.nombre_producto, cliente: cl ? cl.nombre : "Público", metodo: v.metodo || "—", cantidad: Number(v.cantidad) || 1, monto: Number(v.monto) });
+  });
+
+  const filas = movs
+    .filter(m => !tipo || m.tipo === tipo)
+    .filter(m => !metodo || m.metodo === metodo)
+    .filter(m => !busca || (m.cliente + " " + m.concepto).toLowerCase().includes(busca))
+    .sort((a, b) => b.fecha.localeCompare(a.fecha) || a.concepto.localeCompare(b.concepto));
+
+  return { filas, total: filas.reduce((s, m) => s + m.monto, 0) };
 }

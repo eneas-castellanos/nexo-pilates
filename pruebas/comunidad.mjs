@@ -116,5 +116,46 @@ console.log("\nLo que cuestan las faltas");
   comprueba("sin paquetes no se inventa un precio", q.asistenciaEstudio(t, null).perdido, null);
 }
 
+console.log("\nLas banderas del pase de lista");
+{
+  // Dos clases a la misma hora, la misma persona en las dos.
+  const t = estudio([]);
+  t.clases = [
+    { id: "c1", fecha: haceDias(-1), hora: "09:00", capacidad: 10, tipo_id: "t1", cancelada: false },
+    { id: "c2", fecha: haceDias(-1), hora: "09:00", capacidad: 10, tipo_id: "t1", cancelada: false },
+  ];
+  t.tipos_clase = [{ id: "t1", nombre: "Mat", costo_creditos: 1 }];
+  t.clientes = [{ id: "a", nombre: "Ana", activo: true }];
+  t.clientes_alerta_salud = [];
+  t.reservas = [
+    { id: "r1", clase_id: "c1", cliente_id: "a", estado: "reservada" },
+    { id: "r2", clase_id: "c2", cliente_id: "a", estado: "reservada" },
+  ];
+  const b = q.banderasDe(t, t.reservas[0], t.clases[0]).map(x => x.k);
+  comprueba("estar apartada dos veces a la misma hora levanta la bandera", b.includes("doble"), true);
+  comprueba("y sin paquete vigente, también la de pago", b.includes("sincreditos"), true);
+  comprueba("quien nunca ha venido sale como nueva", b.includes("nueva"), true);
+}
+{
+  // Quien cumple años hoy.
+  const t = estudio([]);
+  t.clases = [{ id: "c1", fecha: haceDias(-1), hora: "09:00", capacidad: 10, tipo_id: "t1", cancelada: false }];
+  t.tipos_clase = [{ id: "t1", nombre: "Mat", costo_creditos: 1 }];
+  t.clientes = [{ id: "a", nombre: "Ana", activo: true, fecha_nac: "1990" + fechaStr(hoy).slice(4) }];
+  t.clientes_alerta_salud = [];
+  t.reservas = [{ id: "r1", clase_id: "c1", cliente_id: "a", estado: "reservada" }];
+  comprueba("el cumpleaños del día se avisa", q.banderasDe(t, t.reservas[0], t.clases[0]).some(x => x.k === "cumple"), true);
+}
+{
+  // Una clase ya pasada no vuelve a pedir pago: eso ya se resolvió en su día.
+  const t = estudio([]);
+  t.clases = [{ id: "c1", fecha: haceDias(10), hora: "09:00", capacidad: 10, tipo_id: "t1", cancelada: false }];
+  t.tipos_clase = [{ id: "t1", nombre: "Mat", costo_creditos: 1 }];
+  t.clientes = [{ id: "a", nombre: "Ana", activo: true }];
+  t.clientes_alerta_salud = [];
+  t.reservas = [{ id: "r1", clase_id: "c1", cliente_id: "a", estado: "asistio" }];
+  comprueba("a quien ya asistió no se le reclama el paquete", q.banderasDe(t, t.reservas[0], t.clases[0]).some(x => x.k === "sincreditos"), false);
+}
+
 console.log("\n" + (mal ? "✗ " + mal + " de " + (ok + mal) + " fallaron" : "✓ Las " + ok + " comprobaciones de comunidad pasan") + "\n");
 process.exit(mal ? 1 : 0);
