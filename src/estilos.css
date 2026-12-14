@@ -89,8 +89,28 @@ label{font-size:11px;font-weight:500;color:var(--gris);display:block;margin-bott
 .lema{font-size:9.5px;letter-spacing:1.1px;text-transform:uppercase;opacity:.5;text-align:center;padding:0 6px;margin-bottom:10px;line-height:1.5;flex-shrink:0}
 .nav-btn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:none;color:var(--barra-txt);opacity:.68;padding:8px 13px;border-radius:10px;font-size:15.5px;font-weight:500;letter-spacing:.2px;margin-top:1px;transition:all .18s;position:relative;flex-shrink:0}
 .nav-grupo{display:flex;flex-direction:column;flex-shrink:0}
-.nav-grupo-tit{display:flex;align-items:center;justify-content:space-between;width:100%;background:none;border:none;color:var(--barra-txt);opacity:.45;font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;padding:11px 13px 4px;text-align:left;cursor:pointer;transition:opacity .18s;flex-shrink:0}
-.nav-grupo-tit:hover{opacity:.85}
+/* Aire entre grupos: con todos abiertos, lo que separa un bloque de otro no
+   puede ser solo el tamaño de la letra. */
+.nav-grupo + .nav-grupo{margin-top:9px}
+
+/* El título de grupo manda sobre sus renglones.
+   Antes era lo más tenue de la barra (.45, por debajo del .68 de un renglón),
+   así que con el grupo abierto parecía un elemento más, apagado, y no se sabía
+   dónde empezaba cada bloque. Ahora es lo más marcado: tinta plena contra el
+   .68 de los renglones. El color va en el filete de abajo, no en el texto:
+   `--barra-marca` está calculada a 3:1, que alcanza para una línea pero no
+   para letra de 11px, donde hacen falta 4.5:1. */
+.nav-grupo-tit{position:relative;display:flex;align-items:center;justify-content:space-between;width:100%;background:none;border:none;color:var(--barra-txt);font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;padding:11px 13px 7px;margin-bottom:3px;text-align:left;cursor:pointer;transition:opacity .18s;flex-shrink:0}
+
+/* El filete es el mismo recurso que la raya bajo el logotipo, con la misma
+   opacidad, para que la barra hable un solo idioma. Solo aparece con el grupo
+   abierto: ahí separa el encabezado de sus renglones. Plegado no hay nada que
+   separar, y una línea de más solo sería ruido entre dos títulos seguidos. */
+.nav-grupo-tit::after{content:"";position:absolute;left:13px;right:13px;bottom:0;height:1.5px;border-radius:2px;background:var(--barra-marca);opacity:.5;transition:opacity .18s}
+.nav-grupo.plegado .nav-grupo-tit{opacity:.62}
+.nav-grupo.plegado .nav-grupo-tit::after{opacity:0}
+.nav-grupo-tit:hover{opacity:1}
+.nav-grupo-tit:hover::after{opacity:.8}
 .nav-grupo-tit.fija{cursor:default}
 .nav-grupo-tit .flecha{font-size:10px;transition:transform .18s}
 .nav-grupo.plegado .flecha{transform:rotate(-90deg)}
