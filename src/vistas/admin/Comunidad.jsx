@@ -39,7 +39,7 @@ export default function Comunidad() {
   const vivas = t.clientes.filter(c => q.rachaDe(t, c.id).viva).length;
 
   return (<>
-    <div className="page-title">Comunidad</div>
+    <h1 className="page-title">Comunidad</h1>
     <div className="page-sub">Constancia, rachas y el costo de las faltas — todo sale de las asistencias marcadas</div>
 
     <div className="toolbar">

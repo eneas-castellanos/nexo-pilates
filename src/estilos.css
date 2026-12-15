@@ -136,7 +136,7 @@ label{font-size:11px;font-weight:500;color:var(--gris);display:block;margin-bott
    mismo contraste garantizado del par en todos los temas. */
 .nav-btn .badge{margin-left:auto;background:var(--rojo);color:var(--rojo-bg);border-radius:10px;font-size:11px;padding:2px 8px;font-weight:700;box-shadow:0 2px 6px rgba(178,58,43,.45)}
 .main{flex:1;padding:40px 46px 72px;max-width:1220px}
-.page-title{font-family:var(--display);font-size:36px;font-weight:600;letter-spacing:.3px;margin-bottom:6px}
+.page-title{font-family:var(--display);font-size:36px;font-weight:600;letter-spacing:.3px;margin:0 0 6px}
 .page-sub{color:var(--gris);margin-bottom:30px;font-size:14.5px;font-weight:400}
 
 /* Cards & grids */
@@ -236,8 +236,8 @@ tr:hover td{background:var(--arena-sutil)}
 .clase-card{background:var(--verde-tinte);border-left:5px solid var(--verde);border-radius:9px;padding:7px 9px;margin-bottom:7px;cursor:pointer;font-size:12.5px;line-height:1.45;transition:all .15s;color:var(--tinta);text-shadow:0 1px 0 rgba(255,255,255,.35)}
 .clase-card:hover{transform:translateX(2px);box-shadow:0 3px 10px -3px rgba(38,36,31,.3);filter:brightness(1.04)}
 .clase-card .hora{font-weight:800;letter-spacing:.3px;color:var(--tinta)}
-.clase-card .cupo{color:var(--gris);font-size:11px;margin-top:1px;font-weight:500}
-.clase-card.llena .cupo{color:var(--rojo);font-weight:700}
+.clase-card .cupo{color:color-mix(in srgb, var(--tinta) 78%, transparent);font-size:12px;margin-top:1px;font-weight:500}
+.clase-card.llena .cupo{color:color-mix(in srgb, var(--rojo) 60%, var(--tinta));font-weight:700}
 .clase-card.pasada{opacity:.5;filter:saturate(.6)}
 .clase-card.pendiente{outline:2px dashed var(--ambar);outline-offset:-2px;opacity:1}
 
@@ -485,6 +485,36 @@ body.modo-cliente .main{max-width:920px;margin:0 auto;padding-top:30px}
   .toolbar input[type=search]{max-width:100%}
   .hero-cliente img{width:min(220px,60%)}
   body.modo-cliente .main{padding-top:14px}
+}
+
+/* Dedo contra ratón
+ *
+ * El tamaño de un botón no lo decide el ancho de la pantalla sino con qué se
+ * toca: la tableta del mostrador mide 1024 px y se usa con el dedo. Por eso va
+ * en `pointer:coarse` y no en un `max-width`.
+ *
+ * 44 px es la medida de las dos guías que importan aquí (WCAG 2.5.5 y las de
+ * Apple). Antes de esto el botón más chico de la aplicación medía 25 px de alto
+ * y 47 de 48 estaban por debajo: se podía apretar «Faltó» queriendo apretar
+ * «Asistió», que es un error que después hay que ir a deshacer.
+ *
+ * El rótulo no crece con el botón: lo que se agranda es el área que recibe el
+ * dedo, para no inflar la pantalla entera en una tableta donde el estudio quiere
+ * ver muchos renglones a la vez.
+ */
+@media (pointer:coarse){
+  .btn{min-height:44px;padding:11px 20px}
+  .btn.mini{min-height:44px;padding:9px 15px;font-size:13px}
+  /* Los de un solo icono son cuadrados: sin texto que los ensanche se quedaban
+     en 32x28, que es la mitad de lo que necesita un pulgar. */
+  .btn.mini.ghost{min-width:44px}
+  .mini-tabs button{min-height:44px}
+  .nav-btn{min-height:44px}
+  .hamb{min-width:44px;min-height:44px}
+  /* Los métodos de pago del punto de venta: son botones de verdad —deciden
+     cómo se cobra— y medían 30px de alto en la tableta del mostrador. */
+  .pos-metodos button{min-height:44px;padding:10px 16px}
+  .lista-fila .btn{min-height:44px}
 }
 
 /* Tabla que se apila en celular (`.tabla-apilada`)

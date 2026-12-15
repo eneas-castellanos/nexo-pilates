@@ -20,7 +20,7 @@ export default function Cupones() {
   const porCupon = {}; usos.forEach(u => { porCupon[u.codigo] = (porCupon[u.codigo] || 0) + 1; });
   const etiqueta = { dia: "hoy", semana: "esta semana", mes: "este mes", anio: "este año" }[periodo];
   return (<>
-    <div className="page-title">Cupones y promociones</div><div className="page-sub">Códigos de descuento aplicables en el Punto de venta y en la venta de paquetes</div>
+    <h1 className="page-title">Cupones y promociones</h1><div className="page-sub">Códigos de descuento aplicables en el Punto de venta y en la venta de paquetes</div>
     <div className="toolbar"><div className="esp" /><button className="btn" onClick={() => abrir(<ModalCupon />)}>+ Nuevo cupón</button></div>
     <div className="card"><table><thead><tr><th>Nombre</th><th>Código</th><th>Descuento</th><th>Vigencia</th><th>Políticas</th><th>Usos</th><th>Estado</th><th></th></tr></thead><tbody>
       {!t.cupones.length && <tr><td colSpan={8} className="vacio">Sin cupones todavía. Crea el primero con el botón de arriba: un código de descuento se puede aplicar en el punto de venta y al vender un paquete.</td></tr>}
@@ -30,7 +30,7 @@ export default function Cupones() {
         <td>{cu.una_vez_por_alumno && <span className="chip ambar">1×alumno</span>} {cu.solo_cumple && <span className="chip rojo"><Icono n="cumple" /> mes cumple</span>}{!cu.una_vez_por_alumno && !cu.solo_cumple && "—"}</td>
         <td>{cu.usados || 0}{cu.limite ? " / " + cu.limite : ""}</td>
         <td><button className={"btn mini" + (cu.activo ? "" : " sec")} onClick={() => ejecutar(api.alternarCupon, cu.id)}>{cu.activo ? "Activo" : "Inactivo"}</button></td>
-        <td><div className="acciones"><button className="btn mini ghost" onClick={() => abrir(<ModalCupon cuponId={cu.id} />)}><Icono n="editar" t={15} /></button><button className="btn mini ghost" onClick={() => { if (confirm("¿Eliminar cupón?")) ejecutar(api.borrarCupon, cu.id); }}><Icono n="borrar" t={15} /></button></div></td></tr>)}
+        <td><div className="acciones"><button aria-label="Editar cupón" className="btn mini ghost" onClick={() => abrir(<ModalCupon cuponId={cu.id} />)}><Icono n="editar" t={15} /></button><button aria-label="Eliminar cupón" className="btn mini ghost" onClick={() => { if (confirm("¿Eliminar cupón?")) ejecutar(api.borrarCupon, cu.id); }}><Icono n="borrar" t={15} /></button></div></td></tr>)}
     </tbody></table></div>
     <div className="card"><div className="seccion-titulo"><Icono n="reportes" /> Analítica de cupones</div>
       <div className="mini-tabs">{[["dia", "Día"], ["semana", "Semana"], ["mes", "Mes"], ["anio", "Año"]].map(([v, tx]) => <button key={v} className={periodo === v ? "activo" : ""} onClick={() => setPeriodo(v)}>{tx}</button>)}</div>

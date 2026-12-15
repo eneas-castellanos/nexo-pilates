@@ -24,7 +24,7 @@ export default function Egresos() {
   const porCat = {}; lista.forEach(e => { porCat[e.categoria] = (porCat[e.categoria] || 0) + Number(e.monto); });
   const abrirEgreso = id => abrir(<ModalEgreso egresoId={id} alGuardar={m => setMes(m)} />);
   return (<>
-    <div className="page-title">Egresos</div><div className="page-sub">Gastos del estudio — renta, servicios, limpieza, papelería…</div>
+    <h1 className="page-title">Egresos</h1><div className="page-sub">Gastos del estudio — renta, servicios, limpieza, papelería…</div>
     <NavMeses mes={mes} setMes={setMes} meses={q.mesesConActividad(t)} extra={<button className="btn" onClick={() => abrirEgreso(null)}>+ Registrar gasto</button>} />
     <div className="grid grid-4" style={{ marginBottom: 18 }}>
       <Stat n={1} tono="warn" num={fmtDinero(total)} lbl={"Egresos de " + MESES[Number(mes.slice(5, 7)) - 1]} />
@@ -39,7 +39,7 @@ export default function Egresos() {
           <input type="checkbox" checked={!!e.pagado_en} onChange={ev => ejecutar(api.marcarEgresoPagado, e.id, ev.target.checked)} />
           {e.pagado_en ? <span className="chip ok">{fmtFecha(e.pagado_en)}</span> : <span className="chip gris">Por pagar</span>}
         </label></td>
-        <td><div className="acciones"><button className="btn mini ghost" onClick={() => abrirEgreso(e.id)}><Icono n="editar" t={15} /></button><button className="btn mini ghost" onClick={() => { if (confirm("¿Eliminar este gasto?")) ejecutar(api.borrarEgreso, e.id); }}><Icono n="borrar" t={15} /></button></div></td></tr>)}
+        <td><div className="acciones"><button aria-label="Editar este gasto" className="btn mini ghost" onClick={() => abrirEgreso(e.id)}><Icono n="editar" t={15} /></button><button aria-label="Eliminar este gasto" className="btn mini ghost" onClick={() => { if (confirm("¿Eliminar este gasto?")) ejecutar(api.borrarEgreso, e.id); }}><Icono n="borrar" t={15} /></button></div></td></tr>)}
     </tbody></table></div>
   </>);
 }

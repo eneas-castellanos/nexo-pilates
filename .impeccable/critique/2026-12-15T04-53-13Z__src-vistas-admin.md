@@ -8,6 +8,7 @@ p1_count: 4
 target_identity: "file:/Users/Eneas/Mac Pro Docs/MAC Pro Docs/Claude/Code/Nexo Pilates v2/src/vistas/admin"
 timestamp: 2026-12-15T04-53-13Z
 slug: src-vistas-admin
+closed: true
 ---
 Method: dual-agent (A: revisión de diseño · B: detector + evidencia de navegador, aisladas y en paralelo)
 

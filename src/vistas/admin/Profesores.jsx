@@ -15,7 +15,7 @@ export default function Profesores() {
   const t = useAlmacen(); const ejecutar = useAccion(); const { abrir } = useModal();
   const mes = hoyStr().slice(0, 7);
   return (<>
-    <div className="page-title">Profesores</div><div className="page-sub">El equipo del estudio — sus especialidades salen del Catálogo de clases</div>
+    <h1 className="page-title">Profesores</h1><div className="page-sub">El equipo del estudio — sus especialidades salen del Catálogo de clases</div>
     <div className="toolbar"><div className="esp" /><button className="btn" onClick={() => abrir(<ModalProfesor />)}>+ Nuevo profesor</button></div>
     <div className="grid grid-2">
       {!t.profesores.length && <div className="card"><div className="vacio">Aún no registras profesores. Da de alta al primero para poder asignarle clases en la agenda.</div></div>}
@@ -25,7 +25,7 @@ export default function Profesores() {
             <div style={{ margin: "4px 0" }}>{esp.length ? esp.map(n2 => <span key={n2} className="chip gris" style={{ marginRight: 4 }}>{n2}</span>) : <span className="chip ambar">Sin especialidades</span>}</div>
             <div style={{ color: "var(--gris)", fontSize: 13 }}>{p.bio || ""}</div>
             <div style={{ color: "var(--gris)", fontSize: 12.5, marginTop: 6 }}>{p.telefono || ""}{p.email ? " · " + p.email : ""} · {n} clase(s) este mes · Código: <b>{p.codigo || "—"}</b>{esCumple(p.fecha_nac) ? " · ¡Hoy cumple!" : ""}</div></div>
-          <div className="acciones"><button className="btn mini sec" title="Invitar a la aplicación" onClick={() => abrir(<ModalInvitar persona={{ rol: "instructor", nombre: p.nombre, email: p.email, telefono: p.telefono, profesor_id: p.id }} />)}><Icono n="candado" t={15} /></button><button className="btn mini ghost" onClick={() => abrir(<ModalProfesor profesorId={p.id} />)}><Icono n="editar" t={15} /></button><button className="btn mini ghost" onClick={() => { if (confirm("¿Eliminar profesor? Sus clases pasadas no se modifican.")) ejecutar(api.borrarProfesor, p.id); }}><Icono n="borrar" t={15} /></button></div></div></div>); })}
+          <div className="acciones"><button aria-label="Invitar a la aplicación" className="btn mini sec" title="Invitar a la aplicación" onClick={() => abrir(<ModalInvitar persona={{ rol: "instructor", nombre: p.nombre, email: p.email, telefono: p.telefono, profesor_id: p.id }} />)}><Icono n="candado" t={15} /></button><button aria-label="Editar profesor" className="btn mini ghost" onClick={() => abrir(<ModalProfesor profesorId={p.id} />)}><Icono n="editar" t={15} /></button><button aria-label="Eliminar profesor" className="btn mini ghost" onClick={() => { if (confirm("¿Eliminar profesor? Sus clases pasadas no se modifican.")) ejecutar(api.borrarProfesor, p.id); }}><Icono n="borrar" t={15} /></button></div></div></div>); })}
     </div>
   </>);
 }

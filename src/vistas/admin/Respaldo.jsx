@@ -16,7 +16,7 @@ export default function Respaldo() {
   function exportar() { const a = document.createElement("a"); a.href = "data:application/json;charset=utf-8," + encodeURIComponent(api.exportarRespaldo()); a.download = "nexo-pilates-respaldo-" + hoyStr() + ".json"; a.click(); toast("Respaldo descargado"); }
   function importar(e) { const f = e.target.files && e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { ejecutar(api.importarRespaldo, r.result); } catch { alert("Archivo no válido"); } }; r.readAsText(f); e.target.value = ""; }
   return (<>
-    <div className="page-title">Respaldo y configuración</div><div className="page-sub">{esSandbox ? "Sandbox: los datos viven en este navegador." : "Los datos viven en la base central (Supabase)."}</div>
+    <h1 className="page-title">Respaldo y configuración</h1><div className="page-sub">{esSandbox ? "Sandbox: los datos viven en este navegador." : "Los datos viven en la base central (Supabase)."}</div>
     <div className="card"><Seccion n={1} ico="ajustes">Reglas del estudio</Seccion>
       <div className="fila" style={{ gridTemplateColumns: "1fr 1fr 1fr" }}>
         <div><label>Confirmar hasta (min antes)</label><input type="number" min={0} value={c.min_confirma} onChange={e => setC({ ...c, min_confirma: e.target.value })} /></div>

@@ -60,15 +60,22 @@ export function imprimirCredencial(cliente, estudio = "Nexo Pilates") {
   if (!svg) return;
   const v = window.open("", "_blank", "width=520,height=680");
   if (!v) return;
+  // La ventana de impresión es un documento aparte: `var(--linea)` no llega
+  // hasta allá. Se leen del tema vigente y se interpolan, para no dejar un
+  // color escrito a mano que se quede atrás cuando el estudio cambie de tema.
+  const tema = getComputedStyle(document.documentElement);
+  const tono = (n, alt) => tema.getPropertyValue(n).trim() || alt;
+  const linea = tono("--linea", "#EDE1D1"), gris = tono("--gris", "#6E6159"),
+    tinta = tono("--tinta", "#241F20");
   v.document.write(`<!doctype html><html lang="es"><head><meta charset="utf-8">
 <title>Credencial · ${cliente.nombre}</title>
 <style>
-  body { font-family: Montserrat, system-ui, sans-serif; display: flex; justify-content: center; padding: 28px; }
-  .t { border: 1px solid #ccc; border-radius: 14px; padding: 22px; text-align: center; width: 300px; }
-  .e { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #666; }
+  body { font-family: Montserrat, system-ui, sans-serif; display: flex; justify-content: center; padding: 28px; color: ${tinta}; }
+  .t { border: 1px solid ${linea}; border-radius: 14px; padding: 22px; text-align: center; width: 300px; }
+  .e { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: ${gris}; }
   h1 { font-size: 19px; margin: 12px 0 2px; }
-  .c { font-size: 13px; color: #666; margin-bottom: 14px; }
-  .p { font-size: 11px; color: #666; margin-top: 12px; }
+  .c { font-size: 13px; color: ${gris}; margin-bottom: 14px; }
+  .p { font-size: 11px; color: ${gris}; margin-top: 12px; }
   svg { margin: 0 auto; }
 </style></head><body onload="window.print()">
 <div class="t"><div class="e">${estudio}</div><h1>${cliente.nombre}</h1>

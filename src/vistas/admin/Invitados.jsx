@@ -18,7 +18,7 @@ export default function Invitados({ irA }) {
     const r = await ejecutar(api.convertirInvitado, i.id); if (r.ok) irA("clientes", { clienteId: r.id });
   }
   return (<>
-    <div className="page-title">Invitados</div><div className="page-sub">Personas que vienen acompañando a un alumno — con control de visitas</div>
+    <h1 className="page-title">Invitados</h1><div className="page-sub">Personas que vienen acompañando a un alumno — con control de visitas</div>
     <div className="toolbar"><div className="esp" /><button className="btn" onClick={() => abrir(<ModalInvitado />)}>+ Nuevo invitado</button></div>
     <div className="card"><table><thead><tr><th>Invitado</th><th>Teléfono</th><th>Vinculado a</th><th>Clases</th><th>Última clase</th><th></th></tr></thead><tbody>
       {!lista.length && <tr><td colSpan={6} className="vacio">Sin invitados todavía. Un invitado entra desde el pase de lista de una clase, como acompañante de una alumna.</td></tr>}
@@ -30,8 +30,8 @@ export default function Invitados({ irA }) {
           <td>{n ? fmtFecha(vis[0].fecha) : "—"}</td>
           <td><div className="acciones"><button className="btn mini sec" onClick={() => abrir(<ModalVisitas invitadoId={i.id} />)}>Historial</button>
             {n >= max && <button className="btn mini sec" onClick={() => convertir(i)}>Convertir en alumno</button>}
-            <button className="btn mini ghost" onClick={() => abrir(<ModalInvitado invitadoId={i.id} />)}><Icono n="editar" t={15} /></button>
-            <button className="btn mini ghost" onClick={() => { if (confirm("¿Eliminar invitado y su historial de visitas?")) ejecutar(api.borrarInvitado, i.id); }}><Icono n="borrar" t={15} /></button></div></td></tr>); })}
+            <button aria-label="Editar invitado" className="btn mini ghost" onClick={() => abrir(<ModalInvitado invitadoId={i.id} />)}><Icono n="editar" t={15} /></button>
+            <button aria-label="Eliminar invitado" className="btn mini ghost" onClick={() => { if (confirm("¿Eliminar invitado y su historial de visitas?")) ejecutar(api.borrarInvitado, i.id); }}><Icono n="borrar" t={15} /></button></div></td></tr>); })}
     </tbody></table></div>
     <p style={{ fontSize: 12.5, color: "var(--gris)" }}>Para agendar a un invitado en una clase, ábrela desde la Agenda y usa "Agendar invitado".</p>
   </>);

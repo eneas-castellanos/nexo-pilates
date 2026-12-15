@@ -38,7 +38,7 @@ export default function Usuarios() {
 
   if (!sesion || !sesion.es_super) {
     return (<>
-      <div className="page-title">Usuarios y accesos</div>
+      <h1 className="page-title">Usuarios y accesos</h1>
       <div className="card"><div className="vacio">
         Esta pantalla es del super administrador: es quien reparte qué ve cada quien.
       </div></div>
@@ -48,7 +48,7 @@ export default function Usuarios() {
   const elegida = personas.find(p => p.id === quien) || null;
 
   return (<>
-    <div className="page-title">Usuarios y accesos</div>
+    <h1 className="page-title">Usuarios y accesos</h1>
     <div className="page-sub">Quién entra a la aplicación y qué módulos ve cada uno.</div>
     <div className="beta-fila"><Beta /></div>
 

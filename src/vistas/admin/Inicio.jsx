@@ -47,7 +47,7 @@ export default function Inicio({ alertas: a, irA }) {
 
   return (
     <>
-      <div className="page-title">Hola</div>
+      <h1 className="page-title">Hola</h1>
       <div className="page-sub">{DIAS[new Date().getDay()]} {new Date().getDate()} de {MESES[new Date().getMonth()]} — resumen del estudio</div>
       <Indice n={1}>El día de hoy</Indice>
       <div className="grid grid-4" style={{ marginBottom: 18 }}>

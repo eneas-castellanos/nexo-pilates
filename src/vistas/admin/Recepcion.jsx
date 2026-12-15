@@ -101,13 +101,13 @@ export default function Recepcion() {
 
   return (
     <section>
-      <h2 className="page-title">Recepción · llegadas de hoy</h2>
+      <h1 className="page-title">Recepción · llegadas de hoy</h1>
       <p className="page-sub">Escanea la credencial de la alumna o regístrala a mano. La hora queda guardada tal cual.</p>
 
       <div className="recepcion">
         {/* ---- Columna de escaneo ---- */}
         <div className="card recepcion-escaner">
-          <h3 className="seccion-titulo">Escanear credencial</h3>
+          <h2 className="seccion-titulo">Escanear credencial</h2>
 
           {resultado && (
             <div className={"recepcion-resultado " + (resultado.ok ? "bien" : "mal")}>
@@ -142,7 +142,7 @@ export default function Recepcion() {
 
         {/* ---- Columna de la lista ---- */}
         <div className="card">
-          <h3 className="seccion-titulo">Por llegar · {faltantes.length}</h3>
+          <h2 className="seccion-titulo">Por llegar · {faltantes.length}</h2>
           {faltantes.length > 3 && (
             <input className="recepcion-filtro" value={filtro} onChange={e => setFiltro(e.target.value)} placeholder="Buscar por nombre…" autoComplete="off" />
           )}
@@ -159,7 +159,7 @@ export default function Recepcion() {
           ))}
 
           {yaLlegaron.length > 0 && <>
-            <h3 className="seccion-titulo" style={{ marginTop: 18 }}>Ya llegaron · {yaLlegaron.length}</h3>
+            <h2 className="seccion-titulo" style={{ marginTop: 18 }}>Ya llegaron · {yaLlegaron.length}</h2>
             {yaLlegaron.map(({ r, c, persona }) => (
               <div className="lista-fila" key={r.id}>
                 <Avatar persona={persona} px={34} />

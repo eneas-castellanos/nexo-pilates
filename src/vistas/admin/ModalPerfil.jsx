@@ -89,7 +89,7 @@ export default function ModalPerfil({ clienteId, pestana = "perfil" }) {
             <span>{co.clases_total >= 999 ? "Ilimitado" : co.clases_usadas + "/" + co.clases_total + (q.usaCreditos(t) ? " créditos usados" : " usadas")} · {pend ? "vigencia de " + (co.vigencia_dias || 30) + " días desde su primer uso" : "vence " + fmtFecha(co.fecha_vence)}{co.congelamiento_dias ? ` · congelado ${congU}/${co.congelamiento_dias} días congelados` : ""}</span></div>
             <div className="acciones">{vig && !pend && congD > 0 && <button className="btn mini sec" onClick={() => congelar(co, congD)}><Icono n="congelar" /> Congelar</button>}
               {saldo > 0 && <button className="btn mini" onClick={() => abrir(<ModalPago compraId={co.id} volver={<ModalPerfil clienteId={clienteId} />} />)}>Cobrar</button>}
-              <button className="btn mini ghost" title="Editar paquete" onClick={() => abrir(<ModalCompra compraId={co.id} />)}><Icono n="editar" t={15} /></button></div></div>);
+              <button aria-label="Editar paquete" className="btn mini ghost" title="Editar paquete" onClick={() => abrir(<ModalCompra compraId={co.id} />)}><Icono n="editar" t={15} /></button></div></div>);
         })}
         <div className="seccion-titulo" style={{ marginTop: 12 }}>Últimas clases</div>
         {!hist.length && <div className="vacio">Sin historial</div>}

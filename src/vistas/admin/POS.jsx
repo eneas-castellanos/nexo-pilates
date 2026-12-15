@@ -55,7 +55,7 @@ export default function POS() {
 
   return (
     <>
-      <div className="page-title">Punto de venta</div><div className="page-sub">Toca un artículo para agregarlo al ticket</div>
+      <h1 className="page-title">Punto de venta</h1><div className="page-sub">Toca un artículo para agregarlo al ticket</div>
       <div className="pos"><div>
         <div className="mini-tabs">{[["productos", "Productos", "productos"], ["paquetes", "Paquetes de clases", "paquetes"]].map(([v, tx, ic]) => <button key={v} className={tab === v ? "activo" : ""} onClick={() => setTab(v)}><Icono n={ic} t={15} /> {tx}</button>)}</div>
         <div className="pos-grid">
@@ -79,7 +79,7 @@ export default function POS() {
         <form style={{ display: "flex", gap: 6, marginTop: 10 }} onSubmit={e => { e.preventDefault(); aplicarCupon(); }}>
           <input placeholder="Código de cupón" value={cuponInp} style={{ textTransform: "uppercase" }} onChange={e => { setCuponInp(e.target.value); if (cupon) setCupon(null); }} />
           <button type="submit" className="btn sec mini">Aplicar</button>
-          {cupon && <button type="button" className="btn ghost mini" onClick={() => { setCupon(null); setCuponInp(""); }}><Icono n="cerrar" t={15} /></button>}
+          {cupon && <button aria-label="Quitar el cupón" type="button" className="btn ghost mini" onClick={() => { setCupon(null); setCuponInp(""); }}><Icono n="cerrar" t={15} /></button>}
         </form>
         {desc > 0 && <><div className="pos-total" style={{ paddingBottom: 0 }}><span>Subtotal</span><span>{fmtDinero(subtotal)}</span></div>
           <div className="pos-total" style={{ padding: "4px 0", color: "var(--ok)" }}><span>Cupón {cupon}</span><span>−{fmtDinero(desc)}</span></div></>}

@@ -21,7 +21,7 @@ export default function Clientes({ params, irA }) {
   const lista = t.clientes.filter(c => c.nombre.toLowerCase().includes(f) || String(c.telefono || "").includes(f) || String(c.codigo || "").includes(f)).sort((a, b) => a.nombre.localeCompare(b.nombre));
   return (
     <>
-      <div className="page-title">Alumnos</div><div className="page-sub">{t.clientes.length} registrados</div>
+      <h1 className="page-title">Alumnos</h1><div className="page-sub">{t.clientes.length} registrados</div>
       <div className="toolbar"><input type="search" placeholder="Buscar por nombre, teléfono o código…" value={filtro} onChange={e => setFiltro(e.target.value)} />
         <div className="esp" /><button className="btn" onClick={() => abrir(<ModalCliente alTerminar={irA} />)}>+ Nuevo alumno</button></div>
       <div className="card"><table className="tabla-apilada"><thead><tr><th>Nombre</th><th>Teléfono</th><th>Paquete activo</th><th>{q.Unidad(t)}</th><th>Vence</th><th></th></tr></thead><tbody>
@@ -31,7 +31,7 @@ export default function Clientes({ params, irA }) {
             <td data-col="Paquete">{ca ? ca.nombre_paquete : <span className="chip gris">Sin paquete</span>}</td>
             <td data-col={q.Unidad(t)}>{ca ? (ca.clases_total >= 999 ? "Ilimitado" : (ca.clases_total - ca.clases_usadas) + " de " + ca.clases_total) : "—"}</td>
             <td data-col="Vence">{ca ? (q.esPendiente(ca) ? <span className="chip azul"><Icono n="reloj" /> Al 1er uso</span> : fmtFecha(ca.fecha_vence)) : "—"}</td>
-            <td><div className="acciones"><button className="btn mini sec" onClick={() => abrir(<ModalPerfil clienteId={c.id} />)}>Perfil</button><button className="btn mini sec" onClick={() => abrir(<ModalVenta clienteId={c.id} />)}>Vender paquete</button><button className="btn mini ghost" onClick={() => abrir(<ModalCliente clienteId={c.id} />)}><Icono n="editar" t={15} /></button></div></td></tr>); })}
+            <td><div className="acciones"><button className="btn mini sec" onClick={() => abrir(<ModalPerfil clienteId={c.id} />)}>Perfil</button><button className="btn mini sec" onClick={() => abrir(<ModalVenta clienteId={c.id} />)}>Vender paquete</button><button aria-label="Editar alumno" className="btn mini ghost" onClick={() => abrir(<ModalCliente clienteId={c.id} />)}><Icono n="editar" t={15} /></button></div></td></tr>); })}
       </tbody></table></div>
     </>
   );

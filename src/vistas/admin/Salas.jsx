@@ -42,13 +42,13 @@ export default function Salas() {
   }
 
   if (editando) return (<>
-    <div className="page-title">{editando.acomodo ? "Editar acomodo" : "Nuevo acomodo"}</div>
+    <h1 className="page-title">{editando.acomodo ? "Editar acomodo" : "Nuevo acomodo"}</h1>
     <div className="page-sub">{editando.sala.nombre}</div>
     <div className="card"><EditorAcomodo sala={editando.sala} acomodo={editando.acomodo} onCerrar={() => setEditando(null)} /></div>
   </>);
 
   return (<>
-    <div className="page-title">Áreas del estudio</div>
+    <h1 className="page-title">Áreas del estudio</h1>
     <div className="page-sub">El estudio es un rectángulo partido en dos: a la izquierda <b>Pilates Reformer</b>, con 10 camas fijas al piso, 5 de cada lado del pasillo; a la derecha el <b>área funcional</b>, que no tiene nada fijo y por eso su acomodo se puede cambiar según la clase.</div>
 
     <div className="card">
@@ -136,8 +136,8 @@ export default function Salas() {
                     <td>{(a.posiciones || []).filter(p => !p.inst).length}</td>
                     <td>{usos || "—"}</td>
                     <td style={{ textAlign: "right" }}>
-                      <button className="icon" title="Editar" onClick={() => setEditando({ sala: s, acomodo: a })}><Icono n="editar" /></button>
-                      <button className="icon" title="Eliminar" onClick={() => confirm("¿Eliminar el acomodo " + a.nombre + "?") && ejecutar(api.eliminarAcomodo, a.id)}><Icono n="borrar" /></button>
+                      <button aria-label="Editar" className="icon" title="Editar" onClick={() => setEditando({ sala: s, acomodo: a })}><Icono n="editar" /></button>
+                      <button aria-label="Eliminar" className="icon" title="Eliminar" onClick={() => confirm("¿Eliminar el acomodo " + a.nombre + "?") && ejecutar(api.eliminarAcomodo, a.id)}><Icono n="borrar" /></button>
                     </td>
                   </tr>
                 );

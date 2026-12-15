@@ -12,7 +12,7 @@ export default function Avisos() {
   const t = useAlmacen(); const ejecutar = useAccion(); const { abrir } = useModal();
   const lista = [...t.avisos].sort((a, b) => (b.fecha || "").localeCompare(a.fecha || ""));
   return (<>
-    <div className="page-title">Avisos y noticias</div><div className="page-sub">Se publican en el portal del alumno y en la vista de catálogo — eventos, masterclass, cambios de horario…</div>
+    <h1 className="page-title">Avisos y noticias</h1><div className="page-sub">Se publican en el portal del alumno y en la vista de catálogo — eventos, masterclass, cambios de horario…</div>
     <Politicas />
     <div className="toolbar"><div className="esp" /><button className="btn" onClick={() => abrir(<ModalAviso />)}>+ Publicar aviso</button></div>
     {!lista.length && <div className="card"><div className="vacio">Sin avisos publicados. Lo que escribas aquí lo ven los alumnos en su portal y en la pantalla del mostrador.</div></div>}
@@ -20,7 +20,7 @@ export default function Avisos() {
       <div style={{ flex: 1 }}><b style={{ fontSize: 15.5 }}>{n.titulo}</b> {n.activo ? <span className="chip ok">Publicado</span> : <span className="chip gris">Oculto</span>}
         <div style={{ color: "var(--gris)", fontSize: 12.5, margin: "3px 0" }}>{fmtFecha(n.fecha)}</div><div style={{ fontSize: 14 }}>{n.texto}</div></div>
       <div className="acciones"><button className="btn mini sec" onClick={() => ejecutar(api.alternarAviso, n.id)}>{n.activo ? "Ocultar" : "Publicar"}</button>
-        <button className="btn mini ghost" onClick={() => abrir(<ModalAviso avisoId={n.id} />)}><Icono n="editar" t={15} /></button><button className="btn mini ghost" onClick={() => { if (confirm("¿Eliminar aviso?")) ejecutar(api.borrarAviso, n.id); }}><Icono n="borrar" t={15} /></button></div></div></div>)}
+        <button aria-label="Editar aviso" className="btn mini ghost" onClick={() => abrir(<ModalAviso avisoId={n.id} />)}><Icono n="editar" t={15} /></button><button aria-label="Eliminar aviso" className="btn mini ghost" onClick={() => { if (confirm("¿Eliminar aviso?")) ejecutar(api.borrarAviso, n.id); }}><Icono n="borrar" t={15} /></button></div></div></div>)}
   </>);
 }
 
@@ -83,8 +83,8 @@ function Politicas() {
               <div className="acciones">
                 <button className="btn mini ghost" disabled={i === 0} title="Subir" onClick={() => ejecutar(api.moverRenglonPolitica, r.filaId, -1)}>↑</button>
                 <button className="btn mini ghost" disabled={i === propios.length - 1} title="Bajar" onClick={() => ejecutar(api.moverRenglonPolitica, r.filaId, 1)}>↓</button>
-                <button className="btn mini ghost" title="Editar" onClick={() => abrir(<ModalRenglon id={r.filaId} texto={r.texto} />)}><Icono n="editar" t={15} /></button>
-                <button className="btn mini ghost" title="Eliminar" onClick={() => { if (confirm("¿Eliminar este renglón del reglamento?")) ejecutar(api.borrarRenglonPolitica, r.filaId); }}><Icono n="borrar" t={15} /></button>
+                <button aria-label="Editar" className="btn mini ghost" title="Editar" onClick={() => abrir(<ModalRenglon id={r.filaId} texto={r.texto} />)}><Icono n="editar" t={15} /></button>
+                <button aria-label="Eliminar" className="btn mini ghost" title="Eliminar" onClick={() => { if (confirm("¿Eliminar este renglón del reglamento?")) ejecutar(api.borrarRenglonPolitica, r.filaId); }}><Icono n="borrar" t={15} /></button>
               </div>
             </div>
           ))}

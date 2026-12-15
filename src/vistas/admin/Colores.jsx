@@ -142,7 +142,7 @@ export default function Colores() {
   function deSiempre() { setLienzo(LIENZO_POR_DEFECTO); setAcento("auto"); setBarra("auto"); }
 
   return (<>
-    <div className="page-title">Colores</div>
+    <h1 className="page-title">Colores</h1>
     <div className="page-sub">
       Los colores de toda la aplicación, incluidos los portales y el kiosko. Se elige entre los
       seis tonos del manual de marca; el resto de la combinación se calcula sola y con el

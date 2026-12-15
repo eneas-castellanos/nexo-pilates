@@ -213,7 +213,7 @@ export default function ModalClase({ claseId }) {
             <div className="txt"><b>{cl.nombre}</b><span>{cl.telefono || ""}</span></div>
             <div className="acciones">{hayLugar && <button className="btn mini" onClick={() => ejecutar(api.subirDeEspera, claseId, e.cliente_id)}>Subir a la clase</button>}
               {cl.telefono && <a className="btn mini sec" target="_blank" rel="noreferrer" href={waLink(cl.telefono, `Hola ${cl.nombre}, ¡se liberó un lugar en la clase de ${tipo} de las ${hm(c.hora)} en Nexo! ¿Lo tomas?`)}>WhatsApp</a>}
-              <button className="btn mini ghost" onClick={() => ejecutar(api.quitarEspera, claseId, e.cliente_id)}><Icono n="cerrar" t={15} /></button></div></div>); })}
+              <button aria-label="Quitar de la lista de espera" className="btn mini ghost" onClick={() => ejecutar(api.quitarEspera, claseId, e.cliente_id)}><Icono n="cerrar" t={15} /></button></div></div>); })}
       </>}
 
       <div className="pie"><button className="btn peligro" onClick={borrar}>Eliminar clase</button><div style={{ flex: 1 }} />

@@ -27,6 +27,10 @@ colors:
   azul-fondo: "#E9EDF2"
   blush-tinta: "#93485C"
   blush-fondo: "#F7E7EA"
+  miel-honda: "#8F6338"
+  blush-honda: "#8C4A5C"
+  ocupado: "#8C5F33"
+  ocupado-fondo: "#F6EBDC"
 typography:
   display:
     fontFamily: "Cormorant, Cormorant Garamond, Georgia, Times New Roman, serif"

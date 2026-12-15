@@ -50,7 +50,7 @@ export default function Agenda() {
 
   return (
     <>
-      <div className="page-title">Agenda</div><div className="page-sub">Haz clic en una clase para pasar lista · el color identifica al instructor</div>
+      <h1 className="page-title">Agenda</h1><div className="page-sub">Haz clic en una clase para pasar lista · el color identifica al instructor</div>
       <div className="semana-nav">
         <div className="mini-tabs" style={{ margin: 0 }}>{[["dia", "Día"], ["semana", "Semana"], ["mes", "Mes"], ["anio", "Año"], ["ocupacion", "Ocupación"]].map(([v, tx]) => <button key={v} className={modo === v ? "activo" : ""} onClick={() => setModo(v)}>{tx}</button>)}</div>
         <button className="btn sec mini" onClick={() => mover(-1)} aria-label="Anterior"><Icono n="derecha" t={14} style={{ transform: "rotate(180deg)" }} /></button><h3>{titulo}</h3><button className="btn sec mini" onClick={() => mover(1)} aria-label="Siguiente"><Icono n="derecha" t={14} /></button>

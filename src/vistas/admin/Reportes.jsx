@@ -32,7 +32,7 @@ export default function Reportes() {
   const ranking = Object.entries(porAlumno).map(([id, v]) => ({ c: q.cliente(t, id), ...v })).filter(x => x.c).sort((x, y) => (y.a + y.f) - (x.a + x.f));
 
   return (<>
-    <div className="page-title">Reportes</div><div className="page-sub">Desempeño del estudio — {MESES[m - 1]} {anio}</div>
+    <h1 className="page-title">Reportes</h1><div className="page-sub">Desempeño del estudio — {MESES[m - 1]} {anio}</div>
     <NavMeses mes={mes} setMes={setMes} meses={q.mesesConActividad(t)} />
     <div className="grid grid-4" style={{ marginBottom: 18 }}>
       <Stat n={1} tono="ok" num={fmtDinero(p.ingresos)} lbl="Ingresos del mes" sub={fmtDinero(p.ingP) + " en productos"} />

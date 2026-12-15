@@ -68,12 +68,12 @@ function FilaPago({ pago }) {
       <input type="number" min={1} value={f.monto} onChange={e => setF({ ...f, monto: e.target.value })} style={{ maxWidth: 110 }} />
       <select value={f.metodo} onChange={e => setF({ ...f, metodo: e.target.value })} style={{ maxWidth: 150 }}>{METODOS.map(m => <option key={m}>{m}</option>)}</select>
       <button className="btn mini" onClick={async () => { const r = await ejecutar(api.editarPago, pago.id, f); if (r.ok) setEdit(false); }}>Guardar</button>
-      <button className="btn mini ghost" onClick={() => setEdit(false)}><Icono n="cerrar" t={15} /></button>
+      <button aria-label="Cancelar la edición" className="btn mini ghost" onClick={() => setEdit(false)}><Icono n="cerrar" t={15} /></button>
     </div>);
   return (
     <div className="alerta-item"><div className="txt"><b>{fmtDinero(pago.monto)}</b><span>{pago.fecha} · {pago.metodo}</span></div>
-      <div className="acciones"><button className="btn mini ghost" title="Corregir pago" onClick={() => setEdit(true)}><Icono n="editar" t={15} /></button>
-        <button className="btn mini ghost" title="Eliminar pago" onClick={() => { if (confirm("¿Eliminar este pago de " + fmtDinero(pago.monto) + "? El saldo pendiente del paquete aumentará.")) ejecutar(api.borrarPago, pago.id); }}><Icono n="borrar" t={15} /></button></div></div>);
+      <div className="acciones"><button aria-label="Corregir pago" className="btn mini ghost" title="Corregir pago" onClick={() => setEdit(true)}><Icono n="editar" t={15} /></button>
+        <button aria-label="Eliminar pago" className="btn mini ghost" title="Eliminar pago" onClick={() => { if (confirm("¿Eliminar este pago de " + fmtDinero(pago.monto) + "? El saldo pendiente del paquete aumentará.")) ejecutar(api.borrarPago, pago.id); }}><Icono n="borrar" t={15} /></button></div></div>);
 }
 
 /** Datos de alta para el alumno: en Fase 3 la invitación la manda Supabase Auth por correo; aquí se arma el mensaje para enviarlo a mano. */

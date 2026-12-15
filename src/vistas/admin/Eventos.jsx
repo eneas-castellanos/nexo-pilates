@@ -31,7 +31,7 @@ export default function Eventos() {
   const pasados = todos.filter(e => e.fecha < hoy || e.activo === false);
 
   return (<>
-    <div className="page-title">Eventos <Beta /></div>
+    <h1 className="page-title">Eventos <Beta /></h1>
     <div className="page-sub">Lo que el estudio organiza fuera de la agenda de clases: una experiencia, un taller, un café. Se paga aparte y no gasta créditos.</div>
     <div className="toolbar"><div className="esp" /><button className="btn" onClick={() => abrir(<FormEvento />)}>+ Nuevo evento</button></div>
 

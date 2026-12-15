@@ -24,7 +24,7 @@ export default function Pagos({ alertas }) {
 
   return (
     <>
-      <div className="page-title">Pagos y cobranza</div><div className="page-sub">Saldos pendientes e historial de pagos</div>
+      <h1 className="page-title">Pagos y cobranza</h1><div className="page-sub">Saldos pendientes e historial de pagos</div>
       <div className="mini-tabs"><button className={tab === "pendientes" ? "activo" : ""} onClick={() => setTab("pendientes")}>Pendientes ({pend.length})</button>
         <button className={tab === "historial" ? "activo" : ""} onClick={() => setTab("historial")}>Historial</button></div>
       {tab === "pendientes" && <div className="card"><table><thead><tr><th>Alumno</th><th>Paquete</th><th>Precio</th><th>Pagado</th><th>Saldo</th><th></th></tr></thead><tbody>
@@ -39,13 +39,13 @@ export default function Pagos({ alertas }) {
           <tr key={m.key}><td><input type="date" value={edit.fecha} onChange={e => setEdit({ ...edit, fecha: e.target.value })} /></td><td><b>{m.quien}</b></td><td>{m.concepto}</td>
             <td><select value={edit.metodo} onChange={e => setEdit({ ...edit, metodo: e.target.value })}>{METODOS.map(x => <option key={x}>{x}</option>)}</select></td>
             <td><input type="number" min={1} value={edit.monto} onChange={e => setEdit({ ...edit, monto: e.target.value })} style={{ maxWidth: 110 }} /></td>
-            <td><div className="acciones"><button className="btn mini" onClick={async () => { const r = await ejecutar(api.editarPago, edit.id, edit); if (r.ok) setEdit(null); }}>Guardar</button><button className="btn mini ghost" onClick={() => setEdit(null)}><Icono n="cerrar" t={15} /></button></div></td></tr>
+            <td><div className="acciones"><button className="btn mini" onClick={async () => { const r = await ejecutar(api.editarPago, edit.id, edit); if (r.ok) setEdit(null); }}>Guardar</button><button aria-label="Cancelar la edición" className="btn mini ghost" onClick={() => setEdit(null)}><Icono n="cerrar" t={15} /></button></div></td></tr>
         ) : (
           <tr key={m.key}><td>{fmtFecha(m.fecha)}</td><td><b>{m.quien}</b></td><td>{m.concepto}</td><td>{m.metodo}</td><td>{fmtDinero(m.monto)}</td>
             <td><div className="acciones">
-              {m.pago && <><button className="btn mini ghost" title="Corregir pago" onClick={() => setEdit({ id: m.pago.id, fecha: m.pago.fecha, monto: m.pago.monto, metodo: m.pago.metodo })}><Icono n="editar" t={15} /></button>
-                <button className="btn mini ghost" title="Eliminar pago" onClick={() => { if (confirm("¿Eliminar este pago de " + fmtDinero(m.monto) + "? El saldo pendiente del paquete aumentará.")) ejecutar(api.borrarPago, m.pago.id); }}><Icono n="borrar" t={15} /></button></>}
-              {m.venta && <button className="btn mini ghost" title="Eliminar venta (regresa stock)" onClick={() => { if (confirm("¿Eliminar la venta de " + m.venta.nombre_producto + " ×" + m.venta.cantidad + "? El stock se regresará al inventario.")) ejecutar(api.borrarVenta, m.venta.id); }}><Icono n="borrar" t={15} /></button>}
+              {m.pago && <><button aria-label="Corregir pago" className="btn mini ghost" title="Corregir pago" onClick={() => setEdit({ id: m.pago.id, fecha: m.pago.fecha, monto: m.pago.monto, metodo: m.pago.metodo })}><Icono n="editar" t={15} /></button>
+                <button aria-label="Eliminar pago" className="btn mini ghost" title="Eliminar pago" onClick={() => { if (confirm("¿Eliminar este pago de " + fmtDinero(m.monto) + "? El saldo pendiente del paquete aumentará.")) ejecutar(api.borrarPago, m.pago.id); }}><Icono n="borrar" t={15} /></button></>}
+              {m.venta && <button aria-label="Eliminar venta (regresa stock)" className="btn mini ghost" title="Eliminar venta (regresa stock)" onClick={() => { if (confirm("¿Eliminar la venta de " + m.venta.nombre_producto + " ×" + m.venta.cantidad + "? El stock se regresará al inventario.")) ejecutar(api.borrarVenta, m.venta.id); }}><Icono n="borrar" t={15} /></button>}
             </div></td></tr>))}
       </tbody></table></div>}
     </>

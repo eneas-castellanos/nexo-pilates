@@ -19,7 +19,7 @@ export default function Productos() {
   const merc = q.comprasMercanciaMes(t, mes);
   const entradas = [...t.compras_producto].sort((a, b) => (b.fecha + b.creado_en).localeCompare(a.fecha + a.creado_en)).slice(0, 15);
   return (<>
-    <div className="page-title">Productos</div><div className="page-sub">Catálogo de venta — ropa, accesorios, bebidas…</div>
+    <h1 className="page-title">Productos</h1><div className="page-sub">Catálogo de venta — ropa, accesorios, bebidas…</div>
     <div className="grid grid-4" style={{ marginBottom: 18 }}>
       <Stat n={1} tono="ok" num={fmtDinero(ventasMes.reduce((s, v) => s + Number(v.monto), 0))} lbl="Ventas este mes" />
       <Stat n={2} tono="ok" num={fmtDinero(ventasMes.reduce((s, v) => s + Number(v.monto) - Number(v.costo_total || 0), 0))} lbl="Utilidad del mes" />
@@ -41,7 +41,7 @@ export default function Productos() {
           <td>{p.stock <= 0 ? <span className="chip rojo">Agotado</span> : p.stock <= 3 ? <span className="chip ambar">{p.stock}</span> : p.stock}</td>
           <td><div className="acciones"><button className="btn mini" disabled={p.stock <= 0} style={{ opacity: p.stock <= 0 ? 0.4 : 1 }} onClick={() => abrir(<ModalVentaProducto productoId={p.id} />)}>Vender</button>
             <button className="btn mini sec" onClick={() => abrir(<ModalEntrada productoId={p.id} />)}>Entrada</button>
-            <button className="btn mini ghost" onClick={() => abrir(<ModalProducto productoId={p.id} />)}><Icono n="editar" t={15} /></button><button className="btn mini ghost" onClick={() => { if (confirm("¿Eliminar producto del catálogo?")) ejecutar(api.borrarProducto, p.id); }}><Icono n="borrar" t={15} /></button></div></td></tr>); })}
+            <button aria-label="Editar producto" className="btn mini ghost" onClick={() => abrir(<ModalProducto productoId={p.id} />)}><Icono n="editar" t={15} /></button><button aria-label="Eliminar producto" className="btn mini ghost" onClick={() => { if (confirm("¿Eliminar producto del catálogo?")) ejecutar(api.borrarProducto, p.id); }}><Icono n="borrar" t={15} /></button></div></td></tr>); })}
     </tbody></table></div>
     <div className="card"><div className="seccion-titulo"><Icono n="importar" /> Entradas de mercancía <Beta /></div>
       <p style={{ fontSize: 12, color: "var(--gris)", margin: "0 0 10px" }}>Lo que se le compra al proveedor. Sube las existencias y de aquí sale el costo de cada producto.
@@ -53,7 +53,7 @@ export default function Productos() {
         <td><label className="chk-linea" title={c.pagado_en ? "Pagado el " + fmtFecha(c.pagado_en) : "Todavía se le debe al proveedor"}>
           <input type="checkbox" checked={!!c.pagado_en} onChange={ev => ejecutar(api.marcarCompraPagada, c.id, ev.target.checked)} />
           {c.pagado_en ? <span className="chip ok">{fmtFecha(c.pagado_en)}</span> : <span className="chip ambar">Por pagar</span>}</label></td>
-        <td><button className="btn mini ghost" onClick={() => { if (confirm("¿Eliminar esta entrada? Se recalculan existencias y costo.")) ejecutar(api.borrarCompraProducto, c.id); }}><Icono n="borrar" t={15} /></button></td></tr>; })}
+        <td><button aria-label="Eliminar esta entrada" className="btn mini ghost" onClick={() => { if (confirm("¿Eliminar esta entrada? Se recalculan existencias y costo.")) ejecutar(api.borrarCompraProducto, c.id); }}><Icono n="borrar" t={15} /></button></td></tr>; })}
       </tbody></table></div>
     <div className="card"><div className="seccion-titulo"><Icono n="ticket" /> Últimas ventas</div><table><thead><tr><th>Fecha</th><th>Producto</th><th>Cant.</th><th>Alumno</th><th>Método</th><th>Total</th></tr></thead><tbody>
       {!ult.length && <tr><td colSpan={6} className="vacio">Sin ventas registradas</td></tr>}
