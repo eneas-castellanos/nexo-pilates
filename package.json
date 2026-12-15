@@ -19,7 +19,8 @@
     "prueba:planes": "node pruebas/planes.mjs",
     "prueba:llaves": "node pruebas/llaves.mjs",
     "prueba:columnas": "node pruebas/columnas.mjs",
-    "prod:supabase": "VITE_MODO=supabase vite build --mode produccion --outDir dist-supabase && vite preview --mode produccion --outDir dist-supabase --port 5190 --strictPort"
+    "prod:supabase": "VITE_MODO=supabase vite build --mode produccion --outDir dist-supabase && vite preview --mode produccion --outDir dist-supabase --port 5190 --strictPort",
+    "prueba:bloqueb": "node pruebas/bloqueb.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.116.0",

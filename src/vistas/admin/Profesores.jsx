@@ -9,6 +9,7 @@ import CampoFoto from "../../ui/CampoFoto.jsx";
 import { hoyStr, esCumple } from "../../utiles.js";
 import Icono from "../../ui/Icono.jsx";
 import ModalInvitar from "../../ui/ModalInvitar.jsx";
+import Beta from "../../ui/Beta.jsx";
 
 export default function Profesores() {
   const t = useAlmacen(); const ejecutar = useAccion(); const { abrir } = useModal();
@@ -32,7 +33,7 @@ export default function Profesores() {
 function ModalProfesor({ profesorId }) {
   const t = useAlmacen(); const ejecutar = useAccion(); const { cerrar } = useModal();
   const p = profesorId ? q.profesor(t, profesorId) : null;
-  const [d, setD] = useState({ nombre: p?.nombre || "", especialidades: p?.especialidades || [], telefono: p?.telefono || "", email: p?.email || "", fecha_nac: p?.fecha_nac || "", color: p?.color || "#8F6338", bio: p?.bio || "", pago_tipo: p?.pago_tipo || "", pago_monto: p?.pago_monto || 0, foto_path: p?.foto_path || null });
+  const [d, setD] = useState({ nombre: p?.nombre || "", especialidades: p?.especialidades || [], telefono: p?.telefono || "", email: p?.email || "", fecha_nac: p?.fecha_nac || "", color: p?.color || "#8F6338", bio: p?.bio || "", pago_fijo: p?.pago_fijo || "", pago_clase: p?.pago_clase || "", pago_asistente: p?.pago_asistente || "", pago_pct: p?.pago_pct || "", foto_path: p?.foto_path || null });
   const s = (k, v) => setD(x => ({ ...x, [k]: v }));
   const toggleEsp = id => s("especialidades", d.especialidades.includes(id) ? d.especialidades.filter(x => x !== id) : [...d.especialidades, id]);
   return (<>
@@ -47,8 +48,25 @@ function ModalProfesor({ profesorId }) {
     <div className="fila uno"><div><label>Correo</label><input type="email" value={d.email} onChange={e => s("email", e.target.value)} placeholder="nombre@correo.mx" />
       <p className="pol-nota">Con esto se le invita a la aplicación: es el nombre de su cuenta. No se publica en el kiosko.</p></div></div>
     <div className="fila"><div><label>Fecha de nacimiento</label><input type="date" value={d.fecha_nac} onChange={e => s("fecha_nac", e.target.value)} /></div><div><label>Código de acceso</label><input value={p ? p.codigo : "Se genera al guardar"} disabled style={{ background: "var(--arena)" }} /></div></div>
-    <div className="fila"><div><label>Esquema de pago (solo administración)</label><select value={d.pago_tipo} onChange={e => s("pago_tipo", e.target.value)}><option value="">Sin definir</option><option value="clase">Por clase impartida</option><option value="mensual">Salario fijo mensual</option></select></div>
-      <div><label>Monto ($ por clase o mensual)</label><input type="number" min={0} value={d.pago_monto} onChange={e => s("pago_monto", e.target.value)} /></div></div>
+    {/* Los cuatro se SUMAN. Era un selector de dos opciones, y por eso no cabían
+        el porcentaje ni el monto por asistente: «fijo más por asistente» no es
+        una tercera opción, es la suma de dos. Vacío = ese modelo no aplica. */}
+    <div className="fila uno"><div className="beta-fila"><Beta /></div>
+      <label>Cómo se le paga (solo administración) — se suman</label>
+      <div className="fila">
+        <div><label>Fijo del mes</label><input type="number" min={0} value={d.pago_fijo} onChange={e => s("pago_fijo", e.target.value)} placeholder="—" /></div>
+        <div><label>Por clase impartida</label><input type="number" min={0} value={d.pago_clase} onChange={e => s("pago_clase", e.target.value)} placeholder="—" /></div>
+      </div>
+      <div className="fila">
+        <div><label>Por asistente</label><input type="number" min={0} value={d.pago_asistente} onChange={e => s("pago_asistente", e.target.value)} placeholder="—" /></div>
+        <div><label>% del ingreso de sus clases</label><input type="number" min={0} max={100} value={d.pago_pct} onChange={e => s("pago_pct", e.target.value)} placeholder="—" /></div>
+      </div>
+      <p className="pol-nota">Déjalos vacíos si no aplican. El pago del mes es la suma de los que llenes, más los bonos que se le pongan en <b>Reportes → Pago al personal</b>.
+        {d.pago_asistente && <> El pago por asistente cuenta a quien <b>asistió</b>, no a quien apartó.</>}
+        {d.pago_pct && <> El ingreso de una clase se calcula con lo que pagó cada quien por su paquete, repartido entre sus créditos.</>}</p>
+      {d.pago_fijo || d.pago_clase || d.pago_asistente || d.pago_pct
+        ? <p className="pol-nota"><b>Queda así:</b> {q.esquemaDePago(t, { pago_fijo: d.pago_fijo, pago_clase: d.pago_clase, pago_asistente: d.pago_asistente, pago_pct: d.pago_pct })}</p>
+        : null}</div>
     <div className="fila uno"><div><label>Bio corta (visible para alumnos)</label><textarea rows={2} value={d.bio} onChange={e => s("bio", e.target.value)} /></div></div>
     <div className="pie"><button className="btn sec" onClick={cerrar}>Cancelar</button><button className="btn" onClick={async () => { const r = await ejecutar(api.guardarProfesor, profesorId || null, d); if (r.ok) cerrar(); }}>Guardar</button></div>
   </>);

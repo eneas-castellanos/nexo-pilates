@@ -23,6 +23,7 @@ export const MODULOS = [
   { clave: "paquetes",       etiqueta: "Paquetes de Clases",  ico: "paquetes",   grupo: "estudio",  nota: "Paquetes a la venta" },
   { clave: "salas",          etiqueta: "Áreas del estudio",   ico: "areas",      grupo: "estudio",  nota: "Áreas y posiciones" },
   { clave: "avisos",         etiqueta: "Avisos",              ico: "avisos",     grupo: "estudio",  nota: "Avisos y el reglamento" },
+  { clave: "eventos",        etiqueta: "Eventos",             ico: "agenda",     grupo: "estudio",  nota: "Experiencias y talleres fuera de la agenda" },
 
   { clave: "pos",            etiqueta: "Punto de venta",      ico: "pos",        grupo: "ventas",   nota: "Ticket, cupón y existencias" },
   { clave: "productos",      etiqueta: "Productos",           ico: "productos",  grupo: "ventas",   nota: "Catálogo y entradas de mercancía" },

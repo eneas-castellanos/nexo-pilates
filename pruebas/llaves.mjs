@@ -10,7 +10,7 @@
 import { readFileSync } from "fs";
 import { LLAVES, TABLAS } from "../src/datos/llaves.js";
 
-const sql = ["supabase/01-schema.sql", "supabase/07-invitaciones.sql", "supabase/10-acomodos.sql", "supabase/11-bloqueos.sql", "supabase/12-comunidad.sql", "supabase/13-captacion.sql", "supabase/15-planes.sql"]
+const sql = ["supabase/01-schema.sql", "supabase/07-invitaciones.sql", "supabase/10-acomodos.sql", "supabase/11-bloqueos.sql", "supabase/12-comunidad.sql", "supabase/13-captacion.sql", "supabase/15-planes.sql", "supabase/16-nomina.sql", "supabase/17-calificaciones.sql", "supabase/18-eventos.sql"]
   .map(f => readFileSync(f, "utf8")).join("\n");
 
 let fallos = 0;

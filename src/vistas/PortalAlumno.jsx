@@ -82,6 +82,9 @@ export default function PortalAlumno() {
         <div className="stat"><div className="num">{cr.usadas}</div><div className="lbl">{q.usaCreditos(t) ? "Créditos usados" : "Clases usadas"}</div></div>
         <div className={"stat" + (cr.saldo > 0 ? " warn" : "")}><div className="num">{fmtDinero(cr.saldo)}</div><div className="lbl">Saldo pendiente</div></div>
       </div>
+      <CardEventos cliente={c} />
+      <CardCalificar cliente={c} />
+      <CardCumple cliente={c} />
       <CardAvisos />
       <CardPoliticas />
       {sinCreditos ? <div className="card" style={{ borderLeft: "5px solid var(--rojo)", background: "var(--rojo-bg)" }}><b style={{ color: "var(--rojo)" }}><Icono n="alerta" /> No tienes créditos disponibles</b>
@@ -218,6 +221,118 @@ function MiComunidad({ cliente: c }) {
  * nombre de pila» sigues concursando y sumando para tu equipo, nada más que
  * nadie te identifica. Proteger tu privacidad no te cuesta dejar de jugar.
  */
+/**
+ * Los eventos que vienen · Bloque B 13
+ *
+ * Para esto existe el objeto: antes la invitación salía por WhatsApp y quien
+ * no estaba en el grupo no se enteraba. Aquí lo ve cualquiera que entre.
+ *
+ * Dice si ya está apuntada, porque la pregunta que trae a alguien a esta
+ * tarjeta la segunda vez es «¿quedé?». No hay botón para apuntarse: a la lista
+ * la arma el estudio, que es decisión de negocio y no un olvido.
+ */
+function CardEventos({ cliente: c }) {
+  const t = useAlmacen();
+  const prox = q.eventosProximos(t);
+  if (!prox.length) return null;
+  return (<div className="card">
+    <div className="beta-fila"><Beta /></div>
+    <div className="seccion-titulo"><Icono n="agenda" /> Lo que viene en el estudio</div>
+    {prox.map(e => {
+      const d = q.datosEvento(t, e.id);
+      const mia = d.inscritos.find(i => i.cliente_id === c.id);
+      return (<div key={e.id} style={{ padding: "8px 0", borderBottom: "1px solid var(--linea)" }}>
+        <b style={{ fontSize: 14.5 }}>{e.nombre}</b>
+        {mia && <span className="chip ok" style={{ marginLeft: 6 }}>{mia.pagado_en ? "Ya quedaste" : "Apartado — falta pagar"}</span>}
+        <div style={{ fontSize: 12.5, color: "var(--gris)" }}>
+          {fmtFecha(e.fecha)}{e.hora ? " · " + hm(e.hora) : ""}{e.lugar ? " · " + e.lugar : ""}
+          {Number(e.precio) > 0 ? " · " + fmtDinero(e.precio) : " · sin costo"}
+          {d.lleno && !mia && <b style={{ color: "var(--rojo)" }}> · lleno</b>}</div>
+        {e.descripcion && <div style={{ fontSize: 13, marginTop: 2 }}>{e.descripcion}</div>}
+      </div>);
+    })}
+    <p className="pol-nota">Apúntate en recepción. Un evento se paga aparte: no gasta créditos de tu paquete.</p>
+  </div>);
+}
+
+/**
+ * Cómo estuvo la clase · Bloque B 14
+ *
+ * Pregunta **una clase a la vez**, la más reciente sin calificar, y **no dice
+ * cuántas faltan**. En el sandbox ese contador decía «te faltan 31 más», y
+ * ahí se vio lo que era: un marcador de culpa. El estudio no necesita que
+ * nadie califique treinta clases, necesita una señal; y a quien abre su portal,
+ * saber que debe treinta respuestas solo lo hace cerrarlo.
+ *
+ * El comentario es opcional a propósito. Exigir texto hace que la gente deje
+ * de calificar, y una estrella sola ya dice algo.
+ *
+ * Le dice **quién la va a leer** antes de que escriba. Con cinco o diez
+ * personas en una clase, prometer anonimato al estudio sería mentira —se
+ * deduce—, y una promesa que no se puede cumplir es peor que la verdad.
+ */
+function CardCalificar({ cliente: c }) {
+  const t = useAlmacen(); const ejecutar = useAccion();
+  const [estrellas, setEstrellas] = useState(0);
+  const [txt, setTxt] = useState("");
+  const pendientes = q.porCalificar(t, c.id);
+  const hoy1 = pendientes[0];
+  if (!hoy1) return null;
+  const { clase: cl, reserva } = hoy1;
+  const tipo = q.tipoClase(t, cl.tipo_id);
+  const prof = q.profesor(t, cl.profesor_id);
+  return (<div className="card">
+    <div className="beta-fila"><Beta /></div>
+    <div className="seccion-titulo"><Icono n="corazon" /> ¿Cómo estuvo tu clase?</div>
+    <p style={{ fontSize: 13.5, color: "var(--gris)", marginTop: -4 }}>
+      <b>{tipo ? tipo.nombre : "Clase"}</b> del {fmtFecha(cl.fecha)}{prof ? " con " + prof.nombre : ""}
+      </p>
+    <div style={{ display: "flex", gap: 6, margin: "10px 0" }}>
+      {[1, 2, 3, 4, 5].map(n => <button key={n} className="btn sec"
+        onClick={() => setEstrellas(n)} aria-label={n + " de 5"}
+        style={{ fontSize: 22, padding: "2px 10px", lineHeight: 1.3,
+                 color: n <= estrellas ? "var(--ambar)" : "var(--gris)",
+                 borderColor: n <= estrellas ? "var(--ambar)" : undefined }}>★</button>)}
+    </div>
+    {estrellas > 0 && <>
+      <textarea rows={2} value={txt} onChange={e => setTxt(e.target.value)}
+        placeholder="Si quieres, cuéntanos por qué (opcional)" />
+      <p className="pol-nota">Lo lee el estudio, con tu nombre. Tu instructor ve su promedio, no quién puso qué.</p>
+      <button className="btn" onClick={async () => {
+        const r = await ejecutar(api.calificarClase, reserva.id, estrellas, txt);
+        if (r.ok) { setEstrellas(0); setTxt(""); }
+      }}>Enviar</button></>}
+  </div>);
+}
+
+/**
+ * El regalo de cumpleaños · Bloque B 12
+ *
+ * El cupón y la fecha de nacimiento ya existían; lo que faltaba era que la
+ * alumna se enterara **sola**. Antes el único camino era que alguien en
+ * recepción viera el aviso de Inicio y se acordara de mandar el WhatsApp, y un
+ * regalo que depende de eso no se da la mitad de las veces.
+ *
+ * Enseña el código, no un botón que lo canjee: el descuento se aplica en la
+ * caja, cuando compre algo, y aquí no hay nada que comprar. Prometer un botón
+ * que no existe es peor que no decir nada.
+ */
+function CardCumple({ cliente: c }) {
+  const t = useAlmacen();
+  const g = q.regaloDeCumple(t, c.id);
+  if (!g) return null;
+  return (<div className="card" style={{ borderLeft: "5px solid var(--ambar)", background: "var(--ambar-bg)" }}>
+    <div className="beta-fila"><Beta /></div>
+    <b style={{ color: "var(--ambar)", fontSize: 16, fontFamily: "var(--display)" }}>
+      <Icono n="cumple" /> {g.esHoy ? "¡Feliz cumpleaños!" : "Este mes cumples años"}</b>
+    <p style={{ fontSize: 13.5, marginTop: 6 }}>
+      {g.esHoy ? "Hoy es tu día y " : "El día " + g.dia + " es tu día, y "}
+      el estudio te tiene un regalo: <b>{g.dice}</b> en tu próxima compra.</p>
+    <p style={{ fontSize: 13.5 }}>Di el código <b style={{ letterSpacing: 1 }}>{g.cupon.codigo}</b> en recepción.
+      Vale todo tu mes de cumpleaños{g.cupon.hasta ? ", hasta el " + fmtFecha(g.cupon.hasta) : ""}.</p>
+  </div>);
+}
+
 function MiPrivacidadRanking({ cliente: c }) {
   const [abierto, setAbierto] = useState(false);
   const ejecutar = useAccion();

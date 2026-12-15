@@ -49,6 +49,10 @@ export function semilla() {
   ];
   // Sin filas = el plan cubre todos los tipos de clase. El estudio arranca así.
   const paquete_tipos = [];
+  // Vacías a propósito: una calificación la escribe quien fue a la clase, y un
+  // evento lo arma el estudio. Sembrarlas haría que la primera pantalla que se
+  // abra enseñe opiniones que nadie escribió.
+  const profesor_bonos = [], calificaciones = [], eventos = [], evento_inscripciones = [];
   // Las dos áreas del estudio son instalaciones fijas (ver datos/estudio.js)
   const salas = salasFijas();
   const acomodos = acomodosBase();
@@ -70,9 +74,9 @@ export function semilla() {
   }));
 
   const profesores = [
-    { id: ID.prof(1), codigo: "2001", nombre: "Mariana López", especialidades: [ID.tipo(1), ID.tipo(2), ID.tipo(3)], telefono: "5215511110001", email: "mariana@nexo.local", fecha_nac: "1990-04-12", color: "#8F6338", bio: "Certificada en Pilates Reformer y Mat.", pago_tipo: "clase", pago_monto: 250, foto_path: null, activo: true, creado_en: hoy },
-    { id: ID.prof(2), codigo: "2002", nombre: "Diego Ramírez", especialidades: [ID.tipo(5), ID.tipo(6)], telefono: "5215511110002", email: "diego@nexo.local", fecha_nac: "1988-09-03", color: "#8C4A5C", bio: "Entrenador funcional y TRX.", pago_tipo: "clase", pago_monto: 220, foto_path: null, activo: true, creado_en: hoy },
-    { id: ID.prof(3), codigo: "2003", nombre: "Sofía Herrera", especialidades: [ID.tipo(1), ID.tipo(4)], telefono: "5215511110003", email: "sofia@nexo.local", fecha_nac: "1993-12-21", color: "#6E5B4A", bio: "Pilates clínico y postural.", pago_tipo: "mensual", pago_monto: 9000, foto_path: null, activo: true, creado_en: hoy },
+    { id: ID.prof(1), codigo: "2001", nombre: "Mariana López", especialidades: [ID.tipo(1), ID.tipo(2), ID.tipo(3)], telefono: "5215511110001", email: "mariana@nexo.local", fecha_nac: "1990-04-12", color: "#8F6338", bio: "Certificada en Pilates Reformer y Mat.", pago_clase: 250, foto_path: null, activo: true, creado_en: hoy },
+    { id: ID.prof(2), codigo: "2002", nombre: "Diego Ramírez", especialidades: [ID.tipo(5), ID.tipo(6)], telefono: "5215511110002", email: "diego@nexo.local", fecha_nac: "1988-09-03", color: "#8C4A5C", bio: "Entrenador funcional y TRX.", pago_clase: 220, foto_path: null, activo: true, creado_en: hoy },
+    { id: ID.prof(3), codigo: "2003", nombre: "Sofía Herrera", especialidades: [ID.tipo(1), ID.tipo(4)], telefono: "5215511110003", email: "sofia@nexo.local", fecha_nac: "1993-12-21", color: "#6E5B4A", bio: "Pilates clínico y postural.", pago_fijo: 9000, pago_asistente: 40, foto_path: null, activo: true, creado_en: hoy },
   ];
 
   const nombres = ["Ana Torres", "Luis Pérez", "Carla Méndez", "Jorge Salinas", "Paola Rivas", "Renata Ocampo", "Miguel Ángel Cruz", "Valeria Núñez", "Daniela Fuentes", "Andrés Ibarra"];
@@ -92,7 +96,13 @@ export function semilla() {
     ranking_consentimiento_ts: RANKING_DEMO[i] ? sumarDias(hoy, -30) + "T10:00:00" : null,
     origen_detalle: ORIGEN_DEMO[i] === "recomendacion" ? "Vino con una amiga" : null,
     telefono: "52155123450" + String(i).padStart(2, "0"), email: nombre.toLowerCase().replace(/[^a-z]+/g, ".") + "@correo.mx",
-    fecha_nac: `${1985 + i}-0${(i % 9) + 1}-${String(3 + i * 2).padStart(2, "0")}`,
+    /* Los cumpleaños se reparten sobre los DOCE meses empezando por el de hoy,
+       no sobre los primeros nueve. Antes el mes salía de `(i % 9) + 1`, así
+       que de octubre a diciembre estos ocho no cumplían nunca y el reparto
+       quedaba amontonado en la primera mitad del año. Los dos primeros no
+       pasan por aquí: unas líneas abajo se les fija el cumpleaños a hoy y al
+       28, para que siempre haya a quién felicitar. */
+    fecha_nac: `${1985 + i}-${String(((Number(hoy.slice(5, 7)) - 1 + i) % 12) + 1).padStart(2, "0")}-${String(3 + i * 2).padStart(2, "0")}`,
     lugar_nac: "CDMX", curp: null, rfc: null, cp: "06600", requiere_factura: i % 4 === 0,
     emer_nombre: "Contacto " + nombre.split(" ")[0], emer_tel: "5215500000000", notas: "", foto_path: null, activo: true,
     // Token de la credencial. En la semilla es fijo para que el QR de una
@@ -291,5 +301,5 @@ export function semilla() {
     preferencias: {}, creado_en: hoy,
   }));
 
-  return { negocios, compras_producto, politicas, categorias, tipos_clase, paquetes, paquete_tipos, salas, acomodos, lugares_bloqueados, equipos, equipo_miembros, profesores, clientes, clientes_clinico, clientes_zonas, clientes_alerta_salud, compras, pagos, clases, reservas, lista_espera, productos, ventas, egresos, cupones, cupon_usos: [], invitados, avisos, config, modulos, perfiles, perfiles_modulos: [], invitaciones: [], notificaciones_log: [] };
+  return { negocios, compras_producto, politicas, categorias, tipos_clase, paquetes, paquete_tipos, profesor_bonos, calificaciones, eventos, evento_inscripciones, salas, acomodos, lugares_bloqueados, equipos, equipo_miembros, profesores, clientes, clientes_clinico, clientes_zonas, clientes_alerta_salud, compras, pagos, clases, reservas, lista_espera, productos, ventas, egresos, cupones, cupon_usos: [], invitados, avisos, config, modulos, perfiles, perfiles_modulos: [], invitaciones: [], notificaciones_log: [] };
 }

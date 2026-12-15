@@ -23,6 +23,7 @@ import CatalogoClases from "./vistas/admin/CatalogoClases.jsx";
 import Paquetes from "./vistas/admin/Paquetes.jsx";
 import Salas from "./vistas/admin/Salas.jsx";
 import Avisos from "./vistas/admin/Avisos.jsx";
+import Eventos from "./vistas/admin/Eventos.jsx";
 import Productos from "./vistas/admin/Productos.jsx";
 import Cupones from "./vistas/admin/Cupones.jsx";
 import Egresos from "./vistas/admin/Egresos.jsx";
@@ -72,6 +73,7 @@ function Admin() {
       {vis === "paquetes" && <Paquetes />}
       {vis === "salas" && <Salas />}
       {vis === "avisos" && <Avisos />}
+      {vis === "eventos" && <Eventos />}
       {vis === "productos" && <Productos />}
       {vis === "cupones" && <Cupones />}
       {vis === "egresos" && <Egresos />}

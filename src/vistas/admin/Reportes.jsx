@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, Fragment } from "react";
 import { useAlmacen } from "../../datos/almacen.js";
 import * as q from "../../datos/consultas.js";
 import * as api from "../../datos/api.js";
@@ -52,6 +52,7 @@ export default function Reportes() {
     <Demanda t={t} />
     <OcupacionTipo t={t} mes={mes} />
     <Frecuencia t={t} mes={mes} />
+    <Calidad t={t} mes={mes} />
     <div className="card"><Seccion n={14}>Asistencia por alumno — {MESES[m - 1]} {anio}</Seccion>
       <table><thead><tr><th>Alumno</th><th>Asistió</th><th>Faltó</th><th>% asistencia</th><th></th></tr></thead><tbody>
         {!ranking.length && <tr><td colSpan={5} className="vacio">Sin datos este mes</td></tr>}
@@ -87,6 +88,9 @@ function PyL({ t, mes, p, toast }) {
       {ab.ingc && Object.entries(detC).sort((x, y) => y[1] - x[1]).map(([k, mo]) => <FilaDet key={k} texto={k} monto={mo} />)}
       <tr><td><Desplegable id="ingp" abiertos={ab} setAbiertos={setAb} /> <b>Ingresos por productos</b></td><td style={der}>{fmtDinero(p.ingP)}</td><td /></tr>
       {ab.ingp && Object.entries(detP).sort((x, y) => y[1] - x[1]).map(([k, mo]) => <FilaDet key={k} texto={k} monto={mo} />)}
+      {(p.ingE > 0 || p.eventos.porCobrar > 0) && <tr><td><b>Ingresos por eventos</b> <Beta />
+        {p.eventos.porCobrar > 0 && <span style={{ color: "var(--ambar)", fontSize: 12 }}> · faltan {fmtDinero(p.eventos.porCobrar)} por cobrar</span>}</td>
+        <td style={der}>{fmtDinero(p.ingE)}</td><td /></tr>}
       <tr><td style={der}><b>Total ingresos</b></td><td style={der}><b>{fmtDinero(p.ingresos)}</b></td><td /></tr>
       <tr><td style={{ color: "var(--gris)" }}>(−) Costo de productos vendidos</td><td style={rojo}>−{fmtDinero(p.cogs)}</td><td /></tr>
       <tr><td style={der}><b>Utilidad bruta</b></td><td style={der}><b>{fmtDinero(p.utilBruta)}</b></td><td /></tr>
@@ -142,24 +146,111 @@ function Cartera({ t, mes }) {
     <Stat n={4} num={activos} lbl="Alumnos activos hoy" /></div></div>);
 }
 
+/**
+ * Pago al personal.
+ *
+ * El cálculo **ya no vive aquí**: está en `q.nominaDe()`, que devuelve el
+ * desglose además del total. Mientras estuvo dentro de este JSX no pudo crecer
+ * de «por clase o fijo», y los dos modelos que faltaban —por asistente y
+ * porcentaje del ingreso— no cabían en un selector de dos opciones.
+ *
+ * El renglón se abre: un pago que no se puede desglosar no se puede explicar,
+ * y la primera pregunta de cualquier instructor es «¿por qué este mes menos?».
+ */
 function PagoPersonal({ t, mes, ejecutar }) {
-  const filas = t.profesores.map(p => { const n = q.clasesImpartidasMes(t, p.id, mes); const pago = p.pago_tipo === "clase" ? n * Number(p.pago_monto || 0) : p.pago_tipo === "mensual" ? Number(p.pago_monto || 0) : 0; const eg = t.egresos.find(e => e.categoria === "Nómina" && e.concepto === "Pago " + p.nombre + " " + mes); return { p, n, pago, eg }; });
-  const tot = filas.reduce((s, f) => s + f.pago, 0);
+  const [abierto, setAbierto] = useState(null);
+  const filas = t.profesores.map(p => ({ p, nom: q.nominaDe(t, p.id, mes),
+    eg: t.egresos.find(e => e.categoria === "Nómina" && e.concepto === "Pago " + p.nombre + " " + mes) }));
+  const tot = filas.reduce((s, f) => s + f.nom.total, 0);
   // Lo que se le debe al personal: lo calculado menos lo que ya tiene palomita.
-  const deuda = filas.reduce((s, f) => s + (f.eg && f.eg.pagado_en ? 0 : f.pago), 0);
+  const deuda = filas.reduce((s, f) => s + (f.eg && f.eg.pagado_en ? 0 : f.nom.total), 0);
   return (<div className="card"><Seccion n={4} ico="dinero">Pago al personal — {MESES[Number(mes.slice(5, 7)) - 1]}</Seccion>
-    <table><thead><tr><th>Instructor</th><th>Esquema</th><th>Clases impartidas</th><th>A pagar</th><th>Pago <Beta /></th></tr></thead><tbody>
+    <table><thead><tr><th>Instructor</th><th>Cómo se le paga <Beta /></th><th>Clases</th><th>A pagar</th><th>Pago</th></tr></thead><tbody>
       {!filas.length && <tr><td colSpan={5} className="vacio">Registra profesores con su esquema de pago</td></tr>}
-      {filas.map(({ p, n, pago, eg }) => <tr key={p.id}><td><b>{p.nombre}</b></td><td>{p.pago_tipo === "clase" ? fmtDinero(p.pago_monto || 0) + " / clase" : p.pago_tipo === "mensual" ? "Salario fijo" : <span className="chip gris">Sin definir</span>}</td><td>{n}</td><td><b>{fmtDinero(pago)}</b></td>
-        <td>{pago > 0 && (eg
-          ? <label className="chk-linea" title={eg.pagado_en ? "Pagado el " + fmtFecha(eg.pagado_en) : "Registrado en egresos, todavía sin pagar"}>
-              <input type="checkbox" checked={!!eg.pagado_en} onChange={ev => ejecutar(api.marcarEgresoPagado, eg.id, ev.target.checked)} />
-              {eg.pagado_en ? <span className="chip ok">Pagado {fmtFecha(eg.pagado_en)}</span> : <span className="chip ambar">Por pagar</span>}
-            </label>
-          : <button className="btn mini sec" onClick={() => ejecutar(api.registrarNomina, p.id, mes, pago)}>Registrar egreso</button>)}</td></tr>)}
+      {filas.map(({ p, nom, eg }) => <Fragment key={p.id}>
+        <tr><td><b>{p.nombre}</b></td>
+          <td>{nom.sinDefinir ? <span className="chip gris">Sin definir</span> : q.esquemaDePago(t, p)}</td>
+          <td>{nom.clases}{nom.asistentes > 0 && <span style={{ color: "var(--gris)" }}> · {nom.asistentes} asist.</span>}</td>
+          <td><b>{fmtDinero(nom.total)}</b>
+            {nom.partes.length > 1 && <button className="btn mini sec" style={{ marginLeft: 6 }}
+              onClick={() => setAbierto(abierto === p.id ? null : p.id)}>{abierto === p.id ? "Ocultar" : "Desglose"}</button>}</td>
+          <td>{nom.total > 0 && (eg
+            ? <label className="chk-linea" title={eg.pagado_en ? "Pagado el " + fmtFecha(eg.pagado_en) : "Registrado en egresos, todavía sin pagar"}>
+                <input type="checkbox" checked={!!eg.pagado_en} onChange={ev => ejecutar(api.marcarEgresoPagado, eg.id, ev.target.checked)} />
+                {eg.pagado_en ? <span className="chip ok">Pagado {fmtFecha(eg.pagado_en)}</span> : <span className="chip ambar">Por pagar</span>}
+              </label>
+            : <button className="btn mini sec" onClick={() => ejecutar(api.registrarNomina, p.id, mes, nom.total)}>Registrar egreso</button>)}</td></tr>
+        {abierto === p.id && <tr><td colSpan={5} style={{ background: "var(--arena)" }}>
+          <div className="pol-nota" style={{ marginBottom: 6 }}>De dónde sale {fmtDinero(nom.total)} de {p.nombre}:</div>
+          {nom.partes.map((x, i) => <div key={i} style={{ display: "flex", justifyContent: "space-between", padding: "2px 0", fontSize: 13 }}>
+            <span>{x.txt}{x.bonoId && <button className="btn mini sec" style={{ marginLeft: 6 }}
+              onClick={() => ejecutar(api.borrarBono, x.bonoId)}>Quitar</button>}</span>
+            <b>{fmtDinero(x.monto)}</b></div>)}
+          <FormBono profesorId={p.id} mes={mes} ejecutar={ejecutar} />
+        </td></tr>}
+      </Fragment>)}
       {filas.length > 0 && <tr><td colSpan={3} style={der}><b>Total nómina</b></td><td><b>{fmtDinero(tot)}</b></td>
         <td>{deuda > 0 ? <b style={{ color: "var(--ambar)" }}>Falta pagar {fmtDinero(deuda)}</b> : tot > 0 && <span className="chip ok">Todo pagado</span>}</td></tr>}
-    </tbody></table></div>);
+    </tbody></table>
+    <p className="pol-nota">El pago por asistente cuenta a quien <b>asistió</b>. El porcentaje se saca del ingreso de sus clases: lo que cada quien pagó por su paquete, repartido entre los créditos de ese paquete. Un paquete ilimitado se reparte entre lo que lleva usado, así que su cifra se mueve hasta que el mes cierra.</p>
+  </div>);
+}
+
+/** Un bono es de un mes y lleva su porqué, así que se captura aquí y no en la ficha. */
+function FormBono({ profesorId, mes, ejecutar }) {
+  const [c, setC] = useState(""); const [m, setM] = useState("");
+  return (<div style={{ display: "flex", gap: 6, marginTop: 8, alignItems: "flex-end", flexWrap: "wrap" }}>
+    <div style={{ flex: "1 1 180px" }}><label style={{ fontSize: 11 }}>Bono del mes — por qué</label>
+      <input value={c} onChange={e => setC(e.target.value)} placeholder="Cubrió tres clases de Sofía" /></div>
+    <div style={{ width: 110 }}><label style={{ fontSize: 11 }}>Monto</label>
+      <input type="number" value={m} onChange={e => setM(e.target.value)} /></div>
+    <button className="btn mini" onClick={async () => { const r = await ejecutar(api.agregarBono, profesorId, mes, c, m); if (r.ok) { setC(""); setM(""); } }}>Agregar bono</button>
+  </div>);
+}
+
+/**
+ * Cómo estuvieron las clases · Bloque B 14
+ *
+ * La señal de calidad que no depende de que alguien se queje. Enseña el
+ * promedio **con cuántas lo forman**, siempre juntos: cinco estrellas de una
+ * persona no es un promedio, es una anécdota, y tratarla como dato lleva a
+ * corregir o premiar a alguien por el humor de un día.
+ *
+ * Debajo de tres no enseña promedio, dice cuántas faltan. Es el mismo umbral
+ * que la vista `mis_calificaciones`, que es lo que el instructor puede ver.
+ */
+function Calidad({ t, mes }) {
+  const [quien, setQuien] = useState(null);
+  const profes = t.profesores.map(p => ({ p, c: q.calificacionDeProfesor(t, p.id, mes) }))
+    .filter(x => x.c.cuantas > 0)
+    .sort((a, b) => (b.c.promedio || 0) - (a.c.promedio || 0));
+  const total = profes.reduce((s, x) => s + x.c.cuantas, 0);
+  return (<div className="card"><Seccion n={15} ico="corazon" beta>Cómo estuvieron las clases — {MESES[Number(mes.slice(5, 7)) - 1]}</Seccion>
+    {!total && <div className="vacio">Nadie ha calificado una clase de este mes todavía.
+      <div style={{ fontSize: 12, marginTop: 4 }}>Se les pregunta en su portal, por la clase a la que acaban de entrar.</div></div>}
+    {total > 0 && <>
+      <table><thead><tr><th>Instructor</th><th>Promedio</th><th>Calificaciones</th><th /></tr></thead><tbody>
+        {profes.map(({ p, c }) => <Fragment key={p.id}>
+          <tr><td><b>{p.nombre}</b></td>
+            <td>{c.suficientes
+              ? <b style={{ color: c.promedio >= 4 ? "var(--verde)" : c.promedio >= 3 ? "var(--ambar)" : "var(--rojo)" }}>{"★".repeat(Math.round(c.promedio))} {c.promedio}</b>
+              : <span className="chip gris">faltan {3 - c.cuantas} para un promedio</span>}</td>
+            <td>{c.cuantas}</td>
+            <td>{c.notas.some(n => n.comentario) &&
+              <button className="btn mini sec" onClick={() => setQuien(quien === p.id ? null : p.id)}>
+                {quien === p.id ? "Ocultar" : "Lo que dijeron"}</button>}</td></tr>
+          {quien === p.id && <tr><td colSpan={4} style={{ background: "var(--arena)" }}>
+            {c.notas.filter(n => n.comentario).map(n => <div key={n.id} style={{ padding: "4px 0", fontSize: 13, borderBottom: "1px solid var(--linea)" }}>
+              <b style={{ color: "var(--ambar)" }}>{"★".repeat(n.estrellas)}</b>{" "}
+              <span style={{ color: "var(--gris)" }}>{q.cliente(t, n.cliente_id)?.nombre || "—"} · {fmtFecha(n.clase.fecha)}</span>
+              <div>{n.comentario}</div></div>)}
+          </td></tr>}
+        </Fragment>)}
+      </tbody></table>
+      <p className="pol-nota">El promedio sale con <b>tres calificaciones o más</b>: con una o dos, quién la escribió se adivina y el número no dice nada.
+        El instructor ve su promedio en su portal, <b>no quién puso qué</b> — ver eso cambia la clase siguiente, y entonces la señal se apaga.</p>
+    </>}
+  </div>);
 }
 
 function Ventas({ t, mes, toast }) {

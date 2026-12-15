@@ -559,17 +559,133 @@ export function cancelarComoAlumno(reservaId) {
   return ok("Clase cancelada — se descontó de tu paquete");
 }
 
+/* ---- Los eventos del estudio (supabase/18-eventos.sql) ---- */
+export function guardarEvento(id, d) {
+  if (!limpio(d.nombre)) return err("Ponle nombre al evento");
+  if (!limpio(d.fecha)) return err("Falta la fecha del evento");
+  const cupo = parseInt(d.cupo, 10);
+  const fila = { nombre: d.nombre.trim(), descripcion: limpio(d.descripcion), fecha: d.fecha,
+    hora: limpio(d.hora), lugar: limpio(d.lugar),
+    // Nulo = sin límite, que es el caso del café en la terraza.
+    cupo: Number.isFinite(cupo) && cupo > 0 ? cupo : null,
+    precio: parseFloat(d.precio) || 0, activo: d.activo !== false };
+  if (id) {
+    // Bajar el cupo por debajo de quien ya se apuntó dejaría a alguien fuera
+    // sin que nadie decida a quién, así que no se hace solo.
+    const ya = q.inscritosDe(t(), id).length;
+    if (fila.cupo && fila.cupo < ya) return err("Ya hay " + ya + " inscritos: primero saca a alguien de la lista");
+    almacen.actualizar("eventos", id, fila);
+  } else almacen.insertar("eventos", { id: uuid(), creado_en: ahora(), ...fila });
+  return ok("Evento guardado");
+}
+
+export function borrarEvento(id) {
+  const ins = q.inscritosDe(t(), id);
+  // Con gente apuntada se desactiva, no se borra: borrarlo se llevaría quién
+  // pagó, y el día que alguien reclame no habría con qué contestarle.
+  if (ins.length) { almacen.actualizar("eventos", id, { activo: false }); return ok("Evento desactivado — tiene " + ins.length + " inscrito(s), así que no se borró"); }
+  almacen.eliminar("eventos", id); return ok("Evento eliminado");
+}
+
+/**
+ * Apuntar a alguien a un evento.
+ *
+ * `quien` es `{ cliente_id }`, `{ invitado_id }` o `{ nombre }` — los tres
+ * caminos del esquema. El tercero es para la amiga que vino al café una vez:
+ * darla de alta como alumna por un evento ensucia la base y le mueve los
+ * números de captación.
+ */
+export function inscribirAEvento(eventoId, quien, precio) {
+  const d = q.datosEvento(t(), eventoId);
+  if (!d.evento) return err("Ese evento no existe");
+  if (d.lleno) return err("El evento está lleno");
+  if (quien.cliente_id && d.inscritos.some(i => i.cliente_id === quien.cliente_id)) return err("Ya está en la lista");
+  if (quien.invitado_id && d.inscritos.some(i => i.invitado_id === quien.invitado_id)) return err("Ya está en la lista");
+  if (!quien.cliente_id && !quien.invitado_id && !limpio(quien.nombre)) return err("Dinos quién viene");
+  const p = precio === undefined || precio === null || precio === "" ? Number(d.evento.precio) || 0 : parseFloat(precio) || 0;
+  almacen.insertar("evento_inscripciones", { id: uuid(), evento_id: eventoId,
+    cliente_id: quien.cliente_id || null, invitado_id: quien.invitado_id || null,
+    nombre: quien.cliente_id || quien.invitado_id ? null : quien.nombre.trim(),
+    precio: p, pagado_en: null, asistio: null, creado_en: ahora() });
+  return ok("Inscrito" + (p ? " · falta cobrar " + fmtDinero(p) : ""));
+}
+
+export function quitarDeEvento(id) { almacen.eliminar("evento_inscripciones", id); return ok("Quitado de la lista"); }
+
+/** Fecha y no booleano, por lo mismo que `egresos.pagado_en`: «ya pagó» lleva pegado un «¿cuándo?». */
+export function cobrarEvento(id, cobrado) {
+  almacen.actualizar("evento_inscripciones", id, { pagado_en: cobrado ? hoyStr() : null });
+  return ok(cobrado ? "Cobrado" : "Marcado como no pagado");
+}
+
+/** Nulo = todavía no se pasa lista; false = no vino, que sí importa si ya pagó. */
+export function asistioAEvento(id, vino) {
+  almacen.actualizar("evento_inscripciones", id, { asistio: vino });
+  return ok(vino ? "Asistió" : "No vino");
+}
+
+/* ---- Cómo estuvo la clase (supabase/17-calificaciones.sql) ---- */
+/**
+ * Califica una clase a la que se asistió.
+ *
+ * Solo quien fue, y una sola vez por reserva —la segunda **corrige** la
+ * primera, no se agrega—. Cambiar de opinión sobre una clase es legítimo;
+ * acumular tres calificaciones de la misma persona para la misma clase no, y
+ * la llave única del esquema lo impide del lado de la base.
+ *
+ * No se borra: borrar la propia calificación serviría sobre todo para que no
+ * quede constancia de lo que se dijo, y el estudio ya la leyó.
+ */
+export function calificarClase(reservaId, estrellas, comentario) {
+  const r = t().reservas.find(x => x.id === reservaId);
+  if (!r) return err("Esa reserva no existe");
+  if (r.estado !== "asistio") return err("Solo se califica una clase a la que entraste");
+  const e = Number(estrellas);
+  if (!Number.isInteger(e) || e < 1 || e > 5) return err("Elige de 1 a 5 estrellas");
+  const ya = q.calificacionDe(t(), reservaId);
+  const fila = { estrellas: e, comentario: limpio(comentario) };
+  if (ya) { almacen.actualizar("calificaciones", ya.id, fila); return ok("Gracias, quedó actualizada"); }
+  almacen.insertar("calificaciones", { id: uuid(), reserva_id: reservaId, creado_en: ahora(), ...fila });
+  return ok("Gracias por decirnos cómo estuvo");
+}
+
 /* ---- Profesores ---- */
 export function guardarProfesor(id, d) {
   if (!limpio(d.nombre)) return err("Nombre obligatorio");
   const correo = String(d.email || "").trim().toLowerCase();
   if (correo && !inv.correoValido(correo)) return err("Ese correo no tiene forma de correo");
+  // Los cuatro modelos de pago se SUMAN, no se eligen (supabase/16-nomina.sql).
+  // Vacío se guarda como null y no como 0: null es «no lleva este modelo» y 0
+  // sería «lleva este modelo, y vale cero», que en el desglose se vería como
+  // un renglón de $0 que nadie puso.
+  const pago = x => { const v = parseFloat(x); return Number.isFinite(v) && v > 0 ? v : null; };
+  const pct = pago(d.pago_pct);
+  if (pct !== null && pct > 100) return err("El porcentaje del ingreso no puede pasar de 100");
   const fila = { nombre: d.nombre.trim(), especialidades: d.especialidades || [], telefono: limpio(d.telefono), email: correo || null, fecha_nac: limpio(d.fecha_nac), color: d.color || "#6b7d5e", bio: limpio(d.bio),
-    pago_tipo: limpio(d.pago_tipo), pago_monto: parseFloat(d.pago_monto) || 0, foto_path: d.foto_path || null };
+    pago_fijo: pago(d.pago_fijo), pago_clase: pago(d.pago_clase), pago_asistente: pago(d.pago_asistente), pago_pct: pct,
+    foto_path: d.foto_path || null };
   if (id) almacen.actualizar("profesores", id, fila);
   else almacen.insertar("profesores", { id: uuid(), codigo: nuevoCodigo(), activo: true, creado_en: ahora(), ...fila });
   return ok("Profesor guardado");
 }
+/**
+ * Un bono es de UN mes y lleva su porqué.
+ *
+ * No es una propiedad del instructor —no se le paga todos los meses— y por eso
+ * no es una columna suya. El concepto es obligatorio: un monto sin razón, tres
+ * meses después, no se puede ni defender ni repetir.
+ */
+export function agregarBono(profesorId, mes, concepto, monto) {
+  if (!profesorId) return err("Falta el instructor");
+  if (!/^\d{4}-\d{2}$/.test(String(mes || ""))) return err("Falta el mes del bono");
+  if (!limpio(concepto)) return err("Dile por qué es el bono");
+  const m = parseFloat(monto);
+  if (!Number.isFinite(m) || m === 0) return err("Falta el monto del bono");
+  almacen.insertar("profesor_bonos", { id: uuid(), profesor_id: profesorId, mes, concepto: concepto.trim(), monto: m, creado_en: ahora() });
+  return ok("Bono agregado");
+}
+export function borrarBono(id) { almacen.eliminar("profesor_bonos", id); return ok("Bono eliminado"); }
+
 export function borrarProfesor(id) {
   t().clases.filter(c => c.profesor_id === id).forEach(c => almacen.actualizar("clases", c.id, { profesor_id: null }));
   almacen.eliminar("profesores", id); return ok("Profesor eliminado");

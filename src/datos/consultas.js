@@ -209,6 +209,7 @@ function fmtDia(f) { const d = deStr(f); return d.getDate() + "/" + (d.getMonth(
 export const colores = t => { const c = config(t); return { lienzo: c.tema, acento: c.tema_acento, barra: c.tema_barra }; };
 export const cliente = (t, id) => t.clientes.find(c => c.id === id) || null;
 export const profesor = (t, id) => t.profesores.find(p => p.id === id) || null;
+export const clase = (t, id) => (t.clases || []).find(c => c.id === id) || null;
 export const invitado = (t, id) => t.invitados.find(i => i.id === id) || null;
 export const sala = (t, id) => t.salas.find(s => s.id === id) || null;
 export const tipoClase = (t, id) => t.tipos_clase.find(x => x.id === id) || null;
@@ -487,6 +488,12 @@ export function comprasMercanciaMes(t, mes) {
 
 export function datosPyL(t, mes) {
   let ingC = 0, ingP = 0, cogs = 0;
+  // Los eventos van en su propio renglón y no revueltos con los paquetes: la
+  // pregunta que el estudio se hace de un evento es «¿salió?», y sumarlo a los
+  // ingresos de clases la vuelve incontestable. Solo lo COBRADO: lo que falta
+  // por cobrar se enseña aparte, porque todavía no es dinero.
+  const ev = ingresoEventos(t, mes);
+  const ingE = ev.cobrado;
   t.pagos.forEach(p => { if ((p.fecha || "").slice(0, 7) === mes) ingC += Number(p.monto); });
   t.ventas.forEach(v => { if ((v.fecha || "").slice(0, 7) === mes) { ingP += Number(v.monto); cogs += Number(v.costo_total || 0); } });
   const egresos = t.egresos.filter(e => (e.fecha || "").slice(0, 7) === mes);
@@ -501,8 +508,8 @@ export function datosPyL(t, mes) {
   });
   const totE = egresos.reduce((s, e) => s + Number(e.monto), 0);
   const totPag = egresos.reduce((s, e) => s + (e.pagado_en ? Number(e.monto) : 0), 0);
-  const ingresos = ingC + ingP, utilBruta = ingresos - cogs, utilidad = utilBruta - totE;
-  return { ingC, ingP, cogs, porCat, porCatPag, totE, totPag, porPagar: totE - totPag,
+  const ingresos = ingC + ingP + ingE, utilBruta = ingresos - cogs, utilidad = utilBruta - totE;
+  return { ingC, ingP, ingE, eventos: ev, cogs, porCat, porCatPag, totE, totPag, porPagar: totE - totPag,
            ingresos, utilBruta, utilidad, utilidadPag: utilBruta - totPag };
 }
 
@@ -577,7 +584,173 @@ export function cuponPorCodigo(t, codigo, clienteId) {
   }
   return { cu };
 }
+/**
+ * El regalo de cumpleaños de alguien, si lo hay · Bloque B 12
+ *
+ * Las dos piezas ya existían y **no estaban unidas**: el estudio sabe quién
+ * cumple (`clientes.fecha_nac`, que ya se enseña en Inicio) y sabe hacer
+ * cupones de cumpleaños (`cupones.solo_cumple`, que ya valida el POS). Lo que
+ * faltaba era que la alumna se enterara sin que alguien se acordara de
+ * mandarle un WhatsApp: un regalo que depende de que recepción tenga un buen
+ * día no es un programa de lealtad, es una cortesía.
+ *
+ * **No crea nada ni manda nada**: se deriva de lo que ya está, así que el día
+ * que el estudio desactive el cupón, el regalo desaparece de todos los portales
+ * sin tener que ir a recogerlo. Nada que caducar, nada que limpiar.
+ *
+ * Devuelve null si no hay cupón de cumpleaños activo, si la alumna no tiene
+ * fecha de nacimiento, o si no es su mes.
+ */
+export function regaloDeCumple(t, clienteId, hoy = hoyStr()) {
+  const c = cliente(t, clienteId);
+  if (!c || !c.fecha_nac) return null;
+  if (c.fecha_nac.slice(5, 7) !== hoy.slice(5, 7)) return null;
+  const cu = (t.cupones || []).find(x => x.solo_cumple && x.activo
+    && (!x.desde || hoy >= x.desde) && (!x.hasta || hoy <= x.hasta)
+    && !(x.limite > 0 && (x.usados || 0) >= x.limite));
+  if (!cu) return null;
+  // Si es de una vez por alumno y ya lo usó, el regalo ya se lo dieron:
+  // seguirlo anunciando es prometer algo que el POS va a rechazar.
+  if (cu.una_vez_por_alumno && (t.cupon_usos || []).some(u => u.cupon_id === cu.id && u.cliente_id === clienteId)) return null;
+  const dia = Number(c.fecha_nac.slice(8, 10));
+  return { cupon: cu, dia, esHoy: esCumple(c.fecha_nac),
+           dice: cu.tipo === "pct" ? Number(cu.valor) + "% de descuento" : "$" + Number(cu.valor).toLocaleString("es-MX") + " de descuento" };
+}
+
 export const descuentoDe = (cu, subtotal) => (cu.tipo === "pct" ? Math.round(subtotal * Number(cu.valor)) / 100 : Math.min(Number(cu.valor), subtotal));
+
+/* ============================================================
+   CÓMO ESTUVO LA CLASE  ·  supabase/17-calificaciones.sql
+   ------------------------------------------------------------
+   Con instructoras nuevas, la única señal de calidad que no depende de que
+   alguien se queje. Hoy el estudio se entera de que una clase salió mal
+   cuando alguien se molesta lo suficiente como para decirlo, y las que se van
+   calladas no aparecen en ningún lado.
+
+   Se califica la **reserva**, no la clase: la reserva ya es el par
+   (clase, persona), y quien no fue no tiene una en estado `asistio`, así que
+   no puede calificar algo a lo que no entró.
+   ============================================================ */
+
+export const calificacionDe = (t, reservaId) =>
+  (t.calificaciones || []).find(x => x.reserva_id === reservaId) || null;
+
+/**
+ * Las clases que alguien ya tomó y todavía no califica.
+ *
+ * Solo mira hacia atrás un rato: preguntar en enero por una clase de octubre
+ * no da una respuesta útil, da una respuesta inventada. Treinta días es el
+ * plazo en el que alguien todavía se acuerda de cómo estuvo.
+ */
+export function porCalificar(t, clienteId, dias = 30) {
+  const desde = fechaStr(new Date(Date.now() - dias * 864e5));
+  return (t.reservas || []).filter(r => {
+    if (r.cliente_id !== clienteId || r.estado !== "asistio") return false;
+    if (calificacionDe(t, r.id)) return false;
+    const c = clase(t, r.clase_id);
+    return c && c.fecha >= desde;
+  }).map(r => ({ reserva: r, clase: clase(t, r.clase_id) }))
+    .sort((a, b) => (b.clase.fecha + b.clase.hora).localeCompare(a.clase.fecha + a.clase.hora));
+}
+
+/**
+ * Cómo le está yendo a un instructor.
+ *
+ * `cuantas` importa tanto como el promedio: cinco estrellas de una persona no
+ * es un promedio, es una anécdota, y tratarlo como dato lleva a premiar o
+ * corregir a alguien por el humor de un día. Por eso la pantalla enseña las
+ * dos cifras juntas y nunca el promedio solo.
+ */
+export function calificacionDeProfesor(t, profesorId, mes = null) {
+  const notas = [];
+  (t.calificaciones || []).forEach(ca => {
+    const r = (t.reservas || []).find(x => x.id === ca.reserva_id);
+    const c = r && clase(t, r.clase_id);
+    if (!c || c.profesor_id !== profesorId) return;
+    if (mes && (c.fecha || "").slice(0, 7) !== mes) return;
+    notas.push({ ...ca, clase: c, cliente_id: r.cliente_id });
+  });
+  const cuantas = notas.length;
+  return { cuantas, notas: notas.sort((a, b) => (b.creado_en || "").localeCompare(a.creado_en || "")),
+           promedio: cuantas ? Math.round((notas.reduce((s, n) => s + n.estrellas, 0) / cuantas) * 10) / 10 : null,
+           // Debajo de tres, quién la escribió se adivina y el promedio no dice
+           // nada. Es el mismo umbral que la vista `mis_calificaciones`.
+           suficientes: cuantas >= 3 };
+}
+
+/** Lo mismo por tipo de clase: si el reformer gusta más que el funcional. */
+export function calificacionDeTipo(t, tipoId, mes = null) {
+  const notas = [];
+  (t.calificaciones || []).forEach(ca => {
+    const r = (t.reservas || []).find(x => x.id === ca.reserva_id);
+    const c = r && clase(t, r.clase_id);
+    if (!c || c.tipo_id !== tipoId) return;
+    if (mes && (c.fecha || "").slice(0, 7) !== mes) return;
+    notas.push(ca);
+  });
+  return { cuantas: notas.length,
+           promedio: notas.length ? Math.round((notas.reduce((s, n) => s + n.estrellas, 0) / notas.length) * 10) / 10 : null };
+}
+
+/* ============================================================
+   LOS EVENTOS DEL ESTUDIO  ·  supabase/18-eventos.sql
+   ------------------------------------------------------------
+   «La experiencia del café» no tenía dónde registrarse ni cobrarse, así que
+   vivía en un grupo de WhatsApp y una libreta.
+
+   Un evento **no es una clase**: no se paga con créditos, puede no tener
+   instructor, puede traer gente que no es del estudio, y no cuenta para la
+   racha ni para el ranking, porque no es entrenar. Meterlo en `clases` con una
+   bandera habría puesto un `if` en cada una de esas reglas, y el primero que
+   se olvidara habría dejado a alguien pagando el café con un crédito de
+   reformer.
+   ============================================================ */
+
+export const evento = (t, id) => (t.eventos || []).find(e => e.id === id) || null;
+export const inscritosDe = (t, eventoId) => (t.evento_inscripciones || []).filter(i => i.evento_id === eventoId);
+
+/** Cómo va un evento: quién va, cuánto se cobró y cuánto falta por cobrar. */
+export function datosEvento(t, eventoId) {
+  const e = evento(t, eventoId);
+  const ins = inscritosDe(t, eventoId);
+  const cobrado = ins.reduce((s, i) => s + (i.pagado_en ? Number(i.precio) || 0 : 0), 0);
+  const porCobrar = ins.reduce((s, i) => s + (i.pagado_en ? 0 : Number(i.precio) || 0), 0);
+  return { evento: e, inscritos: ins, cuantos: ins.length,
+           // Nulo es «sin límite»: la terraza aguanta lo que aguante.
+           lugares: e && e.cupo ? Math.max(0, e.cupo - ins.length) : null,
+           lleno: !!(e && e.cupo && ins.length >= e.cupo),
+           cobrado, porCobrar,
+           // Nulo = todavía no se pasa lista; `false` = no vino, que sí importa
+           // cuando ya pagó.
+           asistieron: ins.filter(i => i.asistio === true).length,
+           pasaronLista: ins.some(i => i.asistio !== null && i.asistio !== undefined) };
+}
+
+/** El nombre de quien viene, venga de donde venga. */
+export function nombreInscrito(t, i) {
+  if (!i) return "—";
+  if (i.cliente_id) { const c = cliente(t, i.cliente_id); return c ? c.nombre : "—"; }
+  if (i.invitado_id) { const g = (t.invitados || []).find(x => x.id === i.invitado_id); return g ? g.nombre : "—"; }
+  return i.nombre || "—";
+}
+
+/** Los eventos que todavía no pasan, para el portal y el kiosko. */
+export const eventosProximos = (t, desde = hoyStr()) =>
+  (t.eventos || []).filter(e => e.activo !== false && e.fecha >= desde)
+    .sort((a, b) => (a.fecha + (a.hora || "")).localeCompare(b.fecha + (b.hora || "")));
+
+/** Lo que los eventos dejaron en un mes. Va aparte en el P&L, no revuelto. */
+export function ingresoEventos(t, mes) {
+  let cobrado = 0, porCobrar = 0, cuantos = 0;
+  (t.eventos || []).forEach(e => {
+    if ((e.fecha || "").slice(0, 7) !== mes) return;
+    cuantos++;
+    inscritosDe(t, e.id).forEach(i => {
+      if (i.pagado_en) cobrado += Number(i.precio) || 0; else porCobrar += Number(i.precio) || 0;
+    });
+  });
+  return { cobrado, porCobrar, cuantos };
+}
 
 /* ---- Portal del alumno ---- */
 export function creditosDe(t, cid) {
@@ -621,6 +794,103 @@ export function cancelacionesMes(t, mes) {
     .filter(({ cl, r }) => (r.cancelada_ts ? fechaStr(new Date(r.cancelada_ts)).slice(0, 7) : cl.fecha.slice(0, 7)) === mes)
     .sort((a, b) => (b.r.cancelada_ts || "").localeCompare(a.r.cancelada_ts || ""));
 }
+/* ============================================================
+   LA NÓMINA SE SUMA, NO SE ELIGE  ·  supabase/16-nomina.sql
+   ------------------------------------------------------------
+   Hasta hoy el pago de un instructor era «por clase **o** fijo»: un selector
+   de dos opciones, y el cálculo vivía dentro del JSX de Reportes, que es
+   justo por lo que no podía crecer.
+
+   Son cuatro modelos y **se suman**. «Fijo de $3,000 más $80 por asistente»
+   no es una tercera opción del selector, es la suma de dos; en cuanto se ve
+   así, el porcentaje del ingreso y el monto por asistente entran sin inventar
+   nada. Todo nulo = no se le paga nada, igual que `pago_tipo` sin definir.
+   ============================================================ */
+
+/**
+ * El dinero que entró por una clase.
+ *
+ * Se **deriva**, no se guarda: el precio de cada paquete entre sus créditos,
+ * por los créditos que costó la clase. Guardarlo obligaría a recalcularlo cada
+ * vez que se corrige una compra, y el día que a alguien se le pase, la nómina
+ * se paga con un número viejo.
+ *
+ * Cuenta las reservas que **gastaron el crédito**, que incluye a quien faltó:
+ * faltar cuesta igual que venir, lo dice el reglamento, y ese dinero entró.
+ *
+ * El ilimitado no tiene precio por crédito —ese es el punto de ser ilimitado—,
+ * así que se reparte su precio entre los créditos que esa compra lleva usados.
+ * Su cifra **se mueve** mientras el paquete está vivo; por eso la nómina se
+ * cierra con el mes, que es cuando ya no se mueve.
+ */
+export function ingresoDeClase(t, clase) {
+  if (!clase) return 0;
+  const costo = costoDeClase(t, clase);
+  return reservasDe(t, clase.id).reduce((suma, r) => {
+    if (!r.compra_id || (r.estado !== "asistio" && r.estado !== "falta")) return suma;
+    const co = (t.compras || []).find(x => x.id === r.compra_id);
+    if (!co) return suma;
+    const precio = Number(co.precio) || 0;
+    const entre = co.clases_total >= 999 ? Math.max(1, co.clases_usadas) : Math.max(1, co.clases_total);
+    return suma + (precio / entre) * costo;
+  }, 0);
+}
+
+/** Las clases que un instructor dio en el mes, ya pasadas. */
+export const clasesDelMes = (t, profesorId, mes) =>
+  (t.clases || []).filter(c => c.profesor_id === profesorId && (c.fecha || "").slice(0, 7) === mes && claseYaPaso(c));
+
+/** Los bonos que se le pusieron a alguien ese mes. */
+export const bonosDe = (t, profesorId, mes) =>
+  (t.profesor_bonos || []).filter(b => b.profesor_id === profesorId && b.mes === mes);
+
+/**
+ * Lo que se le debe a un instructor por un mes, renglón por renglón.
+ *
+ * Devuelve las partes y no solo el total a propósito: un pago que no se puede
+ * desglosar no se puede explicar, y el primero que pregunte «¿por qué este
+ * mes menos?» se queda sin respuesta.
+ */
+export function nominaDe(t, profesorId, mes) {
+  const p = profesor(t, profesorId);
+  const clases = clasesDelMes(t, profesorId, mes);
+  const asistentes = clases.reduce((n, c) => n + reservasDe(t, c.id).filter(r => r.estado === "asistio").length, 0);
+  const ingreso = clases.reduce((s, c) => s + ingresoDeClase(t, c), 0);
+  const n = x => Number(x) || 0;
+
+  const fijo = p ? n(p.pago_fijo) : 0;
+  const porClase = p ? n(p.pago_clase) * clases.length : 0;
+  const porAsistente = p ? n(p.pago_asistente) * asistentes : 0;
+  const porPct = p ? (n(p.pago_pct) / 100) * ingreso : 0;
+  const bonos = bonosDe(t, profesorId, mes);
+  const totalBonos = bonos.reduce((s, b) => s + n(b.monto), 0);
+
+  const partes = [];
+  if (fijo) partes.push({ k: "fijo", txt: "Fijo del mes", monto: fijo });
+  if (porClase) partes.push({ k: "clase", txt: clases.length + (clases.length === 1 ? " clase" : " clases") + " × " + n(p.pago_clase), monto: porClase });
+  if (porAsistente) partes.push({ k: "asistente", txt: asistentes + (asistentes === 1 ? " asistente" : " asistentes") + " × " + n(p.pago_asistente), monto: porAsistente });
+  if (porPct) partes.push({ k: "pct", txt: n(p.pago_pct) + "% de " + Math.round(ingreso), monto: porPct });
+  bonos.forEach(b => partes.push({ k: "bono", txt: "Bono: " + b.concepto, monto: n(b.monto), bonoId: b.id }));
+
+  return { fijo, porClase, porAsistente, porPct, totalBonos, bonos, partes,
+           clases: clases.length, asistentes, ingreso,
+           total: fijo + porClase + porAsistente + porPct + totalBonos,
+           // Sin ningún modelo puesto. No es lo mismo que cero: cero es que no
+           // dio clases, y esto es que nadie ha dicho cómo se le paga.
+           sinDefinir: !p || (!p.pago_fijo && !p.pago_clase && !p.pago_asistente && !p.pago_pct) };
+}
+
+/** Cómo se le paga, en una frase, para la lista de instructores. */
+export function esquemaDePago(t, p) {
+  if (!p) return "";
+  const r = [];
+  if (p.pago_fijo) r.push("$" + Number(p.pago_fijo).toLocaleString("es-MX") + " fijo");
+  if (p.pago_clase) r.push("$" + Number(p.pago_clase).toLocaleString("es-MX") + "/clase");
+  if (p.pago_asistente) r.push("$" + Number(p.pago_asistente).toLocaleString("es-MX") + "/asistente");
+  if (p.pago_pct) r.push(Number(p.pago_pct) + "% del ingreso");
+  return r.join(" + ");
+}
+
 export function clasesImpartidasMes(t, profesorId, mes) { return t.clases.filter(c => c.profesor_id === profesorId && c.fecha.slice(0, 7) === mes && claseYaPaso(c)).length; }
 
 /* ---- Credencial y llegada al estudio ---- */

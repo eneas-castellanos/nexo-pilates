@@ -10,6 +10,7 @@ import { HeroPortal } from "../ui/CardsEstudio.jsx";
 import { hoyStr, fmtFecha, esCumple, claseYaPaso, hm, primerNombre } from "../utiles.js";
 import Icono from "../ui/Icono.jsx";
 import Banderas from "../ui/Banderas.jsx";
+import Beta from "../ui/Beta.jsx";
 
 const CHIPS = { prereg: <span className="chip azul">Pre-registro</span>, reservada: <span className="chip ok">Confirmada</span>, asistio: <span className="chip ok">Asistió</span>, falta: <span className="chip rojo">Faltó</span> };
 
@@ -29,6 +30,8 @@ export default function PortalProfesor() {
   // Pase de lista de clases de hoy y de días pasados recientes
   const paraLista = todas.filter(c => c.fecha <= hoy && claseYaPaso(c)).sort((a, b) => (b.fecha + b.hora).localeCompare(a.fecha + a.hora)).slice(0, 6);
   const clase = listaDe ? todas.find(c => c.id === listaDe) : null;
+  // Lo que puede ver de lo suyo: el promedio del mes y cuántas lo forman.
+  const cal = q.calificacionDeProfesor(t, p.id, hoy.slice(0, 7));
 
   return (
     <>
@@ -41,6 +44,18 @@ export default function PortalProfesor() {
         <div className="stat"><div className="num">{hoyMias.length}</div><div className="lbl">Clases hoy</div></div>
         <div className="stat"><div className="num">{mias.length}</div><div className="lbl">Próximas clases</div></div>
         <div className="stat ok"><div className="num">{mesClases}</div><div className="lbl">Impartidas este mes</div></div>
+        {/* Su promedio, SIN nombres y sin comentarios — Bloque B 14.
+            Es la diferencia entre «¿cómo voy?» y «¿quién me puso dos?», y solo
+            la primera mejora la clase siguiente. Con menos de tres, quién la
+            escribió se adivina, así que no se enseña el número: el mismo
+            umbral que la vista `mis_calificaciones` le impone en la base. */}
+        <div className={"stat" + (cal.suficientes && cal.promedio >= 4 ? " ok" : "")}>
+          <div className="num">{cal.suficientes ? cal.promedio : "—"}</div>
+          <div className="lbl">Cómo estuvieron tus clases <Beta />
+            {cal.suficientes
+              ? <span style={{ display: "block", color: "var(--gris)" }}>{cal.cuantas} este mes</span>
+              : <span style={{ display: "block", color: "var(--gris)" }}>
+                  {cal.cuantas ? "faltan " + (3 - cal.cuantas) : "nadie ha calificado"}</span>}</div></div>
       </div>
       <div className="card"><div className="seccion-titulo"><Icono n="agenda" /> Mis clases</div>
         <p style={{ fontSize: 12.5, color: "var(--gris)", marginBottom: 10 }}>Recuerda registrar tu llegada al menos {cfg.min_instructor} minutos antes para validar tu clase.</p>
