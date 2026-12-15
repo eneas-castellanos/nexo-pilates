@@ -24,6 +24,10 @@ export default function PortalAlumno() {
   const t = useAlmacen();
   const ejecutar = useAccion();
   const { abrir, cerrar } = useModal();
+  // Los dos hooks van ANTES del return por cuenta no vinculada que sigue abajo:
+  // un hook que a veces se llama y a veces no rompe el orden entre renders.
+  const [diaSel, setDiaSel] = useState(null);   // el día elegido en «Reservar clase»
+  const [todasMias, setTodasMias] = useState(false); // ver las 3 próximas o todas
   const c = q.cliente(t, sesion.cliente_id);
   if (!c) return <div className="login-wrap"><div className="card vacio">Tu cuenta no está vinculada a un alumno. Pregunta en recepción.<div style={{ marginTop: 10 }}><button className="btn sec" onClick={salir}>Salir</button></div></div></div>;
   const cr = q.creditosDe(t, c.id);
@@ -68,6 +72,9 @@ export default function PortalAlumno() {
     const clases = t.clases.filter(x => x.fecha === fs && !x.cancelada && !(fs === hoy && hm(x.hora) <= ahora)).sort((a, b) => a.hora.localeCompare(b.hora));
     if (clases.length) dias.push({ i, fs, clases });
   }
+  // El día elegido, o el primero que tenga clases si todavía no eligió (o si el que
+  // tenía se quedó sin ninguna).
+  const diaActivo = dias.find(d => d.fs === diaSel) || dias[0];
 
   return (
     <>
@@ -76,21 +83,79 @@ export default function PortalAlumno() {
         <div style={{ flex: 1 }}><b style={{ fontSize: 18, fontFamily: "var(--display)" }}>Hola, {c.nombre}{esCumple(c.fecha_nac) && <> <Icono n="cumple" t={16} /></>}</b>
           <div style={{ color: "var(--gris)", fontSize: 13 }}>Código de alumno: <b>{c.codigo || "—"}</b></div></div>
         <button className="btn sec mini" onClick={salir}>Salir</button></div>
-      <div className="grid grid-4" style={{ marginBottom: 16 }}>
-        <div className={"stat " + (sinCreditos ? "warn" : "ok")}><div className="num">{cr.ilimitado ? "∞" : cr.restantes}</div><div className="lbl">{q.Unidad(t)} disponibles</div></div>
-        <div className="stat"><div className="num">{cr.pagadas}{cr.ilimitado ? "+∞" : ""}</div><div className="lbl">{q.usaCreditos(t) ? "Créditos pagados" : "Clases pagadas"}</div></div>
-        <div className="stat"><div className="num">{cr.usadas}</div><div className="lbl">{q.usaCreditos(t) ? "Créditos usados" : "Clases usadas"}</div></div>
-        <div className={"stat" + (cr.saldo > 0 ? " warn" : "")}><div className="num">{fmtDinero(cr.saldo)}</div><div className="lbl">Saldo pendiente</div></div>
+      {/* LA CIFRA QUE MANDA ES UNA, NO CUATRO, Y VIVE EN LA MISMA TARJETA QUE SU CONTEXTO.
+          Eran cuatro mosaicos del mismo tamaño y dos de ellos eran restas de los otros
+          dos: 5 disponibles = 8 pagadas − 3 usadas. La pregunta que la alumna trae al
+          abrir es «¿puedo apartar?», y esa la contesta un solo número; cuadrar cuentas
+          es otra cosa y va de renglón.
+          Debajo había ADEMÁS una tarjeta aparte sólo para la vigencia. Son el mismo
+          dato —cuánto te queda y hasta cuándo—, así que son una tarjeta: `.stat` ya es
+          una, con su fondo y su sombra, y meterle otra dentro habría sido anidarlas.
+          El saldo aparece sólo cuando lo hay: un «$0» ocupa lo mismo que un problema. */}
+      {sinCreditos
+        ? <div className="card" style={{ background: "var(--rojo-bg)", marginBottom: 16 }}><b style={{ color: "var(--rojo)" }}><Icono n="alerta" /> No tienes créditos disponibles</b>
+          <p style={{ fontSize: 13.5, marginTop: 4 }}>Tus {q.unidad(t)} pagad{q.usaCreditos(t) ? "os" : "as"} ({cr.pagadas}) ya fueron utilizad{q.usaCreditos(t) ? "os" : "as"} o tu paquete venció. Realiza tu pago en recepción para poder reservar de nuevo.</p></div>
+        : <div className="stat ok" style={{ marginBottom: 16 }}>
+          <div className="num">{cr.ilimitado ? "∞" : cr.restantes}</div>
+          <div className="lbl">{q.Unidad(t)} disponibles</div>
+          <div className="stat-sub">
+            {cr.vence ? <>Tu paquete vence el <b>{fmtFecha(cr.vence)}</b></>
+              : cr.pendientes ? <>Tu paquete <b>está por activarse</b>: su vigencia empieza con tu primera reserva</>
+              : <>Tu paquete está al corriente</>}
+            {cr.pendientes && cr.vence ? ` · ${cr.pendientes} paquete(s) más se activan al usarlos` : ""}
+            {" · "}{cr.pagadas}{cr.ilimitado ? "+∞" : ""} pagad{q.usaCreditos(t) ? "os" : "as"}, {cr.usadas} usad{q.usaCreditos(t) ? "os" : "as"}
+            {cr.saldo > 0 && <> · <span style={{ color: "var(--rojo)", fontWeight: 600 }}>saldo pendiente de {fmtDinero(cr.saldo)}</span></>}
+          </div>
+        </div>}
+
+      {/* PRIMERO LO SUYO, DESPUÉS LO DEL ESTUDIO.
+          Antes de esto había seis tarjetas —evento, calificar, cumpleaños, avisos,
+          políticas, credencial— entre el saludo y sus clases, y «Reservar» empezaba
+          en el píxel 7,023: 8.6 pantallas de pulgar hasta el botón por el que entró.
+          Ninguna de las seis le pide algo a ella; todas le piden algo al estudio.
+          Van después, que es distinto de no estar. */}
+      <div className="card"><div className="seccion-titulo"><Icono n="pin" /> Mis próximas clases</div>
+        {!mias.length && <div className="vacio">No tienes clases reservadas. Elige una abajo y aparta tu lugar.</div>}
+        {(todasMias ? mias : mias.slice(0, 3)).map(({ cl, r, eIdx }) => { const col = q.colorInst(t, cl); return (
+          <div className="alerta-item" key={cl.id}><div className="alerta-ico" style={{ ...parInstructor(col), fontWeight: 800, fontSize: 13 }}>{hm(cl.hora)}</div>
+            <div className="txt"><b>{q.nombreTipo(t, cl)} {chipCat(q.nombreCategoria(t, cl))}{r && r.lugar ? ` · Lugar ${r.lugar}` : ""}</b><span>{fmtFecha(cl.fecha)} · {q.nombreInstructor(t, cl)}</span></div>
+            <div className="acciones">
+              {r && r.estado === "prereg" && (q.preregVencida(t, cl, r) ? <span className="chip rojo"><Icono n="reloj" /> No confirmaste a tiempo</span> : <><span className="chip azul">Pre-registro</span><button className="btn mini" onClick={() => ejecutar(api.confirmarComoAlumno, r.id)}>Confirmar asistencia</button><button className="btn mini ghost" onClick={() => cancelar(r)}>Cancelar</button></>)}
+              {r && r.estado === "reservada" && <><span className="chip ok">Confirmada</span><button className="btn mini ghost" onClick={() => cancelar(r)}>Cancelar</button></>}
+              {!r && eIdx >= 0 && <><span className="chip ambar">Lista de espera · {eIdx + 1}º</span><button className="btn mini ghost" onClick={() => ejecutar(api.quitarEspera, cl.id, c.id)}>Salir</button></>}
+            </div></div>); })}
+        {mias.length > 3 && <button className="btn sec mini" style={{ marginTop: 10 }} onClick={() => setTodasMias(v => !v)}>{todasMias ? "Ver sólo las próximas" : `Ver mis ${mias.length} clases`}</button>}
       </div>
-      <CardEventos cliente={c} />
+
+      {/* CATORCE DÍAS SEGUIDOS ERAN 29 CLASES Y 3,652 PÍXELES.
+          No se recortó el horario: se recortó lo que se enseña de golpe. Los catorce
+          días siguen ahí, uno por pestaña, porque cuántos días puede apartar por
+          delante lo decide la regla de anticipación de SU plan y eso no es nuestro.
+          Lo que cambia es que ya no hay que pasar por encima de los otros trece para
+          ver el que le interesa. */}
+      <div className="card"><div className="seccion-titulo"><Icono n="agenda" /> Reservar clase</div>
+        {!dias.length && <div className="vacio">Aún no hay clases publicadas. En cuanto el estudio abra el horario, aparecen aquí.</div>}
+        {dias.length > 0 && <div className="mini-tabs">{dias.map(({ i, fs, clases }) => (
+          <button key={fs} className={diaActivo.fs === fs ? "activo" : ""} onClick={() => setDiaSel(fs)}>{i === 0 ? "Hoy" : i === 1 ? "Mañana" : fmtFecha(fs)} · {clases.length}</button>))}</div>}
+        {diaActivo && diaActivo.clases.map(cl => { const col = q.colorInst(t, cl); const res = q.activos(t, cl.id); const lugares = cl.capacidad - res.length; const mia = res.find(x => x.cliente_id === c.id); const enEspera = q.esperaDe(t, cl.id).some(e => e.cliente_id === c.id);
+          // Una clase se paga de un solo paquete: alcanza si el mejor de ellos la cubre.
+          const costo = q.costoDeClase(t, cl); const alcanza = cr.ilimitado || cr.porPaquete >= costo; return (
+          <div className="alerta-item" key={cl.id} style={{ background: `linear-gradient(90deg,${col}40 0%,transparent 80%)`, borderRadius: 10, borderLeft: `4px solid ${col}`, paddingLeft: 12, borderBottom: "none", marginBottom: 5 }}>
+            <div className="alerta-ico" style={{ background: "#ffffffcc", color: col, fontWeight: 800, fontSize: 13 }}>{hm(cl.hora)}</div>
+            <div className="txt"><b>{q.nombreTipo(t, cl)} {chipCat(q.nombreCategoria(t, cl))}</b><span>{q.nombreInstructor(t, cl)} · {lugares > 0 ? lugares + " lugares" : "llena"}{q.usaCreditos(t) ? " · " + costo + " " + q.unidad(t, costo) : ""}</span></div>
+            {mia ? <span className={"chip " + (mia.estado === "reservada" ? "ok" : "azul")}>{mia.estado === "reservada" ? "Confirmada" : "Pre-registrado"}</span>
+              : enEspera ? <span className="chip ambar">En espera</span>
+              : sinCreditos ? <span className="chip rojo" title="Paga en recepción">Sin créditos — paga para reservar</span>
+              : !alcanza ? <span className="chip rojo" title={"Esta clase cuesta " + costo + " créditos y tu paquete con más saldo tiene " + cr.porPaquete}>Te faltan créditos ({costo})</span>
+              : lugares <= 0 ? <button className="btn mini sec" onClick={() => reservar(cl)}>Lista de espera</button>
+              : <button className="btn mini" onClick={() => reservar(cl)}>Reservar</button>}
+          </div>); })}
+      </div>
+
       <CardCalificar cliente={c} />
       <CardCumple cliente={c} />
+      <CardEventos cliente={c} />
       <CardAvisos />
-      <CardPoliticas />
-      {sinCreditos ? <div className="card" style={{ borderLeft: "5px solid var(--rojo)", background: "var(--rojo-bg)" }}><b style={{ color: "var(--rojo)" }}><Icono n="alerta" /> No tienes créditos disponibles</b>
-        <p style={{ fontSize: 13.5, marginTop: 4 }}>Tus {q.unidad(t)} pagad{q.usaCreditos(t) ? "os" : "as"} ({cr.pagadas}) ya fueron utilizad{q.usaCreditos(t) ? "os" : "as"} o tu paquete venció. Realiza tu pago en recepción para poder reservar de nuevo.</p></div>
-        : cr.vence ? <div className="card" style={{ padding: "12px 20px", fontSize: 13.5 }}><Icono n="paquetes" /> Tu paquete vence el <b>{fmtFecha(cr.vence)}</b>{cr.pendientes ? ` · tienes ${cr.pendientes} paquete(s) más que se activarán al usarlos` : ""}{cr.saldo > 0 && <> · <span style={{ color: "var(--rojo)" }}>tienes un saldo pendiente de <b>{fmtDinero(cr.saldo)}</b></span></>}</div>
-        : cr.pendientes ? <div className="card" style={{ padding: "12px 20px", fontSize: 13.5 }}><Icono n="reloj" /> Tienes un paquete <b>pendiente de activar</b>: su vigencia empezará a correr con tu primera reserva.</div> : null}
 
       <div className="card"><div className="seccion-titulo"><Icono n="credencial" /> Mi credencial</div>
         <p style={{ fontSize: 13.5, color: "var(--gris)", marginBottom: 12 }}>Muestra este código al llegar al estudio y tu asistencia queda registrada con la hora.</p>
@@ -101,47 +166,25 @@ export default function PortalAlumno() {
         </div>
       </div>
 
-      <div className="card"><div className="seccion-titulo"><Icono n="pin" /> Mis próximas clases</div>
-        {!mias.length && <div className="vacio">No tienes clases reservadas. Elige una abajo y aparta tu lugar.</div>}
-        {mias.map(({ cl, r, eIdx }) => { const col = q.colorInst(t, cl); return (
-          <div className="alerta-item" key={cl.id}><div className="alerta-ico" style={{ ...parInstructor(col), fontWeight: 800, fontSize: 13 }}>{hm(cl.hora)}</div>
-            <div className="txt"><b>{q.nombreTipo(t, cl)} {chipCat(q.nombreCategoria(t, cl))}{r && r.lugar ? ` · Lugar ${r.lugar}` : ""}</b><span>{fmtFecha(cl.fecha)} · {q.nombreInstructor(t, cl)}</span></div>
-            <div className="acciones">
-              {r && r.estado === "prereg" && (q.preregVencida(t, cl, r) ? <span className="chip rojo"><Icono n="reloj" /> No confirmaste a tiempo</span> : <><span className="chip azul">Pre-registro</span><button className="btn mini" onClick={() => ejecutar(api.confirmarComoAlumno, r.id)}>Confirmar asistencia</button><button className="btn mini ghost" onClick={() => cancelar(r)}>Cancelar</button></>)}
-              {r && r.estado === "reservada" && <><span className="chip ok">Confirmada</span><button className="btn mini ghost" onClick={() => cancelar(r)}>Cancelar</button></>}
-              {!r && eIdx >= 0 && <><span className="chip ambar">Lista de espera · {eIdx + 1}º</span><button className="btn mini ghost" onClick={() => ejecutar(api.quitarEspera, cl.id, c.id)}>Salir</button></>}
-            </div></div>); })}
-      </div>
-
       <MiComunidad cliente={c} />
+      <CardPoliticas />
 
-      <div className="card"><div className="seccion-titulo"><Icono n="agenda" /> Reservar clase</div>
-        {!dias.length && <div className="vacio">Aún no hay clases publicadas. En cuanto el estudio abra el horario, aparecen aquí.</div>}
-        {dias.map(({ i, fs, clases }) => (<div key={fs}>
-          <div style={{ fontWeight: 700, fontSize: 13, margin: "12px 0 4px", color: "var(--gris)", textTransform: "uppercase", letterSpacing: 1 }}>{i === 0 ? "Hoy" : i === 1 ? "Mañana" : fmtFecha(fs)}</div>
-          {clases.map(cl => { const col = q.colorInst(t, cl); const res = q.activos(t, cl.id); const lugares = cl.capacidad - res.length; const mia = res.find(x => x.cliente_id === c.id); const enEspera = q.esperaDe(t, cl.id).some(e => e.cliente_id === c.id);
-            // Una clase se paga de un solo paquete: alcanza si el mejor de ellos la cubre.
-            const costo = q.costoDeClase(t, cl); const alcanza = cr.ilimitado || cr.porPaquete >= costo; return (
-            <div className="alerta-item" key={cl.id} style={{ background: `linear-gradient(90deg,${col}40 0%,transparent 80%)`, borderRadius: 10, borderLeft: `4px solid ${col}`, paddingLeft: 12, borderBottom: "none", marginBottom: 5 }}>
-              <div className="alerta-ico" style={{ background: "#ffffffcc", color: col, fontWeight: 800, fontSize: 13 }}>{hm(cl.hora)}</div>
-              <div className="txt"><b>{q.nombreTipo(t, cl)} {chipCat(q.nombreCategoria(t, cl))}</b><span>{q.nombreInstructor(t, cl)} · {lugares > 0 ? lugares + " lugares" : "llena"}{q.usaCreditos(t) ? " · " + costo + " " + q.unidad(t, costo) : ""}</span></div>
-              {mia ? <span className={"chip " + (mia.estado === "reservada" ? "ok" : "azul")}>{mia.estado === "reservada" ? "Confirmada" : "Pre-registrado"}</span>
-                : enEspera ? <span className="chip ambar">En espera</span>
-                : sinCreditos ? <span className="chip rojo" title="Paga en recepción">Sin créditos — paga para reservar</span>
-                : !alcanza ? <span className="chip rojo" title={"Esta clase cuesta " + costo + " créditos y tu paquete con más saldo tiene " + cr.porPaquete}>Te faltan créditos ({costo})</span>
-                : lugares <= 0 ? <button className="btn mini sec" onClick={() => reservar(cl)}>Lista de espera</button>
-                : <button className="btn mini" onClick={() => reservar(cl)}>Reservar</button>}
-            </div>); })}
-        </div>))}
-      </div>
-
-      {hist.length > 0 && <div className="card"><div className="seccion-titulo"><Icono n="historial" /> Mi historial</div>
-        {hist.slice(0, 6).map(({ cl, r }) => <div className="alerta-item" key={r.id}><div className="txt"><b>{q.nombreTipo(t, cl)}</b><span>{fmtFecha(cl.fecha)} {hm(cl.hora)}</span></div>{r.estado === "asistio" ? <span className="chip ok">Asistió</span> : <span className="chip rojo">Faltó</span>}</div>)}</div>}
-      {misVentas.length > 0 && <div className="card"><div className="seccion-titulo"><Icono n="productos" /> Mis compras</div>
-        {misVentas.slice(0, 8).map(v => <div className="alerta-item" key={v.id}><div className="txt"><b>{v.nombre_producto} ×{v.cantidad}</b><span>{fmtFecha(v.fecha)} · {v.metodo}</span></div><b>{fmtDinero(v.monto)}</b></div>)}</div>}
-      {cancs.length > 0 && <div className="card"><div className="seccion-titulo"><Icono n="prohibido" /> Mis clases canceladas</div>
-        <p style={{ fontSize: 12.5, color: "var(--gris)", marginBottom: 8 }}>Las clases canceladas se descuentan de tu paquete (política del estudio).</p>
-        {cancs.slice(0, 10).map(({ cl, r }) => <div className="alerta-item" key={r.id}><div className="txt"><b>{q.nombreTipo(t, cl)} — {fmtFecha(cl.fecha)} {hm(cl.hora)}</b><span>Cancelaste el {fmtTs(r.cancelada_ts)}{r.cancelada_por === "recepción" ? " (por recepción)" : ""}</span></div><span className="chip gris">Descontada</span></div>)}</div>}
+      {/* LA PÁGINA YA NO TERMINA EN LO QUE PERDIÓ.
+          Cerraba con «Faltó» y «Descontada»: lo último que leía cada vez que abría su
+          portal era el registro de sus penalizaciones, en un estudio cuyo lema es
+          «donde la tensión se convierte en placer». No era una decisión de nadie, era
+          el orden en que se escribieron los div. Los tres registros siguen completos
+          y a un toque; lo que se fue es la obligación de pasar por ellos. */}
+      {(hist.length > 0 || misVentas.length > 0 || cancs.length > 0) && <div className="card"><details>
+        <summary style={{ cursor: "pointer", fontFamily: "var(--display)", fontSize: 16, fontWeight: 600 }}><Icono n="historial" /> Mis registros</summary>
+        {hist.length > 0 && <><div className="seccion-titulo" style={{ marginTop: 18 }}><Icono n="historial" /> Mi historial</div>
+          {hist.slice(0, 6).map(({ cl, r }) => <div className="alerta-item" key={r.id}><div className="txt"><b>{q.nombreTipo(t, cl)}</b><span>{fmtFecha(cl.fecha)} {hm(cl.hora)}</span></div>{r.estado === "asistio" ? <span className="chip ok">Asistió</span> : <span className="chip rojo">Faltó</span>}</div>)}</>}
+        {misVentas.length > 0 && <><div className="seccion-titulo" style={{ marginTop: 18 }}><Icono n="productos" /> Mis compras</div>
+          {misVentas.slice(0, 8).map(v => <div className="alerta-item" key={v.id}><div className="txt"><b>{v.nombre_producto} ×{v.cantidad}</b><span>{fmtFecha(v.fecha)} · {v.metodo}</span></div><b>{fmtDinero(v.monto)}</b></div>)}</>}
+        {cancs.length > 0 && <><div className="seccion-titulo" style={{ marginTop: 18 }}><Icono n="prohibido" /> Mis clases canceladas</div>
+          <p style={{ fontSize: 12.5, color: "var(--gris)", marginBottom: 8 }}>Las clases canceladas se descuentan de tu paquete (política del estudio).</p>
+          {cancs.slice(0, 10).map(({ cl, r }) => <div className="alerta-item" key={r.id}><div className="txt"><b>{q.nombreTipo(t, cl)} — {fmtFecha(cl.fecha)} {hm(cl.hora)}</b><span>Cancelaste el {fmtTs(r.cancelada_ts)}{r.cancelada_por === "recepción" ? " (por recepción)" : ""}</span></div><span className="chip gris">Descontada</span></div>)}</>}
+      </details></div>}
     </>
   );
 }
@@ -321,7 +364,7 @@ function CardCumple({ cliente: c }) {
   const t = useAlmacen();
   const g = q.regaloDeCumple(t, c.id);
   if (!g) return null;
-  return (<div className="card" style={{ borderLeft: "5px solid var(--ambar)", background: "var(--ambar-bg)" }}>
+  return (<div className="card" style={{ background: "var(--ambar-bg)" }}>
     <div className="beta-fila"><Beta /></div>
     <b style={{ color: "var(--ambar)", fontSize: 16, fontFamily: "var(--display)" }}>
       <Icono n="cumple" /> {g.esHoy ? "¡Feliz cumpleaños!" : "Este mes cumples años"}</b>
