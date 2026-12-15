@@ -22,14 +22,14 @@ export default function Cupones() {
   return (<>
     <h1 className="page-title">Cupones y promociones</h1><div className="page-sub">Códigos de descuento aplicables en el Punto de venta y en la venta de paquetes</div>
     <div className="toolbar"><div className="esp" /><button className="btn" onClick={() => abrir(<ModalCupon />)}>+ Nuevo cupón</button></div>
-    <div className="card"><table><thead><tr><th>Nombre</th><th>Código</th><th>Descuento</th><th>Vigencia</th><th>Políticas</th><th>Usos</th><th>Estado</th><th></th></tr></thead><tbody>
+    <div className="card"><table className="tabla-apilada"><thead><tr><th>Nombre</th><th>Código</th><th>Descuento</th><th>Vigencia</th><th>Políticas</th><th>Usos</th><th>Estado</th><th></th></tr></thead><tbody>
       {!t.cupones.length && <tr><td colSpan={8} className="vacio">Sin cupones todavía. Crea el primero con el botón de arriba: un código de descuento se puede aplicar en el punto de venta y al vender un paquete.</td></tr>}
-      {t.cupones.map(cu => <tr key={cu.id}><td><b>{cu.nombre}</b></td><td><span className="chip azul">{cu.codigo}</span></td>
-        <td>{cu.tipo === "pct" ? cu.valor + "%" : fmtDinero(cu.valor)}</td>
-        <td>{cu.desde ? fmtFecha(cu.desde) : "—"} → {cu.hasta ? fmtFecha(cu.hasta) : "sin límite"}</td>
-        <td>{cu.una_vez_por_alumno && <span className="chip ambar">1×alumno</span>} {cu.solo_cumple && <span className="chip rojo"><Icono n="cumple" /> mes cumple</span>}{!cu.una_vez_por_alumno && !cu.solo_cumple && "—"}</td>
-        <td>{cu.usados || 0}{cu.limite ? " / " + cu.limite : ""}</td>
-        <td><button className={"btn mini" + (cu.activo ? "" : " sec")} onClick={() => ejecutar(api.alternarCupon, cu.id)}>{cu.activo ? "Activo" : "Inactivo"}</button></td>
+      {t.cupones.map(cu => <tr key={cu.id}><td><b>{cu.nombre}</b></td><td data-col="Código"><span className="chip azul">{cu.codigo}</span></td>
+        <td data-col="Descuento">{cu.tipo === "pct" ? cu.valor + "%" : fmtDinero(cu.valor)}</td>
+        <td data-col="Vigencia">{cu.desde ? fmtFecha(cu.desde) : "—"} → {cu.hasta ? fmtFecha(cu.hasta) : "sin límite"}</td>
+        <td data-col="Políticas">{cu.una_vez_por_alumno && <span className="chip ambar">1×alumno</span>} {cu.solo_cumple && <span className="chip rojo"><Icono n="cumple" /> mes cumple</span>}{!cu.una_vez_por_alumno && !cu.solo_cumple && "—"}</td>
+        <td data-col="Usos">{cu.usados || 0}{cu.limite ? " / " + cu.limite : ""}</td>
+        <td data-col="Estado"><button className={"btn mini" + (cu.activo ? "" : " sec")} onClick={() => ejecutar(api.alternarCupon, cu.id)}>{cu.activo ? "Activo" : "Inactivo"}</button></td>
         <td><div className="acciones"><button aria-label="Editar cupón" className="btn mini ghost" onClick={() => abrir(<ModalCupon cuponId={cu.id} />)}><Icono n="editar" t={15} /></button><button aria-label="Eliminar cupón" className="btn mini ghost" onClick={() => { if (confirm("¿Eliminar cupón?")) ejecutar(api.borrarCupon, cu.id); }}><Icono n="borrar" t={15} /></button></div></td></tr>)}
     </tbody></table></div>
     <div className="card"><div className="seccion-titulo"><Icono n="reportes" /> Analítica de cupones</div>
@@ -39,9 +39,9 @@ export default function Cupones() {
         <Stat n={2} tono="warn" num={fmtDinero(totDesc)} lbl="Descuento otorgado" />
         <Stat n={3} num={alumnos} lbl="Alumnos beneficiados" /></div>
       {Object.keys(porCupon).length > 0 && <div className="leyenda" style={{ marginBottom: 12 }}>{Object.entries(porCupon).sort((a, b) => b[1] - a[1]).map(([c, n]) => <span key={c} className="chip azul">{c}: {n}</span>)}</div>}
-      <table><thead><tr><th>Fecha</th><th>Cupón</th><th>Se le dio a</th><th>Descuento</th><th>Origen</th></tr></thead><tbody>
+      <table className="tabla-apilada"><thead><tr><th>Fecha</th><th>Cupón</th><th>Se le dio a</th><th>Descuento</th><th>Origen</th></tr></thead><tbody>
         {!usos.length && <tr><td colSpan={5} className="vacio">Sin cupones aplicados {etiqueta}</td></tr>}
-        {usos.slice(0, 50).map(u => { const c = u.cliente_id ? q.cliente(t, u.cliente_id) : null; return <tr key={u.id}><td>{fmtFecha(u.fecha)}</td><td><span className="chip azul">{u.codigo}</span></td><td>{c ? <><Avatar persona={c} px={24} /> <b>{c.nombre}</b></> : <span className="chip gris">Venta al público</span>}</td><td>−{fmtDinero(u.descuento || 0)}</td><td>{u.origen || ""}</td></tr>; })}
+        {usos.slice(0, 50).map(u => { const c = u.cliente_id ? q.cliente(t, u.cliente_id) : null; return <tr key={u.id}><td data-col="Fecha">{fmtFecha(u.fecha)}</td><td data-col="Cupón"><span className="chip azul">{u.codigo}</span></td><td data-titulo>{c ? <><Avatar persona={c} px={24} /> <b>{c.nombre}</b></> : <span className="chip gris">Venta al público</span>}</td><td data-col="Descuento">−{fmtDinero(u.descuento || 0)}</td><td data-col="Origen">{u.origen || ""}</td></tr>; })}
       </tbody></table></div>
   </>);
 }

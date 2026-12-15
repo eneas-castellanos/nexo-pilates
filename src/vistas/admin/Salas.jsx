@@ -91,18 +91,20 @@ export default function Salas() {
             Queda el registro de cuánto estuvo caído cada aparato, que es lo que sirve
             para decidir si uno se repara otra vez o se cambia.
           </p>
-          <table className="tabla">
+          <table className="tabla tabla-apilada">
             <thead><tr><th>Lugar</th><th>Motivo</th><th>Desde</th><th>Volvió</th><th></th></tr></thead>
             <tbody>
               {hist.map(b => (
                 <tr key={b.id}>
-                  <td><b>{b.lugar}</b></td>
-                  <td>{b.motivo}{b.nota ? <span style={{ color: "var(--gris)" }}> · {b.nota}</span> : null}</td>
-                  <td>{fmtFecha(b.desde)}</td>
-                  <td>{b.liberado_en
+                  {/* Las dos marcas juntas a propósito: manda el renglón (es de esa cama)
+                      y además lleva etiqueta, porque apilado un «3» a secas no dice nada. */}
+                  <td data-col="Lugar" data-titulo><b>{b.lugar}</b></td>
+                  <td data-col="Motivo">{b.motivo}{b.nota ? <span style={{ color: "var(--gris)" }}> · {b.nota}</span> : null}</td>
+                  <td data-col="Desde">{fmtFecha(b.desde)}</td>
+                  <td data-col="Volvió">{b.liberado_en
                     ? <span className="chip ok">{fmtFecha(String(b.liberado_en).slice(0, 10))}</span>
                     : <span className="chip" style={{ color: "var(--rojo)", background: "var(--rojo-bg)" }}>sigue fuera</span>}</td>
-                  <td style={{ textAlign: "right" }}>
+                  <td className="col-acciones">
                     {!b.liberado_en && <button className="btn ghost" onClick={() => ejecutar(api.liberarBloqueo, b.id)}>Regresó a servicio</button>}
                   </td>
                 </tr>
@@ -124,7 +126,7 @@ export default function Salas() {
             más personas de pie que tapetes en el suelo: se arrastran los cuadros y se guarda con nombre.
             Una clase que no elija ninguno usa el acomodo de siempre.
           </p>
-          <table className="tabla">
+          <table className="tabla tabla-apilada">
             <thead><tr><th>Acomodo</th><th>Lugares</th><th>Clases que lo usan</th><th /></tr></thead>
             <tbody>
               {!lista.length && <tr><td colSpan={4} className="vacio">Todavía no hay acomodos. Un acomodo es cómo se reparten los lugares en el área funcional; crea uno para poder elegirlo desde el catálogo de clases.</td></tr>}
@@ -133,9 +135,9 @@ export default function Salas() {
                 return (
                   <tr key={a.id}>
                     <td><b>{a.nombre}</b></td>
-                    <td>{(a.posiciones || []).filter(p => !p.inst).length}</td>
-                    <td>{usos || "—"}</td>
-                    <td style={{ textAlign: "right" }}>
+                    <td data-col="Lugares">{(a.posiciones || []).filter(p => !p.inst).length}</td>
+                    <td data-col="Clases que lo usan">{usos || "—"}</td>
+                    <td className="col-acciones">
                       <button aria-label="Editar" className="icon" title="Editar" onClick={() => setEditando({ sala: s, acomodo: a })}><Icono n="editar" /></button>
                       <button aria-label="Eliminar" className="icon" title="Eliminar" onClick={() => confirm("¿Eliminar el acomodo " + a.nombre + "?") && ejecutar(api.eliminarAcomodo, a.id)}><Icono n="borrar" /></button>
                     </td>

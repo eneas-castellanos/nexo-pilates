@@ -27,7 +27,7 @@ export default function Clientes({ params, irA }) {
       <div className="card"><table className="tabla-apilada"><thead><tr><th>Nombre</th><th>Teléfono</th><th>Paquete activo</th><th>{q.Unidad(t)}</th><th>Vence</th><th></th></tr></thead><tbody>
         {!lista.length && <tr><td colSpan={6} className="vacio">{t.clientes.length ? "Sin resultados" : "Sin alumnos todavía. Da de alta al primero con el botón de arriba."}</td></tr>}
         {lista.map(c => { const ca = q.compraActiva(t, c.id); const al = q.alertaSaludDe(t, c.id); return (
-          <tr key={c.id}><td style={{ whiteSpace: "nowrap" }}><Avatar persona={c} /><b>{c.nombre}</b>{al && al.tiene_restriccion && <span title={al.nota_breve || "Restricción física"}> <Icono n="alerta" t={14} /></span>}</td><td data-col="Teléfono">{c.telefono || "—"}</td>
+          <tr key={c.id}><td className="col-nombre"><Avatar persona={c} /><b>{c.nombre}</b>{al && al.tiene_restriccion && <span title={al.nota_breve || "Restricción física"}> <Icono n="alerta" t={14} /></span>}</td><td data-col="Teléfono">{c.telefono || "—"}</td>
             <td data-col="Paquete">{ca ? ca.nombre_paquete : <span className="chip gris">Sin paquete</span>}</td>
             <td data-col={q.Unidad(t)}>{ca ? (ca.clases_total >= 999 ? "Ilimitado" : (ca.clases_total - ca.clases_usadas) + " de " + ca.clases_total) : "—"}</td>
             <td data-col="Vence">{ca ? (q.esPendiente(ca) ? <span className="chip azul"><Icono n="reloj" /> Al 1er uso</span> : fmtFecha(ca.fecha_vence)) : "—"}</td>

@@ -32,10 +32,10 @@ export default function Egresos() {
       <Stat n={3} tono="ok" num={fmtDinero(pagado)} lbl="Ya pagado" beta />
       <Stat n={4} tono={porPagar > 0 ? "warn" : undefined} num={fmtDinero(porPagar)} lbl="Pendiente de pago" beta /></div>
     {Object.keys(porCat).length > 0 && <div className="leyenda" style={{ marginBottom: 14 }}>{Object.entries(porCat).sort((a, b) => b[1] - a[1]).map(([c, m]) => <span key={c} className="chip gris">{c}: {fmtDinero(m)}</span>)}</div>}
-    <div className="card"><table><thead><tr><th>Fecha</th><th>Categoría</th><th>Concepto</th><th>Método</th><th>Monto</th><th>Pagado <Beta /></th><th></th></tr></thead><tbody>
+    <div className="card"><table className="tabla-apilada"><thead><tr><th>Fecha</th><th>Categoría</th><th>Concepto</th><th>Método</th><th>Monto</th><th>Pagado <Beta /></th><th></th></tr></thead><tbody>
       {!lista.length && <tr><td colSpan={7} className="vacio">Sin gastos este mes. Registra aquí renta, nómina y servicios para que el estado de resultados cuadre.</td></tr>}
-      {lista.map(e => <tr key={e.id}><td>{fmtFecha(e.fecha)}</td><td><b>{e.categoria}</b></td><td>{e.concepto || "—"}</td><td>{e.metodo || "—"}</td><td><b style={{ color: "var(--rojo)" }}>{fmtDinero(e.monto)}</b></td>
-        <td><label className="chk-linea" title={e.pagado_en ? "Pagado el " + fmtFecha(e.pagado_en) : "Todavía no se paga"}>
+      {lista.map(e => <tr key={e.id}><td data-col="Fecha">{fmtFecha(e.fecha)}</td><td data-titulo><b>{e.categoria}</b></td><td data-col="Concepto">{e.concepto || "—"}</td><td data-col="Método">{e.metodo || "—"}</td><td data-col="Monto"><b style={{ color: "var(--rojo)" }}>{fmtDinero(e.monto)}</b></td>
+        <td data-col="Pagado"><label className="chk-linea" title={e.pagado_en ? "Pagado el " + fmtFecha(e.pagado_en) : "Todavía no se paga"}>
           <input type="checkbox" checked={!!e.pagado_en} onChange={ev => ejecutar(api.marcarEgresoPagado, e.id, ev.target.checked)} />
           {e.pagado_en ? <span className="chip ok">{fmtFecha(e.pagado_en)}</span> : <span className="chip gris">Por pagar</span>}
         </label></td>

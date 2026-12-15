@@ -32,13 +32,13 @@ export default function Productos() {
       <Stat n={7} tono={merc.porPagar > 0 ? "warn" : "ok"} num={fmtDinero(merc.porPagar)} lbl="Por pagar a proveedores" beta />
     </div>
     <div className="toolbar"><div className="esp" /><button className="btn" onClick={() => abrir(<ModalProducto />)}>+ Nuevo producto</button></div>
-    <div className="card"><table><thead><tr><th>Producto</th><th>Categoría</th><th>Costo <Beta /></th><th>Precio venta</th><th>Utilidad/u</th><th>Stock</th><th></th></tr></thead><tbody>
+    <div className="card"><table className="tabla-apilada"><thead><tr><th>Producto</th><th>Categoría</th><th>Costo <Beta /></th><th>Precio venta</th><th>Utilidad/u</th><th>Stock</th><th></th></tr></thead><tbody>
       {!t.productos.length && <tr><td colSpan={7} className="vacio">Sin productos todavía. Agrega el primero para poder venderlo en el punto de venta y llevar su existencia.</td></tr>}
       {t.productos.map(p => { const ut = Number(p.precio) - Number(p.costo || 0), pct = p.precio > 0 ? Math.round(ut / p.precio * 100) : 0; return (
-        <tr key={p.id}><td><div style={{ display: "flex", alignItems: "center", gap: 10 }}><ImgProducto p={p} px={38} /><b>{p.nombre}</b></div></td><td>{p.categoria || "—"}</td><td>{(() => { const n = q.entradasDe(t, p.id).length; return <span title={n ? "Promedio ponderado de " + n + (n === 1 ? " entrada" : " entradas") : "Capturado a mano: este producto no tiene entradas registradas"}>
-            {fmtDinero(p.costo || 0)} {n ? <small style={{ color: "var(--gris)" }}>· {n}</small> : <small style={{ color: "var(--ambar)" }}>· a mano</small>}</span>; })()}</td><td>{fmtDinero(p.precio)}</td>
-          <td><b style={{ color: ut >= 0 ? "var(--ok)" : "var(--rojo)" }}>{fmtDinero(ut)}</b> <small style={{ color: "var(--gris)" }}>{pct}%</small></td>
-          <td>{p.stock <= 0 ? <span className="chip rojo">Agotado</span> : p.stock <= 3 ? <span className="chip ambar">{p.stock}</span> : p.stock}</td>
+        <tr key={p.id}><td><div style={{ display: "flex", alignItems: "center", gap: 10 }}><ImgProducto p={p} px={38} /><b>{p.nombre}</b></div></td><td data-col="Categoría">{p.categoria || "—"}</td><td data-col="Costo">{(() => { const n = q.entradasDe(t, p.id).length; return <span title={n ? "Promedio ponderado de " + n + (n === 1 ? " entrada" : " entradas") : "Capturado a mano: este producto no tiene entradas registradas"}>
+            {fmtDinero(p.costo || 0)} {n ? <small style={{ color: "var(--gris)" }}>· {n}</small> : <small style={{ color: "var(--ambar)" }}>· a mano</small>}</span>; })()}</td><td data-col="Precio">{fmtDinero(p.precio)}</td>
+          <td data-col="Utilidad/u"><b style={{ color: ut >= 0 ? "var(--ok)" : "var(--rojo)" }}>{fmtDinero(ut)}</b> <small style={{ color: "var(--gris)" }}>{pct}%</small></td>
+          <td data-col="Stock">{p.stock <= 0 ? <span className="chip rojo">Agotado</span> : p.stock <= 3 ? <span className="chip ambar">{p.stock}</span> : p.stock}</td>
           <td><div className="acciones"><button className="btn mini" disabled={p.stock <= 0} style={{ opacity: p.stock <= 0 ? 0.4 : 1 }} onClick={() => abrir(<ModalVentaProducto productoId={p.id} />)}>Vender</button>
             <button className="btn mini sec" onClick={() => abrir(<ModalEntrada productoId={p.id} />)}>Entrada</button>
             <button aria-label="Editar producto" className="btn mini ghost" onClick={() => abrir(<ModalProducto productoId={p.id} />)}><Icono n="editar" t={15} /></button><button aria-label="Eliminar producto" className="btn mini ghost" onClick={() => { if (confirm("¿Eliminar producto del catálogo?")) ejecutar(api.borrarProducto, p.id); }}><Icono n="borrar" t={15} /></button></div></td></tr>); })}
@@ -46,18 +46,18 @@ export default function Productos() {
     <div className="card"><div className="seccion-titulo"><Icono n="importar" /> Entradas de mercancía <Beta /></div>
       <p style={{ fontSize: 12, color: "var(--gris)", margin: "0 0 10px" }}>Lo que se le compra al proveedor. Sube las existencias y de aquí sale el costo de cada producto.
         <b> No es un gasto</b>: comprar mercancía cambia dinero por inventario, y el gasto nace al venderla. Por eso no aparece en egresos ni en la utilidad del P&amp;L.</p>
-      <table><thead><tr><th>Fecha</th><th>Producto</th><th>Cant.</th><th>Costo/u</th><th>Total</th><th>Proveedor</th><th>Pagado</th><th></th></tr></thead><tbody>
+      <table className="tabla-apilada"><thead><tr><th>Fecha</th><th>Producto</th><th>Cant.</th><th>Costo/u</th><th>Total</th><th>Proveedor</th><th>Pagado</th><th></th></tr></thead><tbody>
       {!entradas.length && <tr><td colSpan={8} className="vacio">Sin entradas de mercancía. Registra una cuando compres producto: con eso el costo promedio se calcula solo y el inventario cuadra.</td></tr>}
-      {entradas.map(c => { const pr = t.productos.find(x => x.id === c.producto_id); return <tr key={c.id}><td>{fmtFecha(c.fecha)}</td><td><b>{pr ? pr.nombre : "(producto eliminado)"}</b></td><td>{c.cantidad}</td><td>{fmtDinero(c.costo_unitario)}</td>
-        <td><b>{fmtDinero(c.cantidad * c.costo_unitario)}</b></td><td>{c.proveedor || "—"}</td>
-        <td><label className="chk-linea" title={c.pagado_en ? "Pagado el " + fmtFecha(c.pagado_en) : "Todavía se le debe al proveedor"}>
+      {entradas.map(c => { const pr = t.productos.find(x => x.id === c.producto_id); return <tr key={c.id}><td data-col="Fecha">{fmtFecha(c.fecha)}</td><td data-titulo><b>{pr ? pr.nombre : "(producto eliminado)"}</b></td><td data-col="Cant.">{c.cantidad}</td><td data-col="Costo/u">{fmtDinero(c.costo_unitario)}</td>
+        <td data-col="Total"><b>{fmtDinero(c.cantidad * c.costo_unitario)}</b></td><td data-col="Proveedor">{c.proveedor || "—"}</td>
+        <td data-col="Pagado"><label className="chk-linea" title={c.pagado_en ? "Pagado el " + fmtFecha(c.pagado_en) : "Todavía se le debe al proveedor"}>
           <input type="checkbox" checked={!!c.pagado_en} onChange={ev => ejecutar(api.marcarCompraPagada, c.id, ev.target.checked)} />
           {c.pagado_en ? <span className="chip ok">{fmtFecha(c.pagado_en)}</span> : <span className="chip ambar">Por pagar</span>}</label></td>
         <td><button aria-label="Eliminar esta entrada" className="btn mini ghost" onClick={() => { if (confirm("¿Eliminar esta entrada? Se recalculan existencias y costo.")) ejecutar(api.borrarCompraProducto, c.id); }}><Icono n="borrar" t={15} /></button></td></tr>; })}
       </tbody></table></div>
-    <div className="card"><div className="seccion-titulo"><Icono n="ticket" /> Últimas ventas</div><table><thead><tr><th>Fecha</th><th>Producto</th><th>Cant.</th><th>Alumno</th><th>Método</th><th>Total</th></tr></thead><tbody>
+    <div className="card"><div className="seccion-titulo"><Icono n="ticket" /> Últimas ventas</div><table className="tabla-apilada"><thead><tr><th>Fecha</th><th>Producto</th><th>Cant.</th><th>Alumno</th><th>Método</th><th>Total</th></tr></thead><tbody>
       {!ult.length && <tr><td colSpan={6} className="vacio">Sin ventas registradas</td></tr>}
-      {ult.map(v => { const cl = v.cliente_id ? q.cliente(t, v.cliente_id) : null; return <tr key={v.id}><td>{fmtFecha(v.fecha)}</td><td><b>{v.nombre_producto}</b></td><td>{v.cantidad}</td><td>{cl ? cl.nombre : "Público"}</td><td>{v.metodo}</td><td>{fmtDinero(v.monto)}</td></tr>; })}
+      {ult.map(v => { const cl = v.cliente_id ? q.cliente(t, v.cliente_id) : null; return <tr key={v.id}><td data-col="Fecha">{fmtFecha(v.fecha)}</td><td data-titulo><b>{v.nombre_producto}</b></td><td data-col="Cant.">{v.cantidad}</td><td data-col="Alumno">{cl ? cl.nombre : "Público"}</td><td data-col="Método">{v.metodo}</td><td data-col="Total">{fmtDinero(v.monto)}</td></tr>; })}
     </tbody></table></div>
   </>);
 }

@@ -164,6 +164,12 @@ th{font-size:10.5px;text-transform:uppercase;letter-spacing:1.1px;color:var(--gr
 td{padding:11px 12px;border-bottom:1px solid var(--linea);font-size:14px;vertical-align:middle}
 tr:last-child td{border-bottom:none}
 tr:hover td{background:var(--arena-sutil)}
+/* Dos columnas que antes se peinaban con estilo en línea desde el JSX. Van como
+ * clase porque un estilo en línea le gana a la consulta de medios, así que el
+ * renglón apilado no podía deshacerlos: el nombre no partía y los botones se
+ * quedaban pegados a la derecha, lejos del pulgar. */
+.col-nombre{white-space:nowrap}
+.col-acciones{text-align:right}
 .avatar{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;font-size:12px;font-weight:700;color:#fff;margin-right:10px;vertical-align:middle;letter-spacing:.5px;flex-shrink:0}
 
 /* Chips & buttons */
@@ -530,6 +536,22 @@ body.modo-cliente .main{max-width:920px;margin:0 auto;padding-top:30px}
  * Y se apila con FILETES, no con una tarjeta por renglón. Una tarjeta blanca dentro
  * de la tarjeta blanca son cajas dentro de cajas; la regla del proyecto ya dice cómo
  * se agrupa aquí dentro, y es con una línea de 1px y aire.
+ *
+ * QUIÉN MANDA EN EL RENGLÓN NO ES LA PRIMERA COLUMNA, ES LA QUE DICE DE QUIÉN ES.
+ * En Alumnos coinciden, pero en los libros —pagos, gastos, entradas de mercancía,
+ * cupones dados— la primera columna es la fecha, y apilar con la fecha en negritas
+ * de 15.5px deja catorce renglones que empiezan igual y ninguno que diga de quién.
+ * Por eso la celda que manda se marca con `data-titulo` cuando no es la primera, y
+ * la primera lleva su `data-col` como cualquier otra.
+ *
+ * Las dos marcas se pueden poner juntas, y a veces hay que hacerlo: el historial de
+ * camas abre con el número de cama, que apilado es un «3» a secas. Con las dos lleva
+ * su etiqueta Y el cuerpo del renglón, sin tocar el escritorio.
+ *
+ * Y LA CELDA SIN `data-col` ES LA DE LOS BOTONES. Ese es el único discriminador:
+ * toda celda de dato lleva etiqueta, la de acciones no lleva ninguna, así que una
+ * tabla que termina en dato —las últimas ventas, los cupones dados— no se come un
+ * margen de pie que no le toca.
  */
 @media(max-width:700px){
   .tabla-apilada,.tabla-apilada tbody,.tabla-apilada tr,.tabla-apilada td{display:block;width:auto}
@@ -542,11 +564,15 @@ body.modo-cliente .main{max-width:920px;margin:0 auto;padding-top:30px}
   .tabla-apilada td[data-col]::before{content:attr(data-col) "  ";font-size:11px;font-weight:600;
     letter-spacing:.9px;text-transform:uppercase;color:var(--gris);margin-right:7px}
   /* El primero es el encabezado del renglón: sin etiqueta y con aire debajo. */
-  .tabla-apilada td:first-child{display:flex;align-items:center;flex-wrap:wrap;gap:7px 9px;margin-bottom:7px;white-space:normal}
-  .tabla-apilada td:first-child b{font-size:15.5px}
+  .tabla-apilada td:first-child:not([data-col]),.tabla-apilada td[data-titulo]{display:flex;
+    align-items:center;flex-wrap:wrap;gap:7px 9px;margin-bottom:7px;white-space:normal}
+  .tabla-apilada td:first-child:not([data-col]) b,.tabla-apilada td[data-titulo] b{font-size:15.5px}
   /* Las acciones, al pie y alcanzables: es donde estaban escondidas. */
-  .tabla-apilada td:last-child{margin-top:10px}
-  .tabla-apilada td:last-child .acciones{justify-content:flex-start;flex-wrap:wrap;gap:8px}
+  .tabla-apilada td:last-child:not([data-col]){margin-top:10px;text-align:left}
+  .tabla-apilada td:last-child:not([data-col]) .acciones,
+  .tabla-apilada td.acciones:last-child{display:flex;justify-content:flex-start;flex-wrap:wrap;gap:8px}
+  /* Un nombre largo cabe en 375px sólo si se le deja partir en dos. */
+  .tabla-apilada .col-nombre{white-space:normal}
   .modal .tabla-apilada tr{padding:11px 0}
   .tabla-apilada td.vacio{margin:0;padding:18px 0}
   .tabla-apilada td.vacio::before{content:none}

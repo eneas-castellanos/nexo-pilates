@@ -20,14 +20,14 @@ export default function Invitados({ irA }) {
   return (<>
     <h1 className="page-title">Invitados</h1><div className="page-sub">Personas que vienen acompañando a un alumno — con control de visitas</div>
     <div className="toolbar"><div className="esp" /><button className="btn" onClick={() => abrir(<ModalInvitado />)}>+ Nuevo invitado</button></div>
-    <div className="card"><table><thead><tr><th>Invitado</th><th>Teléfono</th><th>Vinculado a</th><th>Clases</th><th>Última clase</th><th></th></tr></thead><tbody>
+    <div className="card"><table className="tabla-apilada"><thead><tr><th>Invitado</th><th>Teléfono</th><th>Vinculado a</th><th>Clases</th><th>Última clase</th><th></th></tr></thead><tbody>
       {!lista.length && <tr><td colSpan={6} className="vacio">Sin invitados todavía. Un invitado entra desde el pase de lista de una clase, como acompañante de una alumna.</td></tr>}
       {lista.map(i => { const al = q.cliente(t, i.alumno_id); const vis = t.reservas.filter(r => r.invitado_id === i.id && r.estado !== "cancelada").map(r => t.clases.find(c => c.id === r.clase_id)).filter(Boolean).sort((a, b) => b.fecha.localeCompare(a.fecha)); const n = vis.length; return (
         <tr key={i.id}><td><b>{i.nombre}</b> <span className={"chip " + (n >= max ? "rojo" : "azul")} title={`Clases agendadas (máximo ${max})`}><Icono n="clase" /> {n}/{max} clases</span></td>
-          <td>{i.telefono || "—"}</td>
-          <td>{al ? <><Avatar persona={al} px={26} /> <b>{al.nombre}</b></> : <span className="chip gris">Sin vincular</span>}</td>
-          <td><span className={"chip " + (n >= max ? "ambar" : "azul")}>{n}</span></td>
-          <td>{n ? fmtFecha(vis[0].fecha) : "—"}</td>
+          <td data-col="Teléfono">{i.telefono || "—"}</td>
+          <td data-col="Vinculado a">{al ? <><Avatar persona={al} px={26} /> <b>{al.nombre}</b></> : <span className="chip gris">Sin vincular</span>}</td>
+          <td data-col="Clases"><span className={"chip " + (n >= max ? "ambar" : "azul")}>{n}</span></td>
+          <td data-col="Última clase">{n ? fmtFecha(vis[0].fecha) : "—"}</td>
           <td><div className="acciones"><button className="btn mini sec" onClick={() => abrir(<ModalVisitas invitadoId={i.id} />)}>Historial</button>
             {n >= max && <button className="btn mini sec" onClick={() => convertir(i)}>Convertir en alumno</button>}
             <button aria-label="Editar invitado" className="btn mini ghost" onClick={() => abrir(<ModalInvitado invitadoId={i.id} />)}><Icono n="editar" t={15} /></button>

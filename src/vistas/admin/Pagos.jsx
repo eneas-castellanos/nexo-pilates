@@ -27,21 +27,21 @@ export default function Pagos({ alertas }) {
       <h1 className="page-title">Pagos y cobranza</h1><div className="page-sub">Saldos pendientes e historial de pagos</div>
       <div className="mini-tabs"><button className={tab === "pendientes" ? "activo" : ""} onClick={() => setTab("pendientes")}>Pendientes ({pend.length})</button>
         <button className={tab === "historial" ? "activo" : ""} onClick={() => setTab("historial")}>Historial</button></div>
-      {tab === "pendientes" && <div className="card"><table><thead><tr><th>Alumno</th><th>Paquete</th><th>Precio</th><th>Pagado</th><th>Saldo</th><th></th></tr></thead><tbody>
+      {tab === "pendientes" && <div className="card"><table className="tabla-apilada"><thead><tr><th>Alumno</th><th>Paquete</th><th>Precio</th><th>Pagado</th><th>Saldo</th><th></th></tr></thead><tbody>
         {!pend.length && <tr><td colSpan={6} className="vacio"><Icono n="palomita" t={22} />Nada pendiente por cobrar</td></tr>}
         {pend.map(({ c, saldo }) => { const cl = q.cliente(t, c.cliente_id); return cl && (
-          <tr key={c.id}><td><b>{cl.nombre}</b></td><td>{c.nombre_paquete}<br /><small style={{ color: "var(--gris)" }}>comprado {fmtFecha(c.fecha_compra)}</small></td><td>{fmtDinero(c.precio)}</td><td>{fmtDinero(q.pagadoDe(t, c.id))}</td><td><span className="chip rojo">{fmtDinero(saldo)}</span></td>
+          <tr key={c.id}><td className="col-nombre"><b>{cl.nombre}</b></td><td data-col="Paquete">{c.nombre_paquete}<br /><small style={{ color: "var(--gris)" }}>comprado {fmtFecha(c.fecha_compra)}</small></td><td data-col="Precio">{fmtDinero(c.precio)}</td><td data-col="Pagado">{fmtDinero(q.pagadoDe(t, c.id))}</td><td data-col="Saldo"><span className="chip rojo">{fmtDinero(saldo)}</span></td>
             <td><button className="btn mini" onClick={() => abrir(<ModalPago compraId={c.id} />)}>Registrar pago</button></td></tr>); })}
       </tbody></table></div>}
-      {tab === "historial" && <div className="card"><table><thead><tr><th>Fecha</th><th>Cliente</th><th>Concepto</th><th>Método</th><th>Monto</th><th></th></tr></thead><tbody>
+      {tab === "historial" && <div className="card"><table className="tabla-apilada"><thead><tr><th>Fecha</th><th>Cliente</th><th>Concepto</th><th>Método</th><th>Monto</th><th></th></tr></thead><tbody>
         {!movs.length && <tr><td colSpan={6} className="vacio">Sin pagos registrados</td></tr>}
         {movs.slice(0, 100).map(m => edit && m.pago && edit.id === m.pago.id ? (
-          <tr key={m.key}><td><input type="date" value={edit.fecha} onChange={e => setEdit({ ...edit, fecha: e.target.value })} /></td><td><b>{m.quien}</b></td><td>{m.concepto}</td>
-            <td><select value={edit.metodo} onChange={e => setEdit({ ...edit, metodo: e.target.value })}>{METODOS.map(x => <option key={x}>{x}</option>)}</select></td>
-            <td><input type="number" min={1} value={edit.monto} onChange={e => setEdit({ ...edit, monto: e.target.value })} style={{ maxWidth: 110 }} /></td>
+          <tr key={m.key}><td data-col="Fecha"><input type="date" value={edit.fecha} onChange={e => setEdit({ ...edit, fecha: e.target.value })} /></td><td data-titulo><b>{m.quien}</b></td><td data-col="Concepto">{m.concepto}</td>
+            <td data-col="Método"><select value={edit.metodo} onChange={e => setEdit({ ...edit, metodo: e.target.value })}>{METODOS.map(x => <option key={x}>{x}</option>)}</select></td>
+            <td data-col="Monto"><input type="number" min={1} value={edit.monto} onChange={e => setEdit({ ...edit, monto: e.target.value })} style={{ maxWidth: 110 }} /></td>
             <td><div className="acciones"><button className="btn mini" onClick={async () => { const r = await ejecutar(api.editarPago, edit.id, edit); if (r.ok) setEdit(null); }}>Guardar</button><button aria-label="Cancelar la edición" className="btn mini ghost" onClick={() => setEdit(null)}><Icono n="cerrar" t={15} /></button></div></td></tr>
         ) : (
-          <tr key={m.key}><td>{fmtFecha(m.fecha)}</td><td><b>{m.quien}</b></td><td>{m.concepto}</td><td>{m.metodo}</td><td>{fmtDinero(m.monto)}</td>
+          <tr key={m.key}><td data-col="Fecha">{fmtFecha(m.fecha)}</td><td data-titulo><b>{m.quien}</b></td><td data-col="Concepto">{m.concepto}</td><td data-col="Método">{m.metodo}</td><td data-col="Monto">{fmtDinero(m.monto)}</td>
             <td><div className="acciones">
               {m.pago && <><button aria-label="Corregir pago" className="btn mini ghost" title="Corregir pago" onClick={() => setEdit({ id: m.pago.id, fecha: m.pago.fecha, monto: m.pago.monto, metodo: m.pago.metodo })}><Icono n="editar" t={15} /></button>
                 <button aria-label="Eliminar pago" className="btn mini ghost" title="Eliminar pago" onClick={() => { if (confirm("¿Eliminar este pago de " + fmtDinero(m.monto) + "? El saldo pendiente del paquete aumentará.")) ejecutar(api.borrarPago, m.pago.id); }}><Icono n="borrar" t={15} /></button></>}

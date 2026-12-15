@@ -65,14 +65,14 @@ export default function Usuarios() {
           + Invitar a administración
         </button>
       </div>
-      <table>
+      <table className="tabla-apilada">
         <thead><tr><th>Quién</th><th>Entra como</th><th>Módulos</th><th /></tr></thead>
         <tbody>
           {personas.map(p => (
             <tr key={p.id} style={p.id === quien ? { background: "var(--arena)" } : undefined}>
               <td><b>{p.nombre}</b> {p.es_super && <span className="chip ok">Super admin</span>}</td>
-              <td><span className="chip gris">{p.rol}</span></td>
-              <td>{p.es_super ? "todos" : p.quitados ? `${p.quitados} oculto${p.quitados > 1 ? "s" : ""}` : "los de siempre"}</td>
+              <td data-col="Entra como"><span className="chip gris">{p.rol}</span></td>
+              <td data-col="Módulos">{p.es_super ? "todos" : p.quitados ? `${p.quitados} oculto${p.quitados > 1 ? "s" : ""}` : "los de siempre"}</td>
               <td className="acciones">
                 {!p.es_super && <button className="btn mini sec" onClick={() => setQuien(p.id)}>Ver accesos</button>}
               </td>
@@ -103,15 +103,15 @@ function Pendientes() {
     <div className="card">
       <Seccion ico="reloj">Invitaciones sin usar</Seccion>
       <p className="pol-guia">Ya se les preparó el acceso y todavía no entran. El enlace caduca: si pasó un día, vale la pena mandarlo otra vez.</p>
-      <table>
+      <table className="tabla-apilada">
         <thead><tr><th>Quién</th><th>Entra como</th><th>Se mandó</th><th>Lo invitó</th><th /></tr></thead>
         <tbody>
           {lista.map(i => (
             <tr key={i.id}>
               <td><b>{i.nombre}</b><div style={{ color: "var(--gris)", fontSize: 12.5 }}>{i.email}</div></td>
-              <td><span className="chip gris">{COMO[i.rol] || i.rol}</span></td>
-              <td>{i.enviada_via ? <span className="chip ok">por {i.enviada_via}</span> : <span className="chip ambar">todavía no</span>}</td>
-              <td style={{ fontSize: 12.5 }}>{i.quienInvito}</td>
+              <td data-col="Entra como"><span className="chip gris">{COMO[i.rol] || i.rol}</span></td>
+              <td data-col="Se mandó">{i.enviada_via ? <span className="chip ok">por {i.enviada_via}</span> : <span className="chip ambar">todavía no</span>}</td>
+              <td data-col="Lo invitó" style={{ fontSize: 12.5 }}>{i.quienInvito}</td>
               <td className="acciones">
                 <button className="btn mini sec" onClick={() => abrir(<ModalInvitar persona={{ rol: i.rol, nombre: i.nombre, email: i.email, telefono: i.telefono, cliente_id: i.cliente_id, profesor_id: i.profesor_id }} />)}>Mandar otra vez</button>
               </td>
