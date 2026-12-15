@@ -140,6 +140,7 @@ supabase/
   06-cuentas.sql     asigna los perfiles de los cuatro admins y del kiosko, por correo, después de crear las cuentas en el panel
   verificar-esquema.sql  cuenta lo que quedó en la base y dice qué falta o qué sobra
   correr-10-13.sql    los cuatro pendientes de un solo pegado, con la comprobación al final
+  correr-14-18.sql    los cinco que faltan hoy, de un solo pegado: 16 renglones con veredicto
   verificar-pendientes.sql  del 07 al 13 más la Etapa 4, en 24 renglones con veredicto OK o FALTA. Solo lee el catálogo, así que no truena aunque no exista nada; existe porque el SQL Editor solo enseña el resultado del ÚLTIMO select y un archivo con tres comprobaciones adentro esconde dos
 pruebas/
   contraste-temas.mjs  `npm run prueba:temas`: falla si algún tema de color baja del contraste objetivo

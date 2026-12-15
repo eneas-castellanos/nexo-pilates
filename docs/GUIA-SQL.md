@@ -113,6 +113,29 @@ vista `conversion_pruebas`.
 
 ---
 
+## Lo más rápido: `correr-14-18.sql`, de un solo pegado
+
+Los cinco que faltan, en orden, con **una sola** tabla de comprobación al
+final. Se abre `supabase/correr-14-18.sql`, se copia entero y se pega en el
+SQL Editor. Debe salir una tabla de **16 renglones**, todos en `OK`.
+
+El renglón 16 es el único que puede salir en `FALTA` sin que nada esté mal:
+cuenta los instructores cuya nómina se migró, y si nunca se capturó un
+esquema de pago no hay nada que migrar. Los otros quince sí tienen que decir
+`OK`.
+
+**La fuente son los cinco archivos sueltos**, no ése: el de un solo pegado va
+sin comentarios, porque el SQL Editor solo enseña el resultado del ÚLTIMO
+`select` de todo lo pegado y los de en medio no se verían. Para entender qué
+hace cada cosa, hay que leer los archivos. Abajo está cada uno por separado,
+por si se prefiere ir de uno en uno.
+
+**De los cinco, solo el 16 mueve datos.** Los otros cuatro agregan, y todo lo
+que crean nace nulo o vacío: la app se sigue comportando igual que hoy hasta
+que alguien teclee una regla, ponga un precio o califique una clase.
+
+---
+
 ## Lo que falta por correr (1 de 5): `14-vistas.sql`
 
 Un solo pegado en el **SQL Editor** de Supabase. Es `create or replace`, así que
