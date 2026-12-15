@@ -264,7 +264,7 @@ tr:hover td{background:var(--arena-sutil)}
 .modal .pie{display:flex;justify-content:flex-end;gap:8px;margin-top:20px;flex-wrap:wrap}
 
 /* Alertas */
-.alerta-item{display:flex;align-items:center;gap:13px;padding:12px 4px;border-bottom:1px solid var(--linea);transition:background .15s}
+.alerta-item{display:flex;flex-wrap:wrap;align-items:center;gap:13px;padding:12px 4px;border-bottom:1px solid var(--linea);transition:background .15s}
 .alerta-item:hover{background:var(--arena-sutil)}
 .alerta-item:last-child{border-bottom:none}
 .alerta-ico{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
@@ -276,7 +276,23 @@ tr:hover td{background:var(--arena-sutil)}
 .alerta-ico.ok{background:var(--ok-bg);color:var(--ok)}
 .alerta-ico.azul{background:var(--azul-bg);color:var(--azul)}
 .alerta-ico.morado{background:var(--morado-bg);color:var(--morado)}
-.alerta-item .txt{flex:1;min-width:0}
+/* POR QUÉ `60%` Y NO `1`, Y POR QUÉ AQUÍ Y NO EN UNA CONSULTA DE MEDIOS.
+ *
+ * Con `flex:1` la base es 0: cuando la fila no cabe, el texto es lo único que puede
+ * encogerse y se lleva TODO el faltante. Medido, llegaba a `width: 0` y pintaba sus
+ * letras fuera de la caja, debajo de los botones. Con base 60% ya no hay nada que
+ * encoger hasta ese punto: la línea se parte y las acciones bajan solas.
+ *
+ * En una fila ancha no cambia nada, y eso es a propósito: el texto sigue siendo el
+ * único que crece, así que acaba ocupando exactamente el mismo hueco que antes.
+ *
+ * Y va suelta, no dentro de `@media`, porque LA VENTANA NO ES EL CONTENEDOR. En
+ * Inicio las tarjetas miden 354px aunque la pantalla tenga 1440, y ahí dentro los
+ * renglones de «Paquetes por vencer» y «Comunicaciones de hoy» se aplastaban igual
+ * que en un teléfono: 27px de texto al lado del botón de WhatsApp. Una consulta de
+ * medios no puede ver eso; la envoltura del flex sí, porque mide lo que de verdad
+ * hay. Por eso no hizo falta una consulta de contenedor: `flex-wrap` ya lo es. */
+.alerta-item .txt{flex:1 1 60%;min-width:0}
 .alerta-item .txt b{display:block;font-size:14px;font-weight:600}
 .alerta-item .txt span{font-size:12.5px;color:var(--gris)}
 .seccion-titulo{font-family:var(--display);font-size:19px;font-weight:600;margin:2px 0 16px;letter-spacing:.2px;display:flex;align-items:center;gap:8px}
@@ -546,11 +562,29 @@ body.modo-cliente .main{max-width:920px;margin:0 auto;padding-top:30px}
   .modal{padding:18px 16px;border-radius:16px}
   .modal .fila,.modal .fila.accion{grid-template-columns:1fr}
   .modal .fila.accion .btn{width:100%;justify-content:center}
-  /* El renglón del instructor: el nombre y su estado se quedan juntos y los
-     botones bajan a su propia línea en vez de estrujarlos. */
-  .modal .alerta-item{flex-wrap:wrap}
-  .modal .alerta-item .txt{flex:1 1 60%;min-width:0}
-  .modal .alerta-item .btn{flex:1 1 auto;justify-content:center}
+  /* El renglón: el nombre y su estado se quedan juntos y los botones bajan a su
+     propia línea en vez de estrujarlos.
+   *
+   * ESTO ESTUVO ENCERRADO EN `.modal` Y AHÍ NACIÓ EL PEOR DEFECTO DE LA APP EN
+   * CELULAR. `.alerta-item` es flex sin envoltura; `.txt` lleva `flex:1` con base 0
+   * y `min-width:0`, y `.acciones` tiene base `auto`. Cuando no cabe, TODO el
+   * espacio negativo se lo come `.txt`: medido a 375px, los dieciséis renglones del
+   * portal del instructor daban `width: 0` y pintaban su texto fuera de la caja,
+   * debajo de los botones. En pantalla, el chip «Check-in pendiente» salía encima
+   * de la fecha y el nombre de la clase bajaba a una palabra por renglón.
+   *
+   * Y lo que se perdía no era adorno: en el pase de lista, la nota «Cuidado de
+   * salud · Evitar carga en columna lumbar» es el tercer `span` de ese `.txt`. La
+   * instructora, de pie en el salón con su teléfono, no podía leer lo único que la
+   * pantalla tiene de seguridad. El arreglo ya existía desde el día del modal; lo
+   * único que le faltaba era no llevar `.modal` delante.
+   *
+   * Por eso vale para toda `.alerta-item` y no solo para la del modal: la fila es
+   * la misma en los dos portales, en Inicio y en el pase de lista, y encogerla bien
+   * es asunto del ancho de la pantalla, no de dónde esté dibujada. */
+  /* En el teléfono los botones además se reparten el renglón que quedó libre, para
+     que el pulgar no tenga que apuntar. La envoltura ya no vive aquí: es de la fila. */
+  .alerta-item .btn{flex:1 1 auto;justify-content:center}
   .overlay{padding:16px 8px}
   /* Las cinco pestañas de la agenda suman 417px: en 375 se desplazan en su propia
      fila en vez de empujar la página entera de lado y dejar «Ocupación» afuera. */
