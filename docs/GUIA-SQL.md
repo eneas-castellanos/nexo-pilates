@@ -298,3 +298,24 @@ Lo que conviene mirar, que es justo lo que las cuatro corridas desbloquean:
 
 **Nada de esto se publica todavía.** Los pushes los haces tú con GitHub Desktop, y la
 app en producción solo se actualiza cuando tú lo pidas.
+
+
+---
+
+## Paso siguiente — `supabase/19-mis-calificaciones.sql`
+
+**Correctivo, y es de seguridad.** Córrase después del 18.
+
+La vista `mis_calificaciones` que creó el `17` no llevaba `where`. Por sí solo
+eso no es un error; junto con `grant select on mis_calificaciones to
+authenticated` sí lo es, porque una vista con `security_invoker = false` corre
+con los permisos de quien la creó y **no vuelve a pasar por la RLS** de las
+tablas de abajo. Resultado: cualquier instructor podía leer el promedio de los
+demás, y cualquier alumna el de todo el equipo.
+
+En el sandbox no se veía, porque ahí no hay RLS. Esa es justamente la razón por
+la que una vista nueva se revisa preguntando **qué devuelve si la consulta
+alguien a quien no le toca**, y no mirando si la pantalla se ve bien.
+
+Es `create or replace view`: no toca ningún dato y es inofensivo repetirlo.
+Debe salir **`tiene_filtro = 1`**.

@@ -57,7 +57,7 @@ create policy calificaciones_admin on calificaciones
 -- nombres y sin comentarios. Es la diferencia entre «¿cómo voy?» y «¿quién me
 -- puso dos?», y solo la primera mejora la clase siguiente. Con menos de tres
 -- calificaciones no devuelve nada: con una o dos, quién la escribió se adivina.
-create or replace view mis_calificaciones as
+create or replace view mis_calificaciones with (security_invoker = false) as
   select cl.profesor_id,
          to_char(cl.fecha, 'YYYY-MM')        as mes,
          round(avg(ca.estrellas), 2)         as promedio,
@@ -65,6 +65,14 @@ create or replace view mis_calificaciones as
     from calificaciones ca
     join reservas r  on r.id = ca.reserva_id
     join clases   cl on cl.id = r.clase_id
+   -- SOLO LAS SUYAS. Sin este `where` la vista se llamaba «mis» y no lo era:
+   -- `security_invoker = false` la hace correr con los permisos de quien la
+   -- creó, así que no vuelve a pasar por la RLS de `calificaciones`, y el
+   -- `grant ... to authenticated` de abajo se la daba a TODOS los que entran
+   -- —cualquier instructor y cualquier alumna— con el promedio de todos
+   -- dentro. El filtro de una vista así lo pone la vista, en su `where`, como
+   -- `alumnos_de_mis_clases`; no hay RLS detrás que lo salve.
+   where cl.profesor_id = mi_profesor_id()
    group by cl.profesor_id, to_char(cl.fecha, 'YYYY-MM')
   having count(*) >= 3;
 

@@ -678,6 +678,28 @@ export function calificacionDeProfesor(t, profesorId, mes = null) {
            suficientes: cuantas >= 3 };
 }
 
+/**
+ * Lo que el INSTRUCTOR ve de lo suyo. Sale de la vista, no de la tabla.
+ *
+ * Esto no es un detalle de pantalla, es la diferencia entre que la función
+ * sirva o no: la RLS solo deja que una alumna lea sus propias calificaciones,
+ * así que contra Postgres `t.calificaciones` le llega **vacía** al instructor
+ * y `calificacionDeProfesor()` —que es la del admin— le diría «nadie ha
+ * calificado» para siempre, con veinte calificaciones en la base.
+ *
+ * En el sandbox las dos funcionan igual, porque aquí no hay RLS. Por eso la
+ * vista hay que **conectarla** y no solo crearla, y por eso `vistas.js` la
+ * deriva y `npm run prueba:vistas` compara las dos.
+ *
+ * Trae promedio y cuántas, y nada más: ni nombres ni comentarios. El umbral de
+ * tres lo impone la vista en la base, no esta función.
+ */
+export function misCalificaciones(t, profesorId, mes) {
+  const f = (t.mis_calificaciones || []).find(x => x.profesor_id === profesorId && x.mes === mes);
+  if (!f) return { cuantas: 0, promedio: null, suficientes: false };
+  return { cuantas: Number(f.cuantas) || 0, promedio: Number(f.promedio), suficientes: true };
+}
+
 /** Lo mismo por tipo de clase: si el reformer gusta más que el funcional. */
 export function calificacionDeTipo(t, tipoId, mes = null) {
   const notas = [];

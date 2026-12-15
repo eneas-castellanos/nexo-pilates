@@ -81,6 +81,7 @@ const DONDE = {
   profesores_publico: "01-schema.sql",
   alumnos_de_mis_clases: "02-rls.sql",
   conversion_pruebas: "13-captacion.sql",
+  mis_calificaciones: "19-mis-calificaciones.sql",   // el 17 la creó sin `where`
 };
 
 /* ---- Un estudio chiquito con todo lo que las reglas tocan ---- */
@@ -105,6 +106,8 @@ const t = {
     { id: "k1", fecha: mes },
     { id: "k2", fecha: mes },
     { id: "k3", fecha: anioPasado },
+    // Para `mis_calificaciones`: una clase con instructor.
+    { id: "k4", fecha: mes, profesor_id: "p1" },
   ],
   reservas: [
     { clase_id: "k1", cliente_id: "c1", estado: "asistio" },
@@ -115,9 +118,21 @@ const t = {
     { clase_id: "k1", cliente_id: "c5", estado: "asistio" },
     { clase_id: "k2", cliente_id: "c4", estado: "falta" },
     { clase_id: "k1", cliente_id: "c6", estado: "asistio" },
+    /* Las tres de abajo son de `c9`, que **no está en `clientes`** a propósito:
+       así este bloque le da filas a `mis_calificaciones` sin moverle el conteo
+       a ninguna de las otras cinco vistas, que recorren `clientes`. */
+    { id: "rc1", clase_id: "k4", cliente_id: "c9", estado: "asistio" },
+    { id: "rc2", clase_id: "k4", cliente_id: "c9", estado: "asistio" },
+    { id: "rc3", clase_id: "k4", cliente_id: "c9", estado: "asistio" },
   ],
   equipos: [{ id: "e1", nombre: "Azules", color: "#00AEC7", desde: mes, hasta: null }],
   equipo_miembros: [{ equipo_id: "e1", cliente_id: "c1" }, { equipo_id: "e1", cliente_id: "c2" }],
+  // Tres, que es justo el umbral del `having` de la vista.
+  calificaciones: [
+    { id: "x1", reserva_id: "rc1", estrellas: 5 },
+    { id: "x2", reserva_id: "rc2", estrellas: 4 },
+    { id: "x3", reserva_id: "rc3", estrellas: 3 },
+  ],
   compras: [
     { cliente_id: "c1", es_prueba: true,  fecha_compra: anioPasado },
     { cliente_id: "c1", es_prueba: false, fecha_compra: mes },

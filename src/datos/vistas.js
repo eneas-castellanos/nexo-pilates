@@ -36,6 +36,7 @@ export const VISTAS = [
   "profesores_publico",
   "alumnos_de_mis_clases",
   "conversion_pruebas",
+  "mis_calificaciones",
 ];
 
 export const esVista = n => VISTAS.includes(n);
@@ -140,15 +141,53 @@ function conversionPruebas(t) {
   return out;
 }
 
+/**
+ * `mis_calificaciones` de `supabase/17-calificaciones.sql`.
+ *
+ * Existe porque sin ella el instructor **no ve nada**: la RLS solo deja que
+ * una alumna lea sus propias calificaciones, así que contra Postgres
+ * `calificaciones` le llega vacía y su portal diría «nadie ha calificado»
+ * para siempre, con veinte calificaciones en la base. En el sandbox se vería
+ * perfecto, porque aquí no hay RLS: por eso esto hay que conectarlo y no solo
+ * crearlo, y por eso la prueba compara las dos derivaciones.
+ *
+ * Le da el promedio del mes y cuántas lo forman, **sin nombres y sin
+ * comentarios**, y solo a partir de tres.
+ */
+function misCalificaciones(t) {
+  const porClase = new Map((t.clases || []).map(c => [c.id, c]));
+  const porReserva = new Map((t.reservas || []).map(r => [r.id, r]));
+  const g = new Map();
+  (t.calificaciones || []).forEach(ca => {
+    const r = porReserva.get(ca.reserva_id);
+    const cl = r && porClase.get(r.clase_id);
+    if (!cl || !cl.profesor_id) return;
+    const k = cl.profesor_id + "|" + (cl.fecha || "").slice(0, 7);
+    const a = g.get(k) || { profesor_id: cl.profesor_id, mes: (cl.fecha || "").slice(0, 7), suma: 0, cuantas: 0 };
+    a.suma += Number(ca.estrellas) || 0;
+    a.cuantas++;
+    g.set(k, a);
+  });
+  // El `having count(*) >= 3` del SQL: con una o dos, quién la escribió se
+  // adivina, así que ese renglón no existe para el instructor.
+  return [...g.values()].filter(a => a.cuantas >= 3).map(a => ({
+    profesor_id: a.profesor_id,
+    mes: a.mes,
+    promedio: Math.round((a.suma / a.cuantas) * 100) / 100,
+    cuantas: a.cuantas,
+  }));
+}
+
 const COMO = {
   ranking_publico: rankingPublico,
   equipos_marcador: equiposMarcador,
   profesores_publico: profesoresPublico,
   alumnos_de_mis_clases: alumnosDeMisClases,
   conversion_pruebas: conversionPruebas,
+  mis_calificaciones: misCalificaciones,
 };
 
-/** Las cinco vistas derivadas de las tablas que ya hay. Solo para el sandbox:
+/** Las seis vistas derivadas de las tablas que ya hay. Solo para el sandbox:
  *  contra Supabase vienen de la base, calculadas por Postgres. */
 export function derivar(t) {
   const out = {};

@@ -31,7 +31,11 @@ export default function PortalProfesor() {
   const paraLista = todas.filter(c => c.fecha <= hoy && claseYaPaso(c)).sort((a, b) => (b.fecha + b.hora).localeCompare(a.fecha + a.hora)).slice(0, 6);
   const clase = listaDe ? todas.find(c => c.id === listaDe) : null;
   // Lo que puede ver de lo suyo: el promedio del mes y cuántas lo forman.
-  const cal = q.calificacionDeProfesor(t, p.id, hoy.slice(0, 7));
+  // Sale de la VISTA `mis_calificaciones`, no de la tabla: contra Postgres la
+  // RLS le deja la tabla vacía al instructor, y esto diría «nadie ha
+  // calificado» para siempre. En el sandbox las dos darían lo mismo, que es
+  // justo por lo que el error no se vería aquí.
+  const cal = q.misCalificaciones(t, p.id, hoy.slice(0, 7));
 
   return (
     <>
@@ -48,14 +52,21 @@ export default function PortalProfesor() {
             Es la diferencia entre «¿cómo voy?» y «¿quién me puso dos?», y solo
             la primera mejora la clase siguiente. Con menos de tres, quién la
             escribió se adivina, así que no se enseña el número: el mismo
-            umbral que la vista `mis_calificaciones` le impone en la base. */}
+            umbral que la vista `mis_calificaciones` le impone en la base.
+
+            Por eso tampoco puede decir «nadie ha calificado» ni cuántas
+            faltan: debajo del umbral la vista no le entrega NINGÚN renglón, así
+            que el instructor no sabe —ni debe saber— si lleva cero o dos. Decía
+            «nadie ha calificado» con dos escritas, que es afirmarle algo falso
+            sobre su propio trabajo. Dice por qué no hay número, que sí es
+            cierto en los dos casos. */}
         <div className={"stat" + (cal.suficientes && cal.promedio >= 4 ? " ok" : "")}>
           <div className="num">{cal.suficientes ? cal.promedio : "—"}</div>
           <div className="lbl">Cómo estuvieron tus clases <Beta />
             {cal.suficientes
               ? <span style={{ display: "block", color: "var(--gris)" }}>{cal.cuantas} este mes</span>
               : <span style={{ display: "block", color: "var(--gris)" }}>
-                  {cal.cuantas ? "faltan " + (3 - cal.cuantas) : "nadie ha calificado"}</span>}</div></div>
+                  se enseña a partir de tres</span>}</div></div>
       </div>
       <div className="card"><div className="seccion-titulo"><Icono n="agenda" /> Mis clases</div>
         <p style={{ fontSize: 12.5, color: "var(--gris)", marginBottom: 10 }}>Recuerda registrar tu llegada al menos {cfg.min_instructor} minutos antes para validar tu clase.</p>
