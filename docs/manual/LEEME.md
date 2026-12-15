@@ -73,3 +73,45 @@ encabezado, que es feo. Por eso el índice va por secciones numeradas.
 La sección 12, *Lo que todavía no funciona*, es la que caduca primero. Hoy dice que el botón de
 invitar no sirve y que los avisos no se mandan solos. Cuando eso deje de ser cierto, hay que
 quitarlo, o el manual empieza a mentir.
+
+## Cómo saber si una captura ya envejeció
+
+Una captura no avisa cuando se queda vieja: sigue viéndose bien, y por eso se cuela. El
+15-dic-2026 Eneas cachó una del paso 02 que enseñaba el área del estudio con rectángulos
+numerados, cuando la aplicación ya dibujaba las camas del reformer y los maniquíes. Se había
+tomado a las 06:50; los maniquíes entraron a las 07:16 y las camas a las 07:51, **26 minutos
+después**.
+
+Al revisarlas todas con ese criterio, **13 de 20 estaban viejas**, no una. La prueba es
+mecánica y vale la pena correrla antes de regenerar los PDF: comparar la fecha del archivo de
+la captura contra el último commit del componente que dibuja esa pantalla.
+
+```bash
+# desde la raíz del repo
+python3 - <<'PY'
+import subprocess, os
+mapa = {"inicio":"Inicio","agenda":"Agenda","clase":"ModalClase","alumnos":"Clientes",
+ "ficha":"ModalPerfil","pos":"POS","recepcion":"Recepcion","reportes":"Reportes",
+ "catalogo":"CatalogoClases","paquete-form":"Paquetes","productos":"Productos",
+ "profesor-form":"Profesores","profesor-pago":"Profesores","reglas":"Respaldo",
+ "areas":"Salas","acomodos":"Salas","editor-acomodo":"EditorAcomodo",
+ "usuarios":"Usuarios","colores":"Colores","alta-alumna":"ModalCliente"}
+for img, comp in sorted(mapa.items()):
+    f = "docs/manual/img/%s.jpg" % img
+    src = "src/vistas/admin/%s.jsx" % comp
+    if not os.path.exists(f): continue
+    o = subprocess.run(["git","log","--format=%at","-1","--",src],
+                       capture_output=True, text=True).stdout.strip()
+    if o and int(o) > os.path.getmtime(f):
+        print("vieja:", img, "←", comp + ".jsx")
+PY
+```
+
+Que el archivo haya cambiado no garantiza que la pantalla se vea distinta, así que la lista es
+de **sospechosas**, no de culpables. Pero volver a tomar una captura cuesta menos que
+revisarla, así que la salida del script se retoma entera sin discutir.
+
+**Las capturas salen del sandbox** (`npm run dev`), nunca de producción: este documento circula
+por WhatsApp y no debe llevar datos de alumnas reales. Se toman con el navegador integrado
+emulando 1280×820, que entrega 800 px de ancho; como el CSS las pone a `width:100%`, la
+resolución solo afecta la nitidez y conviene que sean las más grandes posibles.
