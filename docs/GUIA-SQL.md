@@ -302,7 +302,7 @@ app en producción solo se actualiza cuando tú lo pidas.
 
 ---
 
-## Paso siguiente — `supabase/19-vistas-que-no-filtran.sql`
+## Ya corrido — `supabase/19-vistas-que-no-filtran.sql`
 
 **Correctivo, y es de seguridad.** Córrase después del 18.
 
@@ -326,3 +326,6 @@ solo la usa *Reportes*, así que ahora pide `es_admin()`.
 
 Son `create or replace view`: no tocan ningún dato y es inofensivo repetirlos.
 Los dos números del final tienen que salir en **1**.
+
+**Comprobado el 15-dic-2026**: `calificaciones_filtra = 1`,
+`conversion_filtra = 1`. Las dos fugas quedaron cerradas en la base.
