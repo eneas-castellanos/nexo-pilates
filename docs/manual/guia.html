@@ -84,7 +84,7 @@ td:first-child{font-weight:600;color:var(--ciruela);white-space:nowrap}
 .chip{display:inline-block;background:var(--champagne);color:var(--onix);border-radius:20px;
   padding:1px 9px;font-size:8.4pt;font-weight:600;letter-spacing:.3px}
 .chip.b{background:var(--blush)}
-.cierre{margin-top:26px;padding-top:15px;border-top:1px solid var(--linea);font-size:9.2pt;color:var(--gris);text-align:center}
+.cierre{margin-top:14px;padding-top:11px;border-top:1px solid var(--linea);font-size:9.2pt;color:var(--gris);text-align:center}
 
 /* Tabla de campos: la columna del nombre más angosta y el campo en negrita */
 table.campos td:first-child{width:31%;white-space:normal}
@@ -96,6 +96,13 @@ table.campos td:nth-child(2){color:var(--onix)}
 .ej code{font-family:var(--cuerpo);font-weight:600;color:var(--ciruela);background:#fff;
   border:1px solid var(--linea);border-radius:4px;padding:1px 6px;font-size:9.2pt}
 .dos{display:flex;gap:16px}.dos>div{flex:1}
+
+  /* El recuadro «beta»: lo nuevo que entró en diciembre. Es recuadro y no
+     píldora a propósito — una píldora dice cómo va algo, este dice desde
+     cuándo existe. Los dos colores salen de la paleta del manual. */
+  .beta-inline{font-size:7.5pt;color:var(--madera);border:1px solid var(--champagne);
+    border-radius:4px;padding:1px 6px;letter-spacing:1px;vertical-align:middle;
+    font-family:'Montserrat',sans-serif;font-weight:600}
 </style>
 </head>
 <body>
@@ -104,10 +111,10 @@ table.campos td:nth-child(2){color:var(--onix)}
 <div class="portada">
   <img class="marca" src="img/logo.svg" alt="Nexo Pilates">
   <h1>Cargar el estudio</h1>
-  <div class="sub">Clases, precios, paquetes y reglas, campo por campo</div>
+  <div class="sub">Toda la configuración de la aplicación, campo por campo</div>
   <div class="filete"></div>
   <div class="quien">
-    Guía de configuración inicial<br>
+    Guía de configuración completa<br>
     <b>Nexo Pilates</b> · Administración
   </div>
   <div class="pie">Diciembre 2026 · Versión 2.0 · Artica Digital</div>
@@ -115,24 +122,31 @@ table.campos td:nth-child(2){color:var(--onix)}
 
 <div class="indice">
   <h2><span class="num">Contenido</span>En qué orden y por qué</h2>
-  <p class="entrada">Cada cosa se apoya en la anterior. Si se salta un paso, el siguiente va a pedir algo que todavía no existe.</p>
+  <p class="entrada">Cada cosa se apoya en la anterior. Si se salta un paso, el siguiente va a pedir algo que todavía no existe. De <em>Alumnas</em> en adelante se puede dejar para después: el estudio ya opera sin esos pasos.</p>
   <ol>
-    <li><span class="t">Antes de teclear nada</span><span class="d">Tres decisiones que conviene tomar en papel</span></li>
-    <li><span class="t">Catálogo de clases</span><span class="d">Categorías, cupo y tipos de clase</span></li>
-    <li><span class="t">Profesores</span><span class="d">Incluido lo que se le paga a cada uno</span></li>
-    <li><span class="t">Paquetes</span><span class="d">Lo que la alumna compra</span></li>
+    <li><span class="t">Antes de teclear nada</span><span class="d">Cuatro decisiones que conviene tomar en papel</span></li>
+    <li><span class="t">Catálogo de clases</span><span class="d">Categorías, cupo, créditos y tipos de clase</span></li>
+    <li><span class="t">Áreas del estudio</span><span class="d">Acomodos y camas fuera de servicio</span></li>
+    <li><span class="t">Profesores</span><span class="d">Incluido cómo se le paga a cada uno</span></li>
+    <li><span class="t">Paquetes</span><span class="d">Lo que la alumna compra, y las reglas de cada plan</span></li>
     <li><span class="t">Productos</span><span class="d">Y por qué el costo no se teclea dos veces</span></li>
-    <li><span class="t">Cupones</span><span class="d">Promociones con fecha y tope</span></li>
-    <li><span class="t">Áreas del estudio</span><span class="d">Ya están. Qué significan los números</span></li>
+    <li><span class="t">Cupones</span><span class="d">Promociones, y el regalo de cumpleaños</span></li>
+    <li><span class="t">Eventos</span><span class="d">Lo que no es una clase</span></li>
     <li><span class="t">Las reglas del estudio</span><span class="d">Cuatro números que cambian cómo se comporta todo</span></li>
-    <li><span class="t">Avisos y reglamento</span><span class="d">Lo último, porque se arma con lo anterior</span></li>
+    <li><span class="t">Avisos y reglamento</span><span class="d">Se arma con todo lo anterior</span></li>
+    <li><span class="t">Alumnas</span><span class="d">El alta, el expediente y por dónde llegó</span></li>
+    <li><span class="t">Invitados</span><span class="d">Quien viene de prueba sin darse de alta</span></li>
+    <li><span class="t">Comunidad</span><span class="d">El ranking, y el permiso que hay que pedir antes</span></li>
+    <li><span class="t">Usuarios y accesos</span><span class="d">Quién entra y qué ve cada quien</span></li>
+    <li><span class="t">Colores</span><span class="d">El tema de toda la aplicación</span></li>
+    <li><span class="t">Respaldo</span><span class="d">Exportar, restaurar y los datos de demostración</span></li>
     <li><span class="t">Revisión final</span><span class="d">Cómo saber que quedó bien antes de abrir</span></li>
   </ol>
 </div>
 
 <div class="seccion">
 <h2><span class="num">Paso 00</span>Antes de teclear nada</h2>
-<p class="entrada">Tres decisiones que cuesta menos tomar en papel que deshacer en la aplicación.</p>
+<p class="entrada">Cuatro decisiones que cuestan menos tomar en papel que deshacer en la aplicación.</p>
 
 <h3>1. ¿Cuántas personas caben en cada clase?</h3>
 <p>El cupo <b>no se pone clase por clase</b>: se pone en la categoría, y todas las clases de esa categoría lo heredan. Si el Reformer son diez camas, el cupo del Reformer es 10 y ya.</p>
@@ -151,6 +165,9 @@ table.campos td:nth-child(2){color:var(--onix)}
 </table>
 <p>La tercera existe siempre: aunque el plazo haya pasado, recepción puede devolver el crédito de forma explícita. La diferencia es si la regla la aplica el sistema o una persona.</p>
 
+<h3>4. ¿Quién va a entrar a la aplicación? <span class="beta-inline">BETA</span></h3>
+<p>No es lo mismo un administrador que un instructor, y entre los administradores tampoco todos necesitan ver lo mismo. Conviene llegar a <em>Usuarios y accesos</em> con una lista de nombres, correos y qué hace cada quien. El correo es lo que identifica la cuenta, así que <b>pídanselo a todos desde ahora</b>.</p>
+
 <div class="nota">
   <span class="tit">Lo que se captura, se queda</span>
   No hay modo de ensayo. Si quieren practicar, hagan una categoría llamada «Prueba», jueguen ahí y bórrenla. Lo que no conviene es inventar precios de paquetes «para ver cómo se ve»: en cuanto alguien le venda uno a una alumna, ese precio ya está en la contabilidad.
@@ -167,8 +184,8 @@ table.campos td:nth-child(2){color:var(--onix)}
 
 <table class="campos">
 <tr><th>Nivel</th><th>Qué es</th></tr>
-<tr><td>Categoría</td><td>El tipo de instalación o disciplina: <em>Pilates Reformer</em>, <em>Funcional</em>, <em>Barre</em>. Lleva el <b>cupo máximo</b>.</td></tr>
-<tr><td>Subcategoría</td><td>La clase concreta que aparece en la agenda y que la alumna reserva: <em>Full Body</em>, <em>Abdomen</em>, <em>Piernas y Glúteo</em>.</td></tr>
+<tr><td>Categoría</td><td>El tipo de instalación o disciplina: <em>Pilates Reformer</em>, <em>Funcional</em>, <em>Barre</em>. Lleva el <b>cupo máximo</b> y el <b>área</b>.</td></tr>
+<tr><td>Subcategoría</td><td>La clase concreta que aparece en la agenda y que la alumna reserva: <em>Full Body</em>, <em>Abdomen</em>, <em>Piernas y Glúteo</em>. Lleva los <b>créditos</b> y el <b>acomodo</b>.</td></tr>
 </table>
 
 <h3>Crear una categoría</h3>
@@ -178,17 +195,19 @@ table.campos td:nth-child(2){color:var(--onix)}
 <tr><th>Campo</th><th>Qué poner</th></tr>
 <tr><td>Nombre</td><td>Obligatorio. No se puede repetir, ni siquiera cambiando mayúsculas.</td></tr>
 <tr><td>Cupo máx.</td><td>Cuántas personas caben. Si se deja vacío, queda en <b>10</b>.</td></tr>
+<tr><td>Área</td><td>Dónde se dan sus clases. Ya viene puesto: Reformer en el Reformer, Funcional en el funcional.</td></tr>
 </table>
-
-<h3>En qué área se da, y cuánta gente cabe</h3>
-<p>Junto al nombre de cada categoría se elige <b>el área del estudio</b> donde se dan sus clases. Eso ya viene puesto: Reformer en el Reformer, Funcional en el funcional.</p>
-<p>Y en las subcategorías del <b>área funcional</b> aparece además su <b>acomodo</b>: cuánta gente cabe en una clase de ese tipo. <em>Mat</em> con 10, <em>Tabata</em> con 12, <em>baile</em> con 18 en nueve parejas. Al programar esa clase en la agenda, el número ya viene puesto y nadie tiene que acordarse.</p>
-<p>Las del Reformer no lo tienen, y es correcto: ahí las camas están atornilladas al piso.</p>
 
 <h3>Crear las clases de esa categoría</h3>
 <p>Dentro de cada categoría hay un campo <em>Nueva subcategoría de…</em>. Se escribe el nombre y se aprieta <em>+ Agregar</em>. Tampoco se pueden repetir dentro de la misma categoría.</p>
 
-<p>Cada subcategoría nace con un <b>cr</b> de 1, que es lo que cuesta en el paquete. Ese número se cambia con el lápiz solo si quieren que esa clase gaste más de una.</p>
+<table class="campos">
+<tr><th>Campo</th><th>Qué poner</th></tr>
+<tr><td><b>cr</b></td><td>Cuántos créditos del paquete gasta una clase de este tipo. Nace en <code>1</code> y ahí conviene dejarlo salvo que de verdad quieran que cueste más.</td></tr>
+<tr><td>Acomodo</td><td>Solo en las del <b>área funcional</b>: cuánta gente cabe en una clase de ese tipo. <em>Mat</em> con 10, <em>Tabata</em> con 12, <em>baile</em> con 18. Al programarla en la agenda, el número ya viene puesto.</td></tr>
+</table>
+
+<p>Las subcategorías del Reformer no tienen acomodo, y es correcto: ahí las camas están atornilladas al piso.</p>
 
 <div class="ej">
   <span class="tit">Ejemplo de un catálogo típico</span>
@@ -204,7 +223,78 @@ table.campos td:nth-child(2){color:var(--onix)}
 </div>
 
 <div class="seccion">
-<h2><span class="num">Paso 02</span>Profesores</h2>
+<h2><span class="num">Paso 02</span>Áreas del estudio</h2>
+<p class="entrada">Una se consulta y la otra se acomoda. La diferencia es física, no un capricho.</p>
+
+<figure><img src="img/areas.jpg" alt="Áreas del estudio"><figcaption>Las dos áreas, con sus lugares numerados tal como están en el salón</figcaption></figure>
+
+<p>El estudio es un rectángulo partido en dos: a la izquierda el <b>Pilates Reformer</b>, con diez camas, cinco de cada lado del pasillo; a la derecha el <b>área funcional</b>.</p>
+
+<table class="campos">
+<tr><th>Área</th><th>Se puede cambiar</th></tr>
+<tr><td>Pilates Reformer</td><td><b>No.</b> Las camas están atornilladas al piso: ese plano es un hecho, no una decisión. Solo se consulta.</td></tr>
+<tr><td>Área funcional</td><td><b>Sí.</b> No tiene nada fijo, así que su acomodo se arrastra y cada clase puede usar el suyo.</td></tr>
+</table>
+
+<h3>Por qué el funcional es variable <span class="beta-inline">BETA</span></h3>
+<p>Porque lo que cabe depende de la clase. En una clase de tapete caben diez personas acostadas; en una de baile nadie se acuesta, así que caben ocho o nueve parejas de pie en el mismo salón. Antes el área estaba topada en diez y no había manera de programar esa clase.</p>
+
+<figure><img src="img/acomodos.jpg" alt="Acomodos del área funcional"><figcaption>Los acomodos, con cuántos lugares tiene cada uno y cuántas clases lo usan</figcaption></figure>
+
+<h3>Armar un acomodo</h3>
+<p>Abajo de la pantalla, en <em>Acomodos de Área Funcional</em>, con <em>+ Nuevo acomodo</em>:</p>
+<ol class="pasos">
+  <li><b>Ponle nombre</b>, y que diga para qué es: <em>Baile en parejas</em>, <em>Circuito de 6</em>.</li>
+  <li><b>Agrega o quita lugares</b> con <em>+ Lugar</em> y <em>Quitar</em>. No hay tope.</li>
+  <li><b>Arrástralos</b> como van a quedar en el salón. Se pegan a una cuadrícula de 5 cm para que no queden chuecos; <em>Alinear 5</em> y <em>Alinear 6</em> los acomodan en hileras de un golpe.</li>
+  <li><b>Guarda.</b> Los lugares se renumeran solos, del 1 en adelante.</li>
+</ol>
+
+<figure><img src="img/editor-acomodo.jpg" alt="Editor de acomodo"><figcaption>El editor: se arrastran los cuadros y se guarda con nombre</figcaption></figure>
+
+<div class="ej">
+  <span class="tit">Vienen tres de arranque</span>
+  <code>Funcional · 10 estaciones</code> — el de siempre<br>
+  <code>Baile · 18 de pie</code> — nueve parejas<br>
+  <code>Circuito · 6 estaciones</code> — grupos chicos<br>
+  <i>Son un punto de partida: arrástrenlos, renómbrenlos o hagan los suyos.</i>
+</div>
+
+<h3>Usarlo en una clase</h3>
+<p>Al programar una clase del área funcional aparece <em>Acomodo del salón</em>. El que se elija <b>manda sobre el cupo de la categoría</b>: si el acomodo tiene 18 lugares, la clase admite 18 aunque la categoría diga 10. Una clase que no elija ninguno usa el de siempre, exactamente como antes.</p>
+
+<div class="nota">
+  <span class="tit">Dos cosas que la aplicación no deja hacer, a propósito</span>
+  No se puede borrar un acomodo que alguna clase esté usando, ni cambiar una clase a un acomodo más chico que la gente que ya tiene agendada: alguien se quedaría sin lugar y sin enterarse. En los dos casos la pantalla lo dice y no hace nada.
+</div>
+
+<p>El <b>lugar del instructor</b> aparece en el plano pero <b>no cuenta en el aforo</b>: por eso un acomodo de diez dice «10 estaciones + instructor». En un acomodo de 18 se ven 18 figuras numeradas más la del instructor, que va aparte y sin número.</p>
+
+<div class="nota ojo">
+  <span class="tit">Los lugares son individuales: la aplicación no sabe de parejas</span>
+  Un acomodo de baile «de nueve parejas» son <b>18 lugares sueltos</b>. Cada persona aparta el suyo y nada liga a dos entre sí. Si quieren que lleguen en pareja, eso se coordina por fuera.
+</div>
+
+<h3>Camas fuera de servicio <span class="beta-inline">BETA</span></h3>
+<p>Cuando una cama se descompone o entra a mantenimiento, <b>se toca en el plano</b> y se marca fuera de servicio con el motivo. Desde ese momento nadie puede apartarla: ni recepción, ni el portal, ni el reparto automático de la lista de espera.</p>
+<p>Antes la única salida era bajarle a mano la capacidad a la clase, un número sin memoria que no decía qué cama, ni por qué, ni desde cuándo, y que al día siguiente nadie se acordaba de volver a subir.</p>
+
+<table class="campos">
+<tr><th>Qué pasa</th><th>Y qué no pasa</th></tr>
+<tr><td>Deja de poderse apartar, en todas las clases.</td><td><b>No cancela</b> las reservas que ya estaban ahí.</td></tr>
+<tr><td>El aviso dice cuántas reservas quedaron en esa cama.</td><td>El plano <b>no esconde el nombre</b> de quien se quedó en ella: es justo a quien hay que mover.</td></tr>
+</table>
+
+<p>Se regresa a servicio tocándola otra vez. La aplicación guarda <b>desde cuándo</b> estuvo caída, así que después se puede saber cuánto tiempo se perdió.</p>
+
+<div class="nota">
+  <span class="tit">En el funcional el bloqueo es menos exacto</span>
+  El bloqueo es del área y el número de lugar. En el Reformer eso es exacto, porque las camas no se mueven. En el funcional los acomodos renumeran al guardar, así que un bloqueo puede quedar apuntando a otro lugar; la pantalla lo advierte.
+</div>
+</div>
+
+<div class="seccion">
+<h2><span class="num">Paso 03</span>Profesores</h2>
 <p class="entrada">Va antes que los paquetes porque de aquí sale la nómina.</p>
 
 <figure><img src="img/profesor-form.jpg" alt="Alta de profesor"><figcaption>El alta de un instructor. Las especialidades salen del catálogo que acaban de cargar</figcaption></figure>
@@ -216,42 +306,102 @@ table.campos td:nth-child(2){color:var(--onix)}
 <tr><td>Foto</td><td>Opcional. Se ve en la pantalla del mostrador y en el portal de la alumna.</td></tr>
 <tr><td>Teléfono</td><td>Para los mensajes de WhatsApp desde la ficha.</td></tr>
 <tr><td>Color</td><td>Con el que aparecen sus clases en la agenda. Conviene que sean bien distintos entre sí.</td></tr>
-<tr><td>Correo</td><td>Con esto se le dará acceso a la aplicación. No se publica en el kiosko.</td></tr>
+<tr><td>Correo</td><td>Con esto se le invita a la aplicación. No se publica en el kiosko.</td></tr>
 <tr><td>Fecha de nacimiento</td><td>Opcional.</td></tr>
 <tr><td>Código de acceso</td><td>No se teclea: se genera al guardar.</td></tr>
-<tr><td>Esquema de pago</td><td><em>Por clase impartida</em> o <em>Salario fijo mensual</em>. Solo lo ve administración.</td></tr>
-<tr><td>Monto</td><td>Lo que se le paga por clase, o al mes, según el esquema.</td></tr>
 <tr><td>Bio corta</td><td>Visible para las alumnas. Dos renglones bastan.</td></tr>
 </table>
 
+<h3>Cómo se le paga <span class="beta-inline">BETA</span></h3>
+<p>Son <b>cuatro campos que se suman</b>, no una lista de la que se elige uno. «Fijo de $3,000 más $80 por asistente» no es una tercera opción: es la suma de dos.</p>
+
+<figure><img src="img/profesor-pago.jpg" alt="Los cuatro campos de pago"><figcaption>Los cuatro se suman, y abajo la aplicación dice en una línea cómo queda</figcaption></figure>
+
+<table class="campos">
+<tr><th>Campo</th><th>Qué paga</th></tr>
+<tr><td>Fijo del mes</td><td>Lo mismo cada mes, dé las clases que dé.</td></tr>
+<tr><td>Por clase impartida</td><td>Un monto por cada clase que haya dado en el mes.</td></tr>
+<tr><td>Por asistente</td><td>Un monto por cada persona que <b>asistió</b>. No cuenta a quien apartó y no llegó.</td></tr>
+<tr><td>% del ingreso de sus clases</td><td>Un porcentaje de lo que entró por las clases que dio.</td></tr>
+</table>
+
+<p><b>Déjenlos vacíos si no aplican.</b> Los cuatro vacíos quiere decir que no se le paga nada, y la nómina le sale en cero. Abajo del formulario la aplicación escribe en una línea cómo queda —<em>«$9,000 fijo + $40/asistente»</em>—, que es la mejor forma de cacharse un cero de más.</p>
+
+<h3>Los bonos van aparte</h3>
+<p>Un bono es de <b>un</b> mes y lleva su porqué, así que no es un campo de la ficha: se captura en <em>Reportes → Pago al personal</em>, con su monto y su motivo. Un monto sin razón, tres meses después, no se puede ni defender ni repetir.</p>
+
 <div class="nota">
-  <span class="tit">El esquema de pago es lo que hace funcionar la nómina</span>
-  Si queda en <em>Sin definir</em>, el reporte de pago al personal no va a saber cuánto se le debe. Se puede llenar después, pero entonces hay que revisar los meses ya pasados a mano.
+  <span class="tit">Por qué la nómina se cierra con el mes</span>
+  El porcentaje del ingreso necesita saber cuánto valió cada clase, y una clase pagada con un paquete <b>ilimitado</b> no tiene precio por crédito —ese es el punto de ser ilimitado—. Se reparte entre los créditos que esa compra lleva usados, así que <b>la cifra se mueve</b> mientras el paquete sigue vivo. Por eso el reporte dice cuándo está cerrado el mes, y por eso conviene pagar después de que cierre.
 </div>
 
-<p>El correo no es obligatorio hoy, pero sin él no se le puede dar acceso cuando las invitaciones funcionen. Conviene pedírselo desde ahora.</p>
+<p>El cálculo siempre viene <b>desglosado</b>, no solo el total: la primera pregunta de cualquier instructor es «¿por qué este mes menos?», y un pago que no se puede explicar no se puede defender.</p>
 </div>
 
 <div class="seccion">
-<h2><span class="num">Paso 03</span>Paquetes</h2>
+<h2><span class="num">Paso 04</span>Paquetes</h2>
 <p class="entrada">Lo que la alumna compra. Aquí se define el precio del estudio.</p>
 
-<figure><img src="img/paquete-form.jpg" alt="Alta de paquete"><figcaption>Cinco campos, y cada uno cambia lo que la alumna recibe</figcaption></figure>
+<figure><img src="img/paquete-form.jpg" alt="Alta de paquete"><figcaption>Lo básico. Las reglas del plan vienen después, y todas son opcionales</figcaption></figure>
 
 <table class="campos">
 <tr><th>Campo</th><th>Qué poner</th></tr>
 <tr><td>Nombre</td><td>Obligatorio, y es lo que la alumna va a ver. <em>Paquete 8 clases</em>, <em>Mensual ilimitado</em>.</td></tr>
 <tr><td># de clases</td><td>Cuántas trae. <b>999 significa ilimitado</b>, y no es un número grande cualquiera: la aplicación lo trata distinto.</td></tr>
 <tr><td>Precio</td><td>En pesos, sin signo. Vacío queda en 0.</td></tr>
-<tr><td>Vigencia (días)</td><td>Desde que se activa. Vacío queda en <b>30</b>.</td></tr>
+<tr><td>Vigencia (días)</td><td>Desde que arranca. Vacío queda en <b>30</b>.</td></tr>
 <tr><td>Congelamiento</td><td>Cuántos días se puede pausar por viaje o enfermedad. <code>0</code> si no lo permiten.</td></tr>
 </table>
 
+<h3>Qué clase de plan es <span class="beta-inline">BETA</span></h3>
+<p>Un renglón nuevo, y sirve para medir, no para restringir:</p>
+
+<table class="campos">
+<tr><th>Clase de plan</th><th>Para qué</th></tr>
+<tr><td>Paquete de clases</td><td>El de siempre: se acaba y se vuelve a comprar.</td></tr>
+<tr><td>Ilimitado</td><td>Todas las que quiera mientras dure.</td></tr>
+<tr><td>Suscripción</td><td>Se cobra cada mes. <b>Hoy solo lo marca</b>: el cargo automático necesita una pasarela de pago, que es otra etapa. Sirve para medir quién pasa de paquete a mensualidad.</td></tr>
+<tr><td>Clase de prueba</td><td>Para quien viene a conocer. Es lo que hace que funcione el reporte de conversión.</td></tr>
+</table>
+
+<p>El <b>999 manda sobre esto</b>: marcar como «ilimitado» un paquete de 10 clases no lo vuelve ilimitado. Protege a quien vende.</p>
+
+<h3>Las reglas del plan <span class="beta-inline">BETA</span></h3>
+<p>Siete reglas, y <b>todas nacen vacías</b>. Vacías = el paquete se comporta exactamente como siempre, que es lo que permite encender esto en un estudio que ya opera sin cambiarle nada. Llenen solo las que de verdad quieran.</p>
+
+<figure><img src="img/n-planes.jpg" alt="Las reglas de un plan"><figcaption>Las siete. Todas opcionales, y lo que se deja vacío no restringe nada</figcaption></figure>
+
+<table class="campos">
+<tr><th>Regla</th><th>Qué hace si la llenan</th></tr>
+<tr><td>Qué clases cubre</td><td>Los tipos de clase que este plan puede pagar. <b>Sin palomear ninguno = las cubre todas</b>, y palomearlas todas se guarda como ninguna, para que el plan no se rompa el día que nazca un tipo nuevo.</td></tr>
+<tr><td>Reserva con cuántos días de anticipación</td><td>Con cuánto se abre la agenda para este plan. Sirve para que un plan caro aparte antes.</td></tr>
+<tr><td>Reservas apartadas a la vez</td><td>Cuántas puede tener agendadas al mismo tiempo. <em>El de 8 clases deja apartar dos a la vez.</em></td></tr>
+<tr><td>Clases por día</td><td>Tope diario.</td></tr>
+<tr><td>Clases por semana</td><td>Tope semanal.</td></tr>
+<tr><td>Horario en que sirve</td><td>Desde qué hora, hasta qué hora y qué días. Es el plan «valle»: más barato porque solo sirve a mediodía.</td></tr>
+<tr><td>Plazo de cancelación</td><td>Propio de este plan, por encima del general del paso 09.</td></tr>
+</table>
+
+<h3>Cuándo arranca la vigencia</h3>
+<table class="campos">
+<tr><th>Opción</th><th>Cuándo conviene</th></tr>
+<tr><td>El día que se vende</td><td>Lo de siempre. Quien cobra puede cambiar la fecha en el momento.</td></tr>
+<tr><td>Con la primera reserva</td><td>Para que nadie pierda días por comprar con anticipación.</td></tr>
+<tr><td>Una fecha fija, igual para todos</td><td>Para un reto: <em>el de enero empieza el día 4</em>. Esta <b>manda</b> sobre lo que se elija al vender; las otras dos solo proponen.</td></tr>
+</table>
+
+<div class="nota">
+  <span class="tit">El portal bloquea; el mostrador avisa</span>
+  Si una regla no deja reservar, en el <b>portal de la alumna</b> el botón no funciona y la pantalla dice por qué —«tu plan no cubre esta clase», «ya tienes dos apartadas»—. En <b>recepción</b> el mismo caso sale como aviso y se puede seguir: del lado del portal no hay nadie del estudio que pueda decidir una excepción, y en el mostrador sí.
+</div>
+
+<div class="nota">
+  <span class="tit">Los topes cuentan por plan, no por persona</span>
+  Si alguien tiene dos paquetes, el tope de uno no restringe al otro. Es a propósito: si contara por persona, la regla de un paquete le estaría apretando en silencio al otro.
+</div>
+
 <h3>Qué significa «ilimitado» de verdad</h3>
 <p>Un paquete de 999 no descuenta clases al reservar. La alumna reserva las que quiera mientras esté vigente, y como no gasta nada, tampoco hay nada que devolverle si cancela. La aplicación lo sabe y no le promete devoluciones que no existen.</p>
-
-<h3>La vigencia se cuenta desde que se activa, no desde que se paga</h3>
-<p>Si alguien compra hoy un paquete y lo deja pendiente de pago, la vigencia arranca cuando se cobra. Así nadie pierde días por un retraso en el pago.</p>
 
 <div class="ej">
   <span class="tit">Un abanico de paquetes que suele funcionar</span>
@@ -259,6 +409,7 @@ table.campos td:nth-child(2){color:var(--onix)}
   <code>Paquete 4</code> — 4 clases · 30 días · 7 de congelamiento<br>
   <code>Paquete 8</code> — 8 clases · 45 días · 15 de congelamiento<br>
   <code>Mensual ilimitado</code> — 999 clases · 30 días · 0 de congelamiento<br>
+  <code>Clase de prueba</code> — 1 clase · 7 días · clase de prueba<br>
   <i>Las cantidades son de ejemplo. Los precios son decisión del estudio y no los pone nadie más.</i>
 </div>
 
@@ -269,7 +420,7 @@ table.campos td:nth-child(2){color:var(--onix)}
 </div>
 
 <div class="seccion">
-<h2><span class="num">Paso 04</span>Productos</h2>
+<h2><span class="num">Paso 05</span>Productos</h2>
 <p class="entrada">Solo si venden algo en el mostrador. Se puede dejar para después.</p>
 
 <figure><img src="img/productos.jpg" alt="Productos"><figcaption>El catálogo, con el costo promedio y la utilidad de cada producto</figcaption></figure>
@@ -296,7 +447,7 @@ table.campos td:nth-child(2){color:var(--onix)}
 </div>
 
 <div class="seccion">
-<h2><span class="num">Paso 05</span>Cupones</h2>
+<h2><span class="num">Paso 06</span>Cupones</h2>
 <p class="entrada">Opcional. Se pueden crear el día que haga falta una promoción.</p>
 
 <table class="campos">
@@ -312,59 +463,53 @@ table.campos td:nth-child(2){color:var(--onix)}
 </table>
 
 <p>Un cupón se puede apagar sin borrarlo. Eso conserva el historial de quién lo usó, que es lo que después dice si la promoción sirvió de algo.</p>
-</div>
 
-<div class="seccion">
-<h2><span class="num">Paso 06</span>Áreas del estudio</h2>
-<p class="entrada">Una se consulta y la otra se acomoda. La diferencia es física, no un capricho.</p>
+<h3>El regalo de cumpleaños <span class="beta-inline">BETA</span></h3>
+<p>Si existe un cupón <b>activo</b> marcado <em>solo en cumpleaños</em>, la aplicación le avisa sola a la alumna en su portal durante su mes, con el código a la vista. Sin ese cupón la tarjeta no aparece, porque no habría nada que regalar.</p>
 
-<figure><img src="img/areas.jpg" alt="Áreas del estudio"><figcaption>Las dos áreas, con sus lugares numerados tal como están en el salón</figcaption></figure>
+<figure><img src="img/n-cumple.jpg" alt="La tarjeta de cumpleaños"><figcaption>Enseña el código, no un botón que lo canjee: el descuento se aplica en la caja</figcaption></figure>
 
-<p>El estudio es un rectángulo partido en dos: a la izquierda el <b>Pilates Reformer</b>, con diez camas, cinco de cada lado del pasillo; a la derecha el <b>área funcional</b>.</p>
-
-<table class="campos">
-<tr><th>Área</th><th>Se puede cambiar</th></tr>
-<tr><td>Pilates Reformer</td><td><b>No.</b> Las camas están atornilladas al piso: ese plano es un hecho, no una decisión. Solo se consulta.</td></tr>
-<tr><td>Área funcional</td><td><b>Sí.</b> No tiene nada fijo, así que su acomodo se arrastra y cada clase puede usar el suyo.</td></tr>
-</table>
-
-<h3>Por qué el funcional es variable <span style="font-size:8pt;color:var(--madera);border:1px solid var(--champagne);border-radius:4px;padding:1px 6px;letter-spacing:1px">BETA</span></h3>
-<p>Porque lo que cabe depende de la clase. En una clase de tapete caben diez personas acostadas; en una de baile nadie se acuesta, así que caben ocho o nueve parejas de pie en el mismo salón. Antes el área estaba topada en diez y no había manera de programar esa clase.</p>
-
-<figure><img src="img/acomodos.jpg" alt="Acomodos del área funcional"><figcaption>Los acomodos, con cuántos lugares tiene cada uno y cuántas clases lo usan</figcaption></figure>
-
-<h3>Armar un acomodo</h3>
-<p>Abajo de la pantalla, en <em>Acomodos de Área Funcional</em>, con <em>+ Nuevo acomodo</em>:</p>
-<ol class="pasos">
-  <li><b>Ponle nombre</b>, y que diga para qué es: <em>Baile en parejas</em>, <em>Circuito de 6</em>.</li>
-  <li><b>Agrega o quita lugares</b> con <em>+ Lugar</em> y <em>Quitar</em>.</li>
-  <li><b>Arrástralos</b> como van a quedar en el salón. Se pegan a una cuadrícula de 5 cm para que no queden chuecos; <em>Alinear 5</em> y <em>Alinear 6</em> los acomodan en hileras de un golpe.</li>
-  <li><b>Guarda.</b> Los lugares se renumeran solos, del 1 en adelante.</li>
-</ol>
-
-<figure><img src="img/editor-acomodo.jpg" alt="Editor de acomodo"><figcaption>El editor: se arrastran los cuadros y se guarda con nombre</figcaption></figure>
-
-<div class="ej">
-  <span class="tit">Vienen tres de arranque</span>
-  <code>Funcional · 10 estaciones</code> — el de siempre<br>
-  <code>Baile · 18 de pie</code> — nueve parejas<br>
-  <code>Circuito · 6 estaciones</code> — grupos chicos<br>
-  <i>Son un punto de partida: arrástrenlos, renómbrenlos o hagan los suyos.</i>
-</div>
-
-<h3>Usarlo en una clase</h3>
-<p>Al programar una clase del área funcional aparece <em>Acomodo del salón</em>. El que se elija <b>manda sobre el cupo de la categoría</b>: si el acomodo tiene 18 lugares, la clase admite 18 aunque la categoría diga 10. Una clase que no elija ninguno usa el de siempre, exactamente como antes.</p>
+<p>Se apaga solo cuando deja de ser verdad: si desactivan el cupón, si se agota, si vence, o —cuando es de una vez por alumno— si ya lo usó. Anunciar algo que la caja va a rechazar es peor que no decir nada.</p>
 
 <div class="nota">
-  <span class="tit">Dos cosas que la aplicación no deja hacer, a propósito</span>
-  No se puede borrar un acomodo que alguna clase esté usando, ni cambiar una clase a un acomodo más chico que la gente que ya tiene agendada: alguien se quedaría sin lugar y sin enterarse. En los dos casos la pantalla lo dice y no hace nada.
+  <span class="tit">Hace falta la fecha de nacimiento</span>
+  La tarjeta sale de la <em>fecha de nacimiento</em> de la ficha de la alumna. A quien no la tenga capturada no le va a aparecer nunca, aunque el cupón exista.
 </div>
-
-<p>El lugar del instructor no cuenta en el aforo: por eso el área dice once personas pero diez lugares reservables.</p>
 </div>
 
 <div class="seccion">
-<h2><span class="num">Paso 07</span>Las reglas del estudio</h2>
+<h2><span class="num">Paso 07</span>Eventos <span class="beta-inline">BETA</span></h2>
+<p class="entrada">Lo que no es una clase: la experiencia del café, un taller, una posada.</p>
+
+<figure><img src="img/n-eventos.jpg" alt="Un evento con su lista"><figcaption>Cada evento lleva su lista de apuntados y quién ya pagó</figcaption></figure>
+
+<p>Un evento <b>no se metió en la agenda con una bandera</b> porque sigue seis reglas distintas a las de una clase: no se paga con créditos sino en pesos, puede no tener instructor, puede traer gente de fuera, no cuenta para la racha ni para el ranking, y su cupo y su precio son de ese evento y no de un catálogo.</p>
+
+<table class="campos">
+<tr><th>Campo</th><th>Qué poner</th></tr>
+<tr><td>Nombre</td><td>Obligatorio. <em>La experiencia del café</em>.</td></tr>
+<tr><td>De qué se trata</td><td>Opcional. Lo que la alumna lee.</td></tr>
+<tr><td>Fecha y hora</td><td>La hora es opcional.</td></tr>
+<tr><td>Dónde</td><td><b>Texto libre</b>, no una de las áreas: la gracia de un evento es que puede ser en la cafetería de al lado.</td></tr>
+<tr><td>Cuánta gente cabe</td><td>Vacío = sin límite.</td></tr>
+<tr><td>Cuánto cuesta</td><td>En pesos. <b>No se paga con créditos.</b></td></tr>
+</table>
+
+<h3>Apuntar gente</h3>
+<p>Se apunta a una alumna del estudio buscándola por nombre, o a alguien de fuera <b>escribiendo su nombre</b>. Esto último es a propósito: dar de alta como alumna a quien vino a un taller ensucia la base y le mueve los números de captación.</p>
+
+<p>De cada apuntado se marca si <b>pagó</b> y si <b>asistió</b>. «Todavía no se pasa lista» y «no vino» son cosas distintas, y la segunda sí importa cuando ya pagó.</p>
+
+<div class="nota">
+  <span class="tit">Borrar un evento con gente apuntada lo desactiva</span>
+  No lo borra: borrarlo se llevaría quién pagó. Queda fuera de la lista y el registro se conserva.
+</div>
+
+<p>El dinero de los eventos va en <b>su propio renglón del P&amp;L</b>, y solo lo cobrado. La pregunta que uno se hace de un evento es «¿salió?», y revolverlo con los paquetes la vuelve incontestable.</p>
+</div>
+
+<div class="seccion">
+<h2><span class="num">Paso 08</span>Las reglas del estudio</h2>
 <p class="entrada">Cuatro números que cambian cómo se comporta la aplicación entera.</p>
 
 <figure><img src="img/reglas.jpg" alt="Reglas del estudio"><figcaption>Están en Sistema → Respaldo, arriba de todo</figcaption></figure>
@@ -376,6 +521,8 @@ table.campos td:nth-child(2){color:var(--onix)}
 <tr><td>Clases máx. por invitado</td><td>Cuántas veces puede venir alguien como invitado antes de tener que darse de alta.</td></tr>
 <tr><td>Plazo para cancelar con devolución</td><td>El de la decisión del principio. En <code>0</code> nunca se devuelve.</td></tr>
 </table>
+
+<p>El plazo de cancelación es el <b>general</b>. Un paquete puede traer el suyo propio (paso 04), y ese manda para quien lo compró.</p>
 
 <h3>El enlace de la aplicación</h3>
 <p>Abajo hay un campo con la dirección de la aplicación, que se incluye en el mensaje de bienvenida que se le manda a cada alumna nueva. <b>Revísenlo</b>: tiene que decir exactamente</p>
@@ -389,8 +536,8 @@ table.campos td:nth-child(2){color:var(--onix)}
 </div>
 
 <div class="seccion">
-<h2><span class="num">Paso 08</span>Avisos y reglamento</h2>
-<p class="entrada">Hasta el final, porque se arma con todo lo anterior.</p>
+<h2><span class="num">Paso 09</span>Avisos y reglamento</h2>
+<p class="entrada">Hasta el final de esta primera parte, porque se arma con todo lo anterior.</p>
 
 <p>En <em>Estudio → Avisos</em> hay dos cosas distintas.</p>
 
@@ -420,8 +567,188 @@ table.campos td:nth-child(2){color:var(--onix)}
 </div>
 
 <div class="seccion">
-<h2><span class="num">Paso 09</span>Revisión final</h2>
-<p class="entrada">Cómo saber que quedó bien antes de empezar a dar de alta alumnas.</p>
+<h2><span class="num">Paso 10</span>Alumnas</h2>
+<p class="entrada">Con lo anterior cargado, ya se puede dar de alta gente. Esto es lo que se captura de cada quien.</p>
+
+<figure><img src="img/alta-alumna.jpg" alt="Alta de alumna"><figcaption>El alta. Solo el nombre es obligatorio; todo lo demás se puede completar después</figcaption></figure>
+
+<h3>Lo general</h3>
+<table class="campos">
+<tr><th>Campo</th><th>Qué poner</th></tr>
+<tr><td>Nombre completo</td><td>Lo único obligatorio.</td></tr>
+<tr><td>Teléfono (WhatsApp)</td><td>Con el 52 y el 1 al principio. Es por donde se le manda la invitación.</td></tr>
+<tr><td>Email</td><td>Con esto se le da acceso a su portal. Sin él no se le puede invitar.</td></tr>
+<tr><td>Fecha de nacimiento</td><td>De aquí sale la tarjeta de cumpleaños del paso 06.</td></tr>
+<tr><td>CURP · RFC · Código postal</td><td>Para facturar. Opcionales si no la pide.</td></tr>
+<tr><td>Contacto de emergencia</td><td>Nombre y teléfono de alguien a quien llamar.</td></tr>
+<tr><td>Código de acceso</td><td>No se teclea: se genera al guardar.</td></tr>
+</table>
+
+<h3>¿Por dónde nos encontró? <span class="beta-inline">BETA</span></h3>
+<p>Un selector con lista sugerida —Instagram, Facebook, Google, recomendación, pasó por fuera, un evento— y la opción de escribir otra cosa. <b>Nace vacío</b> para todas las que ya estaban dadas de alta; a las nuevas se les pregunta al darlas de alta.</p>
+
+<p>Lo que decide dónde gastar en publicidad <b>no es cuántas trae cada canal, sino cuántas se quedan</b>. Un canal que trae veinte y retiene dos es peor que uno que trae cinco y retiene cuatro, y esa comparación es la que sale del reporte de captación.</p>
+
+<div class="nota">
+  <span class="tit">Que una clase de prueba haya convertido no se captura</span>
+  Se deduce: si después de la clase de prueba hay una compra que no es de prueba, convirtió. Nadie tiene que acordarse de palomear nada, que es lo que hace que el número no mienta.
+</div>
+
+<h3>La historia clínica</h3>
+<p>La segunda pestaña del alta: tipo de sangre, alergias, lesiones actuales, operaciones previas y el <b>mapa del cuerpo</b>, donde se marcan las zonas sobre una figura. Se puede adjuntar el permiso médico en PDF o imagen, hasta 3 MB.</p>
+
+<table class="campos">
+<tr><th>Quién ve el expediente</th><th>Qué ve</th></tr>
+<tr><td>Administración</td><td>Todo.</td></tr>
+<tr><td>El instructor</td><td><b>Solo una nota breve</b> que ustedes escriben —«evitar carga en columna lumbar»— y la bandera de salud. No entra al expediente.</td></tr>
+<tr><td>Las demás alumnas</td><td>Nada.</td></tr>
+</table>
+
+<p>En el mapa, <b>izquierda y derecha son las del cuerpo de la alumna, no las del dibujo</b>: de frente, su lado derecho se ve a la izquierda de la pantalla.</p>
+
+<div class="nota ojo">
+  <span class="tit">Esto es dato personal sensible</span>
+  CURP, tipo de sangre, alergias, lesiones y permisos médicos están protegidos por la ley de datos personales. Mientras no exista el aviso de privacidad del paso 09, conviene <b>no capturar expedientes clínicos de alumnas reales</b>.
+</div>
+
+<h3>La credencial</h3>
+<p>Al guardar un alta, la aplicación abre directo la <b>credencial</b> de esa alumna: un código QR que se descarga como imagen y se le manda por WhatsApp. Con eso se registra su llegada en <em>Personas → Recepción</em>, escaneándolo. Si la cámara no se puede usar, la llegada se registra por código o desde la lista.</p>
+</div>
+
+<div class="seccion">
+<h2><span class="num">Paso 11</span>Invitados</h2>
+<p class="entrada">Quien viene con una alumna sin darse de alta.</p>
+
+<p>Se capturan con nombre y teléfono, y se liga a <b>quién la invitó</b>. El tope de cuántas veces puede venir antes de tener que darse de alta es la regla <em>Clases máx. por invitado</em> del paso 08.</p>
+
+<p>Un invitado <b>no gasta créditos de nadie</b> y no aparece en el ranking ni en las rachas. Cuando se decide a quedarse, se le da de alta como alumna normal.</p>
+
+<div class="nota">
+  <span class="tit">Un invitado no es lo mismo que una clase de prueba</span>
+  El invitado viene acompañando a alguien. La clase de prueba es un <b>paquete</b> que se vende (paso 04), a nombre de quien la toma, y es lo que alimenta el reporte de conversión. Si quieren medir cuánta gente nueva se queda, va por clase de prueba, no por invitado.
+</div>
+</div>
+
+<div class="seccion">
+<h2><span class="num">Paso 12</span>Comunidad <span class="beta-inline">BETA</span></h2>
+<p class="entrada">El ranking, las rachas y los equipos. Lo único que hay que configurar es el permiso.</p>
+
+<figure><img src="img/n-comunidad.jpg" alt="Comunidad"><figcaption>Rachas, ranking y el costo de las faltas. Casi todo se deriva solo</figcaption></figure>
+
+<p>Las <b>rachas</b> y el <b>ranking</b> no se capturan: salen de las asistencias que ya registran. La racha cuenta <b>semanas seguidas viniendo al menos una vez</b>, de lunes a domingo —no dos veces por semana: quien viene cada martes religiosamente nunca tendría racha con el otro criterio, y esa es justo la constancia que se premia—.</p>
+
+<h3>El permiso, que sí hay que pedir</h3>
+<p>Que otra alumna vea tu nombre es tratamiento de un dato personal. Por eso la aplicación <b>pregunta antes</b> de que aparezcas, en el portal de cada quien:</p>
+
+<figure><img src="img/n-pregunta.jpg" alt="La pregunta del ranking"><figcaption>Cada opción dice con el nombre de quién mira exactamente qué van a ver</figcaption></figure>
+
+<table class="campos">
+<tr><th>Respuesta</th><th>Qué ven las demás</th></tr>
+<tr><td>Nombre y foto</td><td>Todo.</td></tr>
+<tr><td>Solo mi nombre de pila</td><td>El nombre, sin apellido y sin foto. <b>Sigue concursando</b> y sumando para su equipo.</td></tr>
+<tr><td>No quiero salir</td><td>Nada. No aparece.</td></tr>
+</table>
+
+<div class="nota ojo">
+  <span class="tit">Lo que ustedes no pueden hacer</span>
+  <b>No hay un botón para decidir por ella.</b> La pantalla de administración dice cuántas ya decidieron, y nada más: un consentimiento que otro da por ti no es consentimiento, y tenerlo a la mano invita a usarlo. Quien no ha decidido no aparece <b>y tampoco ve a las demás</b>: pedir el nombre de otras sin dar el tuyo no sería parejo.
+</div>
+
+<p>El estudio sí ve su ranking completo —es el responsable del tratamiento y lo necesita para operar—. Lo que se consiente es que te vean <b>las demás</b>.</p>
+
+<h3>Los equipos</h3>
+<p>Lo único de esta pantalla que sí se captura. Un equipo es <b>un concurso con fechas</b>, no una etiqueta: lleva nombre, fecha de inicio y de fin, y sus integrantes.</p>
+
+<figure><img src="img/n-equipos.jpg" alt="Equipos"><figcaption>El marcador cuenta por persona, para que el tamaño del equipo no decida el concurso</figcaption></figure>
+
+<table class="campos">
+<tr><th>Regla</th><th>Por qué</th></tr>
+<tr><td>El marcador cuenta <b>por persona</b></td><td>Sumando las clases a secas, un equipo de ocho siempre le gana a uno de cinco y el concurso lo decidiría el tamaño, no la constancia.</td></tr>
+<tr><td>Solo cuenta lo de <b>dentro</b> de las fechas</td><td>Lo anterior a entrar no es del equipo. Esa es la diferencia entre un marcador y una suma.</td></tr>
+<tr><td>Nadie en dos equipos abiertos a la vez</td><td>La aplicación no lo deja.</td></tr>
+<tr><td>Cerrar un equipo no borra nada</td><td>Congela el marcador.</td></tr>
+</table>
+</div>
+
+<div class="seccion">
+<h2><span class="num">Paso 13</span>Usuarios y accesos <span class="beta-inline">BETA</span></h2>
+<p class="entrada">Quién entra a la aplicación y qué módulos ve cada quien. Esta pantalla es solo del super admin.</p>
+
+<figure><img src="img/usuarios.jpg" alt="Usuarios y accesos"><figcaption>Quién entra, con qué rol, y el botón para repartir los módulos de cada uno</figcaption></figure>
+
+<h3>Los cuatro roles</h3>
+<table class="campos">
+<tr><th>Rol</th><th>Qué puede</th></tr>
+<tr><td>admin</td><td>La administración del estudio.</td></tr>
+<tr><td>instructor</td><td>Sus clases, el pase de lista y la bandera de salud de sus alumnas. No entra al expediente ni a las finanzas.</td></tr>
+<tr><td>alumno</td><td>Su portal: sus créditos, reservar, cancelar y su historial.</td></tr>
+<tr><td>kiosko</td><td>La tableta del mostrador. Es un rol propio porque está a la vista de cualquiera.</td></tr>
+</table>
+
+<h3>Nadie se registra solo</h3>
+<p>Las cuentas se crean <b>por invitación</b>: le llega un enlace —por WhatsApp o por correo— y la persona pone su propia contraseña. <b>Aquí no se teclean contraseñas de nadie</b>, ni las suyas ni las de ellos.</p>
+<p>A los instructores se les invita desde <em>Profesores</em> y a las alumnas desde su ficha, para que el correo y el teléfono salgan de ahí y no de la memoria. Solo a los administradores se les invita desde esta pantalla, y <b>solo el super admin puede crear otro administrador</b>.</p>
+<p>El enlace es la llave de la cuenta: <b>caduca en 24 horas</b> y no se guarda en ningún lado. Si se venció, se manda otra vez desde la lista de invitaciones sin usar.</p>
+
+<h3>Repartir los módulos</h3>
+<p>Con <em>Ver accesos</em> se palomea qué pantallas ve cada quien. Las dos reglas son <b>opuestas a propósito</b>:</p>
+
+<table class="campos">
+<tr><th>Clase de módulo</th><th>Quién lo ve</th></tr>
+<tr><td>Normal</td><td><b>Todos</b>, salvo a quien se le quite.</td></tr>
+<tr><td>En beta</td><td><b>Nadie</b>, salvo a quien se le dé.</td></tr>
+</table>
+
+<p>Que un módulo esté «en beta» también se enciende aquí, en <em>Lo que está en beta</em>, sin que nadie tenga que publicar nada. Sirve para estrenar una pantalla con dos personas antes de soltarla a todos.</p>
+
+<p><em>Usuarios y accesos</em> <b>no aparece en la lista</b> y no se puede repartir: quien lo tuviera podría quitárselo a los demás.</p>
+
+<div class="nota ojo">
+  <span class="tit">Esconder un renglón del menú no es seguridad</span>
+  Quitar un módulo le quita el <b>botón</b>, no el <b>dato</b>. Lo que de verdad protege son las políticas de la base, que están puestas aparte y se prueban aparte. Esto sirve para que cada quien tenga a la mano lo suyo y no para guardar un secreto.
+</div>
+</div>
+
+<div class="seccion">
+<h2><span class="num">Paso 14</span>Colores</h2>
+<p class="entrada">El tema de toda la aplicación, incluidos los portales y el kiosko.</p>
+
+<figure><img src="img/colores.jpg" alt="Colores"><figcaption>Seis tonos del manual de marca. Lo que se elige se ve ahí mismo antes de guardar</figcaption></figure>
+
+<table class="campos">
+<tr><th>Qué se elige</th><th>Qué cambia</th></tr>
+<tr><td>Lienzo</td><td>El fondo de la aplicación. Es la decisión que más pesa: de él salen las tarjetas, la tinta, los grises y las líneas.</td></tr>
+<tr><td>Barra lateral</td><td>Si la barra se ve clara u oscura. En <em>Automática</em> queda la de siempre.</td></tr>
+<tr><td>Acento</td><td>El color de los botones y lo importante. En <em>Automático</em> se deriva del lienzo.</td></tr>
+</table>
+
+<p>El resto de la combinación <b>se calcula sola y con el contraste comprobado</b>, así que ninguna elección puede dejar un texto ilegible. Lo que se elija se ve en la misma pantalla mientras se elige, y no se guarda hasta apretar <em>Guardar colores</em>; <em>Volver a los de siempre</em> deshace todo.</p>
+
+<p>Es una decisión de toda la aplicación, no de cada usuario: lo que se guarde aquí lo ven también las alumnas en su portal y quien pase frente al kiosko.</p>
+</div>
+
+<div class="seccion">
+<h2><span class="num">Paso 15</span>Respaldo</h2>
+<p class="entrada">Exportar, restaurar y los datos de demostración.</p>
+
+<table class="campos">
+<tr><th>Botón</th><th>Qué hace</th></tr>
+<tr><td>Descargar respaldo</td><td>Baja un archivo con todo lo del estudio. Guárdenlo fuera de la computadora del mostrador.</td></tr>
+<tr><td>Restaurar</td><td>Sube un respaldo y <b>reemplaza</b> lo que hay. No se mezcla con lo actual.</td></tr>
+<tr><td>Restablecer demo</td><td>Deja la aplicación con los datos de ejemplo, para practicar.</td></tr>
+</table>
+
+<div class="nota ojo">
+  <span class="tit">Restaurar y restablecer borran lo que hay</span>
+  Las dos reemplazan el estudio entero. <b>No se usan para corregir un dato</b>: para eso se edita el dato. Úsenlas solo cuando de verdad quieran volver a un punto anterior, y saquen un respaldo antes.
+</div>
+
+<p>Arriba de esta misma pantalla están las <b>reglas del estudio</b> del paso 08. Es el mismo lugar porque las dos cosas son configuración de fondo, no operación del día.</p>
+</div>
+
+<div class="seccion">
+<h2><span class="num">Paso 16</span>Revisión final</h2>
+<p class="entrada">Cómo saber que quedó bien antes de empezar a dar de alta alumnas de verdad.</p>
 
 <p>Si pueden hacer esto de corrido, el estudio está cargado:</p>
 
@@ -431,10 +758,23 @@ table.campos td:nth-child(2){color:var(--onix)}
   <li><b>Véndanle un paquete</b> y cóbrenlo. Debe aparecer en <em>Ventas → Pagos</em>.</li>
   <li><b>Resérvenle la clase.</b> Su contador de clases debe bajar en uno.</li>
   <li><b>Cancélenla.</b> Fíjense si el crédito volvió o no: eso les confirma que la regla del plazo quedó como la acordaron.</li>
+  <li><b>Abran <em>Reportes → Pago al personal</em></b> y vean si el instructor sale con un monto. Si sale en cero, le faltan los campos del paso 03.</li>
   <li><b>Borren la clase y la alumna de prueba.</b> Todo lo demás se queda.</li>
 </ol>
 
-<p>Ese recorrido toca casi todo lo que cargaron. Si alguno de los seis pasos se atora, ahí está lo que falta.</p>
+<p>Ese recorrido toca casi todo lo que cargaron. Si alguno de los siete pasos se atora, ahí está lo que falta.</p>
+
+<h3>Lo que solo sirve si alguien lo captura</h3>
+<p>Cinco cosas no tienen valor por omisión y simplemente no ocurren si se dejan vacías:</p>
+
+<table class="campos">
+<tr><th>Qué</th><th>Si se deja vacío</th></tr>
+<tr><td>Los cuatro campos de pago de cada instructor</td><td>La nómina le sale en cero.</td></tr>
+<tr><td>Un cupón «solo cumpleaños»</td><td>La tarjeta de cumpleaños no aparece nunca.</td></tr>
+<tr><td>Las reglas de cada plan</td><td>Nada se restringe. <b>Esto está bien</b>: es el comportamiento de siempre.</td></tr>
+<tr><td>Los acomodos del funcional</td><td>Se usa el de diez de siempre. También está bien.</td></tr>
+<tr><td>El origen de las alumnas</td><td>El reporte de captación sale vacío.</td></tr>
+</table>
 
 <h3>Si algo se atoró</h3>
 <p>El mensaje de error suele decir exactamente qué falta —«Nombre obligatorio», «su paquete no alcanza para esta clase»—. Si sale una <b>barra roja arriba</b>, es otra cosa: eso quiere decir que el cambio no se guardó en el servidor, y ahí sí conviene mandarnos el texto completo.</p>
@@ -447,3 +787,4 @@ table.campos td:nth-child(2){color:var(--onix)}
 
 </body>
 </html>
+

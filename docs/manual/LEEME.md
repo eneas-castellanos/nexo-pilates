@@ -5,11 +5,20 @@ Son tres documentos, para tres momentos distintos:
 | Fuente | PDF | Para qué |
 |---|---|---|
 | `manual.html` | Manual de uso | Cómo funciona la aplicación, ya cargada. Se lee una vez. |
-| `guia.html` | Cargar el estudio | Campo por campo, para la configuración inicial. Se tiene al lado mientras se captura. |
+| `guia.html` | Cargar el estudio | Campo por campo, **toda** la configuración de la aplicación. Se tiene al lado mientras se captura. |
 | `novedades.html` | Lo nuevo de diciembre | Lo que se construyó después del manual. **No lo reemplaza: lo acompaña.** |
 
 Los tres comparten los estilos: `guia.html` y `novedades.html` copian la cabecera de
 `manual.html`. Si se cambia el diseño, hay que cambiarlo en los tres.
+
+`guia.html` cubre **las 22 pantallas** de administración, en el orden en que hay que
+cargarlas: cada paso se apoya en el anterior, y por eso el orden no es alfabético ni el del
+menú. Los pasos 00 al 09 son lo que hay que tener antes de abrir; del 10 al 15 se puede dejar
+para después, porque el estudio ya opera sin ellos. Es el documento que **caduca más rápido de
+los tres**: cualquier campo nuevo en cualquier formulario lo deja incompleto, y un campo que
+cambia de forma lo deja **equivocado**, que es peor. Pasó el 14-dic-2026: la guía mandaba
+buscar un selector de «por clase o fijo» que ya eran cuatro campos que se suman, y quien la
+siguiera habría buscado en la pantalla algo que no existe. Al tocar un formulario, revisar aquí.
 
 `novedades.html` es un documento **con fecha**, no una lista viva: describe lo que entró el
 14-dic-2026 — las nueve funciones de la mañana y las cinco de la tarde (nómina, reglas de un
