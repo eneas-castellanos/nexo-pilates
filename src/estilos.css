@@ -245,11 +245,16 @@ tr:hover td{background:var(--arena-sutil)}
 .overlay{position:fixed;inset:0;background:var(--velo);backdrop-filter:blur(4px);display:none;align-items:flex-start;justify-content:center;padding:48px 16px;z-index:50;overflow:auto}
 .overlay.abierto{display:flex;animation:fadeIn .18s ease}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-.modal{background:var(--blanco);border-radius:20px;box-shadow:0 24px 80px -12px rgba(0,0,0,.35);width:100%;max-width:580px;padding:26px 28px;animation:subir .22s cubic-bezier(.22,1,.36,1)}
+.modal{background:var(--blanco);border-radius:20px;box-shadow:0 24px 80px -12px rgba(0,0,0,.35);width:100%;max-width:580px;min-width:0;padding:26px 28px;animation:subir .22s cubic-bezier(.22,1,.36,1)}
+/* `min-width:0` no es cosmético: un ítem flex nace con `min-width:auto`, así que el
+   modal no podía encoger por debajo del ancho mínimo de la tabla que lleva dentro y
+   se salía de la pantalla con todo y su botón de cerrar. */
+.tabla-scroll{overflow-x:auto;min-width:0;margin:0 -2px}
 @keyframes subir{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
 .modal h3{font-family:var(--display);font-size:25px;font-weight:600;margin-bottom:16px;letter-spacing:.2px}
 .modal .fila{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
 .modal .fila.uno{grid-template-columns:1fr}
+.modal .fila.accion{grid-template-columns:1fr auto;align-items:end}
 .modal .pie{display:flex;justify-content:flex-end;gap:8px;margin-top:20px;flex-wrap:wrap}
 
 /* Alertas */
@@ -413,7 +418,7 @@ body.modo-cliente .main{max-width:920px;margin:0 auto;padding-top:30px}
 .toolbar .esp{flex:1}
 .barra{height:7px;background:var(--arena);border-radius:4px;overflow:hidden;min-width:70px}
 .barra i{display:block;height:100%;background:linear-gradient(90deg,var(--verde),var(--verde-osc));border-radius:4px}
-.mini-tabs{display:flex;gap:7px;margin-bottom:16px}
+.mini-tabs{display:flex;gap:7px;margin-bottom:16px;min-width:0}
 .mini-tabs button{border:1.5px solid transparent;background:var(--arena);border-radius:22px;padding:7px 17px;font-size:13px;font-weight:600;color:var(--gris);transition:all .18s}
 .mini-tabs button:hover{color:var(--tinta)}
 .mini-tabs button.activo{background:var(--verde-osc);color:var(--btn-txt);box-shadow:0 2px 8px -2px var(--sombra-btn)}
@@ -459,11 +464,62 @@ body.modo-cliente .main{max-width:920px;margin:0 auto;padding-top:30px}
   .pos{grid-template-columns:1fr}
   .pos-ticket{position:static}
   .modal{padding:18px 16px;border-radius:16px}
-  .modal .fila{grid-template-columns:1fr}
+  .modal .fila,.modal .fila.accion{grid-template-columns:1fr}
+  .modal .fila.accion .btn{width:100%;justify-content:center}
+  /* El renglón del instructor: el nombre y su estado se quedan juntos y los
+     botones bajan a su propia línea en vez de estrujarlos. */
+  .modal .alerta-item{flex-wrap:wrap}
+  .modal .alerta-item .txt{flex:1 1 60%;min-width:0}
+  .modal .alerta-item .btn{flex:1 1 auto;justify-content:center}
   .overlay{padding:16px 8px}
+  /* Las cinco pestañas de la agenda suman 417px: en 375 se desplazan en su propia
+     fila en vez de empujar la página entera de lado y dejar «Ocupación» afuera. */
+  .mini-tabs{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    margin-left:-14px;margin-right:-14px;padding:0 14px;scroll-padding:0 14px}
+  .mini-tabs::-webkit-scrollbar{display:none}
+  .mini-tabs button{flex:0 0 auto}
+  /* El pie del modal a ancho completo: dos etiquetas que comparten tres de cuatro
+     palabras no se pueden distinguir cortadas por el borde derecho. */
+  .modal .pie{flex-direction:column;align-items:stretch;gap:9px}
+  .modal .pie .btn{width:100%;justify-content:center}
   .toolbar input[type=search]{max-width:100%}
   .hero-cliente img{width:min(220px,60%)}
   body.modo-cliente .main{padding-top:14px}
+}
+
+/* Tabla que se apila en celular (`.tabla-apilada`)
+ *
+ * Seis columnas para contestar «¿tiene paquete y hasta cuándo?» caben en 1,220px y
+ * no en 375: la tabla medía 729px dentro de una tarjeta de 345, así que el paquete,
+ * las clases, el vencimiento y los dos botones vivían tras un desplazamiento lateral
+ * que nada anunciaba. No es lentitud, es imposibilidad práctica con una mano.
+ *
+ * Se apila con CSS y `data-col`, NO con un segundo marcado para celular: dos
+ * versiones del mismo renglón se desfasan en cuanto alguien toca una.
+ *
+ * Y se apila con FILETES, no con una tarjeta por renglón. Una tarjeta blanca dentro
+ * de la tarjeta blanca son cajas dentro de cajas; la regla del proyecto ya dice cómo
+ * se agrupa aquí dentro, y es con una línea de 1px y aire.
+ */
+@media(max-width:700px){
+  .tabla-apilada,.tabla-apilada tbody,.tabla-apilada tr,.tabla-apilada td{display:block;width:auto}
+  .tabla-apilada thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .tabla-apilada tr{padding:14px 0;border-bottom:1px solid var(--linea)}
+  .tabla-apilada tr:last-child{border-bottom:none}
+  .tabla-apilada td{border:none;padding:2px 0;font-size:14px}
+  /* El dato manda y la etiqueta acompaña: versalitas grises con tracking, como
+     todas las etiquetas del sistema. */
+  .tabla-apilada td[data-col]::before{content:attr(data-col) "  ";font-size:11px;font-weight:600;
+    letter-spacing:.9px;text-transform:uppercase;color:var(--gris);margin-right:7px}
+  /* El primero es el encabezado del renglón: sin etiqueta y con aire debajo. */
+  .tabla-apilada td:first-child{display:flex;align-items:center;flex-wrap:wrap;gap:7px 9px;margin-bottom:7px;white-space:normal}
+  .tabla-apilada td:first-child b{font-size:15.5px}
+  /* Las acciones, al pie y alcanzables: es donde estaban escondidas. */
+  .tabla-apilada td:last-child{margin-top:10px}
+  .tabla-apilada td:last-child .acciones{justify-content:flex-start;flex-wrap:wrap;gap:8px}
+  .modal .tabla-apilada tr{padding:11px 0}
+  .tabla-apilada td.vacio{margin:0;padding:18px 0}
+  .tabla-apilada td.vacio::before{content:none}
 }
 
 /* Recepción: escaneo de credencial y lista de llegadas */

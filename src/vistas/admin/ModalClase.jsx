@@ -114,8 +114,8 @@ export default function ModalClase({ claseId }) {
         {!conPaquete
           ? bt("btn", false, "Cancelar la reserva")
           : aTiempo
-            ? <>{bt("btn sec", false, "Cancelar sin devolver")}{bt("btn", true, "Cancelar y devolver")}</>
-            : <>{bt("btn sec", true, "Cancelar y devolver")}{bt("btn", false, "Cancelar sin devolver")}</>}
+            ? <>{bt("btn sec", false, "No devolver el crédito")}{bt("btn", true, "Devolver el crédito")}</>
+            : <>{bt("btn sec", true, "Devolver el crédito")}{bt("btn", false, "No devolver el crédito")}</>}
       </div>
     </>);
   }
@@ -170,19 +170,19 @@ export default function ModalClase({ claseId }) {
       </div>
 
       {disponibles.length > 0 && (
-        <div className="fila" style={{ gridTemplateColumns: "1fr auto", alignItems: "end" }}>
+        <div className="fila accion">
           <div><label>{hayLugar ? "Pre-registrar alumno" : "Clase llena — anotar en lista de espera"}</label>
             <select value={alumnoSel} onChange={e => setSelAlumno(e.target.value)}>{disponibles.map(d => <option key={d.id} value={d.id}>{d.nombre}{q.compraActiva(t, d.id) ? "" : " — sin paquete"}</option>)}</select></div>
           <button className={"btn" + (hayLugar ? "" : " sec")} onClick={preRegistrar}>{hayLugar ? "Pre-registrar" : "+ Lista de espera"}</button>
         </div>)}
       {hayLugar && invDisp.length > 0 && (
-        <div className="fila" style={{ gridTemplateColumns: "1fr auto", alignItems: "end" }}>
+        <div className="fila accion">
           <div><label><Icono n="invitados" /> Agendar invitado (máx. {cfg.max_clases_invitado} clases por invitado)</label>
             <select value={invitadoSel} onChange={e => setSelInvitado(e.target.value)}>{invDisp.map(i => { const n = q.clasesDeInvitado(t, i.id); const al = q.cliente(t, i.alumno_id); return <option key={i.id} value={i.id} disabled={n >= cfg.max_clases_invitado}>{i.nombre} — {n}/{cfg.max_clases_invitado} clases{al ? " · invitado de " + primerNombre(al.nombre) : ""}{n >= cfg.max_clases_invitado ? " (límite)" : ""}</option>; })}</select></div>
           <button className="btn sec" onClick={agendarInvitado}>Agendar invitado</button>
         </div>)}
 
-      <table><thead><tr><th>Alumno</th><th>Estado</th><th></th></tr></thead><tbody>
+      <div className="tabla-scroll"><table className="tabla-apilada"><thead><tr><th>Alumno</th><th>Estado</th><th></th></tr></thead><tbody>
         {!res.length && <tr><td colSpan={3} className="vacio">Nadie agendado todavía. Aparta un lugar con «Pre-registrar alumno», aquí arriba.</td></tr>}
         {res.map(r => {
           const per = q.personaDeReserva(t, r); if (!per) return null;
@@ -190,7 +190,7 @@ export default function ModalClase({ claseId }) {
           const vencida = q.preregVencida(t, c, r) && !paso;
           return (<tr key={r.id}>
             <td><b>{per.nombre}</b>{inv && <> <span className="chip azul"><Icono n="invitados" /> Invitado de {anf ? primerNombre(anf.nombre) : "—"} · {q.clasesDeInvitado(t, inv.id)}/{cfg.max_clases_invitado}</span></>}{r.lugar && <> <span className="chip gris">Lugar {r.lugar}</span></>}<Banderas reserva={r} clase={c} /></td>
-            <td>{chips(r)}</td>
+            <td data-col="Estado">{chips(r)}</td>
             <td><div className="acciones">
               {r.estado === "prereg" && <>
                 <button className="btn mini" onClick={() => ejecutar(api.confirmarReserva, r.id)}>Confirmar</button>
@@ -204,7 +204,7 @@ export default function ModalClase({ claseId }) {
               {(r.estado === "asistio" || r.estado === "falta") && <button className="btn mini sec" onClick={() => ejecutar(api.marcar, r.id, "reservada")}>Deshacer</button>}
             </div></td></tr>);
         })}
-      </tbody></table>
+      </tbody></table></div>
 
       {espera.length > 0 && <>
         <div className="seccion-titulo" style={{ marginTop: 14 }}><Icono n="reloj" /> Lista de espera</div>
