@@ -302,7 +302,7 @@ app en producción solo se actualiza cuando tú lo pidas.
 
 ---
 
-## Paso siguiente — `supabase/19-mis-calificaciones.sql`
+## Paso siguiente — `supabase/19-vistas-que-no-filtran.sql`
 
 **Correctivo, y es de seguridad.** Córrase después del 18.
 
@@ -317,5 +317,12 @@ En el sandbox no se veía, porque ahí no hay RLS. Esa es justamente la razón p
 la que una vista nueva se revisa preguntando **qué devuelve si la consulta
 alguien a quien no le toca**, y no mirando si la pantalla se ve bien.
 
-Es `create or replace view`: no toca ningún dato y es inofensivo repetirlo.
-Debe salir **`tiene_filtro = 1`**.
+El mismo archivo arregla una segunda, peor: `conversion_pruebas` entregaba el
+**nombre completo** de cada persona que tomó una clase de prueba, por dónde
+llegó al estudio y si compró después, a cualquiera que entrara. Contradecía de
+frente a `clientes.ranking_consentimiento`, que existe precisamente para que
+otra alumna no vea tu nombre sin que lo permitas. Es analítica del negocio y
+solo la usa *Reportes*, así que ahora pide `es_admin()`.
+
+Son `create or replace view`: no tocan ningún dato y es inofensivo repetirlos.
+Los dos números del final tienen que salir en **1**.

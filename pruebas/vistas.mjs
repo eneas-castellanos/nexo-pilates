@@ -80,8 +80,9 @@ const DONDE = {
   equipos_marcador: "12-comunidad.sql",
   profesores_publico: "01-schema.sql",
   alumnos_de_mis_clases: "02-rls.sql",
-  conversion_pruebas: "13-captacion.sql",
-  mis_calificaciones: "19-mis-calificaciones.sql",   // el 17 la creó sin `where`
+  conversion_pruebas: "19-vistas-que-no-filtran.sql",
+  // Las dos vigentes son las del 19: el 17 y el 13 las crearon sin filtrar.
+  mis_calificaciones: "19-vistas-que-no-filtran.sql",
 };
 
 /* ---- Un estudio chiquito con todo lo que las reglas tocan ---- */

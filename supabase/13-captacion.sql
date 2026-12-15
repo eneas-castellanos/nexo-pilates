@@ -96,7 +96,7 @@ create index if not exists compras_prueba on compras (cliente_id) where es_prueb
 --
 -- La cifra que contesta si el dinero de Instagram sirve de algo.
 -- ------------------------------------------------------------
-create or replace view conversion_pruebas as
+create or replace view conversion_pruebas with (security_invoker = false) as
   with pruebas as (
     select cliente_id, min(fecha_compra) as primera_prueba
       from compras where es_prueba group by cliente_id
@@ -113,7 +113,13 @@ create or replace view conversion_pruebas as
          and o.fecha_compra >= p.primera_prueba
     ) as convirtio
   from pruebas p
-  join clientes c on c.id = p.cliente_id;
+  join clientes c on c.id = p.cliente_id
+  -- SOLO EL ADMIN. Esta vista lleva nombre y apellido de quien probó, por
+  -- dónde llegó y si compró; con `security_invoker = false` y el `grant` de
+  -- abajo, sin este `where` la leía cualquiera que entrara. Contradecía de
+  -- frente a `clientes.ranking_consentimiento`, que existe justamente para que
+  -- otra alumna no vea tu nombre sin que lo permitas.
+  where es_admin();
 
 revoke all on conversion_pruebas from public, anon;
 grant select on conversion_pruebas to authenticated;

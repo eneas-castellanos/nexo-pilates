@@ -80,11 +80,14 @@ Lista viva. Se actualiza al cerrar cada punto (fecha entre paréntesis = cuándo
     tres: con una o dos, quién la escribió se adivina. El estudio ve nombres y comentarios; el
     instructor, solo su promedio. `supabase/17-calificaciones.sql` **corrido el 15-dic-2026**.
 
-  **Falta correr `supabase/19-mis-calificaciones.sql`**, correctivo del 17: la
-  vista `mis_calificaciones` nació sin `where`, así que con el `grant … to
-  authenticated` cualquier instructor leía el promedio de los demás y
-  cualquier alumna el de todo el equipo. Es `create or replace view`, no toca
-  datos y es inofensivo repetirlo. Debe decir `tiene_filtro = 1`.
+  **Falta correr `supabase/19-vistas-que-no-filtran.sql`**, correctivo de
+  seguridad del 17 y del 13. Dos vistas se daban a todo el que entrara sin un
+  `where`: `mis_calificaciones` dejaba que cualquier instructor leyera el
+  promedio de los demás y cualquier alumna el de todo el equipo, y
+  `conversion_pruebas` entregaba **nombre y apellido** de quien tomó una clase
+  de prueba, por dónde llegó y si compró. Son `create or replace view`, no
+  tocan datos y es inofensivo repetirlos. Los dos números del final tienen que
+  salir en 1.
 
   58 comprobaciones en `npm run prueba:bloqueb`, y las nueve pruebas del repo pasan.
 
