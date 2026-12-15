@@ -113,11 +113,15 @@ vista `conversion_pruebas`.
 
 ---
 
-## Lo más rápido: `correr-14-18.sql`, de un solo pegado
+## `correr-14-18.sql` — **corrido el 15-dic-2026, 16 de 16 en OK**
 
-Los cinco que faltan, en orden, con **una sola** tabla de comprobación al
-final. Se abre `supabase/correr-14-18.sql`, se copia entero y se pega en el
-SQL Editor. Debe salir una tabla de **16 renglones**.
+Los cinco del 14 al 18, en orden, con **una sola** tabla de comprobación al
+final. **Ya se corrió**: esto queda como referencia, por si hay que levantar
+la base desde cero o repetirlo en otro proyecto. Se abre
+`supabase/correr-14-18.sql`, se copia entero y se pega en el SQL Editor; sale
+una tabla de **16 renglones**. Los cinco son repetibles sin romper nada.
+
+Abajo está cada archivo por separado, con lo que hace y lo que contesta.
 
 **Quince tienen que decir `OK`.** El **16** es el único que puede salir en
 `FALTA` sin que nada esté mal: cuenta los instructores cuya nómina se migró, y
@@ -154,7 +158,7 @@ que alguien teclee una regla, ponga un precio o califique una clase.
 
 ---
 
-## Lo que falta por correr (1 de 5): `14-vistas.sql`
+## Ya corrido (1 de 5): `14-vistas.sql`
 
 Un solo pegado en el **SQL Editor** de Supabase. Es `create or replace`, así que
 correrlo dos veces no hace nada nuevo y no puede romper nada.
@@ -169,7 +173,7 @@ sin conectar un día entero.
 
 Debe terminar diciendo `nombre recortado al día · 1`.
 
-## Lo que falta por correr (2 de 5): `15-planes.sql`
+## Ya corrido (2 de 5): `15-planes.sql`
 
 El otro pegado que falta, también de un jalón. Añade once columnas a `paquetes`
 y la tabla `paquete_tipos`: las reglas de un plan —con cuánta anticipación
@@ -183,7 +187,7 @@ teclea en *Estudio → Paquetes de Clases → Reglas del plan*.
 
 Debe terminar diciendo `reglas del plan listas · 11 · 1 · 2`.
 
-## Lo que falta por correr (3 de 5): `16-nomina.sql`
+## Ya corrido (3 de 5): `16-nomina.sql`
 
 Cuatro columnas en **`profesores`** —`pago_fijo`, `pago_clase`,
 `pago_asistente` y `pago_pct`— más la tabla `profesor_bonos`. Se **suman**:
@@ -198,7 +202,7 @@ tenía puesta, y nadie se daría cuenta hasta el día de pagar. `pago_tipo` y
 
 Debe terminar diciendo `nómina al día · 4 · 1 · <cuántos instructores migró>`.
 
-## Lo que falta por correr (4 de 5): `17-calificaciones.sql`
+## Ya corrido (4 de 5): `17-calificaciones.sql`
 
 La tabla `calificaciones` —una por reserva, con su llave única— y la vista
 `mis_calificaciones`, que es lo único que el instructor puede ver de lo suyo:
@@ -207,7 +211,7 @@ solo a partir de tres.
 
 Debe terminar diciendo `calificaciones listas · 1 · 4 · 1`.
 
-## Lo que falta por correr (5 de 5): `18-eventos.sql`
+## Ya corrido (5 de 5): `18-eventos.sql`
 
 `eventos` y `evento_inscripciones`. Un evento no es una clase: se paga aparte
 y en pesos, puede no tener instructor y puede traer gente que no es del
