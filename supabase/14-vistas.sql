@@ -39,7 +39,21 @@ create or replace view ranking_publico as
 revoke all on ranking_publico from public, anon;
 grant select on ranking_publico to authenticated;
 
-select 'nombre recortado al día' as estado,
-       (select count(*) from pg_views
-         where schemaname = 'public' and viewname = 'ranking_publico'
-           and definition like '%btrim%') as con_trim;
+-- La comprobación mira lo que la vista HACE, no cómo quedó escrita.
+--
+-- Antes buscaba `btrim` dentro del texto de la vista, porque es como Postgres
+-- suele guardar un `trim(...)`. Eso afirma algo sobre cómo Postgres *imprime*
+-- el SQL, que no es lo que nos importa y no es nuestro: si lo imprime de otra
+-- forma sale FALTA con todo bien, y ese FALTA manda a alguien a buscar un
+-- error que no existe. Pasó la primera vez que se corrió.
+--
+-- `con_espacio` es lo único que de verdad hay que leer: tiene que ser 0.
+--
+-- Con `de_un_solo_nombre` en 0 el renglón pasa sin probar nada —no hay a quién
+-- recortarle el nombre—, y eso se enseña en vez de esconderse. Quien sí prueba
+-- el recorte caso por caso es `npm run prueba:vistas`, contra este archivo.
+select 'nombre recortado al día'                                              as estado,
+       (select count(*) from ranking_publico where nombre <> btrim(nombre))   as con_espacio,
+       (select count(*) from clientes
+         where activo and ranking_consentimiento in ('nombre','inicial')
+           and split_part(nombre, ' ', 2) = '')                               as de_un_solo_nombre;

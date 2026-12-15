@@ -117,12 +117,22 @@ vista `conversion_pruebas`.
 
 Los cinco que faltan, en orden, con **una sola** tabla de comprobación al
 final. Se abre `supabase/correr-14-18.sql`, se copia entero y se pega en el
-SQL Editor. Debe salir una tabla de **16 renglones**, todos en `OK`.
+SQL Editor. Debe salir una tabla de **16 renglones**.
 
-El renglón 16 es el único que puede salir en `FALTA` sin que nada esté mal:
-cuenta los instructores cuya nómina se migró, y si nunca se capturó un
-esquema de pago no hay nada que migrar. Los otros quince sí tienen que decir
-`OK`.
+**Catorce tienen que decir `OK`.** Los otros dos pueden salir en `FALTA` sin
+que nada esté mal, y los dos lo dicen en su propio texto:
+
+- el **16** cuenta los instructores cuya nómina se migró, y si nunca se
+  capturó un esquema de pago no hay nada que migrar;
+- el **2** cuenta los nombres del ranking que salen bien contra los que hay, y
+  sin nadie que haya dado su consentimiento todavía no hay ninguno que contar.
+
+La primera corrida (15-dic-2026) salió 15 de 16, con el 2 en `FALTA`. **No era
+la base: era la comprobación.** Buscaba la palabra `btrim` dentro del texto
+guardado de la vista, que es como Postgres *suele* imprimir un `trim(...)`;
+eso afirma algo sobre cómo Postgres imprime el SQL, no sobre lo que la vista
+hace. Se cambió por una que lee el resultado. Para diagnosticar el caso está
+`supabase/revisar-ranking.sql`, que es solo de lectura.
 
 **La fuente son los cinco archivos sueltos**, no ése: el de un solo pegado va
 sin comentarios, porque el SQL Editor solo enseña el resultado del ÚLTIMO

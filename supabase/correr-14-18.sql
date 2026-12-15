@@ -22,6 +22,9 @@
 -- precio o califique una clase.
 --
 -- El resultado son 16 renglones con veredicto OK o FALTA.
+--
+-- El 2 y el 16 son los dos que pueden salir en FALTA sin que nada esté mal, y
+-- los dos lo dicen en su propio texto. Los otros catorce sí tienen que decir OK.
 
 -- ===== 14 · el nombre corto del ranking, sin el espacio de más =====
 
@@ -295,8 +298,9 @@ select x.n, x.revisa, x.hay, x.esperado,
 
   select 1 as n, '14 · vista ranking_publico' as revisa,
     (select count(*) from information_schema.views   where table_schema = 'public' and table_name = 'ranking_publico')                          as hay, 1 as esperado union all
-  select 2, '14 · el nombre corto ya no trae espacio de más',
-    (select count(*) from pg_views where schemaname = 'public' and viewname = 'ranking_publico' and definition like '%btrim%'),                     1 union all
+  select 2, '14 · ningún nombre del ranking trae espacio de más',
+    (select count(*) from ranking_publico where nombre = btrim(nombre)),
+    (select count(*) from ranking_publico)                                                                                                            union all
 
   select 3, '15 · columnas de reglas en paquetes',
     (select count(*) from information_schema.columns where table_schema = 'public' and table_name = 'paquetes'
