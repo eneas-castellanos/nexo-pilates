@@ -23,8 +23,13 @@
 --
 -- El resultado son 16 renglones con veredicto OK o FALTA.
 --
--- El 2 y el 16 son los dos que pueden salir en FALTA sin que nada esté mal, y
--- los dos lo dicen en su propio texto. Los otros catorce sí tienen que decir OK.
+-- El 16 es el único que puede salir en FALTA sin que nada esté mal: cuenta la
+-- nómina migrada, y si nunca se capturó un esquema de pago no hay qué migrar.
+-- Los otros quince sí tienen que decir OK.
+--
+-- El 2 usa `ilike` y no `like` a propósito: Postgres puede guardar el recorte
+-- como `btrim(...)` o como `TRIM(BOTH FROM ...)`, y dar por hecho cuál de los
+-- dos ya costó un FALTA con la base perfectamente bien.
 
 -- ===== 14 · el nombre corto del ranking, sin el espacio de más =====
 
@@ -298,9 +303,8 @@ select x.n, x.revisa, x.hay, x.esperado,
 
   select 1 as n, '14 · vista ranking_publico' as revisa,
     (select count(*) from information_schema.views   where table_schema = 'public' and table_name = 'ranking_publico')                          as hay, 1 as esperado union all
-  select 2, '14 · ningún nombre del ranking trae espacio de más',
-    (select count(*) from ranking_publico where nombre = btrim(nombre)),
-    (select count(*) from ranking_publico)                                                                                                            union all
+  select 2, '14 · la vista del ranking trae el recorte del nombre',
+    (select count(*) from pg_views where schemaname = 'public' and viewname = 'ranking_publico' and definition ilike '%trim%'),                     1 union all
 
   select 3, '15 · columnas de reglas en paquetes',
     (select count(*) from information_schema.columns where table_schema = 'public' and table_name = 'paquetes'

@@ -39,21 +39,24 @@ create or replace view ranking_publico as
 revoke all on ranking_publico from public, anon;
 grant select on ranking_publico to authenticated;
 
--- La comprobación mira lo que la vista HACE, no cómo quedó escrita.
+-- La comprobación, y por qué está escrita así.
 --
--- Antes buscaba `btrim` dentro del texto de la vista, porque es como Postgres
--- suele guardar un `trim(...)`. Eso afirma algo sobre cómo Postgres *imprime*
--- el SQL, que no es lo que nos importa y no es nuestro: si lo imprime de otra
--- forma sale FALTA con todo bien, y ese FALTA manda a alguien a buscar un
--- error que no existe. Pasó la primera vez que se corrió.
+-- La primera versión buscaba `btrim` dentro del texto guardado de la vista,
+-- porque es como Postgres *suele* imprimir un `trim(...)`. Salió FALTA con la
+-- vista perfectamente bien: puede quedar como `TRIM(BOTH FROM …)`, y un `like`
+-- distingue mayúsculas. Dar por hecho cómo imprime Postgres el SQL que guarda
+-- es el error, y se cometió dos veces seguidas el mismo día.
 --
--- `con_espacio` es lo único que de verdad hay que leer: tiene que ser 0.
+-- `ilike` no distingue mayúsculas, así que da igual con cuál de los dos
+-- nombres lo imprima: lo que se afirma es que **el recorte está en la vista**,
+-- que es lo que este archivo vino a poner.
 --
--- Con `de_un_solo_nombre` en 0 el renglón pasa sin probar nada —no hay a quién
--- recortarle el nombre—, y eso se enseña en vez de esconderse. Quien sí prueba
--- el recorte caso por caso es `npm run prueba:vistas`, contra este archivo.
+-- `con_espacio` tiene que ser 0. Con la base todavía sin alumnas que hayan
+-- dado su consentimiento, da 0 sin probar nada; por eso va acompañado de
+-- `tiene_recorte`, que sí dice algo con la base vacía. Quien prueba el recorte
+-- caso por caso es `npm run prueba:vistas`, contra este archivo.
 select 'nombre recortado al día'                                              as estado,
-       (select count(*) from ranking_publico where nombre <> btrim(nombre))   as con_espacio,
-       (select count(*) from clientes
-         where activo and ranking_consentimiento in ('nombre','inicial')
-           and split_part(nombre, ' ', 2) = '')                               as de_un_solo_nombre;
+       (select count(*) from pg_views
+         where schemaname = 'public' and viewname = 'ranking_publico'
+           and definition ilike '%trim%')                                     as tiene_recorte,
+       (select count(*) from ranking_publico where nombre <> btrim(nombre))   as con_espacio;

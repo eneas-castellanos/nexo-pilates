@@ -1,31 +1,33 @@
--- ¿Por qué el renglón 2 salió en FALTA? · 15-dic-2026
+-- ¿La vista del ranking quedó con el recorte? · 15-dic-2026
 --
--- La comprobación que falló mira el TEXTO de la vista, buscando `btrim`, que
--- es como Postgres suele guardar un `trim(...)`. Eso prueba cómo Postgres
--- *imprime* el SQL, no lo que la vista *hace*: si lo imprime de otra forma, el
--- renglón sale en FALTA aunque todo esté bien, y si de verdad falta el recorte,
--- tampoco distingue una cosa de la otra.
+-- Solo lectura: no cambia nada.
 --
--- Esto contesta las dos preguntas de verdad, sin depender de cómo se imprima.
--- Es solo de lectura: no cambia nada.
+-- La primera versión de este archivo preguntaba mal dos veces, y las dos por
+-- lo mismo: daba por hecho cómo imprime Postgres el SQL que guarda. Buscaba
+-- `btrim` en minúsculas, cuando puede quedar como `TRIM(BOTH FROM …)`; y
+-- recortaba con `substring(... from 'else...')`, cuando Postgres imprime las
+-- palabras clave en MAYÚSCULAS. La segunda devolvió NULL, que no es «no está»:
+-- es «no pregunté bien».
+--
+-- Ahora: `ilike`, que no distingue mayúsculas, y la definición entera, sin
+-- recortarla con un patrón que pueda volver a errar.
 
 select
-  -- 1. Lo que importa: ¿algún nombre sale con espacio al final?
-  --    0 = ninguno = el recorte está haciendo su trabajo.
+  -- 1 = la vista existe.
+  (select count(*) from pg_views
+    where schemaname = 'public' and viewname = 'ranking_publico')              as hay_vista,
+
+  -- 1 = la vista TIENE el recorte, se llame `btrim` o `TRIM`. Esto es lo que
+  --     zanja la duda: si es 1, la vista está bien y lo único roto era la
+  --     comprobación. Si es 0, hay que volver a correr `14-vistas.sql`.
+  (select count(*) from pg_views
+    where schemaname = 'public' and viewname = 'ranking_publico'
+      and definition ilike '%trim%')                                          as tiene_recorte,
+
+  -- Cuántos nombres salen hoy con espacio de más. Tiene que ser 0, pero con la
+  -- base todavía sin alumnas da 0 sin probar nada, y eso no es una respuesta.
   (select count(*) from ranking_publico where nombre <> btrim(nombre))        as nombres_con_espacio,
 
-  -- 2. Cuántos renglones hay. Si es 0, lo de arriba no prueba nada: no hay a
-  --    quién recortarle el nombre todavía.
-  (select count(*) from ranking_publico)                                      as renglones,
-
-  -- 3. Y cuántos de ésos son de alguien con UN SOLO nombre, que es el caso que
-  --    el recorte vino a arreglar. Si es 0, el defecto no se puede reproducir
-  --    hoy con los datos que hay.
-  (select count(*) from clientes
-    where activo and ranking_consentimiento in ('nombre','inicial')
-      and split_part(nombre, ' ', 2) = '')                                    as de_un_solo_nombre,
-
-  -- 4. Cómo quedó guardada la vista, para ver con qué nombre imprimió el
-  --    recorte. Si aquí aparece `btrim` o `TRIM`, la vista sí se reemplazó.
-  (select substring(definition from 'else[^,]*') from pg_views
-    where schemaname = 'public' and viewname = 'ranking_publico')             as asi_quedo_guardada;
+  -- La definición completa, sin patrones de por medio.
+  (select definition from pg_views
+    where schemaname = 'public' and viewname = 'ranking_publico')             as definicion;

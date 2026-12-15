@@ -119,20 +119,22 @@ Los cinco que faltan, en orden, con **una sola** tabla de comprobación al
 final. Se abre `supabase/correr-14-18.sql`, se copia entero y se pega en el
 SQL Editor. Debe salir una tabla de **16 renglones**.
 
-**Catorce tienen que decir `OK`.** Los otros dos pueden salir en `FALTA` sin
-que nada esté mal, y los dos lo dicen en su propio texto:
+**Quince tienen que decir `OK`.** El **16** es el único que puede salir en
+`FALTA` sin que nada esté mal: cuenta los instructores cuya nómina se migró, y
+si nunca se capturó un esquema de pago no hay nada que migrar. Lo dice en su
+propio texto.
 
-- el **16** cuenta los instructores cuya nómina se migró, y si nunca se
-  capturó un esquema de pago no hay nada que migrar;
-- el **2** cuenta los nombres del ranking que salen bien contra los que hay, y
-  sin nadie que haya dado su consentimiento todavía no hay ninguno que contar.
-
-La primera corrida (15-dic-2026) salió 15 de 16, con el 2 en `FALTA`. **No era
-la base: era la comprobación.** Buscaba la palabra `btrim` dentro del texto
-guardado de la vista, que es como Postgres *suele* imprimir un `trim(...)`;
-eso afirma algo sobre cómo Postgres imprime el SQL, no sobre lo que la vista
-hace. Se cambió por una que lee el resultado. Para diagnosticar el caso está
-`supabase/revisar-ranking.sql`, que es solo de lectura.
+La primera corrida (15-dic-2026) salió 15 de 16, con el **2** en `FALTA`. **No
+era la base: era la comprobación**, y vale la pena saber por qué, porque el
+error es fácil de repetir. Buscaba `btrim` dentro del texto guardado de la
+vista, que es como Postgres *suele* imprimir un `trim(...)` — pero puede
+guardarlo como `TRIM(BOTH FROM …)`, y `like` distingue mayúsculas. **Dar por
+hecho cómo imprime Postgres el SQL que guarda** es la trampa; se cayó en ella
+dos veces el mismo día, la segunda en el propio archivo de diagnóstico, con un
+`substring(... from 'else…')` que devolvió `NULL` porque Postgres escribe
+`ELSE` en mayúsculas. Ahora el renglón 2 usa `ilike`, que no distingue, y
+`supabase/revisar-ranking.sql` —solo lectura— enseña la definición completa
+sin patrones de por medio.
 
 **La fuente son los cinco archivos sueltos**, no ése: el de un solo pegado va
 sin comentarios, porque el SQL Editor solo enseña el resultado del ÚLTIMO
