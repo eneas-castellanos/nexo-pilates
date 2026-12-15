@@ -455,7 +455,59 @@ body.modo-cliente .main{max-width:920px;margin:0 auto;padding-top:30px}
 /* ===== Responsive móvil ===== */
 .hamb{display:none;background:var(--barra-boton);border:none;color:var(--barra-txt);font-size:20px;width:42px;height:38px;border-radius:10px;align-items:center;justify-content:center;flex-shrink:0}
 .hamb:active{background:var(--barra-activo)}
-@media(max-width:900px){
+/* La semana de siete días necesita 983px, y ni uno menos
+ *
+ * Las siete columnas piden 891px de contenido; con los 92 de relleno del área, eso
+ * es 983 de ventana. Por debajo no caben, y la semana se parte en dos columnas, que
+ * es como ya se veía en el teléfono.
+ *
+ * Vivía en el bloque de 900 junto con las reglas de teléfono, y eso dejaba un hueco
+ * entre 901 y 983: la barra ya era cabecera, pero la agenda seguía pidiendo siete
+ * columnas y se iba 92px de lado. El corte no es dónde empieza el teléfono: es
+ * dónde deja de caber una semana.
+ */
+@media(max-width:985px){
+  .agenda{grid-template-columns:1fr 1fr;gap:7px}
+}
+
+/* La barra lateral deja de ser columna donde el contenido ya no cabe
+ *
+ * El corte no es un número redondo, es el que midió la aplicación. Con la barra
+ * como columna de 236px, cada vista pide esto para no desbordar:
+ *
+ *   Agenda ~1265 · Cupones 1071 · Productos 1055 · Alumnos 1044 · el resto ≤1024
+ *
+ * LA BARRA ES COLUMNA SÓLO CUANDO LA SEMANA ENTERA CABE A SU LADO. Por debajo de
+ * eso estorba más de lo que ayuda y se vuelve la misma cabecera compacta con menú
+ * que ya existía para el teléfono.
+ *
+ * El número salió midiendo, no de una lista de tamaños de aparato, y costó dos
+ * intentos: el mínimo de la agenda NO es constante —al ensanchar, el texto de las
+ * tarjetas envuelve distinto y el mínimo se mueve—, así que 1219 medidos a 1014
+ * resultaron ser ~1265 medidos cerca del borde. Y una consulta de medios compara
+ * contra la VENTANA, que lleva encima la barra de desplazamiento. De ahí 1280.
+ *
+ * El precio: una laptop de 1280 clavados se queda con la cabecera en vez de la
+ * columna. Se eligió así porque en esta aplicación ver la semana completa vale más
+ * que ver el menú, y el menú está a un toque. La otra salida era dejar la columna y
+ * que la agenda se arrastrara de lado, pero un desplazamiento lateral que nada
+ * anuncia es justo lo que esta semana se quitó de las tablas.
+ *
+ * ESTO NO ES EL BLOQUE DE TELÉFONO, Y POR ESO VIVE APARTE. El de 900px cambia el
+ * CONTENIDO —la agenda a dos columnas, las cifras a dos, los títulos a 27px—, y eso
+ * en una tableta sería encoger una pantalla que cabe perfecta. Aquí se mueve sólo la
+ * NAVEGACIÓN: a 1024 la agenda sigue teniendo sus siete días y la tabla sus columnas.
+ *
+ * La tableta del mostrador mide 1024 y caía justo en medio: Agenda se iba 251px
+ * fuera de cuadro, Cupones 136, Productos 120 y Alumnos 109. Abajo de 901 nunca
+ * pasó, porque ahí la barra ya era cabecera, y arriba de 1220 tampoco, porque cabe.
+ * El hueco estaba en medio, que es donde está el aparato con el que se trabaja.
+ *
+ * Es el mismo patrón de siempre en una tableta táctil: cajón de navegación y la
+ * pantalla entera para el contenido. Un riel de iconos habría dejado la barra a la
+ * vista, pero los iconos se explican con un `title` que un dedo nunca ve.
+ */
+@media(max-width:1280px){
   .app{flex-direction:column}
   /* Barra superior compacta y fija */
   .sidebar{width:100%;height:auto;min-height:0;position:sticky;top:0;z-index:60;flex-direction:row;align-items:center;gap:10px;padding:8px 12px;overflow:visible;border-right:none;border-bottom:1px solid var(--barra-borde);box-shadow:0 3px 14px rgba(36,31,32,.14)}
@@ -475,6 +527,9 @@ body.modo-cliente .main{max-width:920px;margin:0 auto;padding-top:30px}
   .sidebar.abierto .nav-btn{display:flex;width:100%;padding:11px 13px;font-size:16.5px}
   .sidebar.abierto .nav-btn.active::before{left:-12px}
   .sidebar.abierto #syncEstado{display:block;width:100%;text-align:center}
+}
+
+@media(max-width:900px){
   /* Contenido */
   .main{padding:16px 14px 50px;max-width:100%}
   .page-title{font-size:27px}
@@ -482,7 +537,6 @@ body.modo-cliente .main{max-width:920px;margin:0 auto;padding-top:30px}
   .grid-4{grid-template-columns:repeat(2,1fr);gap:10px}
   .stat{padding:18px 15px 15px}
   .stat .num{font-size:32px}
-  .agenda{grid-template-columns:1fr 1fr;gap:7px}
   .card{padding:20px 16px;overflow-x:auto}
   .cal-mes{overflow-x:auto}
   .cal-grid,.cal-head{min-width:560px}
