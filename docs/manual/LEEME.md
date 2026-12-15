@@ -12,7 +12,11 @@ Los tres comparten los estilos: `guia.html` y `novedades.html` copian la cabecer
 `manual.html`. Si se cambia el diseño, hay que cambiarlo en los tres.
 
 `novedades.html` es un documento **con fecha**, no una lista viva: describe lo que entró el
-14-dic-2026. Lo que venga después va en otro documento con su propia fecha, no dentro de éste;
+14-dic-2026 — las nueve funciones de la mañana y las cinco de la tarde (nómina, reglas de un
+plan, eventos, calificaciones y cumpleaños), catorce en total, en quince secciones. Lo de la
+tarde se agregó **al mismo documento y no a uno nuevo** porque entró el mismo día: su alcance
+es «lo que entró el 14 de diciembre», y partirlo en dos habría hecho que ninguno de los dos
+fuera verdad por sí solo. Lo que venga después va en otro documento con su propia fecha, no dentro de éste;
 así cada uno sigue siendo verdad el día que se mandó. Lo que ya se dio por conocido se mueve
 al manual de uso.
 
@@ -43,7 +47,11 @@ Se hace con Chrome y no con una herramienta de PDF porque el manual usa **la tip
 paleta del manual de marca** —Cormorant y Montserrat, los seis tonos—, y eso se escribe en CSS.
 Las fuentes se bajan de Google Fonts al generar, así que hace falta internet.
 
-Las capturas de `novedades.html` llevan el prefijo `n-` para distinguirlas. Las de `img/`
+Las capturas de `novedades.html` llevan el prefijo `n-` para distinguirlas. Son **catorce**.
+Casi todas miden 780 × 488; `n-planes.jpg` es más alta (780 × 614) a propósito: el panel de
+reglas es largo y angosto, y en formato apaisado el texto quedaba ilegible. Se tomaron con el
+navegador integrado emulando un ancho **menor** que el real (1040 px en vez de 1440), porque
+así el modal ocupa más del cuadro y la letra se lee en el PDF. Las de `img/`
 salieron del **sandbox**, no de producción: los nombres y los montos son
 de la semilla de desarrollo. Es a propósito, para no publicar datos de alumnas reales en un
 documento que circula por WhatsApp. Si se vuelven a tomar, que sea del sandbox.

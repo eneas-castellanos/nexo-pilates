@@ -52,12 +52,15 @@ export default function Reportes() {
     <Demanda t={t} />
     <OcupacionTipo t={t} mes={mes} />
     <Frecuencia t={t} mes={mes} />
-    <Calidad t={t} mes={mes} />
     <div className="card"><Seccion n={14}>Asistencia por alumno — {MESES[m - 1]} {anio}</Seccion>
       <table><thead><tr><th>Alumno</th><th>Asistió</th><th>Faltó</th><th>% asistencia</th><th></th></tr></thead><tbody>
         {!ranking.length && <tr><td colSpan={5} className="vacio">Sin datos este mes</td></tr>}
         {ranking.map(x => { const tot = x.a + x.f, pct = tot ? Math.round(x.a / tot * 100) : 0; return <tr key={x.c.id}><td><b>{x.c.nombre}</b></td><td>{x.a}</td><td>{x.f ? <span className="chip rojo">{x.f}</span> : 0}</td><td>{pct}%</td><td><div className="barra"><i style={{ width: pct + "%" }} /></div></td></tr>; })}
       </tbody></table></div>
+    {/* La 15 va al final, después de la 14, porque en pantalla el orden es el
+        que manda: una sección numerada 15 encima de la 14 se lee como un
+        error del programa. */}
+    <Calidad t={t} mes={mes} />
   </>);
 }
 
