@@ -113,7 +113,7 @@ vista `conversion_pruebas`.
 
 ---
 
-## Lo único que falta por correr: `14-vistas.sql`
+## Lo que falta por correr (1 de 2): `14-vistas.sql`
 
 Un solo pegado en el **SQL Editor** de Supabase. Es `create or replace`, así que
 correrlo dos veces no hace nada nuevo y no puede romper nada.
@@ -127,6 +127,20 @@ conocida mientras se afirma que no la hay es el hábito que tuvo estas vistas
 sin conectar un día entero.
 
 Debe terminar diciendo `nombre recortado al día · 1`.
+
+## Lo que falta por correr (2 de 2): `15-planes.sql`
+
+El otro pegado que falta, también de un jalón. Añade once columnas a `paquetes`
+y la tabla `paquete_tipos`: las reglas de un plan —con cuánta anticipación
+reserva, qué clases cubre, a qué horas y qué días sirve, cuántas reservas deja
+apartadas, con cuánto plazo se cancela y cuándo arranca la vigencia—.
+
+**Correrlo no cambia nada por sí solo.** Todas las columnas nacen nulas y nulo
+significa «sin regla», así que los cinco paquetes del catálogo siguen
+comportándose igual que hoy. Las reglas aparecen una por una, cuando alguien las
+teclea en *Estudio → Paquetes de Clases → Reglas del plan*.
+
+Debe terminar diciendo `reglas del plan listas · 11 · 1 · 2`.
 
 ## Paso 5 — Lo de la Etapa 4 · **ya no aplica (14-dic-2026)**
 

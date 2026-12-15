@@ -40,6 +40,27 @@ Lista viva. Se actualiza al cerrar cada punto (fecha entre paréntesis = cuándo
   **Falta, y lo hace Eneas**: desplegar la Edge Function `supabase/functions/invitar` (Supabase → Edge Functions → Deploy a new function → pegar el archivo; no necesita variables). Mientras no esté, el botón de invitar da 404.
   **Lo que queda abierto**: el texto del mensaje no es configurable todavía —está en `invitaciones.js`—; si el estudio quiere redactarlo a su manera, va donde el reglamento, que es configuración y no código.
 
+- [x] **Las reglas de un plan — hechas el 15-dic-2026.** Bloque B 05, 06, 07, 08, 09, 10 y 15:
+  apertura de reservas por anticipación, restringir el paquete a ciertos tipos de clase, vigencia
+  que arranca en la primera reserva, topes de reserva, paquete de horario valle, plazo de
+  cancelación por paquete y plan con fecha de inicio fija para todos.
+  **Siete pendientes que eran uno**: son propiedades de un plan, no siete reglas sueltas, y por eso
+  viven en `paquetes` (once columnas) y en `paquete_tipos`.
+  **TODO NULO = EL COMPORTAMIENTO DE SIEMPRE**, que es lo que permite encenderlo en un estudio que
+  ya opera; es la primera comprobación de `npm run prueba:planes` (49 en total).
+  **Dónde se preguntan**: en `q.compraActiva(t, cid, costo, clase)`, que es donde se decide con qué
+  paquete se paga. Un plan que no cubre la clase no puede pagarla; bloquear más arriba dejaría el
+  crédito descontado del paquete equivocado.
+  **El portal bloquea, recepción avisa** — el mismo reparto que en cancelar. El motivo se enseña
+  tal cual (`q.porQueNoAlcanza`): un «no se puede» a secas acaba en una llamada a recepción.
+  Se configuran en *Estudio → Paquetes de Clases → Reglas del plan*, marcado beta.
+  **Falta correr `supabase/15-planes.sql`** (no cambia nada por sí solo: todo nace nulo).
+
+- [ ] **Lo que queda del bloque B: cuatro puntos.** 04 suscripción con cobro recurrente (el campo
+  `paquetes.tipo` ya existe; falta el cobro), 11 nómina con modelos que se suman y bonos,
+  12 regalo de cumpleaños automático, 13 eventos como objeto del sistema, 14 calificación de la
+  clase por la alumna. Ninguno depende de los otros.
+
 - [x] **Las vistas públicas ya se leen — encontrado y arreglado el 14-dic-2026, al publicar.**
   `ranking_publico`, `equipos_marcador`, `profesores_publico`, `alumnos_de_mis_clases` y
   `conversion_pruebas` estaban creadas, con sus `grant`, y la aplicación no leía ninguna: el
