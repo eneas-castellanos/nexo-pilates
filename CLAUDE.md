@@ -97,6 +97,7 @@ src/
     tema.js          paleta del manual y derivación de los 6 temas de color (ver DESIGN.md)
     modulos.js       los 21 módulos del menú: fuente única de la barra lateral y de la tabla `modulos`
     llaves.js        la llave primaria de cada tabla y la lista de las 32 (fuente única, con prueba)
+    vistas.js        las cinco vistas públicas: la lista que el adaptador trae, y cómo las deriva el sandbox
     remoto.js        el adaptador de Supabase: carga paginada, cola de escritura en orden, errores en español
     invitaciones.js  el número, el correo y el texto de una invitación (puro, con prueba propia)
     almacen.js       store reactivo (useSyncExternalStore) con las 33 tablas en snake_case. Dos motores: sandbox (semilla + localStorage) y Supabase (todo en la base, nada en el navegador)
@@ -129,6 +130,8 @@ supabase/
   11-bloqueos.sql      las camas fuera de servicio por mantenimiento o falla (después del 10)
   12-comunidad.sql     la vista del ranking que sí se puede ver, y los equipos que concursan (después del 11)
   13-captacion.sql     por dónde llegó cada quien, qué clase de plan es y la clase de prueba (después del 12)
+  14-vistas.sql        el nombre corto del ranking, sin el espacio de más (después del 13)
+  15-planes.sql        las reglas de un plan: anticipación, topes, horario, cancelación e inicio (después del 14)
   functions/invitar/   Edge Function que crea la cuenta y devuelve el enlace; la llave secreta vive ahí y no sale
   05-auth.sql        Etapa 4: el rol `kiosko`, `perfiles.nombre`, el perfil que nace al invitar y los 21 módulos (la parte 1 corre sola)
   06-cuentas.sql     asigna los perfiles de los cuatro admins y del kiosko, por correo, después de crear las cuentas en el panel
@@ -140,6 +143,7 @@ pruebas/
   qr.mjs               `npm run prueba:qr`: estructura y huella del generador de QR
   invitaciones.mjs     `npm run prueba:invitaciones`: los formatos de teléfono que la gente dicta de verdad
   comunidad.mjs        `npm run prueba:comunidad`: la racha, el ranking, las banderas, los equipos y la conversión
+  vistas.mjs           `npm run prueba:vistas`: lee los `create view` del SQL y falla si la derivación del sandbox se separa
   llaves.mjs           `npm run prueba:llaves`: las llaves primarias del adaptador contra el esquema real
   columnas.mjs         `npm run prueba:columnas`: que lo que api.js escribe exista como columna
 docs/

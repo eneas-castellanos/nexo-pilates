@@ -113,6 +113,21 @@ vista `conversion_pruebas`.
 
 ---
 
+## Lo único que falta por correr: `14-vistas.sql`
+
+Un solo pegado en el **SQL Editor** de Supabase. Es `create or replace`, así que
+correrlo dos veces no hace nada nuevo y no puede romper nada.
+
+Arregla un detalle que destapó `npm run prueba:vistas`: el nombre corto del
+ranking dejaba un espacio al final para alguien de **un solo nombre** («Ana »
+en vez de «Ana»). No se ve en pantalla, porque HTML colapsa el espacio. Se
+arregla porque el sandbox deriva esa misma vista con `nombreCorto()`, que sí
+recorta, y la prueba afirma que las dos coinciden; dejar una diferencia
+conocida mientras se afirma que no la hay es el hábito que tuvo estas vistas
+sin conectar un día entero.
+
+Debe terminar diciendo `nombre recortado al día · 1`.
+
 ## Paso 5 — Lo de la Etapa 4 · **ya no aplica (14-dic-2026)**
 
 **Comprobado y cerrado**: el verificador devolvió los cuatro roles, `perfiles.nombre` y los

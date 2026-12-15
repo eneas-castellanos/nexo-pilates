@@ -40,24 +40,25 @@ Lista viva. Se actualiza al cerrar cada punto (fecha entre paréntesis = cuándo
   **Falta, y lo hace Eneas**: desplegar la Edge Function `supabase/functions/invitar` (Supabase → Edge Functions → Deploy a new function → pegar el archivo; no necesita variables). Mientras no esté, el botón de invitar da 404.
   **Lo que queda abierto**: el texto del mensaje no es configurable todavía —está en `invitaciones.js`—; si el estudio quiere redactarlo a su manera, va donde el reglamento, que es configuración y no código.
 
-- [ ] **Las vistas públicas existen en la base pero la app nunca las lee — encontrado el 14-dic-2026, al publicar.**
+- [x] **Las vistas públicas ya se leen — encontrado y arreglado el 14-dic-2026, al publicar.**
   `ranking_publico`, `equipos_marcador`, `profesores_publico`, `alumnos_de_mis_clases` y
-  `conversion_pruebas` están creadas y con sus `grant`, pero **ninguna está en `LLAVES`**, y el
-  adaptador carga exactamente `TABLAS = Object.keys(LLAVES)`. O sea: se crearon y no se
-  conectaron. `ranking_publico` solo aparece en un comentario de `consultas.js`.
-  **Qué pasa hoy**: nada, y por eso es peligroso. Los cinco que tienen cuenta son los cuatro
-  administradores y el kiosko, y la RLS deja que un admin lea `clientes` entera, así que el
-  ranking del escritorio sale bien. **El día que entre la primera alumna**, su ranking va a
-  mostrar una sola persona: ella. El sandbox lo pinta bien porque ahí no hay RLS —la advertencia
-  estaba escrita en este mismo archivo y aun así pasó—.
-  **Cómo se arregla**: que el adaptador cargue las vistas además de las tablas. No es meterlas a
-  `LLAVES` sin más: `LLAVES` dice por qué columna se actualiza y borra, y **una vista no se
-  escribe**. Van en una lista aparte, de solo lectura, que `remoto.js` traiga al entrar y que
-  `almacen.js` exponga como cualquier otra colección; en el sandbox se derivan de las tablas que
-  ya hay, para que la paridad se sostenga.
-  **Ojo con el nombre**: la vista entrega `nombre` ya recortado y la foto ya quitada. Si la
-  pantalla siguiera leyendo `t.clientes` para el ranking, el apellido viajaría igual al navegador
-  de otra persona, que es justo lo que el consentimiento promete que no pasa.
+  `conversion_pruebas` estaban creadas, con sus `grant`, y la aplicación no leía ninguna: el
+  adaptador carga `TABLAS = Object.keys(LLAVES)` y ahí no estaban. No se notaba porque los cinco
+  con cuenta son los cuatro admins y el kiosko, y a un admin la RLS le abre `clientes` entera.
+  El día que entrara la primera alumna, su ranking habría tenido un renglón: ella.
+  **Cómo quedó**: `src/datos/vistas.js` con la lista `VISTAS` —**aparte de `LLAVES`**, porque esa
+  dice por qué columna se escribe y una vista no se escribe—; `remoto.js` las trae en el mismo
+  viaje que las tablas y la cola **se niega** a mandarles una escritura, con un aviso que dice
+  qué pantalla está escribiendo donde no debe; `almacen.js` las deriva en el sandbox, guardadas
+  y no recalculadas al leer, porque `useSyncExternalStore` compara por identidad.
+  **El criterio del sandbox, escrito a propósito**: reproduce las **columnas** de cada vista
+  —eso atrapa a un JSX leyendo un campo que no va a existir— y **no** los renglones, que los
+  decide la RLS (`alumnos_de_mis_clases` filtra por `auth.uid()`). Esa parte la prueban
+  `supabase/04-pruebas-rls.sql`. Creer que el sandbox cubría las dos cosas fue el error.
+  **`npm run prueba:vistas`** lee los `create view` del SQL de verdad y falla si las columnas y
+  la derivación se separan. Destapó que el nombre corto dejaba un espacio al final para alguien
+  de un solo nombre; lo recorta `supabase/14-vistas.sql`.
+  **Falta correr `supabase/14-vistas.sql`** (es `create or replace`, inofensivo repetirlo).
 
 - [x] **Etapa 5 · Publicada el 14-dic-2026.** El sitio corre contra Postgres. Comprobado en `https://nexopfhub.netlify.app`: el bundle publicado es idéntico byte por byte al que se probó en local, no lleva los usuarios del sandbox, el único token que viaja declara rol `anon` (la llave publicable) y `localStorage` no tiene ninguna clave del estudio. El pie del login dice «conectado al estudio».
   **Lo que queda abierto de esta etapa**: el refresco es cada minuto, no tiempo real; la Edge Function `invitar` sigue sin desplegar (da 404), así que el botón de invitar no funciona todavía.
