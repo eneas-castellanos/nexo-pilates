@@ -178,6 +178,16 @@ tr:hover td{background:var(--arena-sutil)}
    Recuadro y no píldora, a propósito: los .chip dicen cómo va algo, este dice desde cuándo existe. */
 .beta{display:inline-flex;align-items:center;flex-shrink:0;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.9px;padding:1.5px 5px;border-radius:4px;background:var(--ambar-bg);color:var(--ambar);border:1px solid currentColor;line-height:1.35;vertical-align:middle;position:relative;top:-1px}
 .beta-fila{margin-bottom:6px}
+/* El beta dentro de la barra lateral.
+   No puede usar `--ambar` sobre `--ambar-bg` como en el resto: esos dos están
+   calculados contra el lienzo, y la barra puede ser clara u oscura según el
+   tono que se elija en Sistema → Colores. Aquí toma `currentColor`, que ya es
+   el texto de la barra, así que contrasta por construcción en las 84
+   combinaciones sin añadir un color nuevo que haya que comprobar.
+   Va empujado a la derecha para que los nombres de los módulos sigan
+   alineados entre sí: con el recuadro pegado al texto, el renglón marcado se
+   leería más largo que los demás. */
+.sidebar .beta{background:transparent;color:inherit;opacity:.72;margin-left:auto}
 /* Palomita con su etiqueta al lado. Nació en Egresos («ya se pagó») y la usa
    también el configurador del reglamento, así que el nombre dice la forma y no
    el caso. */

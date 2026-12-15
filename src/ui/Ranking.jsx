@@ -14,18 +14,24 @@ import Icono from "./Icono.jsx";
  * desanima.
  *
  * `publico` es quién está mirando. Sin él, el estudio ve a todas con su nombre,
- * porque lo necesita para operar. Con él —el portal de la alumna— solo entran
- * quienes consintieron, con el nombre que cada una eligió y sin la racha.
+ * porque lo necesita para operar, y elige el periodo con una fecha (`desde`).
+ * Con él —el portal de la alumna— la lista sale de la vista `ranking_publico`
+ * y el periodo es una de sus tres columnas (`periodo`): solo entran quienes
+ * consintieron, con el nombre que cada una eligió y sin la racha.
  * Quien mira se ve siempre a sí misma, decida lo que decida: lo que se
  * consiente es que te vean las demás, no que te veas tú.
  */
-export default function Ranking({ desde, tope = 10, yo = null, publico = false }) {
+export default function Ranking({ desde, periodo = "mes", tope = 10, yo = null, publico = false }) {
   const t = useAlmacen();
-  const base = q.rankingComunidad(t, desde, publico);
-  const falto = publico && yo && !base.some(f => f.c.id === yo);
-  const filas = falto
-    ? q.rankingComunidad(t, desde).filter(f => f.c.id === yo).concat(base).sort((a, b) => a.pos - b.pos)
-    : base;
+  /* Dos caminos, y la diferencia **no es de pantalla, es de permisos**.
+     El estudio arma el suyo con las tablas, porque la RLS le abre `clientes`
+     entera y necesita verlo completo para operar: es el responsable del
+     tratamiento. La alumna lo recibe de la vista `ranking_publico`, que es lo
+     único que le deja ver a las demás sin abrirle la tabla; con las tablas, su
+     ranking tendría un solo renglón.
+     El periodo también cambia: el estudio elige entre cuatro —incluidos 90
+     días— y la vista entrega tres, que son los tres que el portal ofrece. */
+  const filas = publico ? q.rankingPublico(t, periodo, yo) : q.rankingComunidad(t, desde);
   if (!filas.length) return <div className="vacio">{publico
     ? "Todavía nadie ha dicho que quiere aparecer en el ranking. En cuanto alguien lo haga, lo vas a ver aquí."
     : "Nadie ha asistido a clase en este periodo todavía. El ranking se arma solo con las asistencias que recepción va marcando."}</div>;

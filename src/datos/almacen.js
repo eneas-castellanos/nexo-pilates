@@ -3,6 +3,7 @@
 // para que el adaptador de Supabase (Etapa 5) devuelva exactamente las mismas formas.
 import { useSyncExternalStore } from "react";
 import { TABLAS, LLAVES, llaveDe } from "./llaves.js";
+import { VISTAS, derivar } from "./vistas.js";
 import * as remoto from "./remoto.js";
 import { semilla } from "./semilla.js";
 import { MODULOS } from "./modulos.js";
@@ -13,7 +14,10 @@ import { hoyStr } from "../utiles.js";
 export { TABLAS } from "./llaves.js";
 const CLAVE = "nexoPilatesSandboxV2";
 
-function vacio() { const t = {}; TABLAS.forEach(n => { t[n] = []; }); return t; }
+/* Las vistas entran aquí también: así `t.ranking_publico` es una lista vacía
+   y nunca `undefined`, y una pantalla que la lea antes de que cargue no se
+   rompe —se ve vacía, que es la verdad en ese momento—. */
+function vacio() { const t = {}; [...TABLAS, ...VISTAS].forEach(n => { t[n] = []; }); return t; }
 
 /* Los datos guardados antes de que existiera la credencial no traen `qr_token`.
    Se les pone uno al cargar, para que el QR de recepción sirva sin reiniciar
@@ -67,6 +71,20 @@ function cargar() {
 export const ES_LOCAL = (import.meta.env.VITE_MODO || "local") !== "supabase";
 
 let tablas = ES_LOCAL ? cargar() : vacio();
+
+/* La instantánea que leen las pantallas.
+ *
+ * Contra Supabase es `tablas` tal cual: las vistas vienen calculadas por
+ * Postgres, que es el único que sabe qué renglones le tocan a quien entró.
+ * En el sandbox no hay quien las calcule, así que se derivan de las tablas.
+ *
+ * **Se guarda, no se calcula al leer.** `useAlmacen` usa
+ * `useSyncExternalStore`, que compara la instantánea por identidad: derivar en
+ * cada lectura devolvería un objeto nuevo cada vez y React re-renderizaría sin
+ * parar. Se recalcula solo cuando algo cambió. */
+let instantanea = tablas;
+function recalcular() { instantanea = ES_LOCAL ? { ...tablas, ...derivar(tablas) } : tablas; }
+recalcular();
 let estado = ES_LOCAL
   ? { cargando: false, listo: true, error: null, negadas: [], pendientes: 0, aviso: null }
   : { cargando: false, listo: false, error: null, negadas: [], pendientes: 0, aviso: null };
@@ -77,7 +95,7 @@ function persistir() {
   if (!ES_LOCAL) return;   // en producción el navegador no guarda datos del negocio
   try { localStorage.setItem(CLAVE, JSON.stringify({ tablas, guardado: Date.now() })); } catch { /* sin espacio o modo privado */ }
 }
-function notificar() { persistir(); oyentes.forEach(fn => fn()); }
+function notificar() { recalcular(); persistir(); oyentes.forEach(fn => fn()); }
 function cambiarEstado(cambios) { estado = { ...estado, ...cambios }; oyentes.forEach(fn => fn()); }
 
 /* Cuando una escritura no entra, la verdad está en el servidor y no aquí: se
@@ -93,14 +111,17 @@ remoto.alCambiarPendientes(n => cambiarEstado({ pendientes: n }));
 async function recargar() {
   const { tablas: t, negadas, rotas } = await remoto.cargarTodo();
   tablas = { ...vacio(), ...t };
+  recalcular();
   cambiarEstado({ cargando: false, listo: true, negadas, error: rotas.length ? rotas.join(" · ") : null });
 }
 
 export const almacen = {
-  get() { return tablas; },
+  get() { return instantanea; },
   estado() { return estado; },
-  tabla(n) { return tablas[n] || []; },
-  buscar(n, id) { const k = LLAVES[n] || "id"; return (tablas[n] || []).find(f => f[k] === id) || null; },
+  // Leen de la instantánea, no de `tablas`: así `tabla("ranking_publico")`
+  // devuelve lo mismo que ve una pantalla, en los dos motores.
+  tabla(n) { return instantanea[n] || []; },
+  buscar(n, id) { const k = LLAVES[n] || "id"; return (instantanea[n] || []).find(f => f[k] === id) || null; },
 
   /** Trae el estudio. Se llama al entrar, cuando ya hay sesión: sin ella la
    *  RLS no devuelve absolutamente nada, y con razón. */
@@ -115,6 +136,7 @@ export const almacen = {
     if (ES_LOCAL) return;
     remoto.vaciarCola();
     tablas = vacio();
+    recalcular();
     cambiarEstado({ cargando: false, listo: false, negadas: [], error: null, pendientes: 0, aviso: null });
   },
   /** Vuelve a traerlo todo: cada tanto, y al volver a la pestaña. Así se ve lo

@@ -30,6 +30,7 @@
  * peor que decir la verdad, que es que ese cambio no se guardó.
  */
 import { LLAVES, TABLAS } from "./llaves.js";
+import { VISTAS, esVista } from "./vistas.js";
 
 const cliente = async () => (await import("../services/supabase.js")).supabase;
 
@@ -60,7 +61,11 @@ async function traerTabla(sb, tabla) {
  */
 export async function cargarTodo() {
   const sb = await cliente();
-  const res = await Promise.all(TABLAS.map(t => traerTabla(sb, t)));
+  /* Las vistas van en el mismo viaje que las tablas.
+     No son un extra: `ranking_publico` es lo ÚNICO que le deja a una alumna
+     ver a las demás, porque la RLS solo le abre su propia fila de `clientes`.
+     Sin ellas el portal se ve bien y miente, que es el peor modo de fallar. */
+  const res = await Promise.all([...TABLAS, ...VISTAS].map(t => traerTabla(sb, t)));
 
   const tablas = {};
   const negadas = [];
@@ -86,6 +91,17 @@ export function alCambiarPendientes(fn) { alCambiarCola = fn; }
 export const pendientes = () => cola.length;
 
 export function encolar(op) {
+  /* Una vista no se escribe.
+     Postgres rechazaría el insert, pero el aviso llegaría tarde y envuelto en
+     un error del servidor. Aquí se ve en el momento y se dice qué hacer: si
+     algo quiso guardar en `ranking_publico`, el error no es la cola, es que
+     esa pantalla está escribiendo donde no debe. Se avisa y no se manda, en
+     vez de callar: una escritura que desaparece en silencio es exactamente lo
+     que este archivo existe para evitar. */
+  if (esVista(op.tabla)) {
+    console.error("Nexo: se intentó escribir en la vista «" + op.tabla + "», que es de solo lectura. La escritura se descartó; hay que escribir en la tabla de origen.");
+    return;
+  }
   cola.push(op);
   if (alCambiarCola) alCambiarCola(cola.length);
   bombear();

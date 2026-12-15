@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { useSesion } from "../../auth/sesion.jsx";
 import { useAlmacen } from "../../datos/almacen.js";
-import { puedeVer } from "../../datos/consultas.js";
+import { puedeVer, moduloEnBeta } from "../../datos/consultas.js";
 import { GRUPOS, MODULOS_SISTEMA } from "../../datos/modulos.js";
 import Icono from "../../ui/Icono.jsx";
+import Beta from "../../ui/Beta.jsx";
 
 /* El menú sale de `src/datos/modulos.js`, que es la misma lista con la que se
    siembra la tabla `modulos` de la base. Así la pantalla de accesos no puede
@@ -36,7 +37,12 @@ export default function Layout({ vista, irA, totalAlertas, onVistaAlumnos, child
     setAbierto(false); irA(v);
   }
   const btn = (id, contenido) => <button key={id} className={"nav-btn" + (vista === id ? " active" : "")} onClick={() => nav(id)}>{contenido}</button>;
-  const nav2 = (id, tx, ico) => btn(id, <><Icono n={ico} /> {tx}</>);
+  /* El distintivo de un módulo entero sale de `modulos.en_beta`, el mismo dato
+     que decide quién lo ve, y no de una marca escrita aquí: si fueran dos
+     cosas, el menú podría decir «beta» de algo que ya dejó de serlo. Hasta hoy
+     la barra no lo pintaba nunca, así que un módulo en beta se veía igual que
+     cualquier otro justo donde más se mira. */
+  const nav2 = (id, tx, ico) => btn(id, <><Icono n={ico} /> {tx}{moduloEnBeta(tablas, id) && <Beta />}</>);
 
   return (
     <div className="app">

@@ -153,7 +153,6 @@ function MiComunidad({ cliente: c }) {
   const r = q.rachaDe(t, c.id);
   const ins = q.insigniasDe(t, c.id);
   const ganadas = ins.filter(i => i.ganada).length;
-  const mes = hoyStr().slice(0, 7) + "-01";
   // Quien no ha decidido no ve el ranking de las demás: pedirles su nombre a
   // ellas y no dar el tuyo no es un trato parejo, y la pregunta se vuelve una
   // decisión de verdad en vez de un trámite que se salta.
@@ -193,7 +192,7 @@ function MiComunidad({ cliente: c }) {
         ? <div className="vacio" style={{ marginBottom: 0 }}>
             Para ver a las demás primero hay que decidir si tú quieres aparecer. Es la pregunta de aquí arriba.
           </div>
-        : <Ranking desde={mes} tope={5} yo={c.id} publico />}
+        : <Ranking periodo="mes" tope={5} yo={c.id} publico />}
 
       <MiPrivacidadRanking cliente={c} />
     </div>

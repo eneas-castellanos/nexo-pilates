@@ -799,6 +799,69 @@ export function consentimientoRanking(t) {
 
 /* `publico` cambia quién lo mira: el estudio ve a todas, una alumna solo a
    quien consintió, y con el nombre que esa persona eligió. */
+/** Las posiciones, con empates compartidos: dos de 12 clases son las dos
+ *  primeras y la siguiente es la tercera. Lo contrario inventa una diferencia
+ *  que no existe. */
+function posiciones(filas) {
+  let pos = 0, prev = null;
+  filas.forEach((f, i) => {
+    if (prev === null || f.asistencias !== prev) { pos = i + 1; prev = f.asistencias; }
+    f.pos = pos;
+  });
+  return filas;
+}
+
+/** La columna de la vista que corresponde a cada periodo. */
+const COL_PERIODO = { mes: "asistencias_mes", anio: "asistencias_anio", todo: "asistencias_total" };
+
+/** Mis asistencias en el periodo, contadas de mis propias reservas.
+ *  Contra Postgres funciona porque la RLS sí me deja leer lo mío. */
+function misAsistencias(t, cid, periodo) {
+  const hoy = hoyStr();
+  const desde = periodo === "todo" ? null : periodo === "anio" ? hoy.slice(0, 4) + "-01-01" : hoy.slice(0, 7) + "-01";
+  const porClase = new Map(t.clases.map(c => [c.id, c]));
+  return t.reservas.filter(r => {
+    if (r.cliente_id !== cid || r.estado !== "asistio") return false;
+    const cl = porClase.get(r.clase_id);
+    return !!cl && (!desde || cl.fecha >= desde);
+  }).length;
+}
+
+/**
+ * El ranking que ve una alumna. **Sale de la vista `ranking_publico`**, no de
+ * `clientes`.
+ *
+ * No es un detalle de implementación. La RLS deja que una alumna lea solo su
+ * propia fila de `clientes` y solo sus propias reservas: armar esto con las
+ * tablas le daría un ranking de una persona, ella. El sandbox no lo delata,
+ * porque ahí no hay RLS —y eso fue justo lo que pasó: la vista se creó el
+ * 14-dic-2026 y la aplicación no la leyó hasta el día siguiente—.
+ *
+ * El nombre viene ya recortado y la foto ya quitada **desde la vista**. Si el
+ * recorte se hiciera aquí, el apellido habría viajado al navegador de otra
+ * persona, que es exactamente lo que el consentimiento promete que no pasa.
+ *
+ * `yo` siempre se ve a sí misma, decida lo que decida: lo que se consiente es
+ * que te vean las demás, no que te veas tú. Su posición se calcula contra la
+ * vista y no contra una lista de un renglón, o saldría siempre primera.
+ */
+export function rankingPublico(t, periodo = "mes", yo = null) {
+  const col = COL_PERIODO[periodo] || COL_PERIODO.mes;
+  const filas = (t.ranking_publico || [])
+    .filter(v => v[col] > 0)
+    .map(v => ({ c: { id: v.id, nombre: v.nombre, foto_path: v.foto_path }, asistencias: v[col], racha: null }))
+    .sort((a, b) => b.asistencias - a.asistencias || a.c.nombre.localeCompare(b.c.nombre));
+  posiciones(filas);
+  if (!yo || filas.some(f => f.c.id === yo)) return filas;
+
+  const mias = misAsistencias(t, yo, periodo);
+  if (!mias) return filas;
+  const c = cliente(t, yo);
+  const mio = { c: c || { id: yo, nombre: "Tú", foto_path: null }, asistencias: mias, racha: null,
+    pos: filas.filter(f => f.asistencias > mias).length + 1 };
+  return filas.concat(mio).sort((a, b) => a.pos - b.pos || b.asistencias - a.asistencias);
+}
+
 export function rankingComunidad(t, desde = null, publico = false) {
   const porClase = new Map(t.clases.map(c => [c.id, c]));
   const cuenta = new Map();
@@ -823,12 +886,7 @@ export function rankingComunidad(t, desde = null, publico = false) {
     .filter(Boolean)
     .sort((a, b) => b.asistencias - a.asistencias || b.racha - a.racha || a.c.nombre.localeCompare(b.c.nombre));
 
-  let pos = 0, prev = null;
-  filas.forEach((f, i) => {
-    if (prev === null || f.asistencias !== prev) { pos = i + 1; prev = f.asistencias; }
-    f.pos = pos;
-  });
-  return filas;
+  return posiciones(filas);
 }
 
 /**
