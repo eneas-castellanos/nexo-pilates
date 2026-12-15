@@ -41,7 +41,8 @@ pueden probar nada juntas y la misma persona no se encuentra a sí misma al camb
 
 **Lo que desbloquea esto**: Etapa 2 (esquema) → 3 (RLS probada) → 4 (Auth) → 5 (adaptador).
 **Las cinco etapas están hechas (14-dic-2026)**, y los SQL de diciembre —del 07 al 13— corridos
-y comprobados contra la base con `supabase/verificar-pendientes.sql`: 25 de 25 en OK. Lo que
+y comprobados contra la base con `supabase/verificar-pendientes.sql`: 25 de 25 en OK. **Del 14 al
+18, corridos y comprobados el 15-dic-2026** con `supabase/correr-14-18.sql`: 16 de 16. Lo que
 queda del backend no es esquema, son dos cosas del panel: el *Site URL* de Authentication y
 desplegar la Edge Function `invitar`. Ver `docs/PENDIENTES.md`, que lleva el estado al día.
 

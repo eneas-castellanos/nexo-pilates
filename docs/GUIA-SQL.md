@@ -136,6 +136,12 @@ dos veces el mismo día, la segunda en el propio archivo de diagnóstico, con un
 `supabase/revisar-ranking.sql` —solo lectura— enseña la definición completa
 sin patrones de por medio.
 
+**Comprobado el 15-dic-2026**: `tiene_recorte = 1`, `nombres_con_espacio = 0`.
+La vista siempre estuvo bien. La definición guardada empieza con
+`SELECT c.id, CASE c.ranking_consentimiento WHEN 'nombre'::text THEN …`, y
+esas mayúsculas son justo lo que hacía imposible que los dos patrones
+encontraran nada. **Con las cinco corridas, los 16 renglones quedan en `OK`.**
+
 **La fuente son los cinco archivos sueltos**, no ése: el de un solo pegado va
 sin comentarios, porque el SQL Editor solo enseña el resultado del ÚLTIMO
 `select` de todo lo pegado y los de en medio no se verían. Para entender qué

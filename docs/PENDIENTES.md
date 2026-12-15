@@ -54,7 +54,7 @@ Lista viva. Se actualiza al cerrar cada punto (fecha entre paréntesis = cuándo
   **El portal bloquea, recepción avisa** — el mismo reparto que en cancelar. El motivo se enseña
   tal cual (`q.porQueNoAlcanza`): un «no se puede» a secas acaba en una llamada a recepción.
   Se configuran en *Estudio → Paquetes de Clases → Reglas del plan*, marcado beta.
-  **Falta correr `supabase/15-planes.sql`** (no cambia nada por sí solo: todo nace nulo).
+  `supabase/15-planes.sql` **corrido y comprobado el 15-dic-2026**.
 
 - [x] **Los cuatro últimos del bloque B — hechos el 15-dic-2026.** Con esto el bloque B queda
   cerrado salvo el 04.
@@ -64,8 +64,8 @@ Lista viva. Se actualiza al cerrar cada punto (fecha entre paréntesis = cuándo
     suman —fijo, por clase, por asistente y % del ingreso—, porque «fijo más por asistente» no es
     una tercera opción, es la suma de dos. El cálculo salió a `q.nominaDe()`, que devuelve el
     **desglose** además del total. Los bonos son tabla aparte (`profesor_bonos`): un bono es de un
-    mes y lleva su porqué. **Falta correr `supabase/16-nomina.sql`**, el único de los cinco que
-    mueve datos: copia `pago_tipo`/`pago_monto` a las columnas nuevas.
+    mes y lleva su porqué. `supabase/16-nomina.sql` **corrido el 15-dic-2026**; era el único de los cinco
+    que movía datos, y no había nómina capturada que migrar.
   - **12 · El regalo de cumpleaños.** No necesitó esquema: la fecha de nacimiento y
     `cupones.solo_cumple` ya existían y no estaban unidas. Ahora la alumna lo ve en su portal sin
     que nadie se acuerde de mandarle un WhatsApp. Se deriva, así que desactivar el cupón lo quita
@@ -75,10 +75,10 @@ Lista viva. Se actualiza al cerrar cada punto (fecha entre paréntesis = cuándo
     *Estudio → Eventos*, porque un evento no es una clase: se paga aparte, puede no tener
     instructor y puede traer gente de fuera, que se apunta por nombre sin darla de alta como
     alumna. Su dinero va en su propio renglón del P&L, y solo lo cobrado.
-    **Falta correr `supabase/18-eventos.sql`.**
+    `supabase/18-eventos.sql` **corrido el 15-dic-2026**.
   - **14 · Cómo estuvo la clase.** Cuelga de la reserva, no de la clase. El promedio necesita
     tres: con una o dos, quién la escribió se adivina. El estudio ve nombres y comentarios; el
-    instructor, solo su promedio. **Falta correr `supabase/17-calificaciones.sql`.**
+    instructor, solo su promedio. `supabase/17-calificaciones.sql` **corrido el 15-dic-2026**.
 
   58 comprobaciones en `npm run prueba:bloqueb`, y las nueve pruebas del repo pasan.
 
@@ -105,7 +105,7 @@ Lista viva. Se actualiza al cerrar cada punto (fecha entre paréntesis = cuándo
   **`npm run prueba:vistas`** lee los `create view` del SQL de verdad y falla si las columnas y
   la derivación se separan. Destapó que el nombre corto dejaba un espacio al final para alguien
   de un solo nombre; lo recorta `supabase/14-vistas.sql`.
-  **Falta correr `supabase/14-vistas.sql`** (es `create or replace`, inofensivo repetirlo).
+  `supabase/14-vistas.sql` **corrido y comprobado el 15-dic-2026**: la vista trae el recorte.
 
 - [x] **Etapa 5 · Publicada el 14-dic-2026.** El sitio corre contra Postgres. Comprobado en `https://nexopfhub.netlify.app`: el bundle publicado es idéntico byte por byte al que se probó en local, no lleva los usuarios del sandbox, el único token que viaja declara rol `anon` (la llave publicable) y `localStorage` no tiene ninguna clave del estudio. El pie del login dice «conectado al estudio».
   **Lo que queda abierto de esta etapa**: el refresco es cada minuto, no tiempo real; la Edge Function `invitar` sigue sin desplegar (da 404), así que el botón de invitar no funciona todavía.
