@@ -344,6 +344,8 @@ body.modo-cliente .main{max-width:920px;margin:0 auto;padding-top:30px}
 /* Sala / mapa de lugares */
 /* Plano del estudio — instalaciones fijas: 10 camas de reformer (5 por lado) y 10 estaciones + instructor.
    Cada lugar se coloca por coordenada en metros (datos/estudio.js) escalada a px, no por rejilla. */
+/* La caja que mide: un bloque que vale lo que su sitio, no lo que su contenido. */
+.plano-caja{min-width:0}
 .plano{position:relative;border:1.5px solid var(--linea-fuerte);border-radius:12px;background:var(--arena-sutil);flex-shrink:0}
 .plano.mini{border-radius:8px;background:var(--crema)}
 .pasillo{position:absolute;top:6px;bottom:6px;border-left:1.5px dashed var(--linea-fuerte);border-right:1.5px dashed var(--linea-fuerte);display:flex;align-items:center;justify-content:center}
@@ -396,6 +398,24 @@ body.modo-cliente .main{max-width:920px;margin:0 auto;padding-top:30px}
 .area-cab span{font-size:12px;color:var(--gris)}
 .area-nota{font-size:11.5px;color:var(--gris);max-width:420px;line-height:1.35}
 .mapa-scroll{overflow-x:auto;padding-bottom:6px}
+/* El plano en una pantalla angosta
+ *
+ * Un plano se encoge entero, no se arrastra de lado: lo que se viene a ver es el
+ * salón COMPLETO de un vistazo, y media sala no contesta «¿dónde me siento?».
+ * Por eso aquí no hay `overflow-x`, que es lo que sí le toca a una tabla.
+ *
+ * Tres cosas lo sacaban de la tarjeta, y solo la primera era el ancho del dibujo:
+ * el área medía lo que su renglón de texto más largo (`flex-shrink:0` y sin base,
+ * o sea max-content: 397px donde había 313), y al envolverse la segunda conservaba
+ * el filete vertical que la separaba de la primera, 21px que la empujaban fuera.
+ * Envuelta, ese filete ya no separa dos columnas: separa dos renglones, y por eso
+ * se acuesta. */
+@media(max-width:700px){
+  .plano-estudio{gap:20px}
+  .plano-estudio .area{flex:1 1 100%;min-width:0}
+  .plano-estudio .area+.area{border-left:none;padding-left:0;
+    border-top:3px solid var(--linea-fuerte);padding-top:20px}
+}
 /* POS */
 .pos{display:grid;grid-template-columns:1fr 350px;gap:18px;align-items:start}
 .pos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}

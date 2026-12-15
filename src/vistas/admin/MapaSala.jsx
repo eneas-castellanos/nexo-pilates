@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef, useState } from "react";
 import { useAlmacen } from "../../datos/almacen.js";
 import * as q from "../../datos/consultas.js";
 import { fmtFecha, hm } from "../../utiles.js";
@@ -12,6 +13,31 @@ const ANCHO_MINI = 180; // ancho de la vista en miniatura
 
 const nombreCorto = cl => { if (!cl) return ""; const p = cl.nombre.trim().split(/\s+/); return p[0] + (p[1] ? " " + p[1][0] + "." : ""); };
 const escalaDe = (sala, mini, ancho) => (ancho || (mini ? ANCHO_MINI : ANCHO_PX)) / ((sala.plano || {}).ancho || 1);
+
+/**
+ * Cuánto ancho hay de verdad donde va el plano.
+ *
+ * El ancho de arriba es el que se QUIERE, no el que hay: 420 en el modal, 330 en
+ * las áreas del estudio. En una pantalla de 375 lo que queda dentro de la tarjeta
+ * son 313, y el dibujo se salía por el lado derecho con sus camas 6 a 10 cortadas.
+ *
+ * Se mide y se encoge, nunca se agranda: en el escritorio sobra sitio, así que el
+ * mínimo sigue siendo el ancho pedido y el plano se ve exactamente igual que antes.
+ */
+function useAnchoDisponible(activo) {
+  const caja = useRef(null);
+  const [medido, setMedido] = useState(null);
+  useLayoutEffect(() => {
+    const el = caja.current;
+    if (!activo || !el || typeof ResizeObserver === "undefined") return;
+    const mide = () => { const w = el.clientWidth; if (w > 40) setMedido(w); };
+    mide();
+    const ro = new ResizeObserver(mide);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [activo]);
+  return [caja, medido];
+}
 
 /** Un lugar del plano: cama del reformer o estación del área funcional. */
 function Lugar({ t, forma, p, ocupanteId, onElegir, onCaido, mini }) {
@@ -103,17 +129,21 @@ function Lugar({ t, forma, p, ocupanteId, onElegir, onCaido, mini }) {
  */
 export function PlanoSala({ sala, ocupados = {}, onElegir, onCaido, mini, ancho }) {
   const t = useAlmacen();
+  const [caja, medido] = useAnchoDisponible(!mini);
   if (!sala) return null;
   const pl = sala.plano || {};
-  const esc = escalaDe(sala, mini, ancho);
+  const quiere = ancho || (mini ? ANCHO_MINI : ANCHO_PX);
+  const esc = escalaDe(sala, mini, medido ? Math.min(quiere, medido) : quiere);
   const forma = sala.tipo === "reformer" ? "cama" : "estacion";
   return (
-    <div className={"plano" + (mini ? " mini" : "")} style={{ width: pl.ancho * esc, height: pl.alto * esc }}>
-      {pl.pasillo && <div className="pasillo" style={{ left: pl.pasillo.x * esc, width: pl.pasillo.w * esc }}>{!mini && <span>Pasillo</span>}</div>}
-      {(sala.posiciones || []).map(p => (
-        <Lugar key={p.inst ? "inst" : p.n} t={t} forma={forma} mini={mini} onElegir={onElegir} onCaido={onCaido}
-          p={{ ...p, esc, sala_id: sala.id }} ocupanteId={ocupados[String(p.n)]} />
-      ))}
+    <div className="plano-caja" ref={caja}>
+      <div className={"plano" + (mini ? " mini" : "")} style={{ width: pl.ancho * esc, height: pl.alto * esc }}>
+        {pl.pasillo && <div className="pasillo" style={{ left: pl.pasillo.x * esc, width: pl.pasillo.w * esc }}>{!mini && <span>Pasillo</span>}</div>}
+        {(sala.posiciones || []).map(p => (
+          <Lugar key={p.inst ? "inst" : p.n} t={t} forma={forma} mini={mini} onElegir={onElegir} onCaido={onCaido}
+            p={{ ...p, esc, sala_id: sala.id }} ocupanteId={ocupados[String(p.n)]} />
+        ))}
+      </div>
     </div>
   );
 }
