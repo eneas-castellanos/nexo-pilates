@@ -37,8 +37,10 @@ const err = (error, extra) => ({ ok: false, error, ...extra });
 /* ---- Paquetes: consumo de clase (activa el paquete pendiente al primer uso) ----
    `costo` son los créditos que cuesta esa clase según su tipo: con todos los
    tipos en 1 esto descuenta uno, como siempre. */
-function consumirClase(clienteId, costo = 1) {
-  const ca = q.compraActiva(t(), clienteId, costo);
+function consumirClase(clienteId, costo = 1, clase = null) {
+  // `clase` deja que las reglas del plan decidan si ESTE paquete puede pagarla
+  // (ver `q.planPermite`). Sin ella, el comportamiento es el de siempre.
+  const ca = q.compraActiva(t(), clienteId, costo, clase);
   if (!ca) return null;
   const cambios = {};
   let aviso = "";
@@ -144,14 +146,20 @@ export function preRegistrar(claseId, clienteId, lugar = null) {
   const ex = q.reservasDe(tb, claseId).find(r => r.cliente_id === clienteId);
   if (ex && ex.estado !== "cancelada") return err("Ya está en la clase");
   const costo = q.costoDeClase(tb, cl);
-  const cons = consumirClase(clienteId, costo);
+  const cons = consumirClase(clienteId, costo, cl);
   const compraId = cons ? cons.compra.id : null;
   if (ex) almacen.actualizar("reservas", ex.id, { estado: "prereg", compra_id: compraId, lugar, cancelada_ts: null, cancelada_por: null });
   else almacen.insertar("reservas", { id: uuid(), clase_id: claseId, cliente_id: clienteId, invitado_id: null, compra_id: compraId, estado: "prereg", lugar, confirmada_ts: null, cancelada_ts: null, cancelada_por: null, creado_en: ahora() });
-  // Recepción puede agendar sin paquete (lo hace hoy); el aviso dice por qué.
+  /* Recepción puede agendar sin paquete (lo hace hoy); el aviso dice por qué.
+     Una regla del plan **tampoco la detiene**: es el mismo reparto que en
+     cancelar, donde el mostrador puede devolver aunque el plazo haya pasado.
+     Quien está frente a la alumna decide, y la pantalla le dice qué está
+     decidiendo; el portal, donde no hay nadie que decida, sí bloquea. */
+  const porElPlan = cons ? null : q.porQueNoAlcanza(tb, clienteId, costo, cl);
   const aviso = cons ? cons.aviso
-    : q.comprasDe(tb, clienteId).some(q.esVigenteCompra) ? " · su paquete no alcanza para esta clase (" + costo + " " + q.unidad(tb, costo) + ")"
-      : " · sin paquete activo";
+    : porElPlan ? " · " + porElPlan + " — la clase queda sin pagar"
+      : q.comprasDe(tb, clienteId).some(q.esVigenteCompra) ? " · su paquete no alcanza para esta clase (" + costo + " " + q.unidad(tb, costo) + ")"
+        : " · sin paquete activo";
   return ok((lugar ? "Lugar " + lugar + " reservado" : "Pre-registro listo") + " — confirmar hasta " + q.config(tb).min_confirma + " min antes" + aviso);
 }
 export function agendarInvitado(claseId, invitadoId, lugar = null) {
@@ -176,7 +184,7 @@ export function subirDeEspera(claseId, clienteId) {
   const tb = t(); const cl = almacen.buscar("clases", claseId);
   if (q.activos(tb, claseId).length >= cl.capacidad) return err("La clase sigue llena");
   almacen.eliminarDonde("lista_espera", e => e.clase_id === claseId && e.cliente_id === clienteId);
-  const cons = consumirClase(clienteId, q.costoDeClase(tb, cl));
+  const cons = consumirClase(clienteId, q.costoDeClase(tb, cl), cl);
   const lug = q.primerLugarLibre(t(), cl);
   const ex = q.reservasDe(tb, claseId).find(r => r.cliente_id === clienteId);
   const datos = { estado: "reservada", compra_id: cons ? cons.compra.id : null, confirmada_ts: ahora(), lugar: lug };
@@ -389,8 +397,15 @@ export function venderPaquete({ cliente_id, paquete_id, tipoInicio = "hoy", fech
   let cu = null, desc = 0;
   if (limpio(cupon)) { const r = q.cuponPorCodigo(tb, cupon, cliente_id); if (r.err) return err("Cupón no aplicado: " + r.err); cu = r.cu; desc = q.descuentoDe(cu, Number(p.precio)); }
   const precio = Math.round((Number(p.precio) - desc) * 100) / 100;
-  const pendiente = tipoInicio === "alUso";
-  const inicio = tipoInicio === "fecha" ? (fechaInicio || hoyStr()) : hoyStr();
+  /* La fecha fija del plan manda sobre lo que se eligió en la pantalla: es la
+     única de las tres reglas de inicio que trata de todos juntos —el reto de
+     enero empieza el día 4, y quien empiece el 9 no está en el mismo reto—.
+     Se resuelve aquí y no solo en el selector porque la pantalla no es lo
+     único que vende: un importe de respaldo o el POS entran por el mismo lado. */
+  const regla = q.inicioDelPlan(tb, p.id);
+  const modo = regla.manda ? regla.modo : tipoInicio;
+  const pendiente = modo === "alUso";
+  const inicio = modo === "fecha" ? (regla.manda ? regla.fecha : (fechaInicio || hoyStr())) : hoyStr();
   // Que una compra sea de prueba se deriva del tipo del paquete, no se teclea:
   // así nadie tiene que acordarse de marcarla y el número de conversión no
   // depende de que a alguien se le olvide.
@@ -401,7 +416,10 @@ export function venderPaquete({ cliente_id, paquete_id, tipoInicio = "hoy", fech
   const pago = parseFloat(pagoInicial) || 0;
   if (pago > 0) almacen.insertar("pagos", { id: uuid(), compra_id: compra.id, fecha: hoyStr(), monto: Math.min(pago, precio), metodo, creado_en: ahora() });
   if (cu) registrarUsoCupon(cu, cliente_id, desc, "Venta paquete");
-  return ok("Paquete vendido " + p.nombre + (pendiente ? " · se activará al primer uso" : "") + (desc > 0 ? " · cupón −$" + desc.toLocaleString("es-MX") : ""), { id: compra.id });
+  const comoEmpieza = pendiente ? " · se activará al primer uso"
+    : regla.manda ? " · empieza el " + fmtFecha(inicio) + ", como todo el plan"
+      : modo === "fecha" ? " · empieza el " + fmtFecha(inicio) : "";
+  return ok("Paquete vendido " + p.nombre + comoEmpieza + (desc > 0 ? " · cupón −$" + desc.toLocaleString("es-MX") : ""), { id: compra.id });
 }
 export function registrarPago(compraId, monto, metodo) {
   const m = parseFloat(monto); if (!m || m <= 0) return err("Monto inválido");
@@ -498,6 +516,12 @@ export function reservarComoAlumno(claseId, clienteId, lugar = null) {
   if (cr.restantes <= 0) return err("Sin créditos: realiza tu pago en recepción");
   // Una clase se paga de un solo paquete: no se juntan los créditos de dos.
   if (cr.porPaquete < costo) return err("Esta clase cuesta " + costo + " créditos y tu paquete con más saldo tiene " + cr.porPaquete + ". Pasa a recepción para completarlo.");
+  /* Las reglas del plan, con su motivo. Aquí **sí** se bloquea: del otro lado
+     de esta pantalla no hay nadie del estudio que pueda decidir una excepción,
+     y apartar un lugar que el plan no paga deja a la alumna creyendo que tiene
+     clase. El motivo se enseña tal cual: un «no se puede» a secas termina en
+     una llamada a recepción, que es el trabajo que esto venía a quitar. */
+  { const m = q.porQueNoAlcanza(tb, clienteId, costo, c); if (m) return err(m); }
   if (minsPara(c) <= 0) return err("Esta clase ya comenzó");
   if (q.activos(tb, claseId).some(r => r.cliente_id === clienteId)) return err("Ya estás en esta clase");
   if (q.esperaDe(tb, claseId).some(e => e.cliente_id === clienteId)) return err("Ya estás en la lista de espera");
@@ -520,14 +544,14 @@ export function cancelarComoAlumno(reservaId) {
   /* El plazo del estudio decide si el crédito vuelve. Se resuelve ANTES de
      tocar la lista de espera: esa promoción consume el crédito de OTRA compra,
      la de quien entra, y las dos no se deben cruzar. */
-  const aTiempo = q.devuelveAlCancelar(tb, c);
+  const aTiempo = q.devuelveAlCancelar(tb, c, r);
   const devuelve = aTiempo && q.creditoDevolvible(tb, r);
   almacen.actualizar("reservas", reservaId, { estado: "cancelada", cancelada_ts: ahora(), cancelada_por: "alumno", lugar: null, credito_devuelto: devuelve });
   if (devuelve) devolverClase(r.compra_id, q.costoDeClase(tb, c));
   const sig = q.esperaDe(t(), c.id)[0];
   if (sig) {
     almacen.eliminarDonde("lista_espera", e => e.id === sig.id);
-    const cons = consumirClase(sig.cliente_id, q.costoDeClase(t(), c));
+    const cons = consumirClase(sig.cliente_id, q.costoDeClase(t(), c), c);
     almacen.insertar("reservas", { id: uuid(), clase_id: c.id, cliente_id: sig.cliente_id, invitado_id: null, compra_id: cons ? cons.compra.id : null, estado: "prereg", lugar: q.primerLugarLibre(t(), c), confirmada_ts: null, cancelada_ts: null, cancelada_por: null, creado_en: ahora() });
   }
   if (devuelve) return ok("Clase cancelada a tiempo — " + textoCredito(tb, c) + " de vuelta en tu paquete");
@@ -611,14 +635,61 @@ export function borrarTipoClase(id) {
 }
 
 /* ---- Paquetes (catálogo) ---- */
+/* Un número de regla, o nulo. **Vacío es nulo y nulo es «sin regla»**, que es
+   la pieza que hace que todo esto se pueda encender en un estudio que ya
+   opera: borrar el campo apaga la regla, no la pone en cero —y en estas
+   columnas un cero significaría «ninguna reserva», o sea un plan inservible. */
+const reglaNum = v => { const n = parseInt(v); return Number.isFinite(n) && n > 0 ? n : null; };
+const reglaHora = v => (v && /^\d{2}:\d{2}/.test(v) ? v.slice(0, 5) : null);
+
 export function guardarPaquete(id, d) {
   if (!limpio(d.nombre)) return err("Nombre obligatorio");
   // El centinela 999 manda sobre el tipo: marcar mal un paquete de 10 clases
   // como «ilimitado» no lo vuelve ilimitado, y eso protege a quien vende.
   const clases = parseInt(d.clases) || 1;
   const tipo = clases >= 999 ? "ilimitado" : (d.tipo && d.tipo !== "ilimitado" ? d.tipo : "paquete");
-  const fila = { nombre: d.nombre.trim(), clases, tipo, precio: parseFloat(d.precio) || 0, vigencia_dias: parseInt(d.vigencia_dias) || 30, congelamiento_dias: parseInt(d.congelamiento_dias) || 0 };
-  if (id) almacen.actualizar("paquetes", id, fila); else almacen.insertar("paquetes", { id: uuid(), activo: true, ...fila });
+
+  /* Las reglas del plan. Se validan aquí y no solo en la pantalla, porque la
+     pantalla no es lo único que escribe —un importe de respaldo entra por el
+     mismo lado—, y porque los mismos `check` están en 15-planes.sql: lo que
+     Postgres rechazaría con un error en inglés, aquí se dice en español. */
+  const hora_desde = reglaHora(d.hora_desde), hora_hasta = reglaHora(d.hora_hasta);
+  if (hora_desde && hora_hasta && hora_hasta <= hora_desde)
+    return err("La ventana de horario está al revés: «de " + hora_desde + " a " + hora_hasta + "» no se cumple nunca, y el plan no serviría para ninguna clase.");
+  const cancela_modo = ["heredar", "libre", "propio"].includes(d.cancela_modo) ? d.cancela_modo : "heredar";
+  if (cancela_modo === "propio" && reglaNum(d.min_cancela) === null && parseInt(d.min_cancela) !== 0)
+    return err("Elegiste un plazo de cancelación propio: teclea de cuántos minutos, o cambia a «el del estudio».");
+  const inicio_modo = ["compra", "uso", "fija"].includes(d.inicio_modo) ? d.inicio_modo : "compra";
+  if (inicio_modo === "fija" && !d.fecha_inicio_fija)
+    return err("Elegiste una fecha de inicio fija para todos: teclea cuál.");
+  const dias = Array.isArray(d.dias_semana) ? d.dias_semana.map(Number).filter(x => x >= 1 && x <= 7).sort() : [];
+
+  const fila = {
+    nombre: d.nombre.trim(), clases, tipo, precio: parseFloat(d.precio) || 0,
+    vigencia_dias: parseInt(d.vigencia_dias) || 30, congelamiento_dias: parseInt(d.congelamiento_dias) || 0,
+    dias_anticipacion: reglaNum(d.dias_anticipacion),
+    max_dia: reglaNum(d.max_dia), max_semana: reglaNum(d.max_semana), max_activas: reglaNum(d.max_activas),
+    hora_desde, hora_hasta,
+    // Los siete días es lo mismo que ninguna regla, y se guarda como ninguna:
+    // así la pantalla no acaba enseñando una restricción que no restringe.
+    dias_semana: dias.length && dias.length < 7 ? dias : null,
+    cancela_modo, min_cancela: cancela_modo === "propio" ? (parseInt(d.min_cancela) || 0) : null,
+    inicio_modo, fecha_inicio_fija: inicio_modo === "fija" ? d.fecha_inicio_fija : null,
+  };
+  const pid = id || uuid();
+  if (id) almacen.actualizar("paquetes", id, fila); else almacen.insertar("paquetes", { id: pid, activo: true, ...fila });
+
+  /* Qué tipos de clase cubre. **Sin filas = los cubre todos**, así que elegir
+     todos se guarda como ninguno: una lista completa y una lista vacía dicen
+     lo mismo, y guardar la completa dejaría el plan roto el día que nazca un
+     tipo de clase nuevo, que no estaría en ella. */
+  if (Array.isArray(d.tipos)) {
+    const todos = (t().tipos_clase || []).length;
+    const quiere = d.tipos.length === todos ? [] : d.tipos;
+    almacen.eliminarDonde("paquete_tipos", x => x.paquete_id === pid && !quiere.includes(x.tipo_id));
+    const ya = new Set((t().paquete_tipos || []).filter(x => x.paquete_id === pid).map(x => x.tipo_id));
+    quiere.filter(x => !ya.has(x)).forEach(tipo_id => almacen.insertar("paquete_tipos", { paquete_id: pid, tipo_id }));
+  }
   return ok("Paquete guardado");
 }
 export function borrarPaquete(id) { almacen.eliminar("paquetes", id); return ok("Paquete eliminado"); }

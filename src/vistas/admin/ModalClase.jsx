@@ -77,9 +77,14 @@ export default function ModalClase({ claseId }) {
     const r = pantalla.reserva;
     const persona = r.cliente_id ? q.cliente(t, r.cliente_id) : q.invitado(t, r.invitado_id);
     const quien = persona ? persona.nombre : "esta persona";
-    const plazo = parseInt(q.config(t).min_cancela) || 0;
+    /* El plazo sale del plan de ESTA reserva, no del estudio a secas: un plan
+       puede heredarlo, no tener ninguno o traer el suyo. Si la pantalla
+       siguiera leyendo `config`, propondría un botón y la app haría otra cosa,
+       que es exactamente lo que el configurador del reglamento vino a evitar. */
+    const plazo = q.plazoCancelacion(t, r);
+    const libre = plazo === "libre";
     const faltan = minsPara(c);
-    const aTiempo = q.devuelveAlCancelar(t, c);
+    const aTiempo = q.devuelveAlCancelar(t, c, r);
     const conPaquete = q.creditoDevolvible(t, r);
     const costo = q.costoDeClase(t, c);
     const credito = costo + " " + q.unidad(t, costo);
@@ -96,11 +101,13 @@ export default function ModalClase({ claseId }) {
           ? (r.compra_id
             ? "Su paquete es ilimitado: no gastó crédito al reservar, así que no hay nada que devolverle."
             : "Esta reserva no se pagó con un paquete, así que no hay crédito que devolver.")
-          : plazo === 0
-            ? <>El estudio <b>no devuelve el crédito al cancelar</b>: no hay plazo configurado. Se cambia en <i>Respaldo → Reglas del estudio</i>.</>
-            : aTiempo
-              ? <>Cancela <b>dentro del plazo</b> de {enPalabras(plazo)}, así que su paquete recupera {credito}.</>
-              : <>Cancela <b>fuera del plazo</b> de {enPalabras(plazo)}, así que pierde {credito}. Si hubo un acuerdo, puedes devolver el crédito de todas formas.</>}
+          : libre
+            ? <>Su plan <b>cancela sin plazo</b>: su paquete recupera {credito} sin importar cuándo cancele.</>
+            : plazo === 0
+              ? <>El estudio <b>no devuelve el crédito al cancelar</b>: no hay plazo configurado. Se cambia en <i>Respaldo → Reglas del estudio</i>.</>
+              : aTiempo
+                ? <>Cancela <b>dentro del plazo</b> de {enPalabras(plazo)}, así que su paquete recupera {credito}.</>
+                : <>Cancela <b>fuera del plazo</b> de {enPalabras(plazo)}, así que pierde {credito}. Si hubo un acuerdo, puedes devolver el crédito de todas formas.</>}
       </p>
       <div className="pie">
         <button className="btn ghost" onClick={() => setPantalla(null)}>Mejor no</button>

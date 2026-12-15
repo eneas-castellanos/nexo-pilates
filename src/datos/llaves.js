@@ -25,6 +25,7 @@ export const LLAVES = {
   reservas: "id",
   lista_espera: "id",
   paquetes: "id",
+  paquete_tipos: ["paquete_id", "tipo_id"],
   compras: "id",
   pagos: "id",
   productos: "id",

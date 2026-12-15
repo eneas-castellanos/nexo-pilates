@@ -48,8 +48,12 @@ export default function PortalAlumno() {
     // El aviso dice lo que de verdad va a pasar con el crédito, no la política
     // en abstracto: cancelar a tiempo y cancelar tarde ya no cuestan lo mismo.
     const cl = t.clases.find(x => x.id === r.clase_id);
-    const plazo = parseInt(q.config(t).min_cancela) || 0;
-    const aviso = q.devuelveAlCancelar(t, cl)
+    // El plazo es el de SU plan: puede heredar el del estudio, no tener
+    // ninguno o traer el suyo propio.
+    const plazo = q.plazoCancelacion(t, r);
+    const aviso = plazo === "libre"
+      ? "Tu plan deja cancelar sin plazo: tu clase vuelve a tu paquete. ¿Cancelar?"
+      : q.devuelveAlCancelar(t, cl, r)
       ? "Cancelas dentro del plazo de " + enPalabras(plazo) + ", así que tu clase vuelve a tu paquete. ¿Cancelar?"
       : plazo > 0
         ? "El plazo para cancelar sin perder la clase es de " + enPalabras(plazo) + " y ya pasó: al cancelar, la clase se descuenta de tu paquete. ¿Cancelar?"

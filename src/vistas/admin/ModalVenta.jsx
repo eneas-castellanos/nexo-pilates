@@ -21,6 +21,10 @@ export default function ModalVenta({ clienteId }) {
   const set = (k, v) => setF(x => ({ ...x, [k]: v }));
   if (!c) return null;
   const p = paquetes.find(x => x.id === f.paquete_id);
+  /* La regla de inicio del plan. La fecha fija manda: el selector se bloquea y
+     dice por qué, en vez de aceptar algo que `venderPaquete` va a ignorar. */
+  const regla = q.inicioDelPlan(t, f.paquete_id);
+  const inicioEfectivo = regla.manda ? regla.modo : f.tipoInicio;
   const restantes = actual ? (actual.clases_total >= 999 ? "∞" : actual.clases_total - actual.clases_usadas) : 0;
 
   function previsualizar() {
@@ -40,11 +44,20 @@ export default function ModalVenta({ clienteId }) {
       <h3>Vender paquete a {c.nombre}</h3>
       {actual && <p style={{ fontSize: 12.5, background: "var(--azul-bg)", borderRadius: 8, padding: "8px 10px", marginBottom: 12 }}><Icono n="info" /> Aún tiene <b>{restantes} {q.unidad(t, Number(restantes) || 2)}</b> {q.esPendiente(actual) ? "pendientes de activar" : "vigentes hasta " + fmtFecha(actual.fecha_vence)} de su {actual.nombre_paquete}. Sugerencia: vende el nuevo con inicio <b>"Al primer uso"</b> para que su vigencia no corra en vano.</p>}
       <div className="fila">
-        <div><label>Paquete</label><select value={f.paquete_id} onChange={e => { set("paquete_id", e.target.value); setCuponInfo(null); }}>{paquetes.map(x => <option key={x.id} value={x.id}>{x.nombre} — {fmtDinero(x.precio)}</option>)}</select></div>
-        <div><label>Inicio de vigencia</label><select value={f.tipoInicio} onChange={e => set("tipoInicio", e.target.value)}>
+        <div><label>Paquete</label><select value={f.paquete_id} onChange={e => {
+          const id = e.target.value;
+          // Un plan que arranca con el primer uso lo propone solo, para que
+          // quien cobra no tenga que acordarse de cada plan.
+          const r = q.inicioDelPlan(t, id);
+          setF(x => ({ ...x, paquete_id: id, ...(r.modo && !r.manda ? { tipoInicio: r.modo } : {}) }));
+          setCuponInfo(null);
+        }}>{paquetes.map(x => <option key={x.id} value={x.id}>{x.nombre} — {fmtDinero(x.precio)}</option>)}</select></div>
+        <div><label>Inicio de vigencia</label><select value={inicioEfectivo} disabled={regla.manda} onChange={e => set("tipoInicio", e.target.value)}>
           <option value="alUso">Al primer uso (recomendado si tiene clases)</option><option value="hoy">Hoy</option><option value="fecha">Fecha específica…</option></select></div>
       </div>
-      {f.tipoInicio === "fecha" && <div className="fila uno"><div><label>Fecha de inicio</label><input type="date" value={f.fechaInicio} onChange={e => set("fechaInicio", e.target.value)} /></div></div>}
+      {regla.manda && <p style={{ fontSize: 12.5, color: "var(--gris)", marginTop: -6, marginBottom: 12 }}>
+        <Icono n="info" /> {regla.nombre} <b>empieza el {fmtFecha(regla.fecha)} para todos</b>, compre quien compre y cuando compre. Se cambia en <i>Ventas → Paquetes</i>.</p>}
+      {!regla.manda && f.tipoInicio === "fecha" && <div className="fila uno"><div><label>Fecha de inicio</label><input type="date" value={f.fechaInicio} onChange={e => set("fechaInicio", e.target.value)} /></div></div>}
       <div className="fila"><div><label>Cupón de descuento (opcional)</label><input value={f.cupon} style={{ textTransform: "uppercase" }} placeholder="Ej. NEXO100" onChange={e => { set("cupon", e.target.value); setCuponInfo(null); }} /></div>
         <div style={{ display: "flex", alignItems: "flex-end" }}><button type="button" className="btn sec" onClick={previsualizar}>Aplicar cupón</button></div></div>
       <div style={{ fontSize: 13, marginBottom: 10 }}>{cuponInfo && (cuponInfo.err ? <span className="chip rojo"><Icono n="prohibido" /> {cuponInfo.err}</span> : <><span className="chip ok"><Icono n="palomita" /> {cuponInfo.codigo}: −{fmtDinero(cuponInfo.desc)}</span> Precio final: <b>{fmtDinero(cuponInfo.final)}</b></>)}</div>

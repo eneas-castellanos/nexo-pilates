@@ -35,13 +35,20 @@ export function semilla() {
     { id: ID.tipo(5), categoria_id: ID.cat(2), nombre: "KettleBell Full Body", costo_creditos: 1 },
     { id: ID.tipo(6), categoria_id: ID.cat(2), nombre: "TRX", costo_creditos: 1 },
   ];
+  /* Las reglas del plan (15-planes.sql) nacen **todas nulas** a propósito:
+     así el estudio se comporta igual que antes de que existieran. Las dos que
+     el SQL declara `not null` llevan aquí su mismo default, para que un
+     paquete del sandbox y uno de Postgres digan lo mismo. */
+  const reglasBase = { cancela_modo: "heredar", inicio_modo: "compra" };
   const paquetes = [
-    { id: ID.paq(1), nombre: "Clase suelta", clases: 1, precio: 250, vigencia_dias: 15, congelamiento_dias: 0, tipo: "paquete", activo: true },
-    { id: ID.paq(2), nombre: "Paquete 4 clases", clases: 4, precio: 900, vigencia_dias: 30, congelamiento_dias: 0, tipo: "paquete", activo: true },
-    { id: ID.paq(5), nombre: "Clase de prueba", clases: 1, precio: 0, vigencia_dias: 7, congelamiento_dias: 0, tipo: "prueba", activo: true },
-    { id: ID.paq(3), nombre: "Paquete 8 clases", clases: 8, precio: 1600, vigencia_dias: 30, congelamiento_dias: 5, tipo: "paquete", activo: true },
-    { id: ID.paq(4), nombre: "Ilimitado mensual", clases: 999, precio: 2400, vigencia_dias: 30, congelamiento_dias: 7, tipo: "ilimitado", activo: true },
+    { id: ID.paq(1), nombre: "Clase suelta", clases: 1, precio: 250, vigencia_dias: 15, congelamiento_dias: 0, tipo: "paquete", activo: true, ...reglasBase },
+    { id: ID.paq(2), nombre: "Paquete 4 clases", clases: 4, precio: 900, vigencia_dias: 30, congelamiento_dias: 0, tipo: "paquete", activo: true, ...reglasBase },
+    { id: ID.paq(5), nombre: "Clase de prueba", clases: 1, precio: 0, vigencia_dias: 7, congelamiento_dias: 0, tipo: "prueba", activo: true, ...reglasBase },
+    { id: ID.paq(3), nombre: "Paquete 8 clases", clases: 8, precio: 1600, vigencia_dias: 30, congelamiento_dias: 5, tipo: "paquete", activo: true, ...reglasBase },
+    { id: ID.paq(4), nombre: "Ilimitado mensual", clases: 999, precio: 2400, vigencia_dias: 30, congelamiento_dias: 7, tipo: "ilimitado", activo: true, ...reglasBase },
   ];
+  // Sin filas = el plan cubre todos los tipos de clase. El estudio arranca así.
+  const paquete_tipos = [];
   // Las dos áreas del estudio son instalaciones fijas (ver datos/estudio.js)
   const salas = salasFijas();
   const acomodos = acomodosBase();
@@ -284,5 +291,5 @@ export function semilla() {
     preferencias: {}, creado_en: hoy,
   }));
 
-  return { negocios, compras_producto, politicas, categorias, tipos_clase, paquetes, salas, acomodos, lugares_bloqueados, equipos, equipo_miembros, profesores, clientes, clientes_clinico, clientes_zonas, clientes_alerta_salud, compras, pagos, clases, reservas, lista_espera, productos, ventas, egresos, cupones, cupon_usos: [], invitados, avisos, config, modulos, perfiles, perfiles_modulos: [], invitaciones: [], notificaciones_log: [] };
+  return { negocios, compras_producto, politicas, categorias, tipos_clase, paquetes, paquete_tipos, salas, acomodos, lugares_bloqueados, equipos, equipo_miembros, profesores, clientes, clientes_clinico, clientes_zonas, clientes_alerta_salud, compras, pagos, clases, reservas, lista_espera, productos, ventas, egresos, cupones, cupon_usos: [], invitados, avisos, config, modulos, perfiles, perfiles_modulos: [], invitaciones: [], notificaciones_log: [] };
 }

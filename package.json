@@ -16,6 +16,7 @@
     "prueba:invitaciones": "node pruebas/invitaciones.mjs",
     "prueba:comunidad": "node pruebas/comunidad.mjs",
     "prueba:vistas": "node pruebas/vistas.mjs",
+    "prueba:planes": "node pruebas/planes.mjs",
     "prueba:llaves": "node pruebas/llaves.mjs",
     "prueba:columnas": "node pruebas/columnas.mjs",
     "prod:supabase": "VITE_MODO=supabase vite build --mode produccion --outDir dist-supabase && vite preview --mode produccion --outDir dist-supabase --port 5190 --strictPort"

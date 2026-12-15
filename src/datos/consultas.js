@@ -1,5 +1,5 @@
 // Lecturas derivadas sobre el conjunto de tablas `t` (puras, sin efectos).
-import { hoyStr, fechaStr, deStr, claseYaPaso, minsPara, claseDT, sumarDias, enPalabras, esCumple } from "../utiles.js";
+import { hoyStr, fechaStr, deStr, claseYaPaso, minsPara, claseDT, sumarDias, enPalabras, esCumple, hm } from "../utiles.js";
 
 export const config = t => (t.config && t.config[0]) || { min_confirma: 5, min_instructor: 30, max_clases_invitado: 2, min_cancela: 0, politicas: "", tema: "alabastro", tema_acento: null, tema_barra: null };
 
@@ -21,10 +21,190 @@ export function creditoDevolvible(t, reserva) {
   return !!c && c.clases_total < 999;
 }
 
-export function devuelveAlCancelar(t, clase) {
-  const plazo = parseInt(config(t).min_cancela) || 0;
-  return plazo > 0 && minsPara(clase) >= plazo;
+export function devuelveAlCancelar(t, clase, reserva = null) {
+  const p = plazoCancelacion(t, reserva);
+  if (p === "libre") return true;          // el plan devuelve siempre
+  return p > 0 && minsPara(clase) >= p;
 }
+
+/* ============================================================
+   LAS REGLAS DE UN PLAN  ·  supabase/15-planes.sql
+   ------------------------------------------------------------
+   Siete pendientes del bloque B que no son siete cosas: son propiedades de un
+   plan. Cuándo abre a reservar, qué clases cubre, a qué horas sirve, cuántas
+   reservas deja tener vivas, con cuánta anticipación se cancela y cuándo
+   arranca su vigencia.
+
+   **TODO NULO = EL COMPORTAMIENTO DE SIEMPRE.** Un plan que nadie toque
+   reserva a cualquier hora, cualquier día, con la anticipación que sea y sin
+   topes, igual que antes de que esto existiera. Esa es la regla que permite
+   encender esto en un estudio que ya opera sin cambiarle nada, y por eso cada
+   comprobación de abajo empieza preguntando si la regla está puesta.
+   ============================================================ */
+
+/** El plan de una compra. Nulo si el plan se borró (`on delete set null`):
+ *  sin plan no hay reglas, que es el comportamiento de siempre. */
+export const planDe = (t, compra) => (compra && compra.paquete_id
+  ? (t.paquetes || []).find(p => p.id === compra.paquete_id) || null
+  : null);
+
+/** Los tipos de clase que cubre un plan. **Lista vacía = los cubre todos**,
+ *  igual que la ausencia de fila en `perfiles_modulos` para un módulo normal:
+ *  lo contrario obligaría a teclear los diez tipos en cada plan nuevo para que
+ *  siguiera sirviendo, y el primero que se olvidara dejaría un plan inútil. */
+export const tiposDelPlan = (t, paqueteId) =>
+  (t.paquete_tipos || []).filter(x => x.paquete_id === paqueteId).map(x => x.tipo_id);
+
+export const DIAS_SEMANA = [null, "lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"];
+
+/** 1 = lunes … 7 = domingo, igual que `date_part('isodow')` en Postgres.
+ *  El mediodía evita que el cambio de horario mueva la fecha un día. */
+export function isodow(fecha) {
+  const d = new Date(fecha + "T12:00:00").getDay();
+  return d === 0 ? 7 : d;
+}
+
+/**
+ * El plazo de cancelación que aplica a una reserva, en minutos.
+ *
+ * Tres estados y no un número, porque `min_cancela = 0` **ya significa** «no
+ * se devuelve nunca» en la configuración del estudio: un nulo no podría
+ * distinguir «hereda» de «nunca». Devuelve la cadena `"libre"` para el plan
+ * que devuelve siempre, que no es un plazo sino la ausencia de uno.
+ */
+export function plazoCancelacion(t, reserva) {
+  const base = parseInt(config(t).min_cancela) || 0;
+  if (!reserva || !reserva.compra_id) return base;
+  const compra = (t.compras || []).find(x => x.id === reserva.compra_id);
+  const p = planDe(t, compra);
+  if (!p || !p.cancela_modo || p.cancela_modo === "heredar") return base;
+  if (p.cancela_modo === "libre") return "libre";
+  return parseInt(p.min_cancela) || 0;
+}
+
+/** Las reservas vivas de alguien pagadas con un plan concreto.
+ *  Se cuenta **por plan y no por persona** a propósito: el tope es una
+ *  propiedad del plan, y contar todas las reservas haría que la regla de un
+ *  paquete restringiera en silencio al otro que la alumna también tiene. */
+function reservasDelPlan(t, clienteId, paqueteId) {
+  const suyas = new Set((t.compras || [])
+    .filter(c => c.cliente_id === clienteId && c.paquete_id === paqueteId).map(c => c.id));
+  return (t.reservas || []).filter(r =>
+    r.cliente_id === clienteId && suyas.has(r.compra_id)
+    && r.estado !== "cancelada" && r.estado !== "falta");
+}
+
+/**
+ * ¿Este plan puede pagar esta clase? Devuelve **null si sí**, o el motivo en
+ * español si no — pensado para enseñárselo a la alumna tal cual, porque un
+ * «no se puede» sin razón es lo que acaba en una llamada a recepción.
+ *
+ * `excluir` es la reserva que se está cambiando, para que al mover una reserva
+ * no cuente contra su propio tope.
+ */
+export function planPermite(t, compra, clase, clienteId, excluir = null) {
+  const p = planDe(t, compra);
+  if (!p || !clase) return null;   // sin plan, sin reglas
+
+  const tipos = tiposDelPlan(t, p.id);
+  if (tipos.length && !tipos.includes(clase.tipo_id))
+    return p.nombre + " no cubre " + nombreTipo(t, clase);
+
+  if (Array.isArray(p.dias_semana) && p.dias_semana.length && !p.dias_semana.includes(isodow(clase.fecha)))
+    return p.nombre + " solo sirve " + p.dias_semana.slice().sort().map(d => DIAS_SEMANA[d]).join(", ");
+
+  const h = hm(clase.hora);
+  if (p.hora_desde && h < hm(p.hora_desde))
+    return p.nombre + " abre a partir de las " + hm(p.hora_desde);
+  if (p.hora_hasta && h >= hm(p.hora_hasta))
+    return p.nombre + " solo sirve hasta las " + hm(p.hora_hasta);
+
+  if (p.dias_anticipacion != null) {
+    const dias = Math.round((deStr(clase.fecha) - deStr(hoyStr())) / 864e5);
+    if (dias > p.dias_anticipacion)
+      return "Con " + p.nombre + " se reserva con " + p.dias_anticipacion
+        + (p.dias_anticipacion === 1 ? " día" : " días") + " de anticipación: esta clase abre el "
+        + fmtDia(sumarDias(clase.fecha, -p.dias_anticipacion));
+  }
+
+  // Los topes. Se calculan sobre las reservas de ESTE plan (ver arriba).
+  const vivas = reservasDelPlan(t, clienteId, p.id).filter(r => r.id !== excluir);
+  const porClase = new Map((t.clases || []).map(c => [c.id, c]));
+  const fechaDe = r => { const c = porClase.get(r.clase_id); return c ? c.fecha : null; };
+
+  if (p.max_dia != null && vivas.filter(r => fechaDe(r) === clase.fecha).length >= p.max_dia)
+    return p.nombre + " deja " + p.max_dia + (p.max_dia === 1 ? " clase" : " clases") + " por día";
+
+  if (p.max_semana != null) {
+    const lunes = lunesDe(clase.fecha);
+    const enLaSemana = vivas.filter(r => { const f = fechaDe(r); return f && lunesDe(f) === lunes; }).length;
+    if (enLaSemana >= p.max_semana)
+      return p.nombre + " deja " + p.max_semana + (p.max_semana === 1 ? " clase" : " clases") + " por semana";
+  }
+
+  if (p.max_activas != null) {
+    const hoy = hoyStr();
+    const futuras = vivas.filter(r => { const f = fechaDe(r); return f && f >= hoy; }).length;
+    if (futuras >= p.max_activas)
+      return p.nombre + " deja " + p.max_activas + (p.max_activas === 1 ? " reserva" : " reservas")
+        + " apartadas a la vez: cancela una para apartar otra";
+  }
+  return null;
+}
+
+/**
+ * Las reglas que un plan tiene puestas, en frases cortas.
+ *
+ * Sirve para que la lista de paquetes enseñe de un vistazo cuáles están
+ * restringidos. Sin esto, un plan con cinco reglas y uno sin ninguna se ven
+ * idénticos en la tabla, y la única forma de saberlo es abrir cada uno.
+ */
+export function reglasDelPlan(t, p) {
+  if (!p) return [];
+  const r = [];
+  const tipos = tiposDelPlan(t, p.id);
+  if (tipos.length) r.push("solo " + tipos.map(id => { const x = tipoClase(t, id); return x ? x.nombre : "?"; }).join(", "));
+  if (p.hora_desde || p.hora_hasta)
+    r.push((p.hora_desde ? "de " + hm(p.hora_desde) : "hasta") + (p.hora_hasta ? " a " + hm(p.hora_hasta) : " en adelante"));
+  if (Array.isArray(p.dias_semana) && p.dias_semana.length)
+    r.push(p.dias_semana.slice().sort().map(d => DIAS_SEMANA[d].slice(0, 3)).join(" "));
+  if (p.dias_anticipacion != null) r.push("reserva con " + p.dias_anticipacion + (p.dias_anticipacion === 1 ? " día" : " días"));
+  if (p.max_dia != null) r.push(p.max_dia + "/día");
+  if (p.max_semana != null) r.push(p.max_semana + "/semana");
+  if (p.max_activas != null) r.push(p.max_activas + " apartadas");
+  if (p.cancela_modo === "libre") r.push("cancela sin plazo");
+  if (p.cancela_modo === "propio") r.push("cancela con " + enPalabras(parseInt(p.min_cancela) || 0));
+  if (p.inicio_modo === "uso") r.push("empieza al primer uso");
+  if (p.inicio_modo === "fija" && p.fecha_inicio_fija) r.push("empieza el " + fmtDia(p.fecha_inicio_fija) + " para todos");
+  return r;
+}
+
+/**
+ * Cuándo arranca la vigencia de un plan, en el vocabulario de la pantalla de
+ * venta: `{ modo: "hoy" | "alUso" | "fecha", fecha, manda }`.
+ *
+ * `manda` distingue proponer de imponer, y la diferencia tiene un porqué: la
+ * **fecha fija** es la única de las tres que trata de *todos juntos* —el reto
+ * de enero empieza el día 4, y uno que empiece el 9 no está en el mismo reto—,
+ * así que esa se impone y la pantalla no deja contradecirla. Las otras dos son
+ * sobre **una venta**, y quien cobra sigue decidiendo, como hasta hoy.
+ *
+ * `compra` es el default del esquema, o sea «no hay regla»: tiene que
+ * comportarse exactamente como antes de que esta columna existiera, o el día
+ * que se corra el SQL cambiaría el modo de vender de todos los planes.
+ */
+export function inicioDelPlan(t, paqueteId) {
+  const p = (t.paquetes || []).find(x => x.id === paqueteId);
+  if (!p) return { modo: null, fecha: null, manda: false };
+  if (p.inicio_modo === "fija" && p.fecha_inicio_fija)
+    return { modo: "fecha", fecha: p.fecha_inicio_fija, manda: true, nombre: p.nombre };
+  if (p.inicio_modo === "uso") return { modo: "alUso", fecha: null, manda: false, nombre: p.nombre };
+  return { modo: null, fecha: null, manda: false, nombre: p.nombre };
+}
+
+/** La fecha en palabras cortas, sin depender de `fmtFecha` para no arrastrar
+ *  el día de la semana dentro de una frase que ya lo dice. */
+function fmtDia(f) { const d = deStr(f); return d.getDate() + "/" + (d.getMonth() + 1); }
 /** Lo que el estudio eligió en *Sistema → Colores*: lienzo, acento y barra. */
 export const colores = t => { const c = config(t); return { lienzo: c.tema, acento: c.tema_acento, barra: c.tema_barra }; };
 export const cliente = (t, id) => t.clientes.find(c => c.id === id) || null;
@@ -205,13 +385,39 @@ export const alcanzaPara = (c, costo = 1) => (c.clases_total >= 999
  * El paquete con el que se paga la clase. Una clase se paga de UN paquete: los
  * créditos no se parten entre dos, así que aquí se pide uno que alcance solo.
  */
-export function compraActiva(t, clienteId, costo = 1) {
+export function compraActiva(t, clienteId, costo = 1, clase = null, excluir = null) {
   const hoy = hoyStr();
-  const activas = comprasDe(t, clienteId).filter(c => !esPendiente(c) && c.fecha_vence >= hoy && alcanzaPara(c, costo))
+  /* Las reglas del plan se preguntan **aquí** y no en la pantalla, porque
+     aquí es donde se decide con qué paquete se paga: un plan que no cubre
+     esta clase sencillamente no puede pagarla, y si se dejara elegir y luego
+     se bloqueara arriba, el crédito ya estaría descontado del equivocado.
+     Sin `clase` la pregunta no se hace, y todo se comporta como siempre. */
+  const sirve = c => !clase || !planPermite(t, c, clase, clienteId, excluir);
+  const activas = comprasDe(t, clienteId).filter(c => !esPendiente(c) && c.fecha_vence >= hoy && alcanzaPara(c, costo) && sirve(c))
     .sort((a, b) => a.fecha_vence.localeCompare(b.fecha_vence));
   if (activas.length) return activas[0];
-  return comprasDe(t, clienteId).filter(c => esPendiente(c) && alcanzaPara(c, costo))
+  return comprasDe(t, clienteId).filter(c => esPendiente(c) && alcanzaPara(c, costo) && sirve(c))
     .sort((a, b) => (a.fecha_compra || "").localeCompare(b.fecha_compra || ""))[0] || null;
+}
+
+/**
+ * Por qué ningún paquete pudo pagar esta clase.
+ *
+ * Existe para que el portal no diga «no se puede» a secas. Un «no» sin razón
+ * manda a la alumna a llamar a recepción, que es justo el trabajo que esto
+ * venía a quitar. Devuelve null cuando sí alcanza.
+ */
+export function porQueNoAlcanza(t, clienteId, costo, clase) {
+  if (compraActiva(t, clienteId, costo, clase)) return null;
+  const hoy = hoyStr();
+  const conSaldo = comprasDe(t, clienteId)
+    .filter(c => alcanzaPara(c, costo) && (esPendiente(c) || c.fecha_vence >= hoy));
+  if (!conSaldo.length) return null;        // no es el plan: es que no hay créditos
+  for (const c of conSaldo) {
+    const motivo = planPermite(t, c, clase, clienteId);
+    if (motivo) return motivo;
+  }
+  return null;
 }
 export function clasesDeInvitado(t, invId) { return t.reservas.filter(r => r.invitado_id === invId && r.estado !== "cancelada").length; }
 
@@ -472,6 +678,11 @@ export function llegadasDeHoy(t) {
  * faltar— y es fijo: lo que el estudio ordena son sus propios renglones, que
  * van después. La `clave` es la que guarda la tabla `politicas`.
  */
+/** ¿Algún paquete a la venta trae su propio plazo de cancelación? Si ninguno,
+ *  el renglón del reglamento puede seguir hablando de un solo plazo. */
+const hayPlazoPropio = t => (t.paquetes || []).some(p =>
+  p.activo !== false && (p.cancela_modo === "libre" || p.cancela_modo === "propio"));
+
 export const RENGLONES = [
   {
     clave: "reserva",
@@ -522,7 +733,42 @@ export const RENGLONES = [
         ? "Puedes cancelar cuando quieras, pero los créditos de esa clase no vuelven a tu paquete."
         : "Puedes cancelar cuando quieras, pero la clase se descuenta de tu paquete y no se repone.";
       return "Cancela con " + enPalabras(m) + " o más de anticipación y " + (usaCreditos(t) ? "los créditos vuelven" : "la clase vuelve")
-        + " a tu paquete; si cancelas después, no.";
+        + " a tu paquete; si cancelas después, no." + (hayPlazoPropio(t) ? " Algunos paquetes tienen su propio plazo, y es el que manda." : "");
+    },
+  },
+  /* Los dos renglones de abajo nacieron con las reglas del plan (15-planes.sql).
+     No son decorativos: el renglón de cancelación de arriba **afirmaba un plazo
+     único**, y en cuanto un plan puede traer el suyo esa frase podía ser falsa.
+     Un reglamento que contradice a la app es justo lo que el configurador vino
+     a evitar, así que la contradicción se arregla donde nace. */
+  {
+    clave: "plan-reglas",
+    titulo: "Lo que cubre tu paquete",
+    porque: "ningún paquete a la venta tiene restricciones de clases, horas o días",
+    texto: t => {
+      const con = (t.paquetes || []).filter(p => p.activo !== false && (
+        tiposDelPlan(t, p.id).length || p.hora_desde || p.hora_hasta
+        || (Array.isArray(p.dias_semana) && p.dias_semana.length)));
+      if (!con.length) return null;
+      return "No todos los paquetes sirven para todas las clases: " + con.map(p =>
+        p.nombre + " (" + reglasDelPlan(t, p).filter(r =>
+          r.startsWith("solo ") || r.startsWith("de ") || r.startsWith("hasta") || /^(lun|mar|mié|jue|vie|sáb|dom)/.test(r)
+        ).join(", ") + ")").join("; ")
+        + ". Al reservar, la app te dice si tu paquete cubre esa clase.";
+    },
+  },
+  {
+    clave: "plan-topes",
+    titulo: "Cuántas clases puedes apartar",
+    porque: "ningún paquete a la venta tiene topes de reserva ni anticipación",
+    texto: t => {
+      const con = (t.paquetes || []).filter(p => p.activo !== false
+        && (p.max_dia != null || p.max_semana != null || p.max_activas != null || p.dias_anticipacion != null));
+      if (!con.length) return null;
+      return "Algunos paquetes tienen un tope de reservas o abren con cierta anticipación: " + con.map(p =>
+        p.nombre + " (" + reglasDelPlan(t, p).filter(r =>
+          r.includes("/día") || r.includes("/semana") || r.includes("apartadas") || r.startsWith("reserva con")
+        ).join(", ") + ")").join("; ") + ".";
     },
   },
   {
