@@ -56,10 +56,36 @@ Lista viva. Se actualiza al cerrar cada punto (fecha entre paréntesis = cuándo
   Se configuran en *Estudio → Paquetes de Clases → Reglas del plan*, marcado beta.
   **Falta correr `supabase/15-planes.sql`** (no cambia nada por sí solo: todo nace nulo).
 
-- [ ] **Lo que queda del bloque B: cuatro puntos.** 04 suscripción con cobro recurrente (el campo
-  `paquetes.tipo` ya existe; falta el cobro), 11 nómina con modelos que se suman y bonos,
-  12 regalo de cumpleaños automático, 13 eventos como objeto del sistema, 14 calificación de la
-  clase por la alumna. Ninguno depende de los otros.
+- [x] **Los cuatro últimos del bloque B — hechos el 15-dic-2026.** Con esto el bloque B queda
+  cerrado salvo el 04.
+
+  - **11 · La nómina se suma, no se elige.** Era «por clase o fijo», un selector de dos opciones
+    con el cálculo dentro del JSX de *Reportes*. Ahora son cuatro columnas de `profesores` que se
+    suman —fijo, por clase, por asistente y % del ingreso—, porque «fijo más por asistente» no es
+    una tercera opción, es la suma de dos. El cálculo salió a `q.nominaDe()`, que devuelve el
+    **desglose** además del total. Los bonos son tabla aparte (`profesor_bonos`): un bono es de un
+    mes y lleva su porqué. **Falta correr `supabase/16-nomina.sql`**, el único de los cinco que
+    mueve datos: copia `pago_tipo`/`pago_monto` a las columnas nuevas.
+  - **12 · El regalo de cumpleaños.** No necesitó esquema: la fecha de nacimiento y
+    `cupones.solo_cumple` ya existían y no estaban unidas. Ahora la alumna lo ve en su portal sin
+    que nadie se acuerde de mandarle un WhatsApp. Se deriva, así que desactivar el cupón lo quita
+    de todas partes. De paso se arregló que ocho de los diez clientes de la semilla no cumplieran
+    años nunca de octubre a diciembre.
+  - **13 · Los eventos.** Tablas propias (`eventos`, `evento_inscripciones`) y pantalla propia en
+    *Estudio → Eventos*, porque un evento no es una clase: se paga aparte, puede no tener
+    instructor y puede traer gente de fuera, que se apunta por nombre sin darla de alta como
+    alumna. Su dinero va en su propio renglón del P&L, y solo lo cobrado.
+    **Falta correr `supabase/18-eventos.sql`.**
+  - **14 · Cómo estuvo la clase.** Cuelga de la reserva, no de la clase. El promedio necesita
+    tres: con una o dos, quién la escribió se adivina. El estudio ve nombres y comentarios; el
+    instructor, solo su promedio. **Falta correr `supabase/17-calificaciones.sql`.**
+
+  58 comprobaciones en `npm run prueba:bloqueb`, y las nueve pruebas del repo pasan.
+
+- [ ] **Bloque B 04 — suscripción con cobro recurrente.** Es el único que queda, y **no se puede
+  terminar aquí**: `paquetes.tipo` ya distingue la suscripción, pero el cobro recurrente necesita
+  la pasarela de pago en línea, que es **bloque C**. No es un pendiente de esta app todavía, es
+  una decisión de negocio sobre con quién se cobra.
 
 - [x] **Las vistas públicas ya se leen — encontrado y arreglado el 14-dic-2026, al publicar.**
   `ranking_publico`, `equipos_marcador`, `profesores_publico`, `alumnos_de_mis_clases` y

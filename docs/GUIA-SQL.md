@@ -113,7 +113,7 @@ vista `conversion_pruebas`.
 
 ---
 
-## Lo que falta por correr (1 de 2): `14-vistas.sql`
+## Lo que falta por correr (1 de 5): `14-vistas.sql`
 
 Un solo pegado en el **SQL Editor** de Supabase. Es `create or replace`, así que
 correrlo dos veces no hace nada nuevo y no puede romper nada.
@@ -128,7 +128,7 @@ sin conectar un día entero.
 
 Debe terminar diciendo `nombre recortado al día · 1`.
 
-## Lo que falta por correr (2 de 2): `15-planes.sql`
+## Lo que falta por correr (2 de 5): `15-planes.sql`
 
 El otro pegado que falta, también de un jalón. Añade once columnas a `paquetes`
 y la tabla `paquete_tipos`: las reglas de un plan —con cuánta anticipación
@@ -141,6 +141,38 @@ comportándose igual que hoy. Las reglas aparecen una por una, cuando alguien la
 teclea en *Estudio → Paquetes de Clases → Reglas del plan*.
 
 Debe terminar diciendo `reglas del plan listas · 11 · 1 · 2`.
+
+## Lo que falta por correr (3 de 5): `16-nomina.sql`
+
+Cuatro columnas en **`profesores`** —`pago_fijo`, `pago_clase`,
+`pago_asistente` y `pago_pct`— más la tabla `profesor_bonos`. Se **suman**:
+el pago del mes es la suma de las que estén llenas, y todas nulas = no se le
+paga nada, igual que hoy con `pago_tipo` sin definir.
+
+**Este sí mueve datos**, y es el único de los cinco que lo hace: al final
+copia lo que ya estaba capturado (`pago_tipo` + `pago_monto`) a las columnas
+nuevas. Sin esa copia, correrlo le dejaría la nómina en cero a quien ya la
+tenía puesta, y nadie se daría cuenta hasta el día de pagar. `pago_tipo` y
+`pago_monto` **se quedan** ahí por ahora, como constancia de lo que había.
+
+Debe terminar diciendo `nómina al día · 4 · 1 · <cuántos instructores migró>`.
+
+## Lo que falta por correr (4 de 5): `17-calificaciones.sql`
+
+La tabla `calificaciones` —una por reserva, con su llave única— y la vista
+`mis_calificaciones`, que es lo único que el instructor puede ver de lo suyo:
+su promedio del mes y cuántas lo forman, **sin nombres y sin comentarios**, y
+solo a partir de tres.
+
+Debe terminar diciendo `calificaciones listas · 1 · 4 · 1`.
+
+## Lo que falta por correr (5 de 5): `18-eventos.sql`
+
+`eventos` y `evento_inscripciones`. Un evento no es una clase: se paga aparte
+y en pesos, puede no tener instructor y puede traer gente que no es del
+estudio, que se apunta por nombre y sin darla de alta como alumna.
+
+Debe terminar diciendo `eventos listos · 2 · 4`.
 
 ## Paso 5 — Lo de la Etapa 4 · **ya no aplica (14-dic-2026)**
 
