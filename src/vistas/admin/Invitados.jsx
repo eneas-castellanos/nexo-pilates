@@ -44,11 +44,11 @@ export function ModalInvitado({ invitadoId }) {
   const s = (k, v) => setD(x => ({ ...x, [k]: v }));
   return (<>
     <h3>{i ? "Editar invitado" : "Nuevo invitado"}</h3>
-    <div className="fila uno"><div><label>Nombre completo</label><input value={d.nombre} onChange={e => s("nombre", e.target.value)} /></div></div>
-    <div className="fila"><div><label>Teléfono (WhatsApp)</label><input value={d.telefono} onChange={e => s("telefono", e.target.value)} /></div><div><label>Email</label><input value={d.email} onChange={e => s("email", e.target.value)} /></div></div>
-    <div className="fila"><div><label>Fecha de nacimiento</label><input type="date" value={d.fecha_nac} onChange={e => s("fecha_nac", e.target.value)} /></div>
-      <div><label>Alumno que lo invita (vínculo)</label><select value={d.alumno_id} onChange={e => s("alumno_id", e.target.value)}><option value="">— Sin vincular —</option>{[...t.clientes].sort((a, b) => a.nombre.localeCompare(b.nombre)).map(c => <option key={c.id} value={c.id}>{c.nombre}</option>)}</select></div></div>
-    <div className="fila uno"><div><label>Notas</label><textarea rows={2} value={d.notas} onChange={e => s("notas", e.target.value)} /></div></div>
+    <div className="fila uno"><div><label htmlFor="invita-nombre-completo">Nombre completo</label><input id="invita-nombre-completo" value={d.nombre} onChange={e => s("nombre", e.target.value)} /></div></div>
+    <div className="fila"><div><label htmlFor="invita-telefono-whatsapp">Teléfono (WhatsApp)</label><input id="invita-telefono-whatsapp" value={d.telefono} onChange={e => s("telefono", e.target.value)} /></div><div><label htmlFor="invita-email">Email</label><input id="invita-email" value={d.email} onChange={e => s("email", e.target.value)} /></div></div>
+    <div className="fila"><div><label htmlFor="invita-fecha-de-nacimiento">Fecha de nacimiento</label><input id="invita-fecha-de-nacimiento" type="date" value={d.fecha_nac} onChange={e => s("fecha_nac", e.target.value)} /></div>
+      <div><label htmlFor="invita-alumno-que-lo-invita-vincu">Alumno que lo invita (vínculo)</label><select id="invita-alumno-que-lo-invita-vincu" value={d.alumno_id} onChange={e => s("alumno_id", e.target.value)}><option value="">— Sin vincular —</option>{[...t.clientes].sort((a, b) => a.nombre.localeCompare(b.nombre)).map(c => <option key={c.id} value={c.id}>{c.nombre}</option>)}</select></div></div>
+    <div className="fila uno"><div><label htmlFor="invita-notas">Notas</label><textarea id="invita-notas" rows={2} value={d.notas} onChange={e => s("notas", e.target.value)} /></div></div>
     <div className="pie"><button className="btn sec" onClick={cerrar}>Cancelar</button><button className="btn" onClick={async () => { const r = await ejecutar(api.guardarInvitado, invitadoId || null, d); if (r.ok) cerrar(); }}>{i ? "Guardar" : "Registrar invitado"}</button></div>
   </>);
 }

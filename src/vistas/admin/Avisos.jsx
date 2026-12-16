@@ -124,8 +124,8 @@ function ModalRenglon({ id, texto }) {
     <p style={{ color: "var(--gris)", fontSize: 13, lineHeight: 1.55, marginBottom: 12 }}>
       Para lo que ningún dato del estudio puede saber: calcetas antiderrapantes, vestimenta, celulares, menores de edad, embarazo. Las reglas de reserva, cancelación e invitados ya las escribe la app sola.
     </p>
-    <div className="fila uno"><div><label>Texto del renglón</label>
-      <textarea rows={3} value={tx} placeholder="Uso de calcetas antiderrapantes obligatorio en Reformer." onChange={e => setTx(e.target.value)} /></div></div>
+    <div className="fila uno"><div><label htmlFor="avisos-texto-del-renglon">Texto del renglón</label>
+      <textarea id="avisos-texto-del-renglon" rows={3} value={tx} placeholder="Uso de calcetas antiderrapantes obligatorio en Reformer." onChange={e => setTx(e.target.value)} /></div></div>
     <div className="pie"><button className="btn sec" onClick={cerrar}>Cancelar</button>
       <button className="btn" onClick={async () => { const r = await ejecutar(api.guardarRenglonPolitica, id || null, tx); if (r.ok) cerrar(); }}>Guardar</button></div>
   </>);
@@ -137,8 +137,8 @@ function ModalAviso({ avisoId }) {
   const [d, setD] = useState({ titulo: n?.titulo || "", texto: n?.texto || "" });
   return (<>
     <h3>{n ? "Editar aviso" : "Publicar aviso"}</h3>
-    <div className="fila uno"><div><label>Título</label><input value={d.titulo} placeholder="Masterclass de Reformer este sábado" onChange={e => setD({ ...d, titulo: e.target.value })} /></div></div>
-    <div className="fila uno"><div><label>Mensaje</label><textarea rows={3} value={d.texto} onChange={e => setD({ ...d, texto: e.target.value })} /></div></div>
+    <div className="fila uno"><div><label htmlFor="avisos-titulo">Título</label><input id="avisos-titulo" value={d.titulo} placeholder="Masterclass de Reformer este sábado" onChange={e => setD({ ...d, titulo: e.target.value })} /></div></div>
+    <div className="fila uno"><div><label htmlFor="avisos-mensaje">Mensaje</label><textarea id="avisos-mensaje" rows={3} value={d.texto} onChange={e => setD({ ...d, texto: e.target.value })} /></div></div>
     <div className="pie"><button className="btn sec" onClick={cerrar}>Cancelar</button><button className="btn" onClick={async () => { const r = await ejecutar(api.guardarAviso, avisoId || null, d); if (r.ok) cerrar(); }}>Publicar</button></div>
   </>);
 }

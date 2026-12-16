@@ -27,11 +27,16 @@ const dos = n => String(n).padStart(2, "0");
  */
 export function Indice({ n, beta, children }) {
   return (
-    <div className="indice">
+    // LA LÍNEA NUMERADA ES UN ENCABEZADO, NO UNA DECORACIÓN.
+    // Encabeza un bloque entero de la página —«(04) PENDIENTES DEL ESTUDIO»— y las
+    // tarjetas que vienen debajo cuelgan de ella. Siendo un `div` no había forma de
+    // saltar de bloque en bloque ni de notar dónde acaba uno; el CSS de `.indice` ya
+    // fija tamaño, peso y margen, así que la etiqueta cambia y el aspecto no.
+    <h2 className="indice">
       <span className="indice-n">({dos(n)})</span>
       <span>{children}</span>
       {beta && <Beta />}
-    </div>
+    </h2>
   );
 }
 
@@ -39,14 +44,20 @@ export function Indice({ n, beta, children }) {
  * Título de sección dentro de una tarjeta, con su número opcional.
  * Es el mismo `.seccion-titulo` de siempre; el número solo aparece si se pide.
  */
-export function Seccion({ n, ico, beta, children }) {
+export function Seccion({ n, ico, beta, nivel = 2, children }) {
+  // `nivel` existe porque el mismo título vale dos cosas según dónde esté: en una
+  // página que sólo tiene tarjetas es una sección de primer orden (h2), y en una que
+  // antes agrupa con `Indice` es una subsección de ese bloque (h3). Inventar una
+  // jerarquía plana sería decir que la tarjeta y el bloque que la contiene son
+  // hermanos, y entonces nadie sabe dónde termina el bloque.
+  const H = "h" + nivel;
   return (
-    <div className="seccion-titulo">
+    <H className="seccion-titulo">
       {n != null && <span className="indice-n">({dos(n)})</span>}
       {ico && <Icono n={ico} />}
       {children}
       {beta && <Beta />}
-    </div>
+    </H>
   );
 }
 

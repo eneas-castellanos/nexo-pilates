@@ -69,52 +69,52 @@ export default function ModalCliente({ clienteId, alTerminar }) {
       <div className="mini-tabs"><button type="button" className={tab === "gen" ? "activo" : ""} onClick={() => setTab("gen")}>Información general</button>
         <button type="button" className={tab === "clin" ? "activo" : ""} onClick={() => setTab("clin")}><Icono n="clinico" /> Historia clínica</button></div>
       {tab === "gen" && <div>
-        <div className="fila uno"><div><label>Nombre completo</label><input value={d.nombre} onChange={e => sd("nombre", e.target.value)} /></div></div>
+        <div className="fila uno"><div><label htmlFor="modalc-nombre-completo">Nombre completo</label><input id="modalc-nombre-completo" value={d.nombre} onChange={e => sd("nombre", e.target.value)} /></div></div>
         {!c && <div style={{ background: "var(--azul-bg)", borderRadius: 10, padding: "10px 12px", marginBottom: 14 }}>
           <label style={chk}><input type="checkbox" style={{ width: 18, height: 18 }} checked={esInvitado} onChange={e => setEsInvitado(e.target.checked)} /> <Icono n="invitados" t={14} /> Es INVITADO (no alumno) — se registrará en el catálogo de invitados</label>
-          {esInvitado && <div style={{ marginTop: 10 }}><label>Alumno que lo invita</label>
-            <select value={invitadoDe} onChange={e => setInvitadoDe(e.target.value)}><option value="">— Sin vincular —</option>{otros.map(x => <option key={x.id} value={x.id}>{x.nombre}</option>)}</select>
+          {esInvitado && <div style={{ marginTop: 10 }}><label htmlFor="modalc-alumno-que-lo-invita">Alumno que lo invita</label>
+            <select id="modalc-alumno-que-lo-invita" value={invitadoDe} onChange={e => setInvitadoDe(e.target.value)}><option value="">— Sin vincular —</option>{otros.map(x => <option key={x.id} value={x.id}>{x.nombre}</option>)}</select>
             <p style={{ fontSize: 12, color: "var(--gris)", marginTop: 6 }}>Solo se guardarán nombre, teléfono, email, fecha de nacimiento y notas. Sin código de acceso ni paquetes.</p></div>}
         </div>}
         <div className="fila uno"><CampoFoto valor={d.foto_path} onChange={v => sd("foto_path", v)} /></div>
-        <div className="fila"><div><label>Teléfono (WhatsApp)</label><input value={d.telefono} onChange={e => sd("telefono", e.target.value)} placeholder="5215512345678" /></div>
-          <div><label>Email</label><input type="email" value={d.email} onChange={e => sd("email", e.target.value)} /></div></div>
-        <div className="fila"><div><label>Fecha de nacimiento</label><input type="date" value={d.fecha_nac} onChange={e => sd("fecha_nac", e.target.value)} /></div>
-          <div><label>Lugar de nacimiento</label><input value={d.lugar_nac} onChange={e => sd("lugar_nac", e.target.value)} placeholder="Ciudad, Estado" /></div></div>
+        <div className="fila"><div><label htmlFor="modalc-telefono-whatsapp">Teléfono (WhatsApp)</label><input id="modalc-telefono-whatsapp" value={d.telefono} onChange={e => sd("telefono", e.target.value)} placeholder="5215512345678" /></div>
+          <div><label htmlFor="modalc-email">Email</label><input id="modalc-email" type="email" value={d.email} onChange={e => sd("email", e.target.value)} /></div></div>
+        <div className="fila"><div><label htmlFor="modalc-fecha-de-nacimiento">Fecha de nacimiento</label><input id="modalc-fecha-de-nacimiento" type="date" value={d.fecha_nac} onChange={e => sd("fecha_nac", e.target.value)} /></div>
+          <div><label htmlFor="modalc-lugar-de-nacimiento">Lugar de nacimiento</label><input id="modalc-lugar-de-nacimiento" value={d.lugar_nac} onChange={e => sd("lugar_nac", e.target.value)} placeholder="Ciudad, Estado" /></div></div>
         {!esInvitado && <>
-          <div className="fila"><div><label>CURP</label><input value={d.curp} maxLength={18} style={{ textTransform: "uppercase" }} onChange={e => sd("curp", e.target.value)} placeholder="18 caracteres" /></div>
-            <div><label>RFC</label><input value={d.rfc} maxLength={13} style={{ textTransform: "uppercase" }} onChange={e => sd("rfc", e.target.value)} placeholder="Con homoclave" /></div></div>
-          <div className="fila"><div><label>Código postal</label><input value={d.cp} maxLength={5} onChange={e => sd("cp", e.target.value)} placeholder="76000" /></div>
+          <div className="fila"><div><label htmlFor="modalc-curp">CURP</label><input id="modalc-curp" value={d.curp} maxLength={18} style={{ textTransform: "uppercase" }} onChange={e => sd("curp", e.target.value)} placeholder="18 caracteres" /></div>
+            <div><label htmlFor="modalc-rfc">RFC</label><input id="modalc-rfc" value={d.rfc} maxLength={13} style={{ textTransform: "uppercase" }} onChange={e => sd("rfc", e.target.value)} placeholder="Con homoclave" /></div></div>
+          <div className="fila"><div><label htmlFor="modalc-codigo-postal">Código postal</label><input id="modalc-codigo-postal" value={d.cp} maxLength={5} onChange={e => sd("cp", e.target.value)} placeholder="76000" /></div>
             <div style={{ display: "flex", alignItems: "flex-end", paddingBottom: 8 }}><label style={chk}><input type="checkbox" style={{ width: 18, height: 18 }} checked={d.requiere_factura} onChange={e => sd("requiere_factura", e.target.checked)} /> <Icono n="ticket" t={14} /> El cliente requerirá facturas</label></div></div>
-          <div className="fila"><div><label>Contacto de emergencia</label><input value={d.emer_nombre} onChange={e => sd("emer_nombre", e.target.value)} placeholder="Nombre" /></div>
-            <div><label>Teléfono de emergencia</label><input value={d.emer_tel} onChange={e => sd("emer_tel", e.target.value)} /></div></div>
+          <div className="fila"><div><label htmlFor="modalc-contacto-de-emergencia">Contacto de emergencia</label><input id="modalc-contacto-de-emergencia" value={d.emer_nombre} onChange={e => sd("emer_nombre", e.target.value)} placeholder="Nombre" /></div>
+            <div><label htmlFor="modalc-telefono-de-emergencia">Teléfono de emergencia</label><input id="modalc-telefono-de-emergencia" value={d.emer_tel} onChange={e => sd("emer_tel", e.target.value)} /></div></div>
         </>}
-        <div className="fila"><div><label>¿Por dónde nos encontró? <Beta /></label>
-          <select value={d.origen} onChange={e => sd("origen", e.target.value)}>
+        <div className="fila"><div><label htmlFor="modalc-por-donde-nos-encontro">¿Por dónde nos encontró? <Beta /></label>
+          <select id="modalc-por-donde-nos-encontro" value={d.origen} onChange={e => sd("origen", e.target.value)}>
             <option value="">— Sin registrar —</option>
             {ORIGENES.map(o => <option key={o.clave} value={o.clave}>{o.etiqueta}</option>)}
           </select></div>
           <div>{(origen(d.origen) || {}).detalle
-            ? <><label>{origen(d.origen).detalle}</label><input value={d.origen_detalle} onChange={e => sd("origen_detalle", e.target.value)} /></>
-            : <><label>&nbsp;</label><p style={{ fontSize: 12, color: "var(--gris)", paddingTop: 10 }}>Con la captación saliendo toda de redes, esto es lo único que dice qué publicación trae alumnas.</p></>}
+            ? <><label htmlFor="modalc-origen-d-origen-detalle">{origen(d.origen).detalle}</label><input id="modalc-origen-d-origen-detalle" value={d.origen_detalle} onChange={e => sd("origen_detalle", e.target.value)} /></>
+            : <><div className="label-grupo" aria-hidden="true">&nbsp;</div><p style={{ fontSize: 12, color: "var(--gris)", paddingTop: 10 }}>Con la captación saliendo toda de redes, esto es lo único que dice qué publicación trae alumnas.</p></>}
           </div></div>
-        <div className="fila"><div><label>Notas generales</label><textarea rows={2} value={d.notas} onChange={e => sd("notas", e.target.value)} /></div>
-          <div><label>Código de acceso</label><input value={c ? c.codigo : "Se genera al guardar"} disabled style={{ background: "var(--arena)" }} /></div></div>
+        <div className="fila"><div><label htmlFor="modalc-notas-generales">Notas generales</label><textarea id="modalc-notas-generales" rows={2} value={d.notas} onChange={e => sd("notas", e.target.value)} /></div>
+          <div><label htmlFor="modalc-codigo-de-acceso">Código de acceso</label><input id="modalc-codigo-de-acceso" value={c ? c.codigo : "Se genera al guardar"} disabled style={{ background: "var(--arena)" }} /></div></div>
       </div>}
       {tab === "clin" && <div>
-        <div className="fila"><div><label>Tipo de sangre</label><select value={k.tipo_sangre} onChange={e => sk("tipo_sangre", e.target.value)}>{SANGRE.map(s => <option key={s} value={s}>{s || "— Sin registrar —"}</option>)}</select></div>
-          <div><label>Alergias</label><input value={k.alergias} onChange={e => sk("alergias", e.target.value)} placeholder="Ej. penicilina, látex, polen…" /></div></div>
-        <div className="fila uno"><div><label>Lesiones actuales</label><textarea rows={3} value={k.lesiones} onChange={e => sk("lesiones", e.target.value)} placeholder="Ej. molestia lumbar al flexionar; tendinitis hombro derecho…" /></div></div>
-        <div className="fila uno"><div><label>Operaciones / cirugías previas</label><textarea rows={3} value={k.operaciones} onChange={e => sk("operaciones", e.target.value)} placeholder="Ej. rodilla izquierda (2022), cesárea (2020)…" /></div></div>
-        <div className="fila uno"><div><label>Mapa del cuerpo</label>
+        <div className="fila"><div><label htmlFor="modalc-tipo-de-sangre">Tipo de sangre</label><select id="modalc-tipo-de-sangre" value={k.tipo_sangre} onChange={e => sk("tipo_sangre", e.target.value)}>{SANGRE.map(s => <option key={s} value={s}>{s || "— Sin registrar —"}</option>)}</select></div>
+          <div><label htmlFor="modalc-alergias">Alergias</label><input id="modalc-alergias" value={k.alergias} onChange={e => sk("alergias", e.target.value)} placeholder="Ej. penicilina, látex, polen…" /></div></div>
+        <div className="fila uno"><div><label htmlFor="modalc-lesiones-actuales">Lesiones actuales</label><textarea id="modalc-lesiones-actuales" rows={3} value={k.lesiones} onChange={e => sk("lesiones", e.target.value)} placeholder="Ej. molestia lumbar al flexionar; tendinitis hombro derecho…" /></div></div>
+        <div className="fila uno"><div><label htmlFor="modalc-operaciones-cirugias-previ">Operaciones / cirugías previas</label><textarea id="modalc-operaciones-cirugias-previ" rows={3} value={k.operaciones} onChange={e => sk("operaciones", e.target.value)} placeholder="Ej. rodilla izquierda (2022), cesárea (2020)…" /></div></div>
+        <div className="fila uno"><div><div className="label-grupo">Mapa del cuerpo</div>
           <EditorZonas zonas={z} onChange={setZ} />
           <p style={{ fontSize: 12, color: "var(--gris)", marginTop: 6 }}>El mapa dice <b>dónde</b>; los dos campos de arriba, cuándo y cómo. Se guardan los dos.</p></div></div>
-        <div className="fila uno"><div><label>Permiso médico (PDF o imagen, máx. 3 MB)</label>
-          <input type="file" accept=".pdf,image/*" onChange={cargarPermiso} />
+        <div className="fila uno"><div><label htmlFor="modalc-permiso-medico-pdf-o-image">Permiso médico (PDF o imagen, máx. 3 MB)</label>
+          <input id="modalc-permiso-medico-pdf-o-image" type="file" accept=".pdf,image/*" onChange={cargarPermiso} />
           <div style={{ marginTop: 8 }}>{k.permiso_path ? <><span className="chip ok"><Icono n="archivo" /> {k.permiso_nombre}</span> <button type="button" className="btn mini ghost" onClick={() => setK(x => ({ ...x, permiso_path: null, permiso_nombre: null, permiso_fecha: null }))}><Icono n="cerrar" /> Quitar</button></> : <span className="chip gris">Sin archivo adjunto</span>}</div></div></div>
         <div style={{ background: "var(--ambar-bg)", borderRadius: 10, padding: "10px 12px", marginBottom: 14 }}>
           <label style={chk}><input type="checkbox" style={{ width: 18, height: 18 }} checked={a.tiene_restriccion} onChange={e => setA(x => ({ ...x, tiene_restriccion: e.target.checked }))} /> <Icono n="alerta" t={14} /> Bandera para instructores: tiene una restricción física</label>
-          {a.tiene_restriccion && <div style={{ marginTop: 10 }}><label>Nota breve (lo único que verá el instructor — sin diagnóstico)</label><input value={a.nota_breve} onChange={e => setA(x => ({ ...x, nota_breve: e.target.value }))} placeholder="Ej. evitar carga en columna lumbar" /></div>}
+          {a.tiene_restriccion && <div style={{ marginTop: 10 }}><label htmlFor="modalc-nota-breve-lo-unico-que-ve">Nota breve (lo único que verá el instructor — sin diagnóstico)</label><input id="modalc-nota-breve-lo-unico-que-ve" value={a.nota_breve} onChange={e => setA(x => ({ ...x, nota_breve: e.target.value }))} placeholder="Ej. evitar carga en columna lumbar" /></div>}
           <p style={{ fontSize: 12, color: "var(--gris)", marginTop: 6 }}>El expediente clínico completo solo lo ve administración.</p>
         </div>
       </div>}

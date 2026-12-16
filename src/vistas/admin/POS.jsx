@@ -70,14 +70,14 @@ export default function POS() {
               <span className="pos-stock">{p.clases >= 999 ? "Ilimitado" : p.clases + " " + q.unidad(t, p.clases)} · {p.vigencia_dias} días{ec ? " · " + ec.cantidad + " en el ticket" : ""}</span></div>); })}
         </div>
       </div>
-      <div className="pos-ticket card"><div className="seccion-titulo"><Icono n="ticket" /> Ticket</div>
+      <div className="pos-ticket card"><h2 className="seccion-titulo"><Icono n="ticket" /> Ticket</h2>
         {!carrito.length && <div className="vacio">Ticket vacío. Toca un producto de la izquierda para agregarlo.</div>}
         {carrito.map((i, idx) => { const inf = info(i); return (
           <div className="pos-linea" key={i.tipo + i.id}><div style={{ flex: 1 }}><b>{inf.nombre}</b><div style={{ fontSize: 12, color: "var(--gris)" }}>{fmtDinero(inf.precio)} c/u</div></div>
             <div className="pos-cant"><button onClick={() => cambiarCant(idx, -1)}>−</button><span>{i.cantidad}</span><button onClick={() => cambiarCant(idx, 1)}>+</button></div>
             <b style={{ minWidth: 64, textAlign: "right" }}>{fmtDinero(Number(inf.precio) * i.cantidad)}</b></div>); })}
         <form style={{ display: "flex", gap: 6, marginTop: 10 }} onSubmit={e => { e.preventDefault(); aplicarCupon(); }}>
-          <input placeholder="Código de cupón" value={cuponInp} style={{ textTransform: "uppercase" }} onChange={e => { setCuponInp(e.target.value); if (cupon) setCupon(null); }} />
+          <input aria-label="Código de cupón" placeholder="Código de cupón" value={cuponInp} style={{ textTransform: "uppercase" }} onChange={e => { setCuponInp(e.target.value); if (cupon) setCupon(null); }} />
           <button type="submit" className="btn sec mini">Aplicar</button>
           {cupon && <button aria-label="Quitar el cupón" type="button" className="btn ghost mini" onClick={() => { setCupon(null); setCuponInp(""); }}><Icono n="cerrar" t={15} /></button>}
         </form>
@@ -85,7 +85,7 @@ export default function POS() {
           <div className="pos-total" style={{ padding: "4px 0", color: "var(--ok)" }}><span>Cupón {cupon}</span><span>−{fmtDinero(desc)}</span></div></>}
         <div className="pos-total"><span>Total</span><b>{fmtDinero(total)}</b></div>
         <label style={{ marginTop: 10 }}>Cliente {hayPaquete ? "(obligatorio para paquetes)" : "(opcional)"}</label>
-        <select value={clienteId} onChange={e => setClienteId(e.target.value)}><option value="">Venta al público</option>{clientes.map(c => <option key={c.id} value={c.id}>{c.nombre}</option>)}</select>
+        <select aria-label="A quién se le vende" value={clienteId} onChange={e => setClienteId(e.target.value)}><option value="">Venta al público</option>{clientes.map(c => <option key={c.id} value={c.id}>{c.nombre}</option>)}</select>
         <label style={{ marginTop: 12 }}>Método de pago</label>
         <div className="pos-metodos">{METODOS.map(m => <button key={m} className={metodo === m ? "activo" : ""} onClick={() => setMetodo(m)}>{m}</button>)}</div>
         <button className="btn" style={{ width: "100%", marginTop: 14, padding: 13, opacity: carrito.length ? 1 : 0.4 }} disabled={!carrito.length} onClick={cobrar}>Cobrar {fmtDinero(total)}</button>

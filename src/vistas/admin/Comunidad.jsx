@@ -150,7 +150,7 @@ function Equipos() {
     </p>
 
     <div className="toolbar" style={{ marginBottom: 14 }}>
-      <input placeholder="Nombre del equipo nuevo" value={nombre} onChange={e => setNombre(e.target.value)}
+      <input aria-label="Nombre del equipo nuevo" placeholder="Nombre del equipo nuevo" value={nombre} onChange={e => setNombre(e.target.value)}
         style={{ maxWidth: 280 }} onKeyDown={e => { if (e.key === "Enter" && nombre.trim()) { ejecutar(api.guardarEquipo, { nombre }); setNombre(""); } }} />
       <button className="btn" disabled={!nombre.trim()} onClick={() => { ejecutar(api.guardarEquipo, { nombre }); setNombre(""); }}>+ Crear equipo</button>
       <div className="esp" />

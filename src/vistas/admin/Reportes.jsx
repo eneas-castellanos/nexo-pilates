@@ -431,14 +431,14 @@ function ReporteLibre({ t, mes }) {
         El dinero que entró, acotado como quieras. Lo que se vea aquí es lo que sale en el archivo.
       </p>
       <div className="filtros">
-        <div><label>Desde</label><input type="date" value={f.desde} onChange={e => pon("desde", e.target.value)} /></div>
-        <div><label>Hasta</label><input type="date" value={f.hasta} onChange={e => pon("hasta", e.target.value)} /></div>
-        <div><label>Concepto</label><select value={f.tipo} onChange={e => pon("tipo", e.target.value)}>
+        <div><label htmlFor="report-desde">Desde</label><input id="report-desde" type="date" value={f.desde} onChange={e => pon("desde", e.target.value)} /></div>
+        <div><label htmlFor="report-hasta">Hasta</label><input id="report-hasta" type="date" value={f.hasta} onChange={e => pon("hasta", e.target.value)} /></div>
+        <div><label htmlFor="report-concepto">Concepto</label><select id="report-concepto" value={f.tipo} onChange={e => pon("tipo", e.target.value)}>
           <option value="">Todo</option><option>Clases/Paquetes</option><option>Productos</option></select></div>
-        <div><label>Forma de pago</label><select value={f.metodo} onChange={e => pon("metodo", e.target.value)}>
+        <div><label htmlFor="report-forma-de-pago">Forma de pago</label><select id="report-forma-de-pago" value={f.metodo} onChange={e => pon("metodo", e.target.value)}>
           <option value="">Todas</option>{METODOS.map(x => <option key={x}>{x}</option>)}</select></div>
-        <div style={{ flex: 1, minWidth: 180 }}><label>Alumno o producto</label>
-          <input placeholder="Escribe un nombre" value={f.texto} onChange={e => pon("texto", e.target.value)} /></div>
+        <div style={{ flex: 1, minWidth: 180 }}><label htmlFor="report-alumno-o-producto">Alumno o producto</label>
+          <input id="report-alumno-o-producto" placeholder="Escribe un nombre" value={f.texto} onChange={e => pon("texto", e.target.value)} /></div>
       </div>
 
       <div className="toolbar" style={{ marginTop: 4 }}>

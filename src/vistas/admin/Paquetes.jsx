@@ -47,10 +47,10 @@ function ModalPaquete({ paqueteId }) {
     max_activas: d.max_activas === "" ? null : Number(d.max_activas) }).length + (d.tipos.length && d.tipos.length < t.tipos_clase.length ? 1 : 0);
   return (<>
     <h3>{p ? "Editar paquete" : "Nuevo paquete"}</h3>
-    <div className="fila uno"><div><label>Nombre</label><input value={d.nombre} placeholder="Paquete 8 clases" onChange={e => s("nombre", e.target.value)} /></div></div>
-    <div className="fila"><div><label>{q.usaCreditos(t) ? "Créditos del paquete" : "# de clases"} (999 = ilimitado)</label><input type="number" min={1} value={d.clases} onChange={e => s("clases", e.target.value)} /></div><div><label>Precio</label><input type="number" min={0} value={d.precio} onChange={e => s("precio", e.target.value)} /></div></div>
-    <div className="fila uno"><div><label>Qué clase de plan es <Beta /></label>
-      <select value={Number(d.clases) >= 999 ? "ilimitado" : d.tipo} disabled={Number(d.clases) >= 999} onChange={e => s("tipo", e.target.value)}>
+    <div className="fila uno"><div><label htmlFor="paquet-nombre">Nombre</label><input id="paquet-nombre" value={d.nombre} placeholder="Paquete 8 clases" onChange={e => s("nombre", e.target.value)} /></div></div>
+    <div className="fila"><div><label htmlFor="paquet-q-usacreditos-t-creditos-d">{q.usaCreditos(t) ? "Créditos del paquete" : "# de clases"} (999 = ilimitado)</label><input id="paquet-q-usacreditos-t-creditos-d" type="number" min={1} value={d.clases} onChange={e => s("clases", e.target.value)} /></div><div><label htmlFor="paquet-precio">Precio</label><input id="paquet-precio" type="number" min={0} value={d.precio} onChange={e => s("precio", e.target.value)} /></div></div>
+    <div className="fila uno"><div><label htmlFor="paquet-que-clase-de-plan-es">Qué clase de plan es <Beta /></label>
+      <select id="paquet-que-clase-de-plan-es" value={Number(d.clases) >= 999 ? "ilimitado" : d.tipo} disabled={Number(d.clases) >= 999} onChange={e => s("tipo", e.target.value)}>
         <option value="paquete">Paquete de clases — se acaba y se vuelve a comprar</option>
         <option value="ilimitado">Ilimitado — todas las que quiera mientras dure</option>
         <option value="suscripcion">Suscripción — se cobra cada mes</option>
@@ -64,7 +64,7 @@ function ModalPaquete({ paqueteId }) {
             : "Sirve para medir: cuántas pruebas se vuelven alumnas, cuántos pasan de paquete a ilimitado."}
       </p>
     </div></div>
-    <div className="fila"><div><label>Vigencia (días)</label><input type="number" min={1} value={d.vigencia_dias} onChange={e => s("vigencia_dias", e.target.value)} /></div><div><label>Congelamiento (días permitidos)</label><input type="number" min={0} value={d.congelamiento_dias} onChange={e => s("congelamiento_dias", e.target.value)} /></div></div>
+    <div className="fila"><div><label htmlFor="paquet-vigencia-dias">Vigencia (días)</label><input id="paquet-vigencia-dias" type="number" min={1} value={d.vigencia_dias} onChange={e => s("vigencia_dias", e.target.value)} /></div><div><label htmlFor="paquet-congelamiento-dias-permiti">Congelamiento (días permitidos)</label><input id="paquet-congelamiento-dias-permiti" type="number" min={0} value={d.congelamiento_dias} onChange={e => s("congelamiento_dias", e.target.value)} /></div></div>
 
     {/* Las reglas del plan van plegadas: la mayoría de los paquetes no tiene
         ninguna, y abrir siempre doce campos haría ver difícil lo que hoy son
@@ -80,8 +80,8 @@ function ModalPaquete({ paqueteId }) {
           aplicarse al reservar: el portal lo impide y dice por qué, y recepción puede pasarlo por encima avisando.
         </p>
 
-        <label>Qué clases cubre</label>
-        <div className="grid grid-2" style={{ marginBottom: 4 }}>
+        <div className="label-grupo" id="paq-grupo-tipos">Qué clases cubre</div>
+        <div className="grid grid-2" role="group" aria-labelledby="paq-grupo-tipos" style={{ marginBottom: 4 }}>
           {t.tipos_clase.map(x => <label key={x.id} className="chk-linea">
             <input type="checkbox" checked={d.tipos.includes(x.id)} onChange={() => alternar("tipos", x.id)} />
             <span className="pol-txt">{x.nombre}<span className="pol-nota"> {(q.categoria(t, x.categoria_id) || {}).nombre}</span></span>
@@ -93,22 +93,22 @@ function ModalPaquete({ paqueteId }) {
         </p>
 
         <div className="fila">
-          <div><label>Reserva con cuántos días de anticipación</label>
-            <input type="number" min={1} placeholder="sin límite" value={d.dias_anticipacion} onChange={e => s("dias_anticipacion", e.target.value)} /></div>
-          <div><label>Reservas apartadas a la vez</label>
-            <input type="number" min={1} placeholder="sin tope" value={d.max_activas} onChange={e => s("max_activas", e.target.value)} /></div>
+          <div><label htmlFor="paquet-reserva-con-cuantos-dias-d">Reserva con cuántos días de anticipación</label>
+            <input id="paquet-reserva-con-cuantos-dias-d" type="number" min={1} placeholder="sin límite" value={d.dias_anticipacion} onChange={e => s("dias_anticipacion", e.target.value)} /></div>
+          <div><label htmlFor="paquet-reservas-apartadas-a-la-ve">Reservas apartadas a la vez</label>
+            <input id="paquet-reservas-apartadas-a-la-ve" type="number" min={1} placeholder="sin tope" value={d.max_activas} onChange={e => s("max_activas", e.target.value)} /></div>
         </div>
         <div className="fila">
-          <div><label>Clases por día</label><input type="number" min={1} placeholder="sin tope" value={d.max_dia} onChange={e => s("max_dia", e.target.value)} /></div>
-          <div><label>Clases por semana</label><input type="number" min={1} placeholder="sin tope" value={d.max_semana} onChange={e => s("max_semana", e.target.value)} /></div>
+          <div><label htmlFor="paquet-clases-por-dia">Clases por día</label><input id="paquet-clases-por-dia" type="number" min={1} placeholder="sin tope" value={d.max_dia} onChange={e => s("max_dia", e.target.value)} /></div>
+          <div><label htmlFor="paquet-clases-por-semana">Clases por semana</label><input id="paquet-clases-por-semana" type="number" min={1} placeholder="sin tope" value={d.max_semana} onChange={e => s("max_semana", e.target.value)} /></div>
         </div>
 
         <div className="fila">
-          <div><label>Desde qué hora sirve</label><input type="time" value={d.hora_desde} onChange={e => s("hora_desde", e.target.value)} /></div>
-          <div><label>Hasta qué hora</label><input type="time" value={d.hora_hasta} onChange={e => s("hora_hasta", e.target.value)} /></div>
+          <div><label htmlFor="paquet-desde-que-hora-sirve">Desde qué hora sirve</label><input id="paquet-desde-que-hora-sirve" type="time" value={d.hora_desde} onChange={e => s("hora_desde", e.target.value)} /></div>
+          <div><label htmlFor="paquet-hasta-que-hora">Hasta qué hora</label><input id="paquet-hasta-que-hora" type="time" value={d.hora_hasta} onChange={e => s("hora_hasta", e.target.value)} /></div>
         </div>
-        <label>Qué días sirve</label>
-        <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 6 }}>
+        <div className="label-grupo" id="paq-grupo-dias">Qué días sirve</div>
+        <div role="group" aria-labelledby="paq-grupo-dias" style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 6 }}>
           {[1, 2, 3, 4, 5, 6, 7].map(n => <button type="button" key={n}
             className={"btn mini " + (d.dias_semana.includes(n) ? "" : "ghost")}
             onClick={() => alternar("dias_semana", n)}>{q.DIAS_SEMANA[n].slice(0, 3)}</button>)}
@@ -119,25 +119,25 @@ function ModalPaquete({ paqueteId }) {
         </p>
 
         <div className="fila">
-          <div><label>Plazo de cancelación</label>
-            <select value={d.cancela_modo} onChange={e => s("cancela_modo", e.target.value)}>
+          <div><label htmlFor="paquet-plazo-de-cancelacion">Plazo de cancelación</label>
+            <select id="paquet-plazo-de-cancelacion" value={d.cancela_modo} onChange={e => s("cancela_modo", e.target.value)}>
               <option value="heredar">El del estudio ({q.config(t).min_cancela > 0 ? enPalabras(parseInt(q.config(t).min_cancela)) : "no devuelve"})</option>
               <option value="libre">Sin plazo — siempre se devuelve la clase</option>
               <option value="propio">Propio de este plan…</option>
             </select></div>
-          {d.cancela_modo === "propio" && <div><label>Minutos antes de la clase</label>
-            <input type="number" min={0} value={d.min_cancela} onChange={e => s("min_cancela", e.target.value)} /></div>}
+          {d.cancela_modo === "propio" && <div><label htmlFor="paquet-minutos-antes-de-la-clase">Minutos antes de la clase</label>
+            <input id="paquet-minutos-antes-de-la-clase" type="number" min={0} value={d.min_cancela} onChange={e => s("min_cancela", e.target.value)} /></div>}
         </div>
 
         <div className="fila">
-          <div><label>Cuándo arranca la vigencia</label>
-            <select value={d.inicio_modo} onChange={e => s("inicio_modo", e.target.value)}>
+          <div><label htmlFor="paquet-cuando-arranca-la-vigencia">Cuándo arranca la vigencia</label>
+            <select id="paquet-cuando-arranca-la-vigencia" value={d.inicio_modo} onChange={e => s("inicio_modo", e.target.value)}>
               <option value="compra">El día que se vende — y quien cobra puede cambiarlo</option>
               <option value="uso">Con la primera reserva</option>
               <option value="fija">Una fecha fija, igual para todos…</option>
             </select></div>
-          {d.inicio_modo === "fija" && <div><label>Esa fecha</label>
-            <input type="date" value={d.fecha_inicio_fija} onChange={e => s("fecha_inicio_fija", e.target.value)} /></div>}
+          {d.inicio_modo === "fija" && <div><label htmlFor="paquet-esa-fecha">Esa fecha</label>
+            <input id="paquet-esa-fecha" type="date" value={d.fecha_inicio_fija} onChange={e => s("fecha_inicio_fija", e.target.value)} /></div>}
         </div>
         {d.inicio_modo === "fija" && <p style={{ fontSize: 12, color: "var(--gris)", marginBottom: 6 }}>
           La fecha fija <b>manda sobre lo que se elija al vender</b>: es la única de las tres que trata de todos

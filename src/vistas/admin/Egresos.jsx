@@ -51,9 +51,9 @@ function ModalEgreso({ egresoId, alGuardar }) {
   const s = (k, v) => setD(x => ({ ...x, [k]: v }));
   return (<>
     <h3>{e ? "Editar gasto" : "Registrar gasto"}</h3>
-    <div className="fila"><div><label>Fecha</label><input type="date" value={d.fecha} onChange={ev => s("fecha", ev.target.value)} /></div><div><label>Categoría</label><select value={d.categoria} onChange={ev => s("categoria", ev.target.value)}>{CAT_EGRESOS.map(c => <option key={c}>{c}</option>)}</select></div></div>
-    <div className="fila"><div><label>Monto</label><input type="number" min={0} placeholder="0.00" value={d.monto} onChange={ev => s("monto", ev.target.value)} /></div><div><label>Método de pago</label><select value={d.metodo} onChange={ev => s("metodo", ev.target.value)}>{METODOS.map(m => <option key={m}>{m}</option>)}</select></div></div>
-    <div className="fila uno"><div><label>Concepto / nota</label><input value={d.concepto} placeholder="Ej. Renta agosto, recibo CFE…" onChange={ev => s("concepto", ev.target.value)} /></div></div>
+    <div className="fila"><div><label htmlFor="egreso-fecha">Fecha</label><input id="egreso-fecha" type="date" value={d.fecha} onChange={ev => s("fecha", ev.target.value)} /></div><div><label htmlFor="egreso-categoria">Categoría</label><select id="egreso-categoria" value={d.categoria} onChange={ev => s("categoria", ev.target.value)}>{CAT_EGRESOS.map(c => <option key={c}>{c}</option>)}</select></div></div>
+    <div className="fila"><div><label htmlFor="egreso-monto">Monto</label><input id="egreso-monto" type="number" min={0} placeholder="0.00" value={d.monto} onChange={ev => s("monto", ev.target.value)} /></div><div><label htmlFor="egreso-metodo-de-pago">Método de pago</label><select id="egreso-metodo-de-pago" value={d.metodo} onChange={ev => s("metodo", ev.target.value)}>{METODOS.map(m => <option key={m}>{m}</option>)}</select></div></div>
+    <div className="fila uno"><div><label htmlFor="egreso-concepto-nota">Concepto / nota</label><input id="egreso-concepto-nota" value={d.concepto} placeholder="Ej. Renta agosto, recibo CFE…" onChange={ev => s("concepto", ev.target.value)} /></div></div>
     <div className="pie"><button className="btn sec" onClick={cerrar}>Cancelar</button><button className="btn" onClick={async () => { const r = await ejecutar(api.guardarEgreso, egresoId || null, d); if (r.ok) { alGuardar(r.mes); cerrar(); } }}>Guardar</button></div>
   </>);
 }

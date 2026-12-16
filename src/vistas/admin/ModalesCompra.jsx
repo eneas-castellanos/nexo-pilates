@@ -20,8 +20,8 @@ export function ModalPago({ compraId, volver }) {
   return (<>
     <h3>Registrar pago — {c ? c.nombre : ""}</h3>
     <p style={{ color: "var(--gris)", fontSize: 13, marginBottom: 12 }}>{co.nombre_paquete} · saldo pendiente: <b style={{ color: "var(--rojo)" }}>{fmtDinero(saldo)}</b></p>
-    <div className="fila"><div><label>Monto</label><input type="number" min={1} value={monto} onChange={e => setMonto(e.target.value)} /></div>
-      <div><label>Método</label><select value={metodo} onChange={e => setMetodo(e.target.value)}>{METODOS.map(m => <option key={m}>{m}</option>)}</select></div></div>
+    <div className="fila"><div><label htmlFor="modale-monto">Monto</label><input id="modale-monto" type="number" min={1} value={monto} onChange={e => setMonto(e.target.value)} /></div>
+      <div><label htmlFor="modale-metodo">Método</label><select id="modale-metodo" value={metodo} onChange={e => setMetodo(e.target.value)}>{METODOS.map(m => <option key={m}>{m}</option>)}</select></div></div>
     <div className="pie">{c && c.telefono && <><a className="btn sec" target="_blank" rel="noreferrer" href={waLink(c.telefono, `Hola ${c.nombre}, te recordamos que tienes un saldo pendiente de $${saldo} por tu ${co.nombre_paquete} en Nexo Pilates. ¡Gracias!`)}>Recordar por WhatsApp</a><div style={{ flex: 1 }} /></>}
       <button className="btn sec" onClick={() => (volver ? abrir(volver) : cerrar())}>Cancelar</button><button className="btn" onClick={registrar}>Registrar</button></div>
   </>);
@@ -45,12 +45,12 @@ export function ModalCompra({ compraId }) {
     <h3><Icono n="editar" /> Editar paquete de {c ? c.nombre : ""}</h3>
     <p style={{ color: "var(--gris)", fontSize: 13, marginBottom: 12 }}>{co.nombre_paquete}{co.cupon_codigo ? ` · cupón ${co.cupon_codigo}` : ""}</p>
     {q.esPendiente(co) && <p style={{ fontSize: 12.5, background: "var(--azul-bg)", borderRadius: 8, padding: "8px 10px", marginBottom: 12 }}><Icono n="reloj" /> Este paquete está <b>pendiente de activar</b> (inicia al primer uso). Si capturas fechas de inicio y vencimiento, quedará activado manualmente.</p>}
-    <div className="fila"><div><label>Fecha de inicio</label><input type="date" value={f.fecha_inicio} onChange={e => set("fecha_inicio", e.target.value)} /></div>
-      <div><label>Vence</label><input type="date" value={f.fecha_vence} onChange={e => set("fecha_vence", e.target.value)} /></div></div>
-    <div className="fila"><div><label>{q.Unidad(t)} totales (999 = ilimitado)</label><input type="number" min={1} value={f.clases_total} onChange={e => set("clases_total", e.target.value)} /></div>
-      <div><label>{q.usaCreditos(t) ? "Créditos usados" : "Clases usadas"}</label><input type="number" min={0} value={f.clases_usadas} onChange={e => set("clases_usadas", e.target.value)} /></div></div>
-    <div className="fila uno"><div><label>Precio</label><input type="number" min={0} value={f.precio} onChange={e => set("precio", e.target.value)} /></div></div>
-    <div className="seccion-titulo">Pagos</div>
+    <div className="fila"><div><label htmlFor="modale-fecha-de-inicio">Fecha de inicio</label><input id="modale-fecha-de-inicio" type="date" value={f.fecha_inicio} onChange={e => set("fecha_inicio", e.target.value)} /></div>
+      <div><label htmlFor="modale-vence">Vence</label><input id="modale-vence" type="date" value={f.fecha_vence} onChange={e => set("fecha_vence", e.target.value)} /></div></div>
+    <div className="fila"><div><label htmlFor="modale-q-unidad-t-totales-999-ili">{q.Unidad(t)} totales (999 = ilimitado)</label><input id="modale-q-unidad-t-totales-999-ili" type="number" min={1} value={f.clases_total} onChange={e => set("clases_total", e.target.value)} /></div>
+      <div><label htmlFor="modale-q-usacreditos-t-creditos-u">{q.usaCreditos(t) ? "Créditos usados" : "Clases usadas"}</label><input id="modale-q-usacreditos-t-creditos-u" type="number" min={0} value={f.clases_usadas} onChange={e => set("clases_usadas", e.target.value)} /></div></div>
+    <div className="fila uno"><div><label htmlFor="modale-precio">Precio</label><input id="modale-precio" type="number" min={0} value={f.precio} onChange={e => set("precio", e.target.value)} /></div></div>
+    <h2 className="seccion-titulo">Pagos</h2>
     {!q.pagosDe(t, compraId).length && <div className="vacio">Sin pagos registrados</div>}
     {q.pagosDe(t, compraId).map(p => <FilaPago key={p.id} pago={p} />)}
     <div className="pie"><button className="btn peligro" onClick={borrar}>Eliminar paquete</button><div style={{ flex: 1 }} />

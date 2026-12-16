@@ -58,9 +58,9 @@ export default function Agenda() {
         <div className="esp" style={{ flex: 1 }} /><button className="btn" onClick={() => nuevaClase(fechaStr(base))}>+ Nueva clase</button>
       </div>
       <div className="toolbar" style={{ marginBottom: 10 }}>
-        <input type="search" placeholder="Buscar clase o instructor…" value={filtro.q} style={{ maxWidth: 220 }} onChange={e => setFiltro({ ...filtro, q: e.target.value })} />
-        <select style={{ maxWidth: 170 }} value={filtro.tipo} onChange={e => setFiltro({ ...filtro, tipo: e.target.value })}><option value="">Todos los tipos</option>{tiposUsados.map(x => <option key={x.id} value={x.id}>{x.nombre}</option>)}</select>
-        <select style={{ maxWidth: 190 }} value={filtro.inst} onChange={e => setFiltro({ ...filtro, inst: e.target.value })}><option value="">Todos los instructores</option>{t.profesores.map(p => <option key={p.id} value={p.id}>{p.nombre}</option>)}</select>
+        <input type="search" aria-label="Buscar clase o instructor" placeholder="Buscar clase o instructor…" value={filtro.q} style={{ maxWidth: 220 }} onChange={e => setFiltro({ ...filtro, q: e.target.value })} />
+        <select aria-label="Filtrar por tipo de clase" style={{ maxWidth: 170 }} value={filtro.tipo} onChange={e => setFiltro({ ...filtro, tipo: e.target.value })}><option value="">Todos los tipos</option>{tiposUsados.map(x => <option key={x.id} value={x.id}>{x.nombre}</option>)}</select>
+        <select aria-label="Filtrar por instructor" style={{ maxWidth: 190 }} value={filtro.inst} onChange={e => setFiltro({ ...filtro, inst: e.target.value })}><option value="">Todos los instructores</option>{t.profesores.map(p => <option key={p.id} value={p.id}>{p.nombre}</option>)}</select>
         {hayFiltro && <button className="btn sec mini" onClick={() => setFiltro({ q: "", tipo: "", inst: "" })}>Limpiar</button>}
       </div>
       <div className="leyenda">

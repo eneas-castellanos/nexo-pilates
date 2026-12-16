@@ -32,7 +32,7 @@ export default function Cupones() {
         <td data-col="Estado"><button className={"btn mini" + (cu.activo ? "" : " sec")} onClick={() => ejecutar(api.alternarCupon, cu.id)}>{cu.activo ? "Activo" : "Inactivo"}</button></td>
         <td><div className="acciones"><button aria-label="Editar cupón" className="btn mini ghost" onClick={() => abrir(<ModalCupon cuponId={cu.id} />)}><Icono n="editar" t={15} /></button><button aria-label="Eliminar cupón" className="btn mini ghost" onClick={() => { if (confirm("¿Eliminar cupón?")) ejecutar(api.borrarCupon, cu.id); }}><Icono n="borrar" t={15} /></button></div></td></tr>)}
     </tbody></table></div>
-    <div className="card"><div className="seccion-titulo"><Icono n="reportes" /> Analítica de cupones</div>
+    <div className="card"><h2 className="seccion-titulo"><Icono n="reportes" /> Analítica de cupones</h2>
       <div className="mini-tabs">{[["dia", "Día"], ["semana", "Semana"], ["mes", "Mes"], ["anio", "Año"]].map(([v, tx]) => <button key={v} className={periodo === v ? "activo" : ""} onClick={() => setPeriodo(v)}>{tx}</button>)}</div>
       <div className="grid grid-4" style={{ marginBottom: 14 }}>
         <Stat n={1} num={usos.length} lbl={"Cupones dados " + etiqueta} />
@@ -53,12 +53,12 @@ function ModalCupon({ cuponId }) {
   const s = (k, v) => setD(x => ({ ...x, [k]: v }));
   return (<>
     <h3>{cu ? "Editar cupón" : "Nuevo cupón"}</h3>
-    <div className="fila"><div><label>Nombre</label><input value={d.nombre} placeholder="Promo bienvenida" onChange={e => s("nombre", e.target.value)} /></div><div><label>Código</label><input value={d.codigo} placeholder="BIENVENIDA10" style={{ textTransform: "uppercase" }} onChange={e => s("codigo", e.target.value)} /></div></div>
-    <div className="fila"><div><label>Tipo</label><select value={d.tipo} onChange={e => s("tipo", e.target.value)}><option value="pct">Porcentaje (%)</option><option value="monto">Monto fijo ($)</option></select></div><div><label>Valor</label><input type="number" min={1} value={d.valor} onChange={e => s("valor", e.target.value)} /></div></div>
-    <div className="fila"><div><label>Vigente desde</label><input type="date" value={d.desde} onChange={e => s("desde", e.target.value)} /></div><div><label>Hasta (vacío = sin límite)</label><input type="date" value={d.hasta} onChange={e => s("hasta", e.target.value)} /></div></div>
-    <div className="fila uno"><div><label>Límite de usos totales (0 = ilimitado)</label><input type="number" min={0} value={d.limite} onChange={e => s("limite", e.target.value)} /></div></div>
-    <div className="fila uno"><div><label>Políticas del cupón</label>
-      <div style={{ background: "var(--crema)", border: "1.5px solid var(--linea)", borderRadius: 10, padding: "10px 12px" }}>
+    <div className="fila"><div><label htmlFor="cupone-nombre">Nombre</label><input id="cupone-nombre" value={d.nombre} placeholder="Promo bienvenida" onChange={e => s("nombre", e.target.value)} /></div><div><label htmlFor="cupone-codigo">Código</label><input id="cupone-codigo" value={d.codigo} placeholder="BIENVENIDA10" style={{ textTransform: "uppercase" }} onChange={e => s("codigo", e.target.value)} /></div></div>
+    <div className="fila"><div><label htmlFor="cupone-tipo">Tipo</label><select id="cupone-tipo" value={d.tipo} onChange={e => s("tipo", e.target.value)}><option value="pct">Porcentaje (%)</option><option value="monto">Monto fijo ($)</option></select></div><div><label htmlFor="cupone-valor">Valor</label><input id="cupone-valor" type="number" min={1} value={d.valor} onChange={e => s("valor", e.target.value)} /></div></div>
+    <div className="fila"><div><label htmlFor="cupone-vigente-desde">Vigente desde</label><input id="cupone-vigente-desde" type="date" value={d.desde} onChange={e => s("desde", e.target.value)} /></div><div><label htmlFor="cupone-hasta-vacio-sin-limite">Hasta (vacío = sin límite)</label><input id="cupone-hasta-vacio-sin-limite" type="date" value={d.hasta} onChange={e => s("hasta", e.target.value)} /></div></div>
+    <div className="fila uno"><div><label htmlFor="cupone-limite-de-usos-totales-0-i">Límite de usos totales (0 = ilimitado)</label><input id="cupone-limite-de-usos-totales-0-i" type="number" min={0} value={d.limite} onChange={e => s("limite", e.target.value)} /></div></div>
+    <div className="fila uno"><div><div className="label-grupo" id="cup-grupo-politicas">Políticas del cupón</div>
+      <div role="group" aria-labelledby="cup-grupo-politicas" style={{ background: "var(--crema)", border: "1.5px solid var(--linea)", borderRadius: 10, padding: "10px 12px" }}>
         <label className="chk-item" style={{ marginTop: 0 }}><input type="checkbox" checked={d.una_vez_por_alumno} onChange={e => s("una_vez_por_alumno", e.target.checked)} /> Solo se puede usar UNA VEZ por alumno</label>
         <label className="chk-item"><input type="checkbox" checked={d.solo_cumple} onChange={e => s("solo_cumple", e.target.checked)} /> <Icono n="cumple" t={14} /> Solo válido en el MES DE CUMPLEAÑOS del alumno</label>
         <p style={{ fontSize: 11.5, color: "var(--gris)", marginTop: 6 }}>Con cualquiera de estas políticas el cupón exige seleccionar al alumno al aplicarlo. Para un cupón de aniversario del estudio, usa la vigencia (desde/hasta) con las fechas del festejo.</p></div></div></div>

@@ -38,28 +38,28 @@ function ModalProfesor({ profesorId }) {
   const toggleEsp = id => s("especialidades", d.especialidades.includes(id) ? d.especialidades.filter(x => x !== id) : [...d.especialidades, id]);
   return (<>
     <h3>{p ? "Editar profesor" : "Nuevo profesor"}</h3>
-    <div className="fila uno"><div><label>Nombre</label><input value={d.nombre} onChange={e => s("nombre", e.target.value)} /></div></div>
-    <div className="fila uno"><div><label>Especialidades — clases que puede impartir (del catálogo)</label>
-      <div className="chk-grid">{t.categorias.map(cg => <div key={cg.id}><b style={{ fontSize: 12, color: "var(--gris)" }}>{cg.nombre}</b>
+    <div className="fila uno"><div><label htmlFor="profes-nombre">Nombre</label><input id="profes-nombre" value={d.nombre} onChange={e => s("nombre", e.target.value)} /></div></div>
+    <div className="fila uno"><div><div className="label-grupo" id="profes-grupo-esp">Especialidades — clases que puede impartir (del catálogo)</div>
+      <div className="chk-grid" role="group" aria-labelledby="profes-grupo-esp">{t.categorias.map(cg => <div key={cg.id}><b style={{ fontSize: 12, color: "var(--gris)" }}>{cg.nombre}</b>
         {q.tiposDe(t, cg.id).map(x => <label key={x.id} className="chk-item"><input type="checkbox" checked={d.especialidades.includes(x.id)} onChange={() => toggleEsp(x.id)} /> {x.nombre}</label>)}
         {!q.tiposDe(t, cg.id).length && <div style={{ fontSize: 12, color: "var(--gris)", marginTop: 4 }}>Sin subcategorías</div>}</div>)}</div></div></div>
     <div className="fila uno"><CampoFoto valor={d.foto_path} onChange={v => s("foto_path", v)} /></div>
-    <div className="fila"><div><label>Teléfono</label><input value={d.telefono} onChange={e => s("telefono", e.target.value)} /></div><div><label>Color</label><input type="color" value={d.color} style={{ height: 42, padding: 4 }} onChange={e => s("color", e.target.value)} /></div></div>
-    <div className="fila uno"><div><label>Correo</label><input type="email" value={d.email} onChange={e => s("email", e.target.value)} placeholder="nombre@correo.mx" />
+    <div className="fila"><div><label htmlFor="profes-telefono">Teléfono</label><input id="profes-telefono" value={d.telefono} onChange={e => s("telefono", e.target.value)} /></div><div><label htmlFor="profes-color">Color</label><input id="profes-color" type="color" value={d.color} style={{ height: 42, padding: 4 }} onChange={e => s("color", e.target.value)} /></div></div>
+    <div className="fila uno"><div><label htmlFor="profes-correo">Correo</label><input id="profes-correo" type="email" value={d.email} onChange={e => s("email", e.target.value)} placeholder="nombre@correo.mx" />
       <p className="pol-nota">Con esto se le invita a la aplicación: es el nombre de su cuenta. No se publica en el kiosko.</p></div></div>
-    <div className="fila"><div><label>Fecha de nacimiento</label><input type="date" value={d.fecha_nac} onChange={e => s("fecha_nac", e.target.value)} /></div><div><label>Código de acceso</label><input value={p ? p.codigo : "Se genera al guardar"} disabled style={{ background: "var(--arena)" }} /></div></div>
+    <div className="fila"><div><label htmlFor="profes-fecha-de-nacimiento">Fecha de nacimiento</label><input id="profes-fecha-de-nacimiento" type="date" value={d.fecha_nac} onChange={e => s("fecha_nac", e.target.value)} /></div><div><label htmlFor="profes-codigo-de-acceso">Código de acceso</label><input id="profes-codigo-de-acceso" value={p ? p.codigo : "Se genera al guardar"} disabled style={{ background: "var(--arena)" }} /></div></div>
     {/* Los cuatro se SUMAN. Era un selector de dos opciones, y por eso no cabían
         el porcentaje ni el monto por asistente: «fijo más por asistente» no es
         una tercera opción, es la suma de dos. Vacío = ese modelo no aplica. */}
     <div className="fila uno"><div className="beta-fila"><Beta /></div>
-      <label>Cómo se le paga (solo administración) — se suman</label>
-      <div className="fila">
-        <div><label>Fijo del mes</label><input type="number" min={0} value={d.pago_fijo} onChange={e => s("pago_fijo", e.target.value)} placeholder="—" /></div>
-        <div><label>Por clase impartida</label><input type="number" min={0} value={d.pago_clase} onChange={e => s("pago_clase", e.target.value)} placeholder="—" /></div>
+      <div className="label-grupo" id="profes-grupo-pago">Cómo se le paga (solo administración) — se suman</div>
+      <div className="fila" role="group" aria-labelledby="profes-grupo-pago">
+        <div><label htmlFor="profes-fijo-del-mes">Fijo del mes</label><input id="profes-fijo-del-mes" type="number" min={0} value={d.pago_fijo} onChange={e => s("pago_fijo", e.target.value)} placeholder="—" /></div>
+        <div><label htmlFor="profes-por-clase-impartida">Por clase impartida</label><input id="profes-por-clase-impartida" type="number" min={0} value={d.pago_clase} onChange={e => s("pago_clase", e.target.value)} placeholder="—" /></div>
       </div>
       <div className="fila">
-        <div><label>Por asistente</label><input type="number" min={0} value={d.pago_asistente} onChange={e => s("pago_asistente", e.target.value)} placeholder="—" /></div>
-        <div><label>% del ingreso de sus clases</label><input type="number" min={0} max={100} value={d.pago_pct} onChange={e => s("pago_pct", e.target.value)} placeholder="—" /></div>
+        <div><label htmlFor="profes-por-asistente">Por asistente</label><input id="profes-por-asistente" type="number" min={0} value={d.pago_asistente} onChange={e => s("pago_asistente", e.target.value)} placeholder="—" /></div>
+        <div><label htmlFor="profes-del-ingreso-de-sus-clases">% del ingreso de sus clases</label><input id="profes-del-ingreso-de-sus-clases" type="number" min={0} max={100} value={d.pago_pct} onChange={e => s("pago_pct", e.target.value)} placeholder="—" /></div>
       </div>
       <p className="pol-nota">Déjalos vacíos si no aplican. El pago del mes es la suma de los que llenes, más los bonos que se le pongan en <b>Reportes → Pago al personal</b>.
         {d.pago_asistente && <> El pago por asistente cuenta a quien <b>asistió</b>, no a quien apartó.</>}
@@ -67,7 +67,7 @@ function ModalProfesor({ profesorId }) {
       {d.pago_fijo || d.pago_clase || d.pago_asistente || d.pago_pct
         ? <p className="pol-nota"><b>Queda así:</b> {q.esquemaDePago(t, { pago_fijo: d.pago_fijo, pago_clase: d.pago_clase, pago_asistente: d.pago_asistente, pago_pct: d.pago_pct })}</p>
         : null}</div>
-    <div className="fila uno"><div><label>Bio corta (visible para alumnos)</label><textarea rows={2} value={d.bio} onChange={e => s("bio", e.target.value)} /></div></div>
+    <div className="fila uno"><div><label htmlFor="profes-bio-corta-visible-para-alu">Bio corta (visible para alumnos)</label><textarea id="profes-bio-corta-visible-para-alu" rows={2} value={d.bio} onChange={e => s("bio", e.target.value)} /></div></div>
     <div className="pie"><button className="btn sec" onClick={cerrar}>Cancelar</button><button className="btn" onClick={async () => { const r = await ejecutar(api.guardarProfesor, profesorId || null, d); if (r.ok) cerrar(); }}>Guardar</button></div>
   </>);
 }

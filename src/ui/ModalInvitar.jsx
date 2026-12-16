@@ -85,18 +85,18 @@ export default function ModalInvitar({ persona }) {
 
     {!listo ? (<>
       {pideNombre && <div className="fila uno"><div>
-        <label>Nombre</label>
-        <input value={nombre} onChange={e => setNombre(e.target.value)} placeholder="Nombre y apellido" />
+        <label htmlFor="modali-nombre">Nombre</label>
+        <input id="modali-nombre" value={nombre} onChange={e => setNombre(e.target.value)} placeholder="Nombre y apellido" />
       </div></div>}
       <div className="fila">
         <div>
-          <label>Correo</label>
-          <input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="nombre@correo.mx" />
+          <label htmlFor="modali-correo">Correo</label>
+          <input id="modali-correo" type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="nombre@correo.mx" />
           <p className="pol-nota">Con esto se identifica la cuenta. Es obligatorio, aunque el mensaje salga por WhatsApp.</p>
         </div>
         <div>
-          <label>Teléfono (WhatsApp)</label>
-          <input value={telefono} onChange={e => setTelefono(e.target.value)} placeholder="55 1234 5678" />
+          <label htmlFor="modali-telefono-whatsapp">Teléfono (WhatsApp)</label>
+          <input id="modali-telefono-whatsapp" value={telefono} onChange={e => setTelefono(e.target.value)} placeholder="55 1234 5678" />
           <p className="pol-nota">{numero
             ? <>Saldrá a <b>+{numero}</b>. Revísalo: el enlace abre su cuenta.</>
             : <>Sin un número válido se puede mandar por correo o copiar el enlace.</>}</p>
@@ -116,8 +116,8 @@ export default function ModalInvitar({ persona }) {
           Sirve para ver el mensaje tal como le llegaría a {nombre.split(" ")[0]}.
         </div>
       )}
-      <label>Así le va a llegar</label>
-      <textarea readOnly rows={7} value={texto} style={{ fontSize: 13, lineHeight: 1.5 }} />
+      <label htmlFor="modali-asi-le-va-a-llegar">Así le va a llegar</label>
+      <textarea id="modali-asi-le-va-a-llegar" readOnly rows={7} value={texto} style={{ fontSize: 13, lineHeight: 1.5 }} />
 
       <div className="acciones" style={{ display: "flex", gap: 8, flexWrap: "wrap", margin: "12px 0 6px" }}>
         <button className="btn" type="button" disabled={!numero} onClick={porWhatsapp}>

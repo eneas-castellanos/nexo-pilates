@@ -80,7 +80,7 @@ export default function ModalPerfil({ clienteId, pestana = "perfil" }) {
         {al && al.tiene_restriccion && <p className="chip ambar" style={{ marginBottom: 10 }}><Icono n="alerta" /> Bandera para instructores: {al.nota_breve || "restricción física"}</p>}
         {nFaltas >= 3 && <p className="chip rojo" style={{ marginBottom: 10 }}><Icono n="urgente" /> {nFaltas} faltas acumuladas</p>}
         {invs.length > 0 && <p style={{ fontSize: 13, marginBottom: 10 }}><Icono n="invitados" /> Invitados: {invs.map(i => <span key={i.id} className="chip azul" style={{ marginRight: 4 }}>{i.nombre} · {q.clasesDeInvitado(t, i.id)} clase(s)</span>)}</p>}
-        <div className="seccion-titulo">Paquetes</div>
+        <h2 className="seccion-titulo">Paquetes</h2>
         {!compras.length && <div className="vacio">Sin paquetes comprados. Véndele uno para que pueda reservar clases.</div>}
         {compras.slice(0, 5).map(co => {
           const saldo = q.saldoDe(t, co), pend = q.esPendiente(co), vig = q.esVigenteCompra(co);
@@ -91,7 +91,7 @@ export default function ModalPerfil({ clienteId, pestana = "perfil" }) {
               {saldo > 0 && <button className="btn mini" onClick={() => abrir(<ModalPago compraId={co.id} volver={<ModalPerfil clienteId={clienteId} />} />)}>Cobrar</button>}
               <button aria-label="Editar paquete" className="btn mini ghost" title="Editar paquete" onClick={() => abrir(<ModalCompra compraId={co.id} />)}><Icono n="editar" t={15} /></button></div></div>);
         })}
-        <div className="seccion-titulo" style={{ marginTop: 12 }}>Últimas clases</div>
+        <h2 className="seccion-titulo" style={{ marginTop: 12 }}>Últimas clases</h2>
         {!hist.length && <div className="vacio">Sin historial</div>}
         {hist.slice(0, 8).map(x => fila(x, false))}
       </div>}

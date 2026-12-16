@@ -118,20 +118,20 @@ function FormEvento({ e }) {
   const s = (k, v) => setD(x => ({ ...x, [k]: v }));
   return (<>
     <h3>{e ? "Editar evento" : "Nuevo evento"}</h3>
-    <div className="fila uno"><div><label>Nombre</label>
-      <input value={d.nombre} onChange={ev => s("nombre", ev.target.value)} placeholder="La experiencia del café" /></div></div>
-    <div className="fila uno"><div><label>De qué se trata (opcional)</label>
-      <textarea rows={2} value={d.descripcion} onChange={ev => s("descripcion", ev.target.value)} /></div></div>
+    <div className="fila uno"><div><label htmlFor="evento-nombre">Nombre</label>
+      <input id="evento-nombre" value={d.nombre} onChange={ev => s("nombre", ev.target.value)} placeholder="La experiencia del café" /></div></div>
+    <div className="fila uno"><div><label htmlFor="evento-de-que-se-trata-opcional">De qué se trata (opcional)</label>
+      <textarea id="evento-de-que-se-trata-opcional" rows={2} value={d.descripcion} onChange={ev => s("descripcion", ev.target.value)} /></div></div>
     <div className="fila">
-      <div><label>Fecha</label><input type="date" value={d.fecha} onChange={ev => s("fecha", ev.target.value)} /></div>
-      <div><label>Hora (opcional)</label><input type="time" value={d.hora} onChange={ev => s("hora", ev.target.value)} /></div>
+      <div><label htmlFor="evento-fecha">Fecha</label><input id="evento-fecha" type="date" value={d.fecha} onChange={ev => s("fecha", ev.target.value)} /></div>
+      <div><label htmlFor="evento-hora-opcional">Hora (opcional)</label><input id="evento-hora-opcional" type="time" value={d.hora} onChange={ev => s("hora", ev.target.value)} /></div>
     </div>
-    <div className="fila uno"><div><label>Dónde</label>
-      <input value={d.lugar} onChange={ev => s("lugar", ev.target.value)} placeholder="La terraza, el café de enfrente, un parque…" />
+    <div className="fila uno"><div><label htmlFor="evento-donde">Dónde</label>
+      <input id="evento-donde" value={d.lugar} onChange={ev => s("lugar", ev.target.value)} placeholder="La terraza, el café de enfrente, un parque…" />
       <p className="pol-nota">Texto libre y no un área del estudio: la gracia de un evento es que puede ser en otro lado.</p></div></div>
     <div className="fila">
-      <div><label>Cuánta gente cabe</label><input type="number" min={1} value={d.cupo} onChange={ev => s("cupo", ev.target.value)} placeholder="sin límite" /></div>
-      <div><label>Cuánto cuesta</label><input type="number" min={0} value={d.precio} onChange={ev => s("precio", ev.target.value)} placeholder="0" /></div>
+      <div><label htmlFor="evento-cuanta-gente-cabe">Cuánta gente cabe</label><input id="evento-cuanta-gente-cabe" type="number" min={1} value={d.cupo} onChange={ev => s("cupo", ev.target.value)} placeholder="sin límite" /></div>
+      <div><label htmlFor="evento-cuanto-cuesta">Cuánto cuesta</label><input id="evento-cuanto-cuesta" type="number" min={0} value={d.precio} onChange={ev => s("precio", ev.target.value)} placeholder="0" /></div>
     </div>
     <p className="pol-nota">Un evento se paga <b>aparte y en pesos</b>: no gasta créditos del paquete, y por eso no aparece en la agenda de clases.</p>
     {e && <label className="chk-item"><input type="checkbox" checked={d.activo} onChange={ev => s("activo", ev.target.checked)} /> Activo (se ve en el portal)</label>}

@@ -72,28 +72,28 @@ export default function ModalClaseForm({ fecha, claseId }) {
   return (
     <>
       <h3>{ec ? <><Icono n="editar" t={20} /> Editar clase</> : "Nueva clase"}</h3>
-      <div className="fila"><div><label>Fecha</label><input type="date" value={f.fecha} onChange={e => set("fecha", e.target.value)} /></div><div><label>Hora</label><input type="time" value={f.hora} onChange={e => set("hora", e.target.value)} /></div></div>
+      <div className="fila"><div><label htmlFor="modalc-fecha">Fecha</label><input id="modalc-fecha" type="date" value={f.fecha} onChange={e => set("fecha", e.target.value)} /></div><div><label htmlFor="modalc-hora">Hora</label><input id="modalc-hora" type="time" value={f.hora} onChange={e => set("hora", e.target.value)} /></div></div>
       <div className="fila">
-        <div><label>Categoría</label><select value={f.categoria_id} onChange={e => cambiarCategoria(e.target.value)}>{t.categorias.map(cg => <option key={cg.id} value={cg.id}>{cg.nombre} (cupo {cg.cupo})</option>)}</select></div>
-        <div><label>Tipo de clase (catálogo)</label><select value={f.tipo_id} onChange={e => cambiarTipo(e.target.value)}>{tipos.length ? tipos.map(x => <option key={x.id} value={x.id}>{x.nombre}{q.costoDeTipo(t, x.id) !== 1 ? " · " + q.costoDeTipo(t, x.id) + " créditos" : ""}</option>) : <option value="">— agrega tipos en Catálogo clases —</option>}</select></div>
+        <div><label htmlFor="modalc-categoria">Categoría</label><select id="modalc-categoria" value={f.categoria_id} onChange={e => cambiarCategoria(e.target.value)}>{t.categorias.map(cg => <option key={cg.id} value={cg.id}>{cg.nombre} (cupo {cg.cupo})</option>)}</select></div>
+        <div><label htmlFor="modalc-tipo-de-clase-catalogo">Tipo de clase (catálogo)</label><select id="modalc-tipo-de-clase-catalogo" value={f.tipo_id} onChange={e => cambiarTipo(e.target.value)}>{tipos.length ? tipos.map(x => <option key={x.id} value={x.id}>{x.nombre}{q.costoDeTipo(t, x.id) !== 1 ? " · " + q.costoDeTipo(t, x.id) + " créditos" : ""}</option>) : <option value="">— agrega tipos en Catálogo clases —</option>}</select></div>
       </div>
       <div className="fila">
-        <div><label>Instructor(a) — con esa especialidad</label><select value={f.profesor_id} onChange={e => set("profesor_id", e.target.value)}><option value="">Sin asignar</option>{calificados.map(p => <option key={p.id} value={p.id}>{p.nombre}</option>)}</select></div>
-        <div><label>Área del estudio (mapa de lugares)</label><select value={f.sala_id} onChange={e => cambiarSala(e.target.value)}><option value="">Sin mapa de lugares</option>{t.salas.map(s => <option key={s.id} value={s.id}>{s.nombre} ({lugares(s)})</option>)}</select></div>
+        <div><label htmlFor="modalc-instructor-a-con-esa-espec">Instructor(a) — con esa especialidad</label><select id="modalc-instructor-a-con-esa-espec" value={f.profesor_id} onChange={e => set("profesor_id", e.target.value)}><option value="">Sin asignar</option>{calificados.map(p => <option key={p.id} value={p.id}>{p.nombre}</option>)}</select></div>
+        <div><label htmlFor="modalc-area-del-estudio-mapa-de-l">Área del estudio (mapa de lugares)</label><select id="modalc-area-del-estudio-mapa-de-l" value={f.sala_id} onChange={e => cambiarSala(e.target.value)}><option value="">Sin mapa de lugares</option>{t.salas.map(s => <option key={s.id} value={s.id}>{s.nombre} ({lugares(s)})</option>)}</select></div>
       </div>
       {area && q.esEditable(area) && acomodos.length > 0 && (
         <div className="fila uno"><div>
-          <label>Acomodo del salón, solo para este día <Beta /></label>
-          <select value={f.acomodo_id} onChange={e => cambiarAcomodo(e.target.value)}>
+          <label htmlFor="modalc-acomodo-del-salon-solo-par">Acomodo del salón, solo para este día <Beta /></label>
+          <select id="modalc-acomodo-del-salon-solo-par" value={f.acomodo_id} onChange={e => cambiarAcomodo(e.target.value)}>
             <option value="">El de siempre ({q.lugaresDeSala(area)} estaciones)</option>
             {acomodos.map(a => <option key={a.id} value={a.id}>{a.nombre} — {(a.posiciones || []).filter(p => !p.inst).length} lugares</option>)}
           </select>
           <p style={{ fontSize: 11.5, color: "var(--gris)", marginTop: 5 }}>Viene puesto desde el <i>Catálogo de clases</i>. Cámbialo solo si este día en concreto va a ser distinto.</p>
         </div></div>
       )}
-      <div className="fila uno"><div><label>Capacidad {acElegido ? `(tope: ${lugaresAc} lugares de ${acElegido.nombre})` : area ? `(tope: ${lugares(area)} de ${area.nombre})` : `(tope: cupo de la categoría, ${cupo})`}</label><input type="number" min={1} max={Math.max(tope, ec ? ec.capacidad : 0)} value={f.capacidad} onChange={e => set("capacidad", e.target.value)} /><p style={{ fontSize: 11.5, color: "var(--gris)", marginTop: 5 }}>{acElegido ? "Los lugares los pone el acomodo. Baja la capacidad solo si vas a dejar alguno fuera de servicio." : "Los lugares del estudio son fijos. Baja la capacidad solo si vas a dejar lugares fuera de servicio."}</p></div></div>
+      <div className="fila uno"><div><label htmlFor="modalc-capacidad-acelegido-tope-l">Capacidad {acElegido ? `(tope: ${lugaresAc} lugares de ${acElegido.nombre})` : area ? `(tope: ${lugares(area)} de ${area.nombre})` : `(tope: cupo de la categoría, ${cupo})`}</label><input id="modalc-capacidad-acelegido-tope-l" type="number" min={1} max={Math.max(tope, ec ? ec.capacidad : 0)} value={f.capacidad} onChange={e => set("capacidad", e.target.value)} /><p style={{ fontSize: 11.5, color: "var(--gris)", marginTop: 5 }}>{acElegido ? "Los lugares los pone el acomodo. Baja la capacidad solo si vas a dejar alguno fuera de servicio." : "Los lugares del estudio son fijos. Baja la capacidad solo si vas a dejar lugares fuera de servicio."}</p></div></div>
       {!ec && <div className="fila">
-        <div><label>Repetir semanalmente (nº de semanas)</label><input type="number" min={1} max={52} value={f.repetir} onChange={e => set("repetir", e.target.value)} /></div>
+        <div><label htmlFor="modalc-repetir-semanalmente-no-de">Repetir semanalmente (nº de semanas)</label><input id="modalc-repetir-semanalmente-no-de" type="number" min={1} max={52} value={f.repetir} onChange={e => set("repetir", e.target.value)} /></div>
         <div style={{ display: "flex", alignItems: "flex-end", paddingBottom: 8 }}><span style={{ fontSize: 12.5, color: "var(--gris)" }}>{(parseInt(f.repetir) || 1) <= 1 ? "Se creará solo esta clase" : `Se crearán ${parseInt(f.repetir)} clases, una por semana (mismo día y hora)`}</span></div>
       </div>}
       <div className="pie"><button className="btn sec" onClick={volver}>Cancelar</button><button className="btn" onClick={guardar}>{ec ? "Guardar cambios" : "Crear clase"}</button></div>

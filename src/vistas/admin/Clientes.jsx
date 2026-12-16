@@ -22,7 +22,7 @@ export default function Clientes({ params, irA }) {
   return (
     <>
       <h1 className="page-title">Alumnos</h1><div className="page-sub">{t.clientes.length} registrados</div>
-      <div className="toolbar"><input type="search" placeholder="Buscar por nombre, teléfono o código…" value={filtro} onChange={e => setFiltro(e.target.value)} />
+      <div className="toolbar"><input type="search" aria-label="Buscar alumno por nombre, teléfono o código" placeholder="Buscar por nombre, teléfono o código…" value={filtro} onChange={e => setFiltro(e.target.value)} />
         <div className="esp" /><button className="btn" onClick={() => abrir(<ModalCliente alTerminar={irA} />)}>+ Nuevo alumno</button></div>
       <div className="card"><table className="tabla-apilada"><thead><tr><th>Nombre</th><th>Teléfono</th><th>Paquete activo</th><th>{q.Unidad(t)}</th><th>Vence</th><th></th></tr></thead><tbody>
         {!lista.length && <tr><td colSpan={6} className="vacio">{t.clientes.length ? "Sin resultados" : "Sin alumnos todavía. Da de alta al primero con el botón de arriba."}</td></tr>}

@@ -171,14 +171,14 @@ export default function ModalClase({ claseId }) {
 
       {disponibles.length > 0 && (
         <div className="fila accion">
-          <div><label>{hayLugar ? "Pre-registrar alumno" : "Clase llena — anotar en lista de espera"}</label>
-            <select value={alumnoSel} onChange={e => setSelAlumno(e.target.value)}>{disponibles.map(d => <option key={d.id} value={d.id}>{d.nombre}{q.compraActiva(t, d.id) ? "" : " — sin paquete"}</option>)}</select></div>
+          <div><label htmlFor="modalc-haylugar-pre-registrar-alu">{hayLugar ? "Pre-registrar alumno" : "Clase llena — anotar en lista de espera"}</label>
+            <select id="modalc-haylugar-pre-registrar-alu" value={alumnoSel} onChange={e => setSelAlumno(e.target.value)}>{disponibles.map(d => <option key={d.id} value={d.id}>{d.nombre}{q.compraActiva(t, d.id) ? "" : " — sin paquete"}</option>)}</select></div>
           <button className={"btn" + (hayLugar ? "" : " sec")} onClick={preRegistrar}>{hayLugar ? "Pre-registrar" : "+ Lista de espera"}</button>
         </div>)}
       {hayLugar && invDisp.length > 0 && (
         <div className="fila accion">
-          <div><label><Icono n="invitados" /> Agendar invitado (máx. {cfg.max_clases_invitado} clases por invitado)</label>
-            <select value={invitadoSel} onChange={e => setSelInvitado(e.target.value)}>{invDisp.map(i => { const n = q.clasesDeInvitado(t, i.id); const al = q.cliente(t, i.alumno_id); return <option key={i.id} value={i.id} disabled={n >= cfg.max_clases_invitado}>{i.nombre} — {n}/{cfg.max_clases_invitado} clases{al ? " · invitado de " + primerNombre(al.nombre) : ""}{n >= cfg.max_clases_invitado ? " (límite)" : ""}</option>; })}</select></div>
+          <div><label htmlFor="modalc-agendar-invitado-max-clase"><Icono n="invitados" /> Agendar invitado (máx. {cfg.max_clases_invitado} clases por invitado)</label>
+            <select id="modalc-agendar-invitado-max-clase" value={invitadoSel} onChange={e => setSelInvitado(e.target.value)}>{invDisp.map(i => { const n = q.clasesDeInvitado(t, i.id); const al = q.cliente(t, i.alumno_id); return <option key={i.id} value={i.id} disabled={n >= cfg.max_clases_invitado}>{i.nombre} — {n}/{cfg.max_clases_invitado} clases{al ? " · invitado de " + primerNombre(al.nombre) : ""}{n >= cfg.max_clases_invitado ? " (límite)" : ""}</option>; })}</select></div>
           <button className="btn sec" onClick={agendarInvitado}>Agendar invitado</button>
         </div>)}
 
@@ -207,7 +207,7 @@ export default function ModalClase({ claseId }) {
       </tbody></table></div>
 
       {espera.length > 0 && <>
-        <div className="seccion-titulo" style={{ marginTop: 14 }}><Icono n="reloj" /> Lista de espera</div>
+        <h2 className="seccion-titulo" style={{ marginTop: 14 }}><Icono n="reloj" /> Lista de espera</h2>
         {espera.map((e, i) => { const cl = q.cliente(t, e.cliente_id); return cl && (
           <div className="alerta-item" key={e.id}><div className="alerta-ico" style={{ background: "var(--ambar-bg)", fontSize: 13, fontWeight: 800 }}>{i + 1}º</div>
             <div className="txt"><b>{cl.nombre}</b><span>{cl.telefono || ""}</span></div>

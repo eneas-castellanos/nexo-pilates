@@ -94,11 +94,11 @@ export default function CatalogoClases() {
             {!tipos.length && <span className="chip gris">Sin subcategorías aún</span>}
           </div>
           <form style={{ display: "flex", gap: 6, maxWidth: 340 }} onSubmit={e => { e.preventDefault(); agregarTipo(cg); }}>
-            <input placeholder={`Nueva subcategoría de ${cg.nombre}`} value={nuevos[cg.id] || ""} onChange={e => setNuevos(x => ({ ...x, [cg.id]: e.target.value }))} /><button type="submit" className="btn mini sec">+ Agregar</button></form>
+            <input aria-label={`Nueva subcategoría de ${cg.nombre}`} placeholder={`Nueva subcategoría de ${cg.nombre}`} value={nuevos[cg.id] || ""} onChange={e => setNuevos(x => ({ ...x, [cg.id]: e.target.value }))} /><button type="submit" className="btn mini sec">+ Agregar</button></form>
         </div>); })}
       <form style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "end", maxWidth: 480 }} onSubmit={async e => { e.preventDefault(); const r = await ejecutar(api.agregarCategoria, nc.nombre, nc.cupo); if (r.ok) setNc({ nombre: "", cupo: 10 }); }}>
-        <div style={{ flex: 1, minWidth: 160 }}><label>Nueva categoría padre</label><input placeholder="Ej. Barre, Yoga…" value={nc.nombre} onChange={e => setNc({ ...nc, nombre: e.target.value })} /></div>
-        <div style={{ width: 110 }}><label>Cupo máx.</label><input type="number" min={1} max={50} value={nc.cupo} onChange={e => setNc({ ...nc, cupo: e.target.value })} /></div>
+        <div style={{ flex: 1, minWidth: 160 }}><label htmlFor="catalo-nueva-categoria-padre">Nueva categoría padre</label><input id="catalo-nueva-categoria-padre" placeholder="Ej. Barre, Yoga…" value={nc.nombre} onChange={e => setNc({ ...nc, nombre: e.target.value })} /></div>
+        <div style={{ width: 110 }}><label htmlFor="catalo-cupo-max">Cupo máx.</label><input id="catalo-cupo-max" type="number" min={1} max={50} value={nc.cupo} onChange={e => setNc({ ...nc, cupo: e.target.value })} /></div>
         <button type="submit" className="btn mini">+ Categoría</button></form>
     </div>
   </>);

@@ -19,22 +19,22 @@ export default function Respaldo() {
     <h1 className="page-title">Respaldo y configuración</h1><div className="page-sub">{esSandbox ? "Sandbox: los datos viven en este navegador." : "Los datos viven en la base central (Supabase)."}</div>
     <div className="card"><Seccion n={1} ico="ajustes">Reglas del estudio</Seccion>
       <div className="fila" style={{ gridTemplateColumns: "1fr 1fr 1fr" }}>
-        <div><label>Confirmar hasta (min antes)</label><input type="number" min={0} value={c.min_confirma} onChange={e => setC({ ...c, min_confirma: e.target.value })} /></div>
-        <div><label>Check-in instructor (min antes)</label><input type="number" min={0} value={c.min_instructor} onChange={e => setC({ ...c, min_instructor: e.target.value })} /></div>
-        <div><label>Clases máx. por invitado</label><input type="number" min={1} value={c.max_clases_invitado} onChange={e => setC({ ...c, max_clases_invitado: e.target.value })} /></div></div>
-      <div className="fila uno"><div><label>Plazo para cancelar con devolución (min antes)</label>
-        <input type="number" min={0} value={c.min_cancela} onChange={e => setC({ ...c, min_cancela: e.target.value })} />
+        <div><label htmlFor="respal-confirmar-hasta-min-antes">Confirmar hasta (min antes)</label><input id="respal-confirmar-hasta-min-antes" type="number" min={0} value={c.min_confirma} onChange={e => setC({ ...c, min_confirma: e.target.value })} /></div>
+        <div><label htmlFor="respal-check-in-instructor-min-an">Check-in instructor (min antes)</label><input id="respal-check-in-instructor-min-an" type="number" min={0} value={c.min_instructor} onChange={e => setC({ ...c, min_instructor: e.target.value })} /></div>
+        <div><label htmlFor="respal-clases-max-por-invitado">Clases máx. por invitado</label><input id="respal-clases-max-por-invitado" type="number" min={1} value={c.max_clases_invitado} onChange={e => setC({ ...c, max_clases_invitado: e.target.value })} /></div></div>
+      <div className="fila uno"><div><label htmlFor="respal-plazo-para-cancelar-con-de">Plazo para cancelar con devolución (min antes)</label>
+        <input id="respal-plazo-para-cancelar-con-de" type="number" min={0} value={c.min_cancela} onChange={e => setC({ ...c, min_cancela: e.target.value })} />
         <p style={{ fontSize: 12.5, color: "var(--gris)", marginTop: 6, lineHeight: 1.5 }}>
           {(parseInt(c.min_cancela) || 0) > 0
             ? <>Quien cancele con <b>{enPalabras(parseInt(c.min_cancela))}</b> o más de anticipación recupera su clase; quien cancele después, no. En horas: 120 = 2 h, 1440 = 1 día.</>
             : <>En <b>0</b> no se devuelve nunca, que es como nació el estudio: cancelar descuenta la clase, se avise o no. Teclea un plazo para distinguir a quien avisa.</>}
           {" "}Recepción siempre puede devolver a mano. El reglamento que lee la alumna se reescribe solo con lo que teclees aquí; se revisa en <i>Estudio → Avisos</i>.
         </p></div></div>
-      <div className="fila uno"><div><label>Enlace de la aplicación (se incluye en el mensaje de alta de alumnos)</label><input value={c.app_url} placeholder="https://…" onChange={e => setC({ ...c, app_url: e.target.value })} /></div></div>
+      <div className="fila uno"><div><label htmlFor="respal-enlace-de-la-aplicacion-se">Enlace de la aplicación (se incluye en el mensaje de alta de alumnos)</label><input id="respal-enlace-de-la-aplicacion-se" value={c.app_url} placeholder="https://…" onChange={e => setC({ ...c, app_url: e.target.value })} /></div></div>
       <button className="btn" onClick={() => ejecutar(api.guardarConfig, { app_url: c.app_url.trim() || null, min_confirma: parseInt(c.min_confirma) || 0, min_instructor: parseInt(c.min_instructor) || 0, max_clases_invitado: parseInt(c.max_clases_invitado) || 1, min_cancela: Math.max(0, parseInt(c.min_cancela) || 0) })}>Guardar</button></div>
     <div className="card"><Seccion n={2} ico="importar">Exportar</Seccion><p style={{ marginBottom: 12, fontSize: 14, color: "var(--gris)" }}>Descarga un archivo con todos los datos (alumnos, clases, pagos).</p><button className="btn" onClick={exportar}>Descargar respaldo</button></div>
     {esSandbox
-      ? <div className="card"><Seccion n={3} ico="exportar">Restaurar</Seccion><p style={{ marginBottom: 12, fontSize: 14, color: "var(--gris)" }}>Carga un respaldo previamente descargado. Reemplaza los datos de este navegador.</p><input type="file" accept=".json" onChange={importar} /></div>
+      ? <div className="card"><Seccion n={3} ico="exportar">Restaurar</Seccion><p style={{ marginBottom: 12, fontSize: 14, color: "var(--gris)" }}>Carga un respaldo previamente descargado. Reemplaza los datos de este navegador.</p><input type="file" accept=".json" aria-label="Archivo de respaldo para restaurar" onChange={importar} /></div>
       : <div className="card"><Seccion n={3} ico="exportar">Restaurar</Seccion><p style={{ fontSize: 14, color: "var(--gris)" }}>
           Restaurar un archivo aquí pisaría el estudio de <b>todos</b>, no solo lo tuyo, así que no se hace desde la aplicación.
           Los respaldos de la base los lleva Supabase y se restauran desde su panel, que es donde se puede elegir el momento exacto al que volver.

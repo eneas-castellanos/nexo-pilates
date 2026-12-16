@@ -144,7 +144,7 @@ export default function Recepcion() {
         <div className="card">
           <h2 className="seccion-titulo">Por llegar · {faltantes.length}</h2>
           {faltantes.length > 3 && (
-            <input className="recepcion-filtro" value={filtro} onChange={e => setFiltro(e.target.value)} placeholder="Buscar por nombre…" autoComplete="off" />
+            <input className="recepcion-filtro" aria-label="Buscar a quien llega, por nombre" value={filtro} onChange={e => setFiltro(e.target.value)} placeholder="Buscar por nombre…" autoComplete="off" />
           )}
           {!faltantes.length && <p className="vacio">No queda nadie por llegar hoy.</p>}
           {visibles.map(({ r, c, persona }) => (

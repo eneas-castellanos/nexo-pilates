@@ -7,9 +7,9 @@ export const mesSuma = (m, delta) => { const [a, me] = m.split("-").map(Number);
 export default function NavMeses({ mes, setMes, meses, extra }) {
   return (<>
     <div className="toolbar" style={{ alignItems: "center" }}>
-      <button className="btn sec mini" onClick={() => setMes(mesSuma(mes, -1))}>◀</button>
-      <input type="month" value={mes} style={{ maxWidth: 180 }} onChange={e => e.target.value && setMes(e.target.value)} />
-      <button className="btn sec mini" onClick={() => setMes(mesSuma(mes, 1))}>▶</button>
+      <button className="btn sec mini" aria-label="Mes anterior" onClick={() => setMes(mesSuma(mes, -1))}>◀</button>
+      <input type="month" aria-label="Mes que se muestra" value={mes} style={{ maxWidth: 180 }} onChange={e => e.target.value && setMes(e.target.value)} />
+      <button className="btn sec mini" aria-label="Mes siguiente" onClick={() => setMes(mesSuma(mes, 1))}>▶</button>
       <div className="esp" />{extra}
     </div>
     <div className="mini-tabs" style={{ flexWrap: "wrap" }}>{meses.slice(-8).map(m => <button key={m} className={m === mes ? "activo" : ""} onClick={() => setMes(m)}>{mesLabel(m)}</button>)}</div>

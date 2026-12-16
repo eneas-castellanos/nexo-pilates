@@ -11,10 +11,10 @@ export default function CampoFoto({ valor, onChange }) {
     try { onChange(await reducirFoto(f)); } catch { toast("No se pudo leer la imagen"); }
   }
   return (
-    <div><label>Foto (opcional)</label>
+    <div><div className="label-grupo">Foto (opcional)</div>
       <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
         {url && <img src={url} alt="" style={{ width: 48, height: 48, borderRadius: "50%", objectFit: "cover" }} />}
-        <input type="file" accept="image/*" style={{ flex: 1 }} onChange={elegir} />
+        <input type="file" accept="image/*" aria-label="Elegir una foto" style={{ flex: 1 }} onChange={elegir} />
         {url && <button aria-label="Quitar la foto" type="button" className="btn mini ghost" onClick={() => { onChange(null); toast("Foto eliminada — se usará el avatar de iniciales"); }}><Icono n="cerrar" t={15} /></button>}
       </div></div>
   );

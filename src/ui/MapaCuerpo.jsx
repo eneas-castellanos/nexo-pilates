@@ -170,10 +170,10 @@ export function EditorZonas({ zonas, onChange }) {
             ))}
           </div>
           {actual && <>
-            <label>Nota</label>
-            <input value={actual.nota || ""} onChange={e => poner({ nota: e.target.value })} placeholder="Ej. tira al estirar" autoComplete="off" />
-            <label>Desde</label>
-            <input type="date" value={actual.desde || ""} onChange={e => poner({ desde: e.target.value })} />
+            <label htmlFor="mapacu-nota">Nota</label>
+            <input id="mapacu-nota" value={actual.nota || ""} onChange={e => poner({ nota: e.target.value })} placeholder="Ej. tira al estirar" autoComplete="off" />
+            <label htmlFor="mapacu-desde">Desde</label>
+            <input id="mapacu-desde" type="date" value={actual.desde || ""} onChange={e => poner({ desde: e.target.value })} />
             <button type="button" className="btn mini sec" onClick={quitar}>Quitar esta marca</button>
           </>}
           {!actual && <p className="zonas-vacio">Elige qué es para marcarla.</p>}

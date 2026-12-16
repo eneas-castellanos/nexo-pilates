@@ -70,7 +70,7 @@ export default function Inicio({ alertas: a, irA }) {
 
       <Indice n={4}>Pendientes del estudio</Indice>
       <div className="grid grid-2">
-        <div className="card"><div className="seccion-titulo"><Icono n="campana" /> Alertas de inasistencia</div>
+        <div className="card"><h3 className="seccion-titulo"><Icono n="campana" /> Alertas de inasistencia</h3>
           {!a.faltasRecientes.length && !reinc.length && <div className="vacio"><Icono n="palomita" t={22} />Sin faltas recientes</div>}
           {reinc.map(([cid, n]) => { const c = q.cliente(t, cid); return c && (
             <Item key={cid} ico="urgente" tono="rojo" titulo={`${c.nombre} — ${n} faltas acumuladas`} sub={`Reincidente: agendó y no asistió ${n} veces. Considera contactarle.`}>
@@ -80,14 +80,14 @@ export default function Inicio({ alertas: a, irA }) {
               <Wa sec tel={c.telefono} texto={`Hola ${c.nombre}, te extrañamos en tu clase de ${q.nombreTipo(t, cl)} en Nexo Pilates. ¿Agendamos tu reposición?`} /></Item>); })}
         </div>
 
-        <div className="card"><div className="seccion-titulo"><Icono n="lista" /> Asistencias por marcar</div>
+        <div className="card"><h3 className="seccion-titulo"><Icono n="lista" /> Asistencias por marcar</h3>
           {!a.porMarcar.length && <div className="vacio"><Icono n="palomita" t={22} />Todo al día</div>}
           {a.porMarcar.slice(0, 8).map(({ cl, r }) => { const c = q.personaDeReserva(t, r); return c && (
             <Item key={r.id} ico="reloj" tono="ambar" titulo={c.nombre} sub={`${q.nombreTipo(t, cl)} · ${fmtFecha(cl.fecha)} ${hm(cl.hora)}`}>
               <div className="acciones"><button className="btn mini" onClick={() => ejecutar(api.marcar, r.id, "asistio")}>Asistió</button><button className="btn mini peligro" onClick={() => ejecutar(api.marcar, r.id, "falta")}>Faltó</button></div></Item>); })}
         </div>
 
-        <div className="card"><div className="seccion-titulo"><Icono n="reloj" /> Control de clases próximas</div>
+        <div className="card"><h3 className="seccion-titulo"><Icono n="reloj" /> Control de clases próximas</h3>
           {!a.sinInstructor.length && !a.porConfirmar.length && <div className="vacio"><Icono n="palomita" t={22} />Sin pendientes de check-in ni confirmaciones</div>}
           {a.sinInstructor.map(cl => (
             <Item key={cl.id} ico="instructor" tono="rojo" titulo={`${q.nombreInstructor(t, cl) || "Instructor"} sin check-in`} sub={`${q.nombreTipo(t, cl)} · hoy ${hm(cl.hora)} — debía registrarse ${cfg.min_instructor} min antes`}>
@@ -98,14 +98,14 @@ export default function Inicio({ alertas: a, irA }) {
                 <button className="btn mini peligro" onClick={() => ejecutar(api.liberarLugar, r.id)}>Liberar lugar</button></div></Item>); })}
         </div>
 
-        <div className="card"><div className="seccion-titulo"><Icono n="paquetes" /> Paquetes por vencer / agotarse</div>
+        <div className="card"><h3 className="seccion-titulo"><Icono n="paquetes" /> Paquetes por vencer / agotarse</h3>
           {!a.porVencer.length && <div className="vacio"><Icono n="paquetes" t={22} />Ninguno próximo a vencer</div>}
           {a.porVencer.slice(0, 8).map(({ c, restantes }) => { const cl = q.cliente(t, c.cliente_id); return cl && (
             <Item key={c.id} ico="paquetes" tono="ambar" titulo={`${cl.nombre} — ${c.nombre_paquete}`} sub={`${restantes} ${q.unidad(t, restantes)} ${restantes === 1 ? "restante" : "restantes"} · vence ${fmtFecha(c.fecha_vence)}`}>
               <div className="acciones"><Wa sec tel={cl.telefono} texto={`Hola ${cl.nombre}, tu ${c.nombre_paquete} en Nexo vence el ${fmtFecha(c.fecha_vence)} y te quedan ${restantes} ${q.unidad(t, restantes)}. ¿Renovamos para que no pierdas tu ritmo? 🧘`} /><button className="btn mini sec" onClick={() => abrirVenta(c.cliente_id)}>Renovar</button></div></Item>); })}
         </div>
 
-        <div className="card"><div className="seccion-titulo"><Icono n="mensajes" /> Comunicaciones de hoy</div>
+        <div className="card"><h3 className="seccion-titulo"><Icono n="mensajes" /> Comunicaciones de hoy</h3>
           {!cumples.length && !bienvenidas.length && !perdidos.length && <div className="vacio"><Icono n="mensajes" t={22} />Nada pendiente por comunicar hoy</div>}
           {cumples.map(c => <Item key={c.id} ico="cumple" tono="ambar" titulo={`Cumpleaños: ${c.nombre}`} sub="Envíale una felicitación">
             <Wa tel={c.telefono} texto={`¡Feliz cumpleaños, ${primerNombre(c.nombre)}! 🎂🎉 Todo el equipo de Nexo Pilates & Functional Hub te desea un día increíble. ¡Te esperamos en tu clase!`} /></Item>)}
@@ -115,7 +115,7 @@ export default function Inicio({ alertas: a, irA }) {
             <div className="acciones"><Wa tel={c.telefono} texto={`Hola ${primerNombre(c.nombre)}, ¡te extrañamos en Nexo! 🧘 Tu paquete venció hace unos días. ¿Te reservo un lugar esta semana para retomar?`} /><button className="btn mini sec" onClick={() => abrirVenta(c.id)}>Renovar</button></div></Item>)}
         </div>
 
-        <div className="card"><div className="seccion-titulo"><Icono n="agenda" /> Clases de hoy</div>
+        <div className="card"><h3 className="seccion-titulo"><Icono n="agenda" /> Clases de hoy</h3>
           {!clasesHoy.length && <div className="vacio"><Icono n="agenda" t={22} />No hay clases programadas hoy</div>}
           {clasesHoy.map(cl => { const res = q.activos(t, cl.id); const llena = res.length >= cl.capacidad; return (
             <Item key={cl.id} ico="clase" tono="ok" titulo={`${hm(cl.hora)} — ${q.nombreTipo(t, cl)}`} sub={`${q.nombreInstructor(t, cl)} · ${res.length}/${cl.capacidad} reservados`} onClick={() => abrirClase(cl.id)}>
@@ -133,23 +133,23 @@ function CardNotificaciones({ t, verCliente, abrirVenta }) {
   const diaHoy = new Date().getDate(), ahoraMs = Date.now();
   const Hoy = () => <span className="chip" style={{ background: "var(--morado-bg)", color: "var(--morado)" }}>¡Hoy!</span>;
   return (
-    <div className="card"><div className="seccion-titulo"><Icono n="campana" /> Notificaciones de {mesNombre}</div>
-      <div className="sub-seccion primera"><Icono n="cumple" t={14} /> Cumpleaños del mes
-        <span className="extra">(alumnos vigentes){cupCumple && <> — recuérdales su cupón <span className="chip azul">{cupCumple.codigo}</span></>}</span></div>
+    <div className="card"><h3 className="seccion-titulo"><Icono n="campana" /> Notificaciones de {mesNombre}</h3>
+      <h4 className="sub-seccion primera"><Icono n="cumple" t={14} /> Cumpleaños del mes
+        <span className="extra">(alumnos vigentes){cupCumple && <> — recuérdales su cupón <span className="chip azul">{cupCumple.codigo}</span></>}</span></h4>
       {!cumpleVig.length && <div className="vacio" style={{ padding: 6 }}>Sin cumpleañeros vigentes este mes</div>}
       {cumpleVig.map(({ c, dia, edad }) => (
         <div className="alerta-item" key={c.id}><div className={"alerta-ico ambar" + (dia === diaHoy ? " hoy-festejo" : "")}><Icono n="cumple" t={19} /></div>
           <div className="txt"><b>{c.nombre} {dia === diaHoy && <Hoy />}</b><span>Cumple el día {dia} · {edad} años</span></div>
           <Wa tel={c.telefono} texto={`¡Feliz cumpleaños, ${primerNombre(c.nombre)}! 🎂 Todo el equipo de Nexo te desea un mes increíble.${cupCumple ? " Este mes tienes tu cupón " + cupCumple.codigo + " con descuento especial de cumpleaños 🎁" : ""}`} /></div>))}
-      <div className="sub-seccion"><Icono n="fiesta" t={14} /> Aniversarios en Nexo <span className="extra">(alumnos vigentes)</span></div>
+      <h4 className="sub-seccion"><Icono n="fiesta" t={14} /> Aniversarios en Nexo <span className="extra">(alumnos vigentes)</span></h4>
       {!aniversarios.length && <div className="vacio" style={{ padding: 6 }}>Sin aniversarios este mes</div>}
       {aniversarios.map(({ c, anios, dia }) => (
         <div className="alerta-item" key={c.id}><div className={"alerta-ico ok" + (dia === diaHoy ? " hoy-festejo" : "")}><Icono n="fiesta" t={19} /></div>
           <div className="txt"><b>{c.nombre} {dia === diaHoy && <Hoy />}</b><span>{anios} año(s) en el estudio (desde el día {dia})</span></div>
           <Wa tel={c.telefono} texto={`¡${primerNombre(c.nombre)}, este mes cumples ${anios} año(s) con nosotros en Nexo! 🎉 Gracias por tu constancia — te esperamos en clase para celebrarlo.`} /></div>))}
       {cumpleNoVig.length > 0 && (<>
-        <div className="sub-seccion alerta"><Icono n="dormido" t={14} /> Cumpleañeros no vigentes
-          <span className="extra">— no vienen a clase desde hace más de 60 días: búscalos y hazles una oferta</span></div>
+        <h4 className="sub-seccion alerta"><Icono n="dormido" t={14} /> Cumpleañeros no vigentes
+          <span className="extra">— no vienen a clase desde hace más de 60 días: búscalos y hazles una oferta</span></h4>
         <table><thead><tr><th>Alumno</th><th>Cumple</th><th>Última asistencia</th><th></th></tr></thead><tbody>
           {cumpleNoVig.map(({ c, dia, edad, ultima }) => { const diasSin = ultima ? Math.floor((ahoraMs - deStr(ultima).getTime()) / 864e5) : null; return (
             <tr key={c.id}><td><Avatar persona={c} px={26} /> <b>{c.nombre}</b></td><td>Día {dia} ({edad} años)</td>
