@@ -41,7 +41,7 @@ export default function PortalProfesor() {
     <>
       <HeroPortal />
       <div className="card" style={{ display: "flex", alignItems: "center", gap: 14 }}><Avatar persona={p} px={56} />
-        <div style={{ flex: 1 }}><b style={{ fontSize: 18, fontFamily: "var(--display)" }}>Hola, {p.nombre}{esCumple(p.fecha_nac) && <> <Icono n="cumple" t={16} /></>}</b>
+        <div style={{ flex: 1 }}><h1 className="saludo">Hola, {p.nombre}{esCumple(p.fecha_nac) && <> <Icono n="cumple" t={16} /></>}</h1>
           <div style={{ color: "var(--gris)", fontSize: 13 }}>Instructor · {q.especialidadesDe(t, p).join(", ")} · Código: <b>{p.codigo || "—"}</b></div></div>
         <button className="btn sec mini" onClick={salir}>Salir</button></div>
       <div className="grid grid-4" style={{ marginBottom: 16 }}>
@@ -68,12 +68,12 @@ export default function PortalProfesor() {
               : <span style={{ display: "block", color: "var(--gris)" }}>
                   se enseña a partir de tres</span>}</div></div>
       </div>
-      <div className="card"><div className="seccion-titulo"><Icono n="agenda" /> Mis clases</div>
+      <div className="card"><h2 className="seccion-titulo"><Icono n="agenda" /> Mis clases</h2>
         <p style={{ fontSize: 12.5, color: "var(--gris)", marginBottom: 10 }}>Recuerda registrar tu llegada al menos {cfg.min_instructor} minutos antes para validar tu clase.</p>
         {!mias.length && <div className="vacio">No tienes clases programadas</div>}
         {mias.map(c => <FilaClase key={c.id} c={c} t={t} col={col} ejecutar={ejecutar} onLista={() => setListaDe(c.id)} hoy={hoy} />)}
       </div>
-      {paraLista.length > 0 && <div className="card"><div className="seccion-titulo"><Icono n="reloj" /> Pasar lista (clases recientes)</div>
+      {paraLista.length > 0 && <div className="card"><h2 className="seccion-titulo"><Icono n="reloj" /> Pasar lista (clases recientes)</h2>
         {paraLista.map(c => <FilaClase key={c.id} c={c} t={t} col={col} ejecutar={ejecutar} onLista={() => setListaDe(c.id)} hoy={hoy} pasada />)}
       </div>}
       {clase && <ListaAlumnos c={clase} t={t} ejecutar={ejecutar} onCerrar={() => setListaDe(null)} />}
@@ -98,7 +98,7 @@ function FilaClase({ c, t, col, ejecutar, onLista, hoy, pasada }) {
 function ListaAlumnos({ c, t, ejecutar, onCerrar }) {
   const res = q.activos(t, c.id);
   return (
-    <div className="card"><div className="seccion-titulo"><Icono n="alumnos" /> {q.nombreTipo(t, c)} — {fmtFecha(c.fecha)} {hm(c.hora)}</div>
+    <div className="card"><h2 className="seccion-titulo"><Icono n="alumnos" /> {q.nombreTipo(t, c)} — {fmtFecha(c.fecha)} {hm(c.hora)}</h2>
       {!res.length && <div className="vacio">Nadie ha apartado lugar en esta clase todavía.</div>}
       {res.map(r => {
         const per = q.personaDeReserva(t, r); if (!per) return null;

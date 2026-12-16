@@ -7,7 +7,7 @@ import Icono from "./Icono.jsx";
 export function CardAvisos() {
   const t = useAlmacen(); const av = q.avisosActivos(t);
   if (!av.length) return null;
-  return (<div className="card"><div className="seccion-titulo"><Icono n="avisos" /> Avisos del estudio</div>
+  return (<div className="card"><h2 className="seccion-titulo"><Icono n="avisos" /> Avisos del estudio</h2>
     {av.map(n => <div className="alerta-item" key={n.id}><div className="alerta-ico" style={{ background: "var(--azul-bg)" }}><Icono n="avisos" t={15} /></div><div className="txt"><b>{n.titulo}</b><span>{n.texto} · {fmtFecha(n.fecha)}</span></div></div>)}
   </div>);
 }

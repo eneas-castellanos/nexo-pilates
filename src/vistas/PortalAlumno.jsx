@@ -80,7 +80,7 @@ export default function PortalAlumno() {
     <>
       <HeroPortal />
       <div className="card" style={{ display: "flex", alignItems: "center", gap: 14 }}><Avatar persona={c} px={56} />
-        <div style={{ flex: 1 }}><b style={{ fontSize: 18, fontFamily: "var(--display)" }}>Hola, {c.nombre}{esCumple(c.fecha_nac) && <> <Icono n="cumple" t={16} /></>}</b>
+        <div style={{ flex: 1 }}><h1 className="saludo">Hola, {c.nombre}{esCumple(c.fecha_nac) && <> <Icono n="cumple" t={16} /></>}</h1>
           <div style={{ color: "var(--gris)", fontSize: 13 }}>Código de alumno: <b>{c.codigo || "—"}</b></div></div>
         <button className="btn sec mini" onClick={salir}>Salir</button></div>
       {/* LA CIFRA QUE MANDA ES UNA, NO CUATRO, Y VIVE EN LA MISMA TARJETA QUE SU CONTEXTO.
@@ -114,7 +114,7 @@ export default function PortalAlumno() {
           en el píxel 7,023: 8.6 pantallas de pulgar hasta el botón por el que entró.
           Ninguna de las seis le pide algo a ella; todas le piden algo al estudio.
           Van después, que es distinto de no estar. */}
-      <div className="card"><div className="seccion-titulo"><Icono n="pin" /> Mis próximas clases</div>
+      <div className="card"><h2 className="seccion-titulo"><Icono n="pin" /> Mis próximas clases</h2>
         {!mias.length && <div className="vacio">No tienes clases reservadas. Elige una abajo y aparta tu lugar.</div>}
         {(todasMias ? mias : mias.slice(0, 3)).map(({ cl, r, eIdx }) => { const col = q.colorInst(t, cl); return (
           <div className="alerta-item" key={cl.id}><div className="alerta-ico" style={{ ...parInstructor(col), fontWeight: 800, fontSize: 13 }}>{hm(cl.hora)}</div>
@@ -133,7 +133,7 @@ export default function PortalAlumno() {
           delante lo decide la regla de anticipación de SU plan y eso no es nuestro.
           Lo que cambia es que ya no hay que pasar por encima de los otros trece para
           ver el que le interesa. */}
-      <div className="card"><div className="seccion-titulo"><Icono n="agenda" /> Reservar clase</div>
+      <div className="card"><h2 className="seccion-titulo"><Icono n="agenda" /> Reservar clase</h2>
         {!dias.length && <div className="vacio">Aún no hay clases publicadas. En cuanto el estudio abra el horario, aparecen aquí.</div>}
         {dias.length > 0 && <div className="mini-tabs">{dias.map(({ i, fs, clases }) => (
           <button key={fs} className={diaActivo.fs === fs ? "activo" : ""} onClick={() => setDiaSel(fs)}>{i === 0 ? "Hoy" : i === 1 ? "Mañana" : fmtFecha(fs)} · {clases.length}</button>))}</div>}
@@ -157,7 +157,7 @@ export default function PortalAlumno() {
       <CardEventos cliente={c} />
       <CardAvisos />
 
-      <div className="card"><div className="seccion-titulo"><Icono n="credencial" /> Mi credencial</div>
+      <div className="card"><h2 className="seccion-titulo"><Icono n="credencial" /> Mi credencial</h2>
         <p style={{ fontSize: 13.5, color: "var(--gris)", marginBottom: 12 }}>Muestra este código al llegar al estudio y tu asistencia queda registrada con la hora.</p>
         <Credencial cliente={c} px={150} />
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center", marginTop: 12 }}>
@@ -177,11 +177,11 @@ export default function PortalAlumno() {
           y a un toque; lo que se fue es la obligación de pasar por ellos. */}
       {(hist.length > 0 || misVentas.length > 0 || cancs.length > 0) && <div className="card"><details>
         <summary style={{ cursor: "pointer", fontFamily: "var(--display)", fontSize: 16, fontWeight: 600 }}><Icono n="historial" /> Mis registros</summary>
-        {hist.length > 0 && <><div className="seccion-titulo" style={{ marginTop: 18 }}><Icono n="historial" /> Mi historial</div>
+        {hist.length > 0 && <><h2 className="seccion-titulo" style={{ marginTop: 18 }}><Icono n="historial" /> Mi historial</h2>
           {hist.slice(0, 6).map(({ cl, r }) => <div className="alerta-item" key={r.id}><div className="txt"><b>{q.nombreTipo(t, cl)}</b><span>{fmtFecha(cl.fecha)} {hm(cl.hora)}</span></div>{r.estado === "asistio" ? <span className="chip ok">Asistió</span> : <span className="chip rojo">Faltó</span>}</div>)}</>}
-        {misVentas.length > 0 && <><div className="seccion-titulo" style={{ marginTop: 18 }}><Icono n="productos" /> Mis compras</div>
+        {misVentas.length > 0 && <><h2 className="seccion-titulo" style={{ marginTop: 18 }}><Icono n="productos" /> Mis compras</h2>
           {misVentas.slice(0, 8).map(v => <div className="alerta-item" key={v.id}><div className="txt"><b>{v.nombre_producto} ×{v.cantidad}</b><span>{fmtFecha(v.fecha)} · {v.metodo}</span></div><b>{fmtDinero(v.monto)}</b></div>)}</>}
-        {cancs.length > 0 && <><div className="seccion-titulo" style={{ marginTop: 18 }}><Icono n="prohibido" /> Mis clases canceladas</div>
+        {cancs.length > 0 && <><h2 className="seccion-titulo" style={{ marginTop: 18 }}><Icono n="prohibido" /> Mis clases canceladas</h2>
           <p style={{ fontSize: 12.5, color: "var(--gris)", marginBottom: 8 }}>Las clases canceladas se descuentan de tu paquete (política del estudio).</p>
           {cancs.slice(0, 10).map(({ cl, r }) => <div className="alerta-item" key={r.id}><div className="txt"><b>{q.nombreTipo(t, cl)} — {fmtFecha(cl.fecha)} {hm(cl.hora)}</b><span>Cancelaste el {fmtTs(r.cancelada_ts)}{r.cancelada_por === "recepción" ? " (por recepción)" : ""}</span></div><span className="chip gris">Descontada</span></div>)}</>}
       </details></div>}
@@ -210,7 +210,7 @@ function MiComunidad({ cliente: c }) {
 
   return (
     <div className="card">
-      <div className="seccion-titulo"><Icono n="corazon" /> Mi constancia <Beta /></div>
+      <h2 className="seccion-titulo"><Icono n="corazon" /> Mi constancia <Beta /></h2>
 
       <div className="racha-caja" style={{ marginBottom: 18 }}>
         <div>
@@ -280,7 +280,7 @@ function CardEventos({ cliente: c }) {
   if (!prox.length) return null;
   return (<div className="card">
     <div className="beta-fila"><Beta /></div>
-    <div className="seccion-titulo"><Icono n="agenda" /> Lo que viene en el estudio</div>
+    <h2 className="seccion-titulo"><Icono n="agenda" /> Lo que viene en el estudio</h2>
     {prox.map(e => {
       const d = q.datosEvento(t, e.id);
       const mia = d.inscritos.find(i => i.cliente_id === c.id);
@@ -326,7 +326,7 @@ function CardCalificar({ cliente: c }) {
   const prof = q.profesor(t, cl.profesor_id);
   return (<div className="card">
     <div className="beta-fila"><Beta /></div>
-    <div className="seccion-titulo"><Icono n="corazon" /> ¿Cómo estuvo tu clase?</div>
+    <h2 className="seccion-titulo"><Icono n="corazon" /> ¿Cómo estuvo tu clase?</h2>
     <p style={{ fontSize: 13.5, color: "var(--gris)", marginTop: -4 }}>
       <b>{tipo ? tipo.nombre : "Clase"}</b> del {fmtFecha(cl.fecha)}{prof ? " con " + prof.nombre : ""}
       </p>
@@ -338,7 +338,11 @@ function CardCalificar({ cliente: c }) {
                  borderColor: n <= estrellas ? "var(--ambar)" : undefined }}>★</button>)}
     </div>
     {estrellas > 0 && <>
-      <textarea rows={2} value={txt} onChange={e => setTxt(e.target.value)}
+      {/* Un `placeholder` no es una etiqueta: desaparece en cuanto escribes y hay
+          lectores que ni lo anuncian. La etiqueta va escondida porque el texto de
+          arriba ya lo explica a la vista, pero el campo tiene que tener nombre. */}
+      <label className="sr-solo" htmlFor="cal-comentario">Comentario sobre la clase (opcional)</label>
+      <textarea id="cal-comentario" rows={2} value={txt} onChange={e => setTxt(e.target.value)}
         placeholder="Si quieres, cuéntanos por qué (opcional)" />
       <p className="pol-nota">Lo lee el estudio, con tu nombre. Tu instructor ve su promedio, no quién puso qué.</p>
       <button className="btn" onClick={async () => {
@@ -397,7 +401,7 @@ function MiPrivacidadRanking({ cliente: c }) {
 
   if (falta) return (
     <div className="aviso-privacidad">
-      <div className="seccion-titulo" style={{ marginTop: 0 }}><Icono n="candado" /> ¿Quieres salir en el ranking? <Beta /></div>
+      <h2 className="seccion-titulo" style={{ marginTop: 0 }}><Icono n="candado" /> ¿Quieres salir en el ranking? <Beta /></h2>
       <p>
         El estudio lleva un ranking de constancia y las alumnas se ven entre sí. <b>Tú decides si apareces</b>,
         y lo puedes cambiar cuando quieras desde aquí. Mientras no contestes, no sales en el de nadie.

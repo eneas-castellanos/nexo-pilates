@@ -14,7 +14,19 @@ export function ProveedorToast({ children }) {
   return (
     <Ctx.Provider value={toast}>
       {children}
-      <div className={"toast" + (ver ? " ver" : "")}>{msg}</div>
+      {/* DOS ELEMENTOS PARA UN SOLO AVISO, A PROPÓSITO.
+          El toast es el ÚNICO acuse de cada mutación de la app —reservaste, se canceló,
+          no te alcanzan los créditos— y no se anunciaba: quien no ve la pantalla
+          apretaba «Reservar» y no se enteraba de nada.
+          El de arriba es el que se ve, y se marca `aria-hidden` para que no se lea dos
+          veces. El de abajo no se ve y es el que habla. Van separados porque el visible
+          se desvanece en 300ms y tiene que conservar su texto mientras tanto, mientras
+          que la región viva debe quedar VACÍA al terminar: si no, el texto se queda ahí
+          y quien navegue después se topa con el acuse de hace diez minutos.
+          `polite` y no `assertive` porque aquí hasta los errores son del tipo «no te
+          alcanzan los créditos»: hay que decirlos, no interrumpir a media frase. */}
+      <div className={"toast" + (ver ? " ver" : "")} aria-hidden="true">{msg}</div>
+      <div className="sr-solo" role="status" aria-live="polite">{ver ? msg : ""}</div>
     </Ctx.Provider>
   );
 }

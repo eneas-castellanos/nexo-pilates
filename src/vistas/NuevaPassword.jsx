@@ -28,18 +28,19 @@ export default function NuevaPassword() {
 
   return (
     <div className="login-wrap">
+      <h1 className="sr-solo">Nexo Pilates — poner una contraseña nueva</h1>
       <div className="hero-cliente"><img src="/logo.svg" alt="Nexo Pilates" /><div className="lema-c">Donde la tensión se convierte en placer</div></div>
       <form className="card" onSubmit={enviar} style={{ maxWidth: 420, margin: "0 auto" }}>
-        <div className="seccion-titulo"><Icono n="candado" /> Pon tu contraseña</div>
+        <h2 className="seccion-titulo"><Icono n="candado" /> Pon tu contraseña</h2>
         <p style={{ color: "var(--gris)", fontSize: 13.5, marginBottom: 12 }}>
           {sesion && sesion.email ? <>Para la cuenta <b>{sesion.email}</b>. </> : null}
           Al menos 8 caracteres. Que no sea la que usas en otro lado.
         </p>
-        <label>Contraseña nueva</label>
-        <input type="password" autoComplete="new-password" value={uno} onChange={e => setUno(e.target.value)} placeholder="••••••••" />
+        <label htmlFor="pass-uno">Contraseña nueva</label>
+        <input id="pass-uno" type="password" autoComplete="new-password" value={uno} onChange={e => setUno(e.target.value)} placeholder="••••••••" />
         <div style={{ height: 10 }} />
-        <label>Otra vez, para no equivocarnos</label>
-        <input type="password" autoComplete="new-password" value={dos} onChange={e => setDos(e.target.value)} placeholder="••••••••" />
+        <label htmlFor="pass-dos">Otra vez, para no equivocarnos</label>
+        <input id="pass-dos" type="password" autoComplete="new-password" value={dos} onChange={e => setDos(e.target.value)} placeholder="••••••••" />
         <button className="btn" type="submit" disabled={cargando} style={{ width: "100%", marginTop: 12 }}>Guardar y entrar</button>
         <p style={{ fontSize: 12.5, color: "var(--gris)", marginTop: 10, textAlign: "center" }}>
           <button type="button" className="btn-enlace" onClick={salir}>Salir sin cambiarla</button>

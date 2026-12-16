@@ -33,12 +33,13 @@ export default function Kiosko({ salir }) {
   }
   return (
     <>
+      <h1 className="sr-solo">Nexo Pilates — horario, equipo y productos del estudio</h1>
       <div className="hero-cliente"><img src="/logo.svg" alt="Nexo Pilates & Functional Hub" /><div className="lema-c">Donde la tensión se convierte en placer</div></div>
       <div className="mini-tabs tabs-centro">{[["clases", "Clases"], ["profesores", "Profesores"], ["productos", "Productos"]].map(([v, tx]) => <button key={v} className={tab === v ? "activo" : ""} onClick={() => setTab(v)}>{tx}</button>)}</div>
       {tab === "clases" && <>
         <CardAvisos />
         {!dias.length && <div className="card"><div className="vacio">Próximamente publicaremos el horario de la semana</div></div>}
-        {dias.map(({ i, fs, clases }) => <div className="card" key={fs}><div className="seccion-titulo">{i === 0 ? "Hoy" : i === 1 ? "Mañana" : fmtFecha(fs)}</div>
+        {dias.map(({ i, fs, clases }) => <div className="card" key={fs}><h2 className="seccion-titulo">{i === 0 ? "Hoy" : i === 1 ? "Mañana" : fmtFecha(fs)}</h2>
           {clases.map(c => { const col = q.colorInst(t, c); const lug = c.capacidad - q.activos(t, c.id).length; return (
             <div className="alerta-item" key={c.id}><div className="alerta-ico" style={{ ...parInstructor(col), fontWeight: 700, fontSize: 13 }}>{hm(c.hora)}</div>
               <div className="txt"><b>{q.nombreTipo(t, c)} <span className="chip gris" style={{ fontSize: 10, padding: "2px 8px" }}>{q.nombreCategoria(t, c)}</span></b><span style={{ color: col, fontWeight: 600 }}>{q.nombreInstructor(t, c)}</span></div>

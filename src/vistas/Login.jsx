@@ -37,14 +37,20 @@ export default function Login() {
 
   return (
     <div className="login-wrap">
+      {/* El `h1` de la pantalla. El diseño no pinta uno —y está bien, el logotipo ya
+          dice dónde estás—, pero el documento necesita tenerlo: sin `h1` el lector de
+          pantalla no puede decir de qué va la página ni saltar por encabezados, y el
+          logotipo es una imagen, no un título. Por eso va en `.sr-solo`: existe para
+          el documento, no para la vista. */}
+      <h1 className="sr-solo">Nexo Pilates — entrar al estudio</h1>
       <div className="hero-cliente"><img src="/logo.svg" alt="Nexo Pilates" /><div className="lema-c">Donde la tensión se convierte en placer</div></div>
       <div className="grid grid-2" style={{ maxWidth: 760, margin: "0 auto" }}>
         {olvide ? (
         <form className="card" onSubmit={pedirEnlace}>
-          <div className="seccion-titulo"><Icono n="correo" /> Recuperar tu contraseña</div>
+          <h2 className="seccion-titulo"><Icono n="correo" /> Recuperar tu contraseña</h2>
           <p style={{ color: "var(--gris)", fontSize: 13.5, marginBottom: 12 }}>Escribe el correo con el que entras al estudio y te mandamos un enlace para que pongas una nueva.</p>
-          <label>Correo electrónico</label>
-          <input type="email" autoComplete="username" value={email} onChange={e => setEmail(e.target.value)} placeholder="tu@correo.mx" />
+          <label htmlFor="rec-correo">Correo electrónico</label>
+          <input id="rec-correo" type="email" autoComplete="username" value={email} onChange={e => setEmail(e.target.value)} placeholder="tu@correo.mx" />
           <button className="btn" type="submit" disabled={cargando} style={{ width: "100%", marginTop: 12 }}>Mandarme el enlace</button>
           <p style={{ fontSize: 12.5, color: "var(--gris)", marginTop: 10, textAlign: "center" }}>
             <button type="button" className="btn-enlace" onClick={() => setOlvide(false)}>Volver a iniciar sesión</button>
@@ -52,13 +58,18 @@ export default function Login() {
         </form>
         ) : (
         <form className="card" onSubmit={enviar}>
-          <div className="seccion-titulo"><Icono n="candado" /> Iniciar sesión</div>
+          <h2 className="seccion-titulo"><Icono n="candado" /> Iniciar sesión</h2>
           <p style={{ color: "var(--gris)", fontSize: 13.5, marginBottom: 12 }}>Alumnos: reserva tus clases. Instructores: registra tu llegada y pasa lista. Administración: gestión completa del estudio.</p>
-          <label>Correo electrónico</label>
-          <input type="email" autoComplete="username" value={email} onChange={e => setEmail(e.target.value)} placeholder="tu@correo.mx" />
+          {/* `htmlFor`/`id`: sin ellos la etiqueta es sólo un texto que está encima.
+              El lector de pantalla anunciaba «cuadro de edición» a secas en el correo
+              Y en la contraseña, en la puerta de entrada de la aplicación; y tocar la
+              palabra no llevaba el cursor al campo, que en la tableta del mostrador es
+              justo lo que uno hace. */}
+          <label htmlFor="ent-correo">Correo electrónico</label>
+          <input id="ent-correo" type="email" autoComplete="username" value={email} onChange={e => setEmail(e.target.value)} placeholder="tu@correo.mx" />
           <div style={{ height: 10 }} />
-          <label>Contraseña</label>
-          <input type="password" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} placeholder="••••••••" />
+          <label htmlFor="ent-password">Contraseña</label>
+          <input id="ent-password" type="password" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} placeholder="••••••••" />
           <button className="btn" type="submit" disabled={cargando} style={{ width: "100%", marginTop: 12 }}>Entrar</button>
           <p style={{ fontSize: 12.5, color: "var(--gris)", marginTop: 10, textAlign: "center" }}>
             <button type="button" className="btn-enlace" onClick={() => setOlvide(true)}>¿Olvidaste tu contraseña?</button>
@@ -67,7 +78,7 @@ export default function Login() {
         )}
         {esSandbox && (
           <div className="card">
-            <div className="seccion-titulo"><Icono n="demo" /> Sandbox — usuarios de prueba</div>
+            <h2 className="seccion-titulo"><Icono n="demo" /> Sandbox — usuarios de prueba</h2>
             <p style={{ color: "var(--gris)", fontSize: 13.5, marginBottom: 12 }}>Modo local sin backend: los datos viven en este navegador. Entra con un clic para probar cada rol.</p>
             {usuariosDemo.map(u => (
               <div className="alerta-item" key={u.email}>
