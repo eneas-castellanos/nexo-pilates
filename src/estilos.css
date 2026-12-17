@@ -655,6 +655,25 @@ body.modo-cliente .main{max-width:920px;margin:0 auto;padding-top:30px}
      cómo se cobra— y medían 30px de alto en la tableta del mostrador. */
   .pos-metodos button{min-height:44px;padding:10px 16px}
   .lista-fila .btn{min-height:44px}
+  /* El único control de la aplicación que no es un `.btn` y por eso se quedó
+     fuera cuando se subieron los 47 de arriba: los enlaces del acceso
+     —«¿Olvidaste tu contraseña?», «Volver a iniciar sesión», «Salir sin
+     cambiarla»—, que medían 161 x 15 px.
+
+     No incumple el mínimo de 24 px de la 2.5.8: a 10 px del botón, los
+     círculos de la excepción por separación no llegan a tocarse. Lo que falla
+     es más simple y no lo dice ninguna norma: quien aprieta ahí es alguien que
+     YA se quedó fuera, con una mano, y si le da al botón de al lado reintenta
+     con la contraseña que no se sabe. El dedo no apunta a 15 px.
+
+     El rótulo no se mueve de tamaño, como en todo este bloque: el botón centra
+     su contenido, así que lo que crece es el área que recibe el dedo.
+
+     Solo el alto, y no por descuido: el ancho ya es de 161 px, y la regla base
+     de `.btn-enlace` vive 200 líneas MÁS ABAJO que este bloque, así que su
+     `padding:0` le gana a cualquier relleno que se escriba aquí. Si algún día
+     hace falta ensanchar uno, se ensancha allá. */
+  .btn-enlace{min-height:44px}
 }
 
 /* Tabla que se apila en celular (`.tabla-apilada`)
