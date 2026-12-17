@@ -257,9 +257,15 @@ export function derivarTema(idLienzo, opciones = {}) {
   for (const fondo of [sup, lienzo]) terra = asegurarContraste(terra, fondo, 4.5);
 
   /* Acento: no es texto, así que le basta 3:1 contra la superficie. Se mide
-     también contra el lienzo, porque aparece sobre los dos fondos. */
-  let acento = asegurarContraste(acentoBase, sup, 3);
-  acento = asegurarContraste(acento, lienzo, 3);
+     también contra el lienzo, porque aparece sobre los dos fondos... y contra
+     `--arena-sutil`, que es el TERCERO: la fila en hover y el fondo del plano
+     de la sala. Entró con el anillo de foco del teclado, que es este mismo
+     tono y se posa sobre el fondo que haya detrás del botón; sin este tercer
+     fondo, el anillo caía a 2.55:1 en cinco de las 42 combinaciones de lienzo
+     y acento, todas en los dos lienzos hondos. Se corrigen en orden, como el
+     gris, para que el último ajuste no deshaga los anteriores. */
+  let acento = acentoBase;
+  for (const fondo of [sup, lienzo, arenaSutil]) acento = asegurarContraste(acento, fondo, 3);
 
   /* EL MISMO ACENTO, PERO CUANDO SE USA COMO TEXTO: 4.5:1 y no 3:1.
      Los números del índice editorial —«(01)»— se pintaban con `--verde`, que

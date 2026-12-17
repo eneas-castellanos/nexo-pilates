@@ -17,9 +17,15 @@
  * No se mide `--linea-fuerte` contra 3:1 a propósito. Es el borde estructural
  * de tarjetas, campos y botón secundario, no el elemento que comunica el
  * estado de un control: el campo se identifica por su etiqueta y, al enfocarse,
- * por el anillo de `--foco`, que sí se mide. El valor que ship hoy en
+ * por el borde en `--verde`, que sí se mide. El valor que ship hoy en
  * producción (#D8C0A4 sobre blanco) está en 1.7:1, por debajo de lo que
  * derivan estos temas.
+ *
+ * Tampoco se mide `--foco` —el halo translúcido del campo— y no es un olvido:
+ * es decoración encima del borde, que es el que identifica el estado. El
+ * anillo de foco de botones y enlaces, en cambio, sí se mide, porque ahí no
+ * hay nada más: es `--verde` sobre el fondo donde se posa el control, y
+ * `--barra-txt` en la barra lateral. Son los renglones «anillo de foco».
  */
 import { LIENZOS, TONOS, derivarTema, contraste, tintaAvatar } from "../src/datos/tema.js";
 import { AV_COLORES } from "../src/utiles.js";
@@ -66,6 +72,13 @@ for (const L of LIENZOS) {
     // Componentes de interfaz (3:1)
     ["acento sobre superficie", v["--verde"], sup, 3],
     ["acento sobre lienzo", v["--verde"], lienzo, 3],
+    // El anillo de foco del teclado es `--verde` con `outline-offset`, así que
+    // su único vecino es el FONDO donde se posa el control. Los dos de arriba
+    // cubren la tarjeta y el lienzo; falta la fila en hover, que es el tercer
+    // fondo bajo un botón —`.alerta-item:hover` y `tr:hover td`— y el del
+    // plano de la sala. En la barra lateral el anillo es `--barra-txt`, ya
+    // medido a 4.5:1 contra los dos extremos de su degradado.
+    ["anillo de foco sobre fila en hover", v["--verde"], v["--arena-sutil"], 3],
     // Pares semánticos. No se mide la tinta semántica contra el lienzo: un
     // color de estado nunca aparece suelto sobre el fondo de la página, va
     // siempre como tinta sobre su fondo pálido, que es opaco y tapa el lienzo
@@ -123,6 +136,7 @@ for (const L of LIENZOS) {
     fallosAcento += medir(`${L.nombre} · acento ${nombreTono(acento)}`, [
       ["acento sobre superficie", v["--verde"], v["--blanco"], 3],
       ["acento sobre lienzo", v["--verde"], v["--crema"], 3],
+      ["anillo de foco sobre fila en hover", v["--verde"], v["--arena-sutil"], 3],
       ["tinta sobre el tinte de clase", v["--tinta"], v["--verde-tinte"], 4.5],
       // El acento TAMBIÉN se usa como texto —los números «(01)» del índice
       // editorial—, y ahí el mínimo es 4.5:1, no los 3:1 de arriba. Son dos

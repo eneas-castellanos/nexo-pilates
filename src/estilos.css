@@ -125,6 +125,35 @@ button{font-family:inherit;cursor:pointer}
 input,select,textarea{font-family:inherit;font-size:14px;padding:10px 12px;border:1.5px solid var(--linea);border-radius:10px;background:var(--blanco);color:var(--tinta);width:100%;transition:border-color .15s, box-shadow .15s}
 input:hover,select:hover,textarea:hover{border-color:var(--linea-fuerte)}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--verde);box-shadow:0 0 0 3px var(--foco)}
+
+/* EL ANILLO DE FOCO ERA EL DEL SISTEMA OPERATIVO, NO EL DE LA APLICACIÓN.
+ *
+ * Los campos sí tenían el suyo —el renglón de aquí arriba: borde en `--verde`
+ * y halo de `--foco`—, pero los botones y los enlaces no tenían ninguno, así
+ * que lo ponía el navegador. En macOS eso es el color de acento que la persona
+ * eligió en Ajustes del Sistema: medido en el escritorio, el anillo salía
+ * NARANJA —rgb(229,151,0)— encima de la paleta del manual, y en la computadora
+ * de al lado saldría rosa, morado o azul. Un indicador que la aplicación no
+ * elige es un indicador que la aplicación no puede probar, y con seis lienzos
+ * de color es cuestión de tiempo que a alguien le toque uno que casi no se ve.
+ *
+ * `--verde` es el acento ya corregido a 3:1 contra la superficie Y contra el
+ * lienzo (ver `derivarTema` en datos/tema.js), que es exactamente lo que se le
+ * pide a un indicador de foco. `outline-offset` lo despega del control: así el
+ * anillo tiene un solo vecino —el fondo— y no hay que medirlo también contra
+ * el relleno, que cambia de un botón a otro.
+ *
+ * Va en `:where()` a propósito, con especificidad cero, para que lo que ya
+ * tiene foco propio —los lugares del plano, las zonas del mapa del cuerpo, los
+ * campos— siga ganando sin escribir una excepción aquí por cada uno.
+ * `[tabindex="-1"]` queda fuera: es la caja del modal, que recibe el foco por
+ * programa al abrirse, y encuadrarla entera no le dice nada a nadie. */
+:where(a[href],button,summary,[tabindex]:not([tabindex="-1"])):focus-visible{
+  outline:2px solid var(--verde);outline-offset:2px}
+/* En la barra lateral el acento no sirve: la barra tiene su propio fondo, que
+ * puede ser claro u oscuro, y por eso tiene sus propios tokens. `--barra-txt`
+ * viene corregido a 4.5:1 contra los DOS extremos de su degradado. */
+.sidebar :where(a[href],button,[tabindex]:not([tabindex="-1"])):focus-visible{outline-color:var(--barra-txt)}
 /* Texto que sólo existe para quien no ve la pantalla.
  * No es `display:none` ni `visibility:hidden`: eso lo esconde TAMBIÉN del lector de
  * pantalla, que es justo a quien va dirigido. La receta de 1px recortado es la que
