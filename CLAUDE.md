@@ -89,7 +89,7 @@ Todo se desarrolla y se prueba en local. **No se publica salvo que Eneas lo pida
 
 ```
 src/
-  App.jsx            enruta por rol de sesión: Login / Admin (Layout) / PortalAlumno / PortalProfesor / Kiosko
+  App.jsx            enruta por rol de sesión. El acceso va de una; el escritorio y los tres portales se traen a la carta (`lazy`), así que una alumna ya no descarga el POS ni los reportes
   estilos.css        CSS del monolito de Fase 2, sin cambios (la UI se conserva)
   utiles.js          fechas, dinero, helpers de clase (claseYaPaso, minsPara…)
   qr.js              generador de códigos QR sin dependencias (versión 3, nivel M) para la credencial
@@ -113,7 +113,7 @@ src/
   ui/                Medalla (insignia ganada o por ganar), Ranking (la tabla que ven igual el estudio y la alumna), Banderas (lo que hay que saber de alguien sin abrir su ficha), ModalInvitar (invitar a cualquiera: admin, instructor o alumna), Modal, Toast, Avatar, CampoFoto, CardsEstudio (avisos, políticas, hero), NavMeses, Credencial (QR de la alumna), MapaCuerpo (zonas del bloque clínico), Icono (76 iconos de línea), Indice (índice editorial: Indice, Seccion, Stat), useAccion (ejecuta api + toast)
   vistas/
     Login.jsx (con recuperación de contraseña) · NuevaPassword.jsx (llegando del correo) · PortalAlumno.jsx (créditos, reservar con lugar, confirmar, cancelar, historial) · PortalProfesor.jsx (check-in, pase de lista con bandera de salud) · Kiosko.jsx (horario, equipo, productos)
-    admin/Layout.jsx (sidebar con grupos plegables) · Inicio.jsx · Agenda.jsx (día/semana/mes/año/ocupación) · Recepcion.jsx (llegadas: escaneo de credencial y registro manual)
+    admin/Escritorio.jsx (el escritorio y sus 22 vistas, en su propio trozo) · Layout.jsx (sidebar con grupos plegables) · Inicio.jsx · Agenda.jsx (día/semana/mes/año/ocupación) · Recepcion.jsx (llegadas: escaneo de credencial y registro manual)
     admin/ModalClase.jsx (pase de lista, espera, invitados) · ModalClaseForm.jsx (alta/edición) · MapaSala.jsx · EditorAcomodo.jsx (arrastrar los lugares del área funcional)
     admin/Comunidad.jsx (rachas, ranking, costo de las faltas y los equipos que concursan)
     admin/Colores.jsx (módulo de colores: lienzo, tono de la barra lateral y acento)

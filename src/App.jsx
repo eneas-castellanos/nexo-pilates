@@ -1,89 +1,23 @@
-import { useState, useEffect } from "react";
+import { useEffect, lazy, Suspense } from "react";
 import { ProveedorSesion, useSesion } from "./auth/sesion.jsx";
 import { ProveedorToast } from "./ui/Toast.jsx";
 import { ProveedorModal } from "./ui/Modal.jsx";
 import { useAlmacen, useEstadoAlmacen, almacen, ES_LOCAL } from "./datos/almacen.js";
-import { calcAlertas, colores as leerColores, puedeVer } from "./datos/consultas.js";
-import { CLAVES } from "./datos/modulos.js";
+import { colores as leerColores } from "./datos/consultas.js";
 import { aplicarTema } from "./datos/tema.js";
 import Icono from "./ui/Icono.jsx";
+
+/* CADA ROL PIDE SU PANTALLA Y NADA MÁS.
+ * El acceso y la pantalla de contraseña nueva siguen arriba, cargadas de una:
+ * son lo primero que se ve y partirlas solo añadiría una espera antes del
+ * login. Lo demás se trae cuando se sabe quién entró. */
+const Escritorio = lazy(() => import("./vistas/admin/Escritorio.jsx"));
+const PortalAlumno = lazy(() => import("./vistas/PortalAlumno.jsx"));
+const PortalProfesor = lazy(() => import("./vistas/PortalProfesor.jsx"));
+const Kiosko = lazy(() => import("./vistas/Kiosko.jsx"));
 import Login from "./vistas/Login.jsx";
 import NuevaPassword from "./vistas/NuevaPassword.jsx";
-import Layout from "./vistas/admin/Layout.jsx";
-import Inicio from "./vistas/admin/Inicio.jsx";
-import Agenda from "./vistas/admin/Agenda.jsx";
-import Clientes from "./vistas/admin/Clientes.jsx";
-import Recepcion from "./vistas/admin/Recepcion.jsx";
-import POS from "./vistas/admin/POS.jsx";
-import Pagos from "./vistas/admin/Pagos.jsx";
-import Invitados from "./vistas/admin/Invitados.jsx";
-import Profesores from "./vistas/admin/Profesores.jsx";
-import Comunidad from "./vistas/admin/Comunidad.jsx";
-import CatalogoClases from "./vistas/admin/CatalogoClases.jsx";
-import Paquetes from "./vistas/admin/Paquetes.jsx";
-import Salas from "./vistas/admin/Salas.jsx";
-import Avisos from "./vistas/admin/Avisos.jsx";
-import Eventos from "./vistas/admin/Eventos.jsx";
-import Productos from "./vistas/admin/Productos.jsx";
-import Cupones from "./vistas/admin/Cupones.jsx";
-import Egresos from "./vistas/admin/Egresos.jsx";
-import Reportes from "./vistas/admin/Reportes.jsx";
-import Respaldo from "./vistas/admin/Respaldo.jsx";
-import Colores from "./vistas/admin/Colores.jsx";
-import Usuarios from "./vistas/admin/Usuarios.jsx";
-import PortalAlumno from "./vistas/PortalAlumno.jsx";
-import PortalProfesor from "./vistas/PortalProfesor.jsx";
-import Kiosko from "./vistas/Kiosko.jsx";
 
-function Admin() {
-  const t = useAlmacen();
-  const { sesion } = useSesion();
-  const [vista, setVista] = useState("inicio");
-  const [params, setParams] = useState({});
-  const [modoCliente, setModoCliente] = useState(false);
-  const irA = (v, p = {}) => { setVista(v); setParams(p); };
-  const alertas = calcAlertas(t);
-  /* El menú ya esconde lo que esta persona no tiene, pero la vista se elige
-     aquí: si alguien llega a una pantalla que no le toca —por un enlace de
-     otra pantalla, o porque se la quitaron mientras la tenía abierta— se le
-     lleva a la primera que sí. Esto es comodidad, no seguridad: el dato lo
-     niega la RLS. */
-  const ve = c => puedeVer(t, sesion, c);
-  const visible = ve(vista) ? vista : CLAVES.find(ve) || null;
-  useEffect(() => { document.body.classList.toggle("modo-cliente", modoCliente); return () => document.body.classList.remove("modo-cliente"); }, [modoCliente]);
-  if (modoCliente) return <main className="main"><Kiosko salir={() => setModoCliente(false)} /></main>;
-  if (!visible) return (
-    <Layout vista="" irA={irA} totalAlertas={0} onVistaAlumnos={() => setModoCliente(true)}>
-      <div className="card"><div className="vacio">Tu cuenta no tiene ningún módulo asignado. Pídele al super administrador que te dé acceso.</div></div>
-    </Layout>
-  );
-  const vis = visible;
-  return (
-    <Layout vista={vis} irA={irA} totalAlertas={alertas.total} onVistaAlumnos={() => setModoCliente(true)}>
-      {vis === "inicio" && <Inicio alertas={alertas} irA={irA} />}
-      {vis === "agenda" && <Agenda />}
-      {vis === "clientes" && <Clientes params={params} irA={irA} />}
-      {vis === "recepcion" && <Recepcion />}
-      {vis === "pos" && <POS />}
-      {vis === "pagos" && <Pagos alertas={alertas} />}
-      {vis === "invitados" && <Invitados irA={irA} />}
-      {vis === "profesores" && <Profesores />}
-      {vis === "comunidad" && <Comunidad />}
-      {vis === "catalogoClases" && <CatalogoClases />}
-      {vis === "paquetes" && <Paquetes />}
-      {vis === "salas" && <Salas />}
-      {vis === "avisos" && <Avisos />}
-      {vis === "eventos" && <Eventos />}
-      {vis === "productos" && <Productos />}
-      {vis === "cupones" && <Cupones />}
-      {vis === "egresos" && <Egresos />}
-      {vis === "reportes" && <Reportes />}
-      {vis === "colores" && <Colores />}
-      {vis === "ajustes" && <Respaldo />}
-      {vis === "usuarios" && <Usuarios />}
-    </Layout>
-  );
-}
 
 /* Cada cuánto se vuelve a mirar la base.
  *
@@ -144,7 +78,7 @@ function Raiz() {
      del mostrador entra con un rol que solo alcanza horario, equipo y
      productos, y no con la sesión de administración. */
   if (sesion.rol === "kiosko") return <main className="main"><Kiosko /></main>;
-  return <><AvisoGuardado /><Admin /></>;
+  return <><AvisoGuardado /><Escritorio /></>;
 }
 
 /* Cuando algo no se guardó, se dice. Es la contraparte honesta de que la
@@ -164,6 +98,13 @@ function AvisoGuardado() {
 
 export default function App() {
   return (
-    <ProveedorToast><ProveedorSesion><ProveedorModal><Raiz /></ProveedorModal></ProveedorSesion></ProveedorToast>
+    <ProveedorToast><ProveedorSesion><ProveedorModal>
+      {/* El trozo de cada rol llega en un instante y desde la caché a partir de
+          la segunda vez; el cartón es el mismo de «Entrando…» para que el
+          arranque no cambie de cara a mitad de camino. */}
+      <Suspense fallback={<main className="main"><div className="card" style={{ maxWidth: 420, margin: "80px auto" }}><div className="vacio">Entrando…</div></div></main>}>
+        <Raiz />
+      </Suspense>
+    </ProveedorModal></ProveedorSesion></ProveedorToast>
   );
 }
