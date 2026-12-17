@@ -41,7 +41,7 @@ export default function PortalProfesor() {
       <HeroPortal />
       <div className="card" style={{ display: "flex", alignItems: "center", gap: 14 }}><Avatar persona={p} px={56} />
         <div style={{ flex: 1 }}><h1 className="saludo">Hola, {p.nombre}{esCumple(p.fecha_nac) && <> <Icono n="cumple" t={16} /></>}</h1>
-          <div style={{ color: "var(--gris)", fontSize: 13 }}>Instructor · {q.especialidadesDe(t, p).join(", ")} · Código: <b>{p.codigo || "—"}</b></div></div>
+          <div style={{ color: "var(--gris)", fontSize: "var(--t-meta)" }}>Instructor · {q.especialidadesDe(t, p).join(", ")} · Código: <b>{p.codigo || "—"}</b></div></div>
         <button className="btn sec mini" onClick={salir}>Salir</button></div>
       <div className="grid grid-4" style={{ marginBottom: 16 }}>
         <div className="stat"><div className="num">{hoyMias.length}</div><div className="lbl">Clases hoy</div></div>
@@ -68,7 +68,7 @@ export default function PortalProfesor() {
                   se enseña a partir de tres</span>}</div></div>
       </div>
       <div className="card"><h2 className="seccion-titulo"><Icono n="agenda" /> Mis clases</h2>
-        <p style={{ fontSize: 12.5, color: "var(--gris)", marginBottom: 10 }}>Recuerda registrar tu llegada al menos {cfg.min_instructor} minutos antes para validar tu clase.</p>
+        <p style={{ fontSize: "var(--t-chico)", color: "var(--gris)", marginBottom: 10 }}>Recuerda registrar tu llegada al menos {cfg.min_instructor} minutos antes para validar tu clase.</p>
         {!mias.length && <div className="vacio">No tienes clases programadas</div>}
         {mias.map(c => <FilaClase key={c.id} c={c} t={t} col={col} ejecutar={ejecutar} onLista={() => abrir(<ListaAlumnos claseId={c.id} />)} hoy={hoy} />)}
       </div>
@@ -85,7 +85,7 @@ function FilaClase({ c, t, col, ejecutar, onLista, hoy, pasada }) {
     : (ei === "alerta" ? <span className="chip rojo"><Icono n="alerta" /> Registra tu llegada</span> : <span className="chip gris">Check-in pendiente</span>);
   const porMarcar = pasada && res.filter(r => r.estado === "prereg" || r.estado === "reservada").length;
   return (
-    <div className="alerta-item"><div className="alerta-ico" style={{ ...parInstructor(col), fontWeight: 800, fontSize: 12 }}>{hm(c.hora)}</div>
+    <div className="alerta-item"><div className="alerta-ico" style={{ ...parInstructor(col), fontWeight: 800, fontSize: "var(--t-meta)" }}>{hm(c.hora)}</div>
       <div className="txt"><b>{q.nombreTipo(t, c)} · {c.fecha === hoy ? "Hoy" : fmtFecha(c.fecha)}</b><span>{res.length}/{c.capacidad} alumnos{esp ? " · " + esp + " en espera" : ""}{porMarcar ? " · " + porMarcar + " por marcar" : ""}</span></div>
       {pasada ? (porMarcar ? <span className="chip ambar"><Icono n="reloj" /> Pasar lista</span> : <span className="chip ok">Lista completa</span>) : chip}
       {/* EN UNA CLASE QUE YA PASÓ, LA LLEGADA SE CALLABA. La fila cambiaba al

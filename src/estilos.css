@@ -96,7 +96,14 @@
  *
  * Como son variables en cascada, subir una pantalla entera es cambiar seis
  * renglones, no ciento diez. */
-body[data-pantalla="alumno"]{
+/* Los DOS portales, no uno: el del instructor se quedó fuera de este
+ * bloque y heredaba la calibración de administración, la más apretada de
+ * las tres, en el teléfono donde se registra la llegada antes de entrar a
+ * dar la clase. «Check-in pendiente» —lo único que tiene que leer de
+ * paso— se le pintaba a 11.5 px. No es una cuarta distancia de lectura:
+ * es la misma de siempre con el selector completo. */
+body[data-pantalla="alumno"],
+body[data-pantalla="instructor"]{
   --t-etiqueta:12.5px; --t-chico:13.5px; --t-meta:15px;
   --t-cuerpo:16px; --t-destacado:18px; --t-cifra:26px;
 }

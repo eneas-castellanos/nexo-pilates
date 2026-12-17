@@ -73,13 +73,16 @@ typography:
   # Los valores de abajo son los de la administración; el portal y el kiosko
   # usan los MISMOS papeles con otra calibración, porque se leen a otra
   # distancia (ver `body[data-pantalla]` en src/estilos.css).
+  # `portal` son los DOS portales, el de la alumna y el del instructor: la
+  # misma situación física —un teléfono, a veces de pie en el estudio—, así
+  # que es un solo bloque con los dos selectores y no dos calibraciones.
   roles:
-    etiqueta:  { token: "--t-etiqueta",  admin: "11.5px", alumno: "12.5px", kiosko: "13.5px" }
-    chico:     { token: "--t-chico",     admin: "12.5px", alumno: "13.5px", kiosko: "15px" }
-    meta:      { token: "--t-meta",      admin: "13.5px", alumno: "15px",   kiosko: "16.5px" }
-    cuerpo:    { token: "--t-cuerpo",    admin: "15px",   alumno: "16px",   kiosko: "18px" }
-    destacado: { token: "--t-destacado", admin: "16px",   alumno: "18px",   kiosko: "21px" }
-    cifra:     { token: "--t-cifra",     admin: "22px",   alumno: "26px",   kiosko: "30px" }
+    etiqueta:  { token: "--t-etiqueta",  admin: "11.5px", portal: "12.5px", kiosko: "13.5px" }
+    chico:     { token: "--t-chico",     admin: "12.5px", portal: "13.5px", kiosko: "15px" }
+    meta:      { token: "--t-meta",      admin: "13.5px", portal: "15px",   kiosko: "16.5px" }
+    cuerpo:    { token: "--t-cuerpo",    admin: "15px",   portal: "16px",   kiosko: "18px" }
+    destacado: { token: "--t-destacado", admin: "16px",   portal: "18px",   kiosko: "21px" }
+    cifra:     { token: "--t-cifra",     admin: "22px",   portal: "26px",   kiosko: "30px" }
 rounded:
   xs: "5px"
   sm: "9px"
