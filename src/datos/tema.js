@@ -49,10 +49,17 @@ const rgba = (h, a) => { const [r, g, b] = aRgb(h); return `rgba(${r},${g},${b},
  * Lleva `color` hacia blanco o negro —lo que haga falta— hasta alcanzar
  * `objetivo` de contraste contra `fondo`. Si no se alcanza, devuelve el
  * extremo más legible que encontró.
+ *
+ * `destino` normalmente se adivina del fondo, y ese default es el que usan los
+ * seis temas. PERO EL UMBRAL DE `esOscuro` ESTÁ CALIBRADO PARA LAS SUPERFICIES
+ * DEL TEMA, que son casi blancas o ciruela profundo, no para los tonos medios:
+ * Madera Miel (#AA794D) tiene luminancia 0.228, así que cuenta como fondo
+ * oscuro y la tinta se va hacia el blanco, cuando ahí el negro contrasta más
+ * (5.55:1 contra 3.78:1) y es lo único que llega al objetivo. Por eso quien
+ * sabe hacia dónde quiere ahondar lo puede decir.
  */
-export function asegurarContraste(color, fondo, objetivo) {
+export function asegurarContraste(color, fondo, objetivo, destino = esOscuro(fondo) ? "#FFFFFF" : "#000000") {
   if (contraste(color, fondo) >= objetivo) return color;
-  const destino = esOscuro(fondo) ? "#FFFFFF" : "#000000";
   let mejor = color, mejorC = contraste(color, fondo);
   for (let p = 0.04; p <= 1.0001; p += 0.04) {
     const c = mezclar(destino, color, p), v = contraste(c, fondo);
@@ -339,6 +346,31 @@ export function superficieActual() {
 export function parInstructor(hex, superficie = superficieActual()) {
   const fondo = mezclar(hex, superficie, esOscuro(superficie) ? 0.22 : 0.12);
   return { color: asegurarContraste(hex, fondo, 4.5), background: fondo };
+}
+
+/**
+ * Tinta legible para las iniciales de un avatar, derivada de su propio fondo.
+ *
+ * EL FONDO DEL AVATAR NO ES UN TOKEN DEL TEMA, así que las 84 combinaciones de
+ * `prueba:temas` no lo tocaban: sale de `colorDeNombre()`, que lo reparte por
+ * el nombre, o de `clientes.color`, que se captura a mano. Por eso el blanco
+ * escrito en `.avatar` se quedaba en 3.54:1 sobre #8b8880 —uno de los siete—
+ * sin que nada lo avisara. Se elige la tinta del manual que más contraste dé,
+ * que es la misma decisión que `derivarTema` toma para las superficies, y si
+ * un color capturado a mano no alcanza, se ahonda con `asegurarContraste`.
+ *
+ * Va en el estilo en línea del componente, no en el CSS, y eso es a propósito:
+ * `.credencial-persona span` pisaba el `color:#fff` de `.avatar` por tener un
+ * selector más específico y dejaba las iniciales de la credencial entre 1.11:1
+ * y 3.00:1. Desde el atributo, ninguna regla de descendiente las alcanza.
+ */
+export function tintaAvatar(fondo) {
+  const ala = PALETA.alabastro.hex, onix = PALETA.onix.hex;
+  // Cuál de las dos tintas del manual gana decide también hacia dónde ahondar:
+  // adivinarlo del fondo mandaría la tinta oscura hacia el blanco en los tonos
+  // medios, que es donde el margen ya era más estrecho.
+  const clara = contraste(ala, fondo) >= contraste(onix, fondo);
+  return asegurarContraste(clara ? ala : onix, fondo, 4.5, clara ? "#FFFFFF" : "#000000");
 }
 
 /** Escribe el tema en :root. Sin argumento, vuelve al lienzo por defecto. */

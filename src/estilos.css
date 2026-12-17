@@ -733,7 +733,7 @@ body.modo-cliente .main{max-width:920px;margin:0 auto;padding-top:30px}
 .credencial-estudio{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gris)}
 .credencial-persona{display:flex;align-items:center;gap:11px}
 .credencial-persona b{display:block;font-size:15.5px;font-weight:600}
-.credencial-persona span{font-size:12.5px;color:var(--gris)}
+.credencial-persona>div>span{font-size:12.5px;color:var(--gris)}
 .credencial-pie{font-size:12px;color:var(--gris)}
 .credencial-qr{background:#fff;padding:9px;border-radius:12px;border:1px solid var(--linea);flex-shrink:0}
 

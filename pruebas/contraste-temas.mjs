@@ -21,7 +21,8 @@
  * producción (#D8C0A4 sobre blanco) está en 1.7:1, por debajo de lo que
  * derivan estos temas.
  */
-import { LIENZOS, TONOS, derivarTema, contraste } from "../src/datos/tema.js";
+import { LIENZOS, TONOS, derivarTema, contraste, tintaAvatar } from "../src/datos/tema.js";
+import { AV_COLORES } from "../src/utiles.js";
 
 const SEMANTICOS = ["rojo", "ambar", "ok", "azul", "morado", "ocupado"];
 /** Lo elegible en el módulo de colores: automático más los seis tonos del manual. */
@@ -128,6 +129,26 @@ for (const L of LIENZOS) {
 }
 console.log(`   ${LIENZOS.length * ELEGIBLES.length} combinaciones → ${fallosAcento ? `${fallosAcento} por debajo` : "todas en objetivo"}`);
 fallos += fallosAcento;
+
+/* ---- Iniciales del avatar ----
+ * El fondo del avatar no sale del tema: lo reparte `colorDeNombre()` entre los
+ * siete de `AV_COLORES`, o lo fija `clientes.color` a mano. Por eso ninguna de
+ * las pasadas de arriba lo medía, y por eso el blanco escrito en `.avatar` se
+ * quedó en 3.54:1 sobre #8b8880 durante meses. La segunda tanda son tonos
+ * capturados a mano, incluidos los medios, que son los que no admiten ni la
+ * tinta clara ni la oscura y obligan a ahondar.
+ */
+console.log("\n── Iniciales del avatar ──");
+const A_MANO = ["#FAF5EF", "#E8C1C5", "#F8D1AA", "#AA794D", "#3B1C24", "#241F20",
+  "#808080", "#949494", "#767676", "#00AEC7", "#FA4616", "#ffffff", "#000000"];
+let fallosAvatar = 0;
+for (const fondo of [...AV_COLORES, ...A_MANO]) {
+  fallosAvatar += medir(`avatar sobre ${fondo}`, [
+    ["iniciales sobre su fondo", tintaAvatar(fondo), fondo, 4.5],
+  ]);
+}
+console.log(`   ${AV_COLORES.length} de la paleta + ${A_MANO.length} capturados a mano → ${fallosAvatar ? `${fallosAvatar} por debajo` : "todos en objetivo"}`);
+fallos += fallosAvatar;
 
 if (fallos) { console.log(`\n${fallos} comprobaciones por debajo del objetivo.`); process.exit(1); }
 console.log(`\nLos ${LIENZOS.length} temas y sus ${LIENZOS.length * ELEGIBLES.length * 2} combinaciones de barra y acento pasan todas las comprobaciones.`);
