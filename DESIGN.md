@@ -67,6 +67,19 @@ typography:
     fontWeight: 600
     lineHeight: 1.2
     letterSpacing: "0.9px"
+  # Los seis papeles del texto chico (17-dic-2026). Antes eran 34 tamaños
+  # sueltos de 8.5 a 52 px, 177 de ellos escritos a mano dentro del JSX, con
+  # 12 / 12.5 / 13 / 13.5 repartiéndose 129 usos para hacer un solo trabajo.
+  # Los valores de abajo son los de la administración; el portal y el kiosko
+  # usan los MISMOS papeles con otra calibración, porque se leen a otra
+  # distancia (ver `body[data-pantalla]` en src/estilos.css).
+  roles:
+    etiqueta:  { token: "--t-etiqueta",  admin: "11.5px", alumno: "12.5px", kiosko: "13.5px" }
+    chico:     { token: "--t-chico",     admin: "12.5px", alumno: "13.5px", kiosko: "15px" }
+    meta:      { token: "--t-meta",      admin: "13.5px", alumno: "15px",   kiosko: "16.5px" }
+    cuerpo:    { token: "--t-cuerpo",    admin: "15px",   alumno: "16px",   kiosko: "18px" }
+    destacado: { token: "--t-destacado", admin: "16px",   alumno: "18px",   kiosko: "21px" }
+    cifra:     { token: "--t-cifra",     admin: "22px",   alumno: "26px",   kiosko: "30px" }
 rounded:
   xs: "5px"
   sm: "9px"

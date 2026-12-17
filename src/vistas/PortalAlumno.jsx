@@ -16,7 +16,7 @@ import Beta from "../ui/Beta.jsx";
 import Medalla from "../ui/Medalla.jsx";
 import Ranking from "../ui/Ranking.jsx";
 
-const chipCat = tx => <span className="chip gris" style={{ fontSize: 10, padding: "2px 8px" }}>{tx}</span>;
+const chipCat = tx => <span className="chip gris" style={{ fontSize: "var(--t-etiqueta)", padding: "2px 8px" }}>{tx}</span>;
 
 /** Portal del alumno: créditos, mis clases, reservar, historial, compras, cancelaciones. Solo usa datos propios + catálogo público. */
 export default function PortalAlumno() {
@@ -81,7 +81,7 @@ export default function PortalAlumno() {
       <HeroPortal />
       <div className="card" style={{ display: "flex", alignItems: "center", gap: 14 }}><Avatar persona={c} px={56} />
         <div style={{ flex: 1 }}><h1 className="saludo">Hola, {c.nombre}{esCumple(c.fecha_nac) && <> <Icono n="cumple" t={16} /></>}</h1>
-          <div style={{ color: "var(--gris)", fontSize: 13 }}>Código de alumno: <b>{c.codigo || "—"}</b></div></div>
+          <div style={{ color: "var(--gris)", fontSize: "var(--t-meta)" }}>Código de alumno: <b>{c.codigo || "—"}</b></div></div>
         <button className="btn sec mini" onClick={salir}>Salir</button></div>
       {/* LA CIFRA QUE MANDA ES UNA, NO CUATRO, Y VIVE EN LA MISMA TARJETA QUE SU CONTEXTO.
           Eran cuatro mosaicos del mismo tamaño y dos de ellos eran restas de los otros
@@ -94,7 +94,7 @@ export default function PortalAlumno() {
           El saldo aparece sólo cuando lo hay: un «$0» ocupa lo mismo que un problema. */}
       {sinCreditos
         ? <div className="card" style={{ background: "var(--rojo-bg)", marginBottom: 16 }}><b style={{ color: "var(--rojo)" }}><Icono n="alerta" /> No tienes créditos disponibles</b>
-          <p style={{ fontSize: 13.5, marginTop: 4 }}>Tus {q.unidad(t)} pagad{q.usaCreditos(t) ? "os" : "as"} ({cr.pagadas}) ya fueron utilizad{q.usaCreditos(t) ? "os" : "as"} o tu paquete venció. Realiza tu pago en recepción para poder reservar de nuevo.</p></div>
+          <p style={{ fontSize: "var(--t-meta)", marginTop: 4 }}>Tus {q.unidad(t)} pagad{q.usaCreditos(t) ? "os" : "as"} ({cr.pagadas}) ya fueron utilizad{q.usaCreditos(t) ? "os" : "as"} o tu paquete venció. Realiza tu pago en recepción para poder reservar de nuevo.</p></div>
         : <div className="stat ok" style={{ marginBottom: 16 }}>
           <div className="num">{cr.ilimitado ? "∞" : cr.restantes}</div>
           <div className="lbl">{q.Unidad(t)} disponibles</div>
@@ -117,7 +117,7 @@ export default function PortalAlumno() {
       <div className="card"><h2 className="seccion-titulo"><Icono n="pin" /> Mis próximas clases</h2>
         {!mias.length && <div className="vacio">No tienes clases reservadas. Elige una abajo y aparta tu lugar.</div>}
         {(todasMias ? mias : mias.slice(0, 3)).map(({ cl, r, eIdx }) => { const col = q.colorInst(t, cl); return (
-          <div className="alerta-item" key={cl.id}><div className="alerta-ico" style={{ ...parInstructor(col), fontWeight: 800, fontSize: 13 }}>{hm(cl.hora)}</div>
+          <div className="alerta-item" key={cl.id}><div className="alerta-ico" style={{ ...parInstructor(col), fontWeight: 800, fontSize: "var(--t-meta)" }}>{hm(cl.hora)}</div>
             <div className="txt"><b>{q.nombreTipo(t, cl)} {chipCat(q.nombreCategoria(t, cl))}{r && r.lugar ? ` · Lugar ${r.lugar}` : ""}</b><span>{fmtFecha(cl.fecha)} · {q.nombreInstructor(t, cl)}</span></div>
             <div className="acciones">
               {r && r.estado === "prereg" && (q.preregVencida(t, cl, r) ? <span className="chip rojo"><Icono n="reloj" /> No confirmaste a tiempo</span> : <><span className="chip azul">Pre-registro</span><button className="btn mini" onClick={() => ejecutar(api.confirmarComoAlumno, r.id)}>Confirmar asistencia</button><button className="btn mini ghost" onClick={() => cancelar(r)}>Cancelar</button></>)}
@@ -141,7 +141,7 @@ export default function PortalAlumno() {
           // Una clase se paga de un solo paquete: alcanza si el mejor de ellos la cubre.
           const costo = q.costoDeClase(t, cl); const alcanza = cr.ilimitado || cr.porPaquete >= costo; return (
           <div className="alerta-item" key={cl.id} style={{ background: `linear-gradient(90deg,${col}40 0%,transparent 80%)`, borderRadius: 10, borderLeft: `4px solid ${col}`, paddingLeft: 12, borderBottom: "none", marginBottom: 5 }}>
-            <div className="alerta-ico" style={{ background: "#ffffffcc", color: col, fontWeight: 800, fontSize: 13 }}>{hm(cl.hora)}</div>
+            <div className="alerta-ico" style={{ background: "#ffffffcc", color: col, fontWeight: 800, fontSize: "var(--t-meta)" }}>{hm(cl.hora)}</div>
             <div className="txt"><b>{q.nombreTipo(t, cl)} {chipCat(q.nombreCategoria(t, cl))}</b><span>{q.nombreInstructor(t, cl)} · {lugares > 0 ? lugares + " lugares" : "llena"}{q.usaCreditos(t) ? " · " + costo + " " + q.unidad(t, costo) : ""}</span></div>
             {mia ? <span className={"chip " + (mia.estado === "reservada" ? "ok" : "azul")}>{mia.estado === "reservada" ? "Confirmada" : "Pre-registrado"}</span>
               : enEspera ? <span className="chip ambar">En espera</span>
@@ -158,11 +158,11 @@ export default function PortalAlumno() {
       <CardAvisos />
 
       <div className="card"><h2 className="seccion-titulo"><Icono n="credencial" /> Mi credencial</h2>
-        <p style={{ fontSize: 13.5, color: "var(--gris)", marginBottom: 12 }}>Muestra este código al llegar al estudio y tu asistencia queda registrada con la hora.</p>
+        <p style={{ fontSize: "var(--t-meta)", color: "var(--gris)", marginBottom: 12 }}>Muestra este código al llegar al estudio y tu asistencia queda registrada con la hora.</p>
         <Credencial cliente={c} px={150} />
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center", marginTop: 12 }}>
           <button className="btn" onClick={() => guardarCredencial(c)}>Guardar imagen</button>
-          <span style={{ fontSize: 12.5, color: "var(--gris)" }}>Guárdala en tus fotos y funciona aunque no tengas señal en el estudio.</span>
+          <span style={{ fontSize: "var(--t-chico)", color: "var(--gris)" }}>Guárdala en tus fotos y funciona aunque no tengas señal en el estudio.</span>
         </div>
       </div>
 
@@ -176,13 +176,13 @@ export default function PortalAlumno() {
           el orden en que se escribieron los div. Los tres registros siguen completos
           y a un toque; lo que se fue es la obligación de pasar por ellos. */}
       {(hist.length > 0 || misVentas.length > 0 || cancs.length > 0) && <div className="card"><details>
-        <summary style={{ cursor: "pointer", fontFamily: "var(--display)", fontSize: 16, fontWeight: 600 }}><Icono n="historial" /> Mis registros</summary>
+        <summary style={{ cursor: "pointer", fontFamily: "var(--display)", fontSize: "var(--t-destacado)", fontWeight: 600 }}><Icono n="historial" /> Mis registros</summary>
         {hist.length > 0 && <><h2 className="seccion-titulo" style={{ marginTop: 18 }}><Icono n="historial" /> Mi historial</h2>
           {hist.slice(0, 6).map(({ cl, r }) => <div className="alerta-item" key={r.id}><div className="txt"><b>{q.nombreTipo(t, cl)}</b><span>{fmtFecha(cl.fecha)} {hm(cl.hora)}</span></div>{r.estado === "asistio" ? <span className="chip ok">Asistió</span> : <span className="chip rojo">Faltó</span>}</div>)}</>}
         {misVentas.length > 0 && <><h2 className="seccion-titulo" style={{ marginTop: 18 }}><Icono n="productos" /> Mis compras</h2>
           {misVentas.slice(0, 8).map(v => <div className="alerta-item" key={v.id}><div className="txt"><b>{v.nombre_producto} ×{v.cantidad}</b><span>{fmtFecha(v.fecha)} · {v.metodo}</span></div><b>{fmtDinero(v.monto)}</b></div>)}</>}
         {cancs.length > 0 && <><h2 className="seccion-titulo" style={{ marginTop: 18 }}><Icono n="prohibido" /> Mis clases canceladas</h2>
-          <p style={{ fontSize: 12.5, color: "var(--gris)", marginBottom: 8 }}>Las clases canceladas se descuentan de tu paquete (política del estudio).</p>
+          <p style={{ fontSize: "var(--t-chico)", color: "var(--gris)", marginBottom: 8 }}>Las clases canceladas se descuentan de tu paquete (política del estudio).</p>
           {cancs.slice(0, 10).map(({ cl, r }) => <div className="alerta-item" key={r.id}><div className="txt"><b>{q.nombreTipo(t, cl)} — {fmtFecha(cl.fecha)} {hm(cl.hora)}</b><span>Cancelaste el {fmtTs(r.cancelada_ts)}{r.cancelada_por === "recepción" ? " (por recepción)" : ""}</span></div><span className="chip gris">Descontada</span></div>)}</>}
       </details></div>}
     </>
@@ -215,11 +215,11 @@ function MiComunidad({ cliente: c }) {
       <div className="racha-caja" style={{ marginBottom: 18 }}>
         <div>
           <div className={"racha-num" + (r.actual ? "" : " cero")}>{r.actual}</div>
-          <div style={{ fontSize: 12, color: "var(--gris)", textTransform: "uppercase", letterSpacing: 1, marginTop: 4 }}>
+          <div style={{ fontSize: "var(--t-etiqueta)", color: "var(--gris)", textTransform: "uppercase", letterSpacing: 1, marginTop: 4 }}>
             {r.actual === 1 ? "semana seguida" : "semanas seguidas"}
           </div>
         </div>
-        <div style={{ flex: 1, minWidth: 210, fontSize: 13.5, lineHeight: 1.65, color: "var(--gris)" }}>
+        <div style={{ flex: 1, minWidth: 210, fontSize: "var(--t-meta)", lineHeight: 1.65, color: "var(--gris)" }}>
           {r.actual === 0
             ? <>Tu racha empieza con tu próxima clase. Cuenta una clase por semana, de lunes a domingo.</>
             : r.viva
@@ -228,14 +228,14 @@ function MiComunidad({ cliente: c }) {
         </div>
       </div>
 
-      <div style={{ fontSize: 12, color: "var(--gris)", textTransform: "uppercase", letterSpacing: 1, marginBottom: 12 }}>
+      <div style={{ fontSize: "var(--t-etiqueta)", color: "var(--gris)", textTransform: "uppercase", letterSpacing: 1, marginBottom: 12 }}>
         Mis insignias · {ganadas} de {ins.length}
       </div>
       <div className="medallas" style={{ marginBottom: 20 }}>
         {ins.map(i => <Medalla key={i.clave} insignia={i} />)}
       </div>
 
-      <div style={{ fontSize: 12, color: "var(--gris)", textTransform: "uppercase", letterSpacing: 1, marginBottom: 10 }}>
+      <div style={{ fontSize: "var(--t-etiqueta)", color: "var(--gris)", textTransform: "uppercase", letterSpacing: 1, marginBottom: 10 }}>
         El ranking del mes
       </div>
       {falta
@@ -285,13 +285,13 @@ function CardEventos({ cliente: c }) {
       const d = q.datosEvento(t, e.id);
       const mia = d.inscritos.find(i => i.cliente_id === c.id);
       return (<div key={e.id} style={{ padding: "8px 0", borderBottom: "1px solid var(--linea)" }}>
-        <b style={{ fontSize: 14.5 }}>{e.nombre}</b>
+        <b style={{ fontSize: "var(--t-cuerpo)" }}>{e.nombre}</b>
         {mia && <span className="chip ok" style={{ marginLeft: 6 }}>{mia.pagado_en ? "Ya quedaste" : "Apartado — falta pagar"}</span>}
-        <div style={{ fontSize: 12.5, color: "var(--gris)" }}>
+        <div style={{ fontSize: "var(--t-chico)", color: "var(--gris)" }}>
           {fmtFecha(e.fecha)}{e.hora ? " · " + hm(e.hora) : ""}{e.lugar ? " · " + e.lugar : ""}
           {Number(e.precio) > 0 ? " · " + fmtDinero(e.precio) : " · sin costo"}
           {d.lleno && !mia && <b style={{ color: "var(--rojo)" }}> · lleno</b>}</div>
-        {e.descripcion && <div style={{ fontSize: 13, marginTop: 2 }}>{e.descripcion}</div>}
+        {e.descripcion && <div style={{ fontSize: "var(--t-meta)", marginTop: 2 }}>{e.descripcion}</div>}
       </div>);
     })}
     <p className="pol-nota">Apúntate en recepción. Un evento se paga aparte: no gasta créditos de tu paquete.</p>
@@ -327,13 +327,13 @@ function CardCalificar({ cliente: c }) {
   return (<div className="card">
     <div className="beta-fila"><Beta /></div>
     <h2 className="seccion-titulo"><Icono n="corazon" /> ¿Cómo estuvo tu clase?</h2>
-    <p style={{ fontSize: 13.5, color: "var(--gris)", marginTop: -4 }}>
+    <p style={{ fontSize: "var(--t-meta)", color: "var(--gris)", marginTop: -4 }}>
       <b>{tipo ? tipo.nombre : "Clase"}</b> del {fmtFecha(cl.fecha)}{prof ? " con " + prof.nombre : ""}
       </p>
     <div style={{ display: "flex", gap: 6, margin: "10px 0" }}>
       {[1, 2, 3, 4, 5].map(n => <button key={n} className="btn sec"
         onClick={() => setEstrellas(n)} aria-label={n + " de 5"}
-        style={{ fontSize: 22, padding: "2px 10px", lineHeight: 1.3,
+        style={{ fontSize: "var(--t-cifra)", padding: "2px 10px", lineHeight: 1.3,
                  color: n <= estrellas ? "var(--ambar)" : "var(--gris)",
                  borderColor: n <= estrellas ? "var(--ambar)" : undefined }}>★</button>)}
     </div>
@@ -370,12 +370,12 @@ function CardCumple({ cliente: c }) {
   if (!g) return null;
   return (<div className="card" style={{ background: "var(--ambar-bg)" }}>
     <div className="beta-fila"><Beta /></div>
-    <b style={{ color: "var(--ambar)", fontSize: 16, fontFamily: "var(--display)" }}>
+    <b style={{ color: "var(--ambar)", fontSize: "var(--t-destacado)", fontFamily: "var(--display)" }}>
       <Icono n="cumple" /> {g.esHoy ? "¡Feliz cumpleaños!" : "Este mes cumples años"}</b>
-    <p style={{ fontSize: 13.5, marginTop: 6 }}>
+    <p style={{ fontSize: "var(--t-meta)", marginTop: 6 }}>
       {g.esHoy ? "Hoy es tu día y " : "El día " + g.dia + " es tu día, y "}
       el estudio te tiene un regalo: <b>{g.dice}</b> en tu próxima compra.</p>
-    <p style={{ fontSize: 13.5 }}>Di el código <b style={{ letterSpacing: 1 }}>{g.cupon.codigo}</b> en recepción.
+    <p style={{ fontSize: "var(--t-meta)" }}>Di el código <b style={{ letterSpacing: 1 }}>{g.cupon.codigo}</b> en recepción.
       Vale todo tu mes de cumpleaños{g.cupon.hasta ? ", hasta el " + fmtFecha(g.cupon.hasta) : ""}.</p>
   </div>);
 }
@@ -416,7 +416,7 @@ function MiPrivacidadRanking({ cliente: c }) {
 
   return (
     <div style={{ marginTop: 16, paddingTop: 14, borderTop: "1px solid var(--arena)" }}>
-      <button className="btn txt" onClick={() => setAbierto(a => !a)} style={{ padding: 0, fontSize: 13 }}>
+      <button className="btn txt" onClick={() => setAbierto(a => !a)} style={{ padding: 0, fontSize: "var(--t-meta)" }}>
         <Icono n="candado" t={13} />{" "}
         {modo === "nombre" ? "Sales con tu nombre" : modo === "inicial" ? "Sales como " + q.nombreCorto(c.nombre) : "No sales en el ranking"}
         {" "}· cambiar

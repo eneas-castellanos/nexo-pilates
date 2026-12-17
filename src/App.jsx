@@ -58,6 +58,14 @@ function Raiz() {
   const { lienzo, acento, barra } = leerColores(t);
   useEffect(() => { aplicarTema(lienzo, { acento, barra }); }, [lienzo, acento, barra]);
   useEffect(() => { document.body.classList.toggle("modo-cliente", !esAdmin); }, [esAdmin]);
+  /* Qué pantalla es, para que el CSS sepa a qué distancia se va a leer: la
+     escala tipográfica cuelga de aquí (ver «tres distancias de lectura» en
+     estilos.css). Es un dato de presentación y nada más; lo que alguien puede
+     ver lo decide la RLS, no este atributo. */
+  useEffect(() => {
+    document.body.dataset.pantalla = sesion ? sesion.rol : "acceso";
+    return () => { delete document.body.dataset.pantalla; };
+  }, [sesion]);
   /* Producción: Supabase tarda un instante en devolver la sesión guardada. Sin
      esto se vería el login un parpadeo antes de entrar, en cada recarga. */
   if (cargando) return <main className="main"><div className="card" style={{ maxWidth: 420, margin: "80px auto" }}><div className="vacio">Entrando…</div></div></main>;

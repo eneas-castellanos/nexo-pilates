@@ -41,23 +41,23 @@ export default function Kiosko({ salir }) {
         {!dias.length && <div className="card"><div className="vacio">Próximamente publicaremos el horario de la semana</div></div>}
         {dias.map(({ i, fs, clases }) => <div className="card" key={fs}><h2 className="seccion-titulo">{i === 0 ? "Hoy" : i === 1 ? "Mañana" : fmtFecha(fs)}</h2>
           {clases.map(c => { const col = q.colorInst(t, c); const lug = c.capacidad - q.activos(t, c.id).length; return (
-            <div className="alerta-item" key={c.id}><div className="alerta-ico" style={{ ...parInstructor(col), fontWeight: 700, fontSize: 13 }}>{hm(c.hora)}</div>
-              <div className="txt"><b>{q.nombreTipo(t, c)} <span className="chip gris" style={{ fontSize: 10, padding: "2px 8px" }}>{q.nombreCategoria(t, c)}</span></b><span style={{ color: col, fontWeight: 600 }}>{q.nombreInstructor(t, c)}</span></div>
+            <div className="alerta-item" key={c.id}><div className="alerta-ico" style={{ ...parInstructor(col), fontWeight: 700, fontSize: "var(--t-meta)" }}>{hm(c.hora)}</div>
+              <div className="txt"><b>{q.nombreTipo(t, c)} <span className="chip gris" style={{ fontSize: "var(--t-etiqueta)", padding: "2px 8px" }}>{q.nombreCategoria(t, c)}</span></b><span style={{ color: col, fontWeight: 600 }}>{q.nombreInstructor(t, c)}</span></div>
               <span className={"chip " + (lug <= 2 ? "ambar" : "ok")}>{lug <= 0 ? "Lista de espera" : lug + " lugares"}</span></div>); })}
         </div>)}
       </>}
       {tab === "profesores" && <div className="grid grid-2">
         {!t.profesores.length && <div className="card"><div className="vacio">Muy pronto conocerás a nuestro equipo</div></div>}
         {t.profesores.filter(p => p.activo !== false).map(p => <div className="card" key={p.id}><div style={{ display: "flex", gap: 14, alignItems: "center" }}><Avatar persona={p} px={56} />
-          <div><b style={{ fontSize: 16 }}>{p.nombre}</b><div style={{ color: "var(--terra)", fontSize: 13, fontWeight: 600, margin: "2px 0" }}>{q.especialidadesDe(t, p).join(" · ")}</div><div style={{ color: "var(--gris)", fontSize: 13.5 }}>{p.bio || ""}</div></div></div></div>)}
+          <div><b style={{ fontSize: "var(--t-destacado)" }}>{p.nombre}</b><div style={{ color: "var(--terra)", fontSize: "var(--t-meta)", fontWeight: 600, margin: "2px 0" }}>{q.especialidadesDe(t, p).join(" · ")}</div><div style={{ color: "var(--gris)", fontSize: "var(--t-meta)" }}>{p.bio || ""}</div></div></div></div>)}
       </div>}
       {tab === "productos" && <div className="prod-grid">
         {!t.productos.length && <div className="card"><div className="vacio">Muy pronto tendremos productos disponibles</div></div>}
         {t.productos.filter(p => p.activo !== false).map(p => <div className="prod-card" key={p.id}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}><ImgProducto p={p} px={64} /><span className="chip gris">{p.categoria || "Producto"}</span></div>
-          <b style={{ fontSize: 15.5 }}>{p.nombre}</b><span style={{ color: "var(--gris)", fontSize: 13, flex: 1 }}>{p.descripcion || ""}</span>
+          <b style={{ fontSize: "var(--t-destacado)" }}>{p.nombre}</b><span style={{ color: "var(--gris)", fontSize: "var(--t-meta)", flex: 1 }}>{p.descripcion || ""}</span>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}><span className="precio">{fmtDinero(p.precio)}</span>{p.stock <= 0 ? <span className="chip rojo">Agotado</span> : p.stock <= 3 ? <span className="chip ambar">Últimas piezas</span> : <span className="chip ok">Disponible</span>}</div>
-          <div style={{ fontSize: 12, color: "var(--gris)" }}>Adquiérelo en recepción</div></div>)}
+          <div style={{ fontSize: "var(--t-chico)", color: "var(--gris)" }}>Adquiérelo en recepción</div></div>)}
       </div>}
       <CardPoliticas />
       <div className="pie-cliente"><button onClick={volver}><Icono n={salir ? "ajustes" : "salir"} /> {etiqueta}</button></div>
