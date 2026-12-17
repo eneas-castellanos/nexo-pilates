@@ -124,6 +124,12 @@ for (const L of LIENZOS) {
       ["acento sobre superficie", v["--verde"], v["--blanco"], 3],
       ["acento sobre lienzo", v["--verde"], v["--crema"], 3],
       ["tinta sobre el tinte de clase", v["--tinta"], v["--verde-tinte"], 4.5],
+      // El acento TAMBIÉN se usa como texto —los números «(01)» del índice
+      // editorial—, y ahí el mínimo es 4.5:1, no los 3:1 de arriba. Son dos
+      // renglones aparte y no una corrección del anterior, porque las dos
+      // cosas son ciertas: el mismo tono vale como componente y no como texto.
+      ["acento como texto sobre superficie", v["--verde-txt"], v["--blanco"], 4.5],
+      ["acento como texto sobre lienzo", v["--verde-txt"], v["--crema"], 4.5],
     ]);
   }
 }

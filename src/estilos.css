@@ -798,8 +798,18 @@ body.modo-cliente .main{max-width:920px;margin:0 auto;padding-top:30px}
 .indice{display:flex;align-items:center;gap:9px;margin:34px 0 14px;font-size:10.5px;font-weight:600;letter-spacing:1.7px;text-transform:uppercase;color:var(--gris)}
 .indice:first-child{margin-top:0}
 .indice::after{content:"";flex:1;height:1px;background:var(--linea)}
-.indice-n{font-family:var(--display);font-size:13.5px;font-weight:600;letter-spacing:.4px;color:var(--verde);text-transform:none}
-.seccion-titulo .indice-n{font-size:15px;opacity:.85}
+/* EL NÚMERO ES TEXTO, ASÍ QUE PIDE 4.5:1, NO 3:1. Llevaba `--verde`, el acento,
+   que se mide como componente de interfaz: de las 84 combinaciones de lienzo y
+   acento, 40 lo dejaban por debajo del mínimo de texto, el tema por omisión
+   entre ellas, a 3.49:1. `--verde-txt` es ese mismo acento ahondado lo justo
+   (ver `tema.js`), así que el tono que el estudio eligió se sigue viendo.
+
+   Y SE FUE LA OPACIDAD .85 que tenía dentro de un título de sección. Un color
+   translúcido no contrasta lo que contrasta su hex —contrasta lo que contrasta
+   su mezcla con el fondo—, y eso es justo lo que hace que un fallo así no se
+   vea al revisar el CSS. La jerarquía la carga el tamaño, que se queda. */
+.indice-n{font-family:var(--display);font-size:13.5px;font-weight:600;letter-spacing:.4px;color:var(--verde-txt);text-transform:none}
+.seccion-titulo .indice-n{font-size:15px}
 .stat-n{position:absolute;top:13px;right:15px;font-family:var(--display);font-size:14px;font-weight:600;letter-spacing:.4px;color:var(--gris);opacity:.6}
 .stat-sub{font-size:12px;color:var(--gris);margin-top:7px}
 

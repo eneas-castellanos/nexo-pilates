@@ -261,6 +261,17 @@ export function derivarTema(idLienzo, opciones = {}) {
   let acento = asegurarContraste(acentoBase, sup, 3);
   acento = asegurarContraste(acento, lienzo, 3);
 
+  /* EL MISMO ACENTO, PERO CUANDO SE USA COMO TEXTO: 4.5:1 y no 3:1.
+     Los números del índice editorial —«(01)»— se pintaban con `--verde`, que
+     se mide como componente de interfaz; de las 84 combinaciones de lienzo y
+     acento, 40 lo dejaban por debajo del mínimo de texto, el tema por omisión
+     entre ellas, a 3.49:1. No sirve mandarlos a `--verde-osc`: ése es el
+     ciruela de la acción primaria, es el MISMO en los seis acentos, y elegir
+     otro acento en *Sistema → Colores* dejaría de verse ahí. Se ahonda el
+     acento lo justo, así que el tono que el estudio eligió se conserva. */
+  let acentoTxt = asegurarContraste(acento, sup, 4.5);
+  acentoTxt = asegurarContraste(acentoTxt, lienzo, 4.5);
+
   /* Acción primaria: el relleno y su texto, que sí es texto. */
   const principal = L.principal;
   const principalHover = oscuro ? mezclar("#FFFFFF", principal, 0.18) : mezclar("#000000", principal, 0.22);
@@ -286,7 +297,7 @@ export function derivarTema(idLienzo, opciones = {}) {
     "--crema": lienzo, "--blanco": sup, "--tinta": tinta, "--gris": gris, "--terra": terra,
     "--arena": arena, "--arena-sutil": arenaSutil, "--linea": linea, "--linea-fuerte": lineaFuerte,
     /* Acento y acción (nombres históricos) */
-    "--verde": acento, "--verde-osc": principal, "--verde-tinte": tinte, "--bosque": principalHover,
+    "--verde": acento, "--verde-txt": acentoTxt, "--verde-osc": principal, "--verde-tinte": tinte, "--bosque": principalHover,
     "--btn-txt": txtPrincipal,
     /* Barra lateral */
     ...barra,

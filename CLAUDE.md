@@ -156,6 +156,7 @@ pruebas/
   bloqueb.mjs          `npm run prueba:bloqueb`: la nómina que se suma, el regalo de cumpleaños, las calificaciones y los eventos
   llaves.mjs           `npm run prueba:llaves`: las llaves primarias del adaptador contra el esquema real
   columnas.mjs         `npm run prueba:columnas`: que lo que api.js escribe exista como columna
+  movimiento.mjs       `npm run prueba:movimiento`: que ninguna animación sea infinita y que todo lo que se mueve se pueda apagar con `prefers-reduced-motion`
 docs/
   PLAN-FASE3.md      plan por etapas, arquitectura destino, decisiones abiertas
   PENDIENTES.md      lista viva de pendientes (backend, diseño, decisiones de negocio, higiene) — revisar al iniciar sesión
