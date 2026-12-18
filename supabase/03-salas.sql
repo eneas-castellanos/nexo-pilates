@@ -4,6 +4,7 @@
 --
 -- GENERADO: no editar a mano. El plano vive en src/datos/estudio.js
 -- y este archivo se regenera con `npm run sql:salas`.
+-- `npm run prueba:salas` falla si se queda atrás.
 --
 -- Son las instalaciones, no datos de negocio: Pilates Reformer y Área Funcional.
 -- Los ids son fijos y los mismos que usa el sandbox, así que un respaldo

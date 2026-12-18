@@ -6,8 +6,14 @@
 // Escribir el SQL a mano sería tener el plano en dos lados y que un día no coincidan.
 //
 // Uso: npm run sql:salas   (y volver a correr 03-salas.sql en Supabase)
+//
+// El armado se EXPORTA, además de correrse: `pruebas/salas.mjs` lo importa para
+// comparar el texto con el archivo que está en el repo. Eso es lo que faltaba el
+// 18-dic-2026, cuando se descubrió que el SQL llevaba cuatro días desfasado y en
+// producción no aparecía ninguna de las tres pantallas de acomodos.
 
 import { writeFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
 import { AREAS } from "../src/datos/estudio.js";
 
 /** Literal de texto de Postgres: la comilla simple se duplica. */
@@ -20,16 +26,19 @@ const txt = s => "'" + String(s).replace(/'/g, "''") + "'";
 const alMilimetro = (k, v) => (typeof v === "number" ? Math.round(v * 1000) / 1000 : v);
 const json = o => txt(JSON.stringify(o, alMilimetro)) + "::jsonb";
 
-const filas = AREAS.map(a =>
-  `  (${txt(a.id)}, ${txt(a.nombre)}, ${txt(a.tipo)},\n   ${json(a.plano)},\n   ${json(a.posiciones)})`
-).join(",\n");
+/** El texto completo de `03-salas.sql`, tal como debe quedar hoy. */
+export function construirSQL() {
+  const filas = AREAS.map(a =>
+    `  (${txt(a.id)}, ${txt(a.nombre)}, ${txt(a.tipo)},\n   ${json(a.plano)},\n   ${json(a.posiciones)})`
+  ).join(",\n");
 
-const sql = `-- ============================================================
+  return `-- ============================================================
 -- NEXO PILATES — FASE 3 · Paso 1b: las áreas del estudio
 -- Ejecutar DESPUÉS de 01-schema.sql y ANTES de usar la app.
 --
 -- GENERADO: no editar a mano. El plano vive en src/datos/estudio.js
 -- y este archivo se regenera con \`npm run sql:salas\`.
+-- \`npm run prueba:salas\` falla si se queda atrás.
 --
 -- Son las instalaciones, no datos de negocio: ${AREAS.map(a => a.nombre).join(" y ")}.
 -- Los ids son fijos y los mismos que usa el sandbox, así que un respaldo
@@ -45,6 +54,12 @@ on conflict (id) do update set
   plano = excluded.plano,
   posiciones = excluded.posiciones;
 `;
+}
 
-writeFileSync(new URL("03-salas.sql", import.meta.url), sql);
-console.log(`03-salas.sql escrito: ${AREAS.length} áreas, ${AREAS.reduce((n, a) => n + a.posiciones.length, 0)} posiciones.`);
+export const ARCHIVO_SQL = new URL("03-salas.sql", import.meta.url);
+
+/* Importarlo no escribe nada: el archivo solo se toca al correrlo a mano. */
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  writeFileSync(ARCHIVO_SQL, construirSQL());
+  console.log(`03-salas.sql escrito: ${AREAS.length} áreas, ${AREAS.reduce((n, a) => n + a.posiciones.length, 0)} posiciones.`);
+}

@@ -21,7 +21,8 @@
     "prueba:columnas": "node pruebas/columnas.mjs",
     "prod:supabase": "VITE_MODO=supabase vite build --mode produccion --outDir dist-supabase && vite preview --mode produccion --outDir dist-supabase --port 5190 --strictPort",
     "prueba:bloqueb": "node pruebas/bloqueb.mjs",
-    "prueba:movimiento": "node pruebas/movimiento.mjs"
+    "prueba:movimiento": "node pruebas/movimiento.mjs",
+    "prueba:salas": "node pruebas/salas.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.116.0",
