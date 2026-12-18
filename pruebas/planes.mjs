@@ -17,9 +17,17 @@ const ok = (c, m) => { hechas++; if (c) console.log("  ✓ " + m); else { fallos
 const seccion = n => console.log("\n" + n);
 
 /* ---- Un estudio chiquito ----
-   Fechas relativas a hoy, para que la prueba no caduque. */
+   Fechas relativas a hoy, para que la prueba no caduque.
+
+   El lunes se toma de `hoy + 14` y no de `hoy + 7`, aunque «el lunes que viene»
+   se lea mejor: `lunesDe(hoy + 7)` cae a una distancia que DEPENDE DEL DÍA en
+   que se corra la prueba —7 días si hoy es lunes, 1 si es domingo—, y la
+   comprobación de los 3 días de anticipación fallaba los viernes, sábados y
+   domingos. Con 14 la distancia va de 8 a 14 días: siempre más de los 3 de esa
+   regla y siempre menos de los 30 del caso amplio, los siete días de la semana.
+   Descubierto el 18-dic-2026, corriendo la suite un viernes. */
 const HOY = hoyStr();
-const LUNES = q.lunesDe(sumarDias(HOY, 7));       // el lunes de la semana que viene
+const LUNES = q.lunesDe(sumarDias(HOY, 14));      // el lunes de la OTRA semana: ver la nota de abajo
 const MARTES = sumarDias(LUNES, 1);
 const SABADO = sumarDias(LUNES, 5);
 
@@ -104,7 +112,7 @@ seccion("Con cuánta anticipación se reserva");
 {
   const t = estudio({ plan: { dias_anticipacion: 3 } });
   ok(permite(t, "k-hoy-12") === null, "hoy sí");
-  ok(/3 días de anticipación/.test(permite(t, "k-lun-12") || ""), "la de dentro de 7 días todavía no, y dice cuándo abre");
+  ok(/3 días de anticipación/.test(permite(t, "k-lun-12") || ""), "la del lunes de la otra semana todavía no, y dice cuándo abre");
   const amplio = estudio({ plan: { dias_anticipacion: 30 } });
   ok(permite(amplio, "k-lun-12") === null, "con 30 días de anticipación, sí");
 }
