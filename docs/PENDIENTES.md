@@ -291,6 +291,16 @@ Fitune mira hacia afuera —sitio web, app de marca, pasarela, campañas, prospe
 > llega a ofrecer un acomodo de baile a una clase de reformer. Lo mismo vale para el acomodo de
 > cada subcategoría y para `tipos_clase.costo_creditos`, que nacen en su valor de siempre.
 
+- [x] **`03-salas.sql` vuelto a correr (18-dic-2026).** Un socio reportó que no le aparecía la
+  sección de *Acomodos del Área Funcional* que la guía describe. No era de la aplicación: el
+  archivo se **genera** de `src/datos/estudio.js` y nadie lo regeneró al volver editable el área
+  el 14-dic, así que la base se quedó con el plano viejo y las **tres** pantallas que cuelgan de
+  `plano.editable` —la sección de *Áreas del estudio*, el acomodo del catálogo y el selector de
+  la agenda— desaparecían en producción mientras en el sandbox se veían perfectas. El archivo
+  quedó al día en el commit `f56a4ab`, Eneas lo corrió el 18-dic-2026 y el SQL Editor marcó
+  éxito. El candado para que no vuelva a pasar es `npm run prueba:salas` (`96fcb59`).
+  **Falta comprobarlo desde la app en producción**, que necesita entrar con cuenta real.
+
 - [x] **Los cuatro SQL corridos (14-dic-2026)**: `10-acomodos` (la tabla `acomodos` con los tres
   de arranque, `clases.acomodo_id`, `tipos_clase.acomodo_id` y `categorias.sala_id`),
   `11-bloqueos` (`lugares_bloqueados`, cómo se saca de servicio una cama descompuesta),
