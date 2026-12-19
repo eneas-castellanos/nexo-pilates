@@ -66,13 +66,20 @@ export function Seccion({ n, ico, beta, nivel = 2, children }) {
  * del índice se queda en la esquina, tenue: numera sin competir.
  */
 export function Stat({ n, tono, num, lbl, sub, beta, onClick, title }) {
+  // UNA CIFRA QUE SE PUEDE TOCAR ES UN BOTÓN; UNA QUE NO, NO LO ES.
+  // La misma tarjeta sirve para las dos cosas y la etiqueta cambia con `onClick`,
+  // porque un `div` clicable no se alcanza con Tab y un `<button>` que no hace nada
+  // se anuncia como si hiciera algo. El aspecto no cambia: `.stat` sigue poniendo
+  // el fondo, el marco y el relleno, y el reset del botón va con especificidad cero.
+  const Caja = onClick ? "button" : "div";
   return (
-    <div className={"stat" + (tono ? " " + tono : "")} title={title}
+    <Caja className={"stat" + (tono ? " " + tono : "")} title={title}
+      type={onClick ? "button" : undefined}
       onClick={onClick} style={onClick ? { cursor: "pointer" } : undefined}>
       {n != null && <span className="stat-n">{dos(n)}</span>}
       <div className="num">{num}</div>
       <div className="lbl">{lbl} {beta && <Beta />}</div>
       {sub && <div className="stat-sub">{sub}</div>}
-    </div>
+    </Caja>
   );
 }

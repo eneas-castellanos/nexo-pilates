@@ -154,6 +154,28 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--verde);b
  * puede ser claro u oscuro, y por eso tiene sus propios tokens. `--barra-txt`
  * viene corregido a 4.5:1 contra los DOS extremos de su degradado. */
 .sidebar :where(a[href],button,[tabindex]:not([tabindex="-1"])):focus-visible{outline-color:var(--barra-txt)}
+/* UN CONTROL SE VE COMO QUIERA, PERO ES UN BOTÓN.
+ *
+ * Las tarjetas de clase de la agenda, las barras de ocupación, las filas de
+ * alerta y los días de la semana se abren al tocarlos, y eran `div` con
+ * `onClick`: con el dedo y con el ratón funcionaban, con el teclado NO EXISTÍAN
+ * —no se alcanzan con Tab, no responden a Enter y ningún lector de pantalla las
+ * anuncia—. En la agenda eso dejaba fuera la pantalla principal del estudio
+ * entera: de las cinco maneras de verla, en cuatro no se podía abrir una clase.
+ * Ahora son `<button>` de verdad, que es de donde salen esas tres cosas sin
+ * escribir un solo manejador de teclado.
+ *
+ * El reset va en `:where()`, con especificidad cero, para que cada clase siga
+ * poniendo su fondo, su marco, su letra y su relleno sin una excepción aquí por
+ * cada una: lo único que se quita es lo que el navegador impone encima. */
+:where(button.clase-card,button.alerta-item,button.bar-oc,button.dia-ir,button.cal-num,button.cal-add,button.stat){
+  font:inherit;color:inherit;background:none;border:none;padding:0;margin:0;
+  text-align:inherit;-webkit-appearance:none;appearance:none;cursor:pointer}
+:where(button.clase-card,button.alerta-item,button.dia-ir,button.cal-num,button.stat){width:100%;display:block}
+/* El «＋» del calendario aparece al pasar el ratón por la celda. Quien llega con
+ * Tab no pasa el ratón por ningún lado, así que sin esto el botón recibe el foco
+ * siendo invisible: el anillo se dibuja alrededor de nada. */
+.cal-celda:focus-within .cal-add{opacity:.9}
 /* Texto que sólo existe para quien no ve la pantalla.
  * No es `display:none` ni `visibility:hidden`: eso lo esconde TAMBIÉN del lector de
  * pantalla, que es justo a quien va dirigido. La receta de 1px recortado es la que
@@ -338,14 +360,19 @@ tr:hover td{background:var(--arena-sutil)}
 
 /* Agenda semanal */
 .semana-nav{display:flex;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap}
-.semana-nav h3{font-family:var(--display);font-size:21px;font-weight:600;letter-spacing:.3px}
+.semana-nav h2{font-family:var(--display);font-size:21px;font-weight:600;letter-spacing:.3px}
 .agenda{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
 .dia{background:var(--blanco);border:1px solid var(--linea);border-radius:14px;box-shadow:var(--sombra);min-height:150px;padding:10px 9px;transition:box-shadow .2s}
 .dia:hover{box-shadow:var(--sombra-hover)}
 .dia.hoy{border-color:var(--verde);box-shadow:0 0 0 2px var(--foco-fuerte),var(--sombra)}
 .dia.hoy h4 b{color:var(--verde-osc)}
-.dia h4{font-size:10.5px;text-transform:uppercase;letter-spacing:1.5px;color:var(--gris);text-align:center;margin-bottom:10px;font-weight:600}
-.dia h4 b{display:block;font-family:var(--display);font-size:22px;font-weight:600;color:var(--tinta);margin-top:2px}
+/* Los días de la semana son `h3` y el rango de fechas `h2`, no por su tamaño
+ * —son los dos textos más chicos de la pantalla— sino por dónde cuelgan: el
+ * rango dice qué se está mirando y los siete días lo reparten. Antes iban de
+ * `h1` a `h3` a `h4`, saltándose un nivel, y quien recorre una página por sus
+ * encabezados no tiene cómo saber si el día pertenece al rango o a otra cosa. */
+.dia h3{font-size:10.5px;text-transform:uppercase;letter-spacing:1.5px;color:var(--gris);text-align:center;margin-bottom:10px;font-weight:600}
+.dia h3 b{display:block;font-family:var(--display);font-size:22px;font-weight:600;color:var(--tinta);margin-top:2px}
 .clase-card{background:var(--verde-tinte);border-left:5px solid var(--verde);border-radius:9px;padding:7px 9px;margin-bottom:7px;cursor:pointer;font-size:12.5px;line-height:1.45;transition:all .15s;color:var(--tinta);text-shadow:0 1px 0 rgba(255,255,255,.35)}
 .clase-card:hover{transform:translateX(2px);box-shadow:0 3px 10px -3px rgba(38,36,31,.3);filter:brightness(1.04)}
 .clase-card .hora{font-weight:800;letter-spacing:.3px;color:var(--tinta)}
@@ -663,7 +690,7 @@ body.modo-cliente .main{max-width:920px;margin:0 auto;padding-top:30px}
   .card{padding:20px 16px;overflow-x:auto}
   .cal-mes{overflow-x:auto}
   .cal-grid,.cal-head{min-width:560px}
-  .semana-nav h3{font-size:18px}
+  .semana-nav h2{font-size:18px}
   .pos{grid-template-columns:1fr}
   .pos-ticket{position:static}
   .modal{padding:18px 16px;border-radius:16px}

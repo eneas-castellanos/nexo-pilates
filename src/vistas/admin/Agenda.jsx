@@ -53,7 +53,7 @@ export default function Agenda() {
       <h1 className="page-title">Agenda</h1><div className="page-sub">Haz clic en una clase para pasar lista · el color identifica al instructor</div>
       <div className="semana-nav">
         <div className="mini-tabs" style={{ margin: 0 }}>{[["dia", "Día"], ["semana", "Semana"], ["mes", "Mes"], ["anio", "Año"], ["ocupacion", "Ocupación"]].map(([v, tx]) => <button key={v} className={modo === v ? "activo" : ""} onClick={() => setModo(v)}>{tx}</button>)}</div>
-        <button className="btn sec mini" onClick={() => mover(-1)} aria-label="Anterior"><Icono n="derecha" t={14} style={{ transform: "rotate(180deg)" }} /></button><h3>{titulo}</h3><button className="btn sec mini" onClick={() => mover(1)} aria-label="Siguiente"><Icono n="derecha" t={14} /></button>
+        <button className="btn sec mini" onClick={() => mover(-1)} aria-label="Anterior"><Icono n="derecha" t={14} style={{ transform: "rotate(180deg)" }} /></button><h2>{titulo}</h2><button className="btn sec mini" onClick={() => mover(1)} aria-label="Siguiente"><Icono n="derecha" t={14} /></button>
         <button className="btn sec mini" onClick={() => setBase(new Date())}>Hoy</button>
         <div className="esp" style={{ flex: 1 }} /><button className="btn" onClick={() => nuevaClase(fechaStr(base))}>+ Nueva clase</button>
       </div>
@@ -82,11 +82,17 @@ function TarjetaClase({ t, c, onClick }) {
   const col = q.colorInst(t, c), llena = res.length >= c.capacidad;
   const instFlag = c.instructor_checkin ? <Icono n="palomita" t={13} /> : (q.estadoInstructor(t, c) === "alerta" ? <Icono n="urgente" t={13} /> : null);
   return (
-    <div className={"clase-card" + (llena ? " llena" : "") + (paso ? " pasada" : "") + (pend ? " pendiente" : "")} style={{ borderLeftColor: col, background: `linear-gradient(90deg,${col}80 0%,${col}33 55%,${col}0f 100%)` }} onClick={onClick}>
+    // ES UN BOTÓN, NO UNA TARJETA QUE RESPONDE AL RATÓN.
+    // El rótulo en prosa existe porque lo que se ve es telegráfico —«08:00», «5/10 ·
+    // quedan 5»— y leído en voz alta, fuera de la cuadrícula que le da sentido, no
+    // dice de qué clase se trata. Los iconos de bandera no se nombran: lo que
+    // significan ya va escrito en el rótulo.
+    <button type="button" className={"clase-card" + (llena ? " llena" : "") + (paso ? " pasada" : "") + (pend ? " pendiente" : "")} style={{ borderLeftColor: col, background: `linear-gradient(90deg,${col}80 0%,${col}33 55%,${col}0f 100%)` }} onClick={onClick}
+      aria-label={`${hm(c.hora)} ${q.nombreTipo(t, c)}, ${q.nombreInstructor(t, c) || "sin instructor"}, ${res.length} de ${c.capacidad} lugares${llena ? ", llena" : ""}${esp ? `, ${esp} en lista de espera` : ""}${pend ? ", falta pasar lista" : ""}`}>
       <div className="hora">{hm(c.hora)} {instFlag} {pend && <Icono n="reloj" t={13} />} {llena && <Icono n="urgente" t={13} />}</div>{q.nombreTipo(t, c)}
       <div className="cupo"><b>{res.length}/{c.capacidad}</b> · {llena ? "llena" : "quedan " + (c.capacidad - res.length)}{esp ? " +" + esp + " esp." : ""}</div>
       <div className="cupo">{q.nombreInstructor(t, c)}</div>
-    </div>
+    </button>
   );
 }
 
@@ -95,11 +101,11 @@ function Dia({ t, clases, abrirClase }) {
     <div className="card">
       {!clases.length && <div className="vacio">Sin clases este día</div>}
       {clases.map(c => { const res = q.activos(t, c.id), col = q.colorInst(t, c), llena = res.length >= c.capacidad; const pend = claseYaPaso(c) && q.reservasDe(t, c.id).some(r => r.estado === "reservada"); return (
-        <div key={c.id} className="alerta-item" style={{ cursor: "pointer", background: `linear-gradient(90deg,${col}59 0%,${col}1f 45%,transparent 100%)`, borderRadius: 10, borderLeft: `5px solid ${col}`, paddingLeft: 12, marginBottom: 6, borderBottom: "none" }} onClick={() => abrirClase(c.id)}>
+        <button type="button" key={c.id} className="alerta-item" style={{ cursor: "pointer", background: `linear-gradient(90deg,${col}59 0%,${col}1f 45%,transparent 100%)`, borderRadius: 10, borderLeft: `5px solid ${col}`, paddingLeft: 12, marginBottom: 6, borderBottom: "none" }} onClick={() => abrirClase(c.id)}>
           <div className="alerta-ico" style={{ background: "#ffffffcc", color: col, fontWeight: 800, fontSize: 13 }}>{hm(c.hora)}</div>
           <div className="txt"><b>{q.nombreTipo(t, c)} {pend ? "⏳" : ""}</b><span style={{ color: col, fontWeight: 700, filter: "brightness(.75)" }}>{q.nombreInstructor(t, c) || "Sin instructor"}</span> <span>· {res.length}/{c.capacidad} reservados</span></div>
           <span className={"chip " + (llena ? "rojo" : "ok")}>{llena ? "Llena" : (c.capacidad - res.length) + " lugares"}</span>
-        </div>); })}
+        </button>); })}
     </div>
   );
 }
@@ -110,7 +116,12 @@ function Semana({ t, ini, clasesDe, abrirClase, nuevaClase, irDia }) {
     <div className="agenda">
       {[...Array(7)].map((_, i) => { const d = new Date(ini.getTime() + i * 864e5), fs = fechaStr(d); return (
         <div key={fs} className={"dia" + (fs === hoy ? " hoy" : "")}>
-          <h4 style={{ cursor: "pointer" }} onClick={() => irDia(fs)}>{DIAS[d.getDay()]}<b>{d.getDate()}</b></h4>
+          {/* El encabezado se queda de encabezado y lo clicable es el botón de dentro:
+              un encabezado con `onClick` es las dos cosas a medias —no se alcanza con Tab
+              deja de ser un sitio al que saltar—. `.dia h3 b` sigue aplicando porque
+              el número sigue colgando del mismo encabezado. */}
+          <h3><button type="button" className="dia-ir" onClick={() => irDia(fs)}
+            aria-label={`Ver el ${DIAS[d.getDay()]} ${d.getDate()} día por día`}>{DIAS[d.getDay()]}<b>{d.getDate()}</b></button></h3>
           {clasesDe(fs).map(c => <TarjetaClase key={c.id} t={t} c={c} onClick={() => abrirClase(c.id)} />)}
           <button className="btn ghost mini" style={{ width: "100%", fontSize: 11.5, color: "var(--gris)" }} onClick={() => nuevaClase(fs)}>+ clase</button>
         </div>); })}
@@ -127,9 +138,14 @@ function Mes({ t, base, clasesDe, nuevaClase, irDia }) {
     if (i === 35 && d.getMonth() !== m) break;
     const clases = clasesDe(fs);
     celdas.push(
+      // La celda NO declara `role`: sigue siendo el atajo cómodo del ratón y del
+      // dedo —tocar el día entero—, y por eso tampoco se anuncia como un control.
+      // Lo que el teclado alcanza son los dos botones de dentro, que es también lo
+      // que evita el botón dentro de un botón: anidarlos deja a los lectores de
+      // pantalla sin saber cuál de los dos se está activando.
       <div key={fs} className={"cal-celda" + (d.getMonth() !== m ? " fuera" : "") + (fs === hoy ? " hoy" : "")} onClick={() => irDia(fs)}>
-        <span className="cal-add" title="Nueva clase este día" onClick={e => { e.stopPropagation(); nuevaClase(fs); }}>＋</span>
-        <span className="cal-num">{d.getDate()}</span>
+        <button type="button" className="cal-add" title="Nueva clase este día" aria-label={"Nueva clase el " + fmtFecha(fs)} onClick={e => { e.stopPropagation(); nuevaClase(fs); }}>＋</button>
+        <button type="button" className="cal-num" aria-label={"Ver el " + fmtFecha(fs) + " día por día"} onClick={e => { e.stopPropagation(); irDia(fs); }}>{d.getDate()}</button>
         {clases.slice(0, 3).map(c => <span key={c.id} className="pill" style={{ background: q.colorInst(t, c) }}>{hm(c.hora)} {q.nombreTipo(t, c)}</span>)}
         {clases.length > 3 && <span className="pill mas">+{clases.length - 3} más</span>}
       </div>);
@@ -146,7 +162,7 @@ function Anio({ t, base, irMes }) {
         const clases = t.clases.filter(c => c.fecha.slice(0, 7) === pref);
         const ids = new Set(clases.map(c => c.id));
         let res = 0, asis = 0; t.reservas.forEach(r => { if (ids.has(r.clase_id)) { if (r.estado !== "cancelada") res++; if (r.estado === "asistio") asis++; } });
-        return (<Stat key={m} n={m + 1} tono={pref === actualPref ? "ok" : undefined} onClick={() => irMes(a, m)}
+        return (<Stat key={m} n={m + 1} tono={pref === actualPref ? "ok" : undefined} onClick={() => irMes(a, m)} title={"Ver " + MESES[m] + " mes por mes"}
           num={clases.length} lbl={MESES[m] + " — clases"} sub={res + " reservas · " + asis + " asistencias"} />);
       })}
     </div>
@@ -174,18 +190,19 @@ function Ocupacion({ t, ini, pasaFiltro, abrirClase }) {
       <Stat n={5} num={prom + "%"} lbl="Ocupación promedio" />
       <Stat n={6} num={totAl} lbl="Alumnos inscritos" />
     </div>
-    <div className="card"><Seccion n={1} ico="reportes">Ocupación por clase</Seccion>
+    <div className="card"><Seccion n={1} nivel={3} ico="reportes">Ocupación por clase</Seccion>
       <div className="chart-oc">{conSep.map(x => { return (
-        <div key={x.c.id} className={"bar-oc" + (x.nuevoDia ? " sep" : "")} onClick={() => abrirClase(x.c.id)} title={`${q.nombreTipo(t, x.c)} · ${x.n}/${x.c.capacidad} (${x.pct}%)`}>
+        <button type="button" key={x.c.id} className={"bar-oc" + (x.nuevoDia ? " sep" : "")} onClick={() => abrirClase(x.c.id)} title={`${q.nombreTipo(t, x.c)} · ${x.n}/${x.c.capacidad} (${x.pct}%)`}
+          aria-label={`${DIAS[deStr(x.c.fecha).getDay()]} ${hm(x.c.hora)}, ${q.nombreTipo(t, x.c)}: ${x.n} de ${x.c.capacidad} lugares, ${x.pct}% de ocupación`}>
           <span className="bar-num">{x.n}</span>
           <div className="bar-col"><div className="bar-fill" style={{ height: Math.max(x.pct, 3) + "%", background: colorDe(x) }} /></div>
-          <span className="bar-lbl">{DIAS[deStr(x.c.fecha).getDay()]}<br />{hm(x.c.hora)}</span></div>); })}</div>
+          <span className="bar-lbl">{DIAS[deStr(x.c.fecha).getDay()]}<br />{hm(x.c.hora)}</span></button>); })}</div>
       <div className="leyenda" style={{ marginTop: 10 }}><span className="chip gris">Vacía</span><span className="chip ambar">&lt;50%</span><span className="chip" style={{ color: "var(--ok)", background: "var(--ok-bg)" }}>50–99%</span><span className="chip ok">Llena</span> <span style={{ fontSize: 12, color: "var(--gris)" }}>· toca una barra para abrir la clase</span></div></div>
-    <div className="card"><Seccion n={2} ico="sube">Distribución de llenado</Seccion><table><tbody>
+    <div className="card"><Seccion n={2} nivel={3} ico="sube">Distribución de llenado</Seccion><table><tbody>
       {buckets.map(([lbl, fn]) => { const n = datos.filter(fn).length; return <tr key={lbl}><td style={{ width: 120 }}><b>{lbl}</b></td><td><div className="barra" style={{ maxWidth: 420 }}><i style={{ width: Math.round(n / maxB * 100) + "%" }} /></div></td><td style={{ width: 90 }}>{n} clase(s)</td></tr>; })}
     </tbody></table></div>
-    {vaciasProx.length > 0 && <div className="card"><Seccion n={3} ico="vacio">Clases vacías próximas — promuévelas o ajústalas</Seccion>
-      {vaciasProx.slice(0, 8).map(x => <div key={x.c.id} className="alerta-item" style={{ cursor: "pointer" }} onClick={() => abrirClase(x.c.id)}><div className="alerta-ico" style={{ background: "var(--arena)" }}><Icono n="vacio" t={15} /></div>
-        <div className="txt"><b>{q.nombreTipo(t, x.c)}</b><span>{fmtFecha(x.c.fecha)} {hm(x.c.hora)} · {q.nombreInstructor(t, x.c)} · 0/{x.c.capacidad}</span></div><span className="chip gris">Sin alumnos</span></div>)}</div>}
+    {vaciasProx.length > 0 && <div className="card"><Seccion n={3} nivel={3} ico="vacio">Clases vacías próximas — promuévelas o ajústalas</Seccion>
+      {vaciasProx.slice(0, 8).map(x => <button type="button" key={x.c.id} className="alerta-item" style={{ cursor: "pointer" }} onClick={() => abrirClase(x.c.id)}><div className="alerta-ico" style={{ background: "var(--arena)" }}><Icono n="vacio" t={15} /></div>
+        <div className="txt"><b>{q.nombreTipo(t, x.c)}</b><span>{fmtFecha(x.c.fecha)} {hm(x.c.hora)} · {q.nombreInstructor(t, x.c)} · 0/{x.c.capacidad}</span></div><span className="chip gris">Sin alumnos</span></button>)}</div>}
   </>);
 }

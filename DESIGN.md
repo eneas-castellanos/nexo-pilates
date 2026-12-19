@@ -391,9 +391,11 @@ Bordes: 1px línea en superficies; 1.5px en campos, botón secundario, chips de 
 
 ### Lista de acciones (`.alerta-item`) — componente firma
 - Fila de 12px de alto con icono cuadrado de 38px (radio 12px, fondo pálido semántico), texto en dos líneas (negrita 14px + gris 12.5px) y acciones a la derecha. Es la unidad de todo lo operativo: alertas, historial, paquetes, lista de espera, alumnos de una clase. Hover a Arena sutil.
+- **Cuando la fila entera abre algo, se escribe `<button className="alerta-item">`, no un `div` con `onClick`.** El aspecto no cambia —el reset de `:where(button.alerta-item)` solo quita la letra, el fondo y el marco que impone el navegador—, y a cambio la fila se alcanza con Tab, responde a Enter y a la barra espaciadora y se anuncia como lo que es.
 
 ### Tarjeta de clase (agenda) — componente firma
 - Bloque de 9px de radio con borde izquierdo de 5px del color del instructor y degradado horizontal lavado del mismo color; hora en negrita 12.5px, tipo de clase, cupo `n/cap` y nombre del instructor. Estados: llena (cupo en terracota), pasada (50 % opacidad, desaturada), pendiente de lista (contorno punteado ocre). Hover: 2px a la derecha y sombra.
+- Es un `<button>` y lleva `aria-label` en prosa: lo que se ve —«08:00», «5/10 · quedan 5»— es telegráfico y leído en voz alta, fuera de la cuadrícula que le da sentido, no dice de qué clase se trata.
 
 ### Plano del estudio — componente firma
 - Dos áreas fijas lado a lado, separadas por un borde de 3px: Pilates Reformer (10 camas, 5 por lado de un pasillo punteado) y Área Funcional (10 estaciones + instructor). Cada lugar se coloca por coordenada en metros, no por rejilla. Libre: verde ok sobre su fondo. Ocupado: terracota sobre su fondo, con el nombre corto debajo. Instructor: azul con 🧑‍🏫. Es el diferenciador del producto y debe leerse igual en cualquier pantalla.
@@ -523,5 +525,7 @@ El detector mecánico marca estas cosas; en este proyecto son intencionales y as
 - **Don't** añadir sombras estructurales a tarjetas en reposo ni quitar el borde de 1px confiando en la sombra.
 - **Don't** usar bordes laterales gruesos de color fuera de la tarjeta de clase, ni devolverle a la estadística la barra de color superior: fuera de la agenda, el acento de estado va en la cifra o no va.
 - **Don't** usar easing elástico o con rebote; la curva del sistema es `cubic-bezier(.22,1,.36,1)`, que desacelera sin sobreimpulso.
+- **Don't** escribir un `div` con `onClick`. Si se toca y pasa algo, es un `<button type="button">` —o un `<a href>` si navega—, por feo que suene la palabra: de ahí salen el foco, Enter, la barra espaciadora y el anuncio del lector de pantalla, y ninguna de las cuatro se consigue con CSS. Cuando el contenedor ya tiene un control dentro, el contenedor **no** declara `role="button"`: conserva su `onClick` como atajo del ratón y lo enfocable son los botones de dentro, porque anidar dos controles deja al lector sin saber cuál se activa.
+- **Don't** saltarse un nivel de encabezado para conseguir un tamaño. El nivel dice de qué cuelga el bloque y el tamaño lo pone la clase; en la agenda el rango de fechas es `h2` y los siete días `h3` aunque sean los textos más chicos de la pantalla.
 - **Don't** volver a meter emojis en la interfaz —títulos, botones, chips, menú, estados vacíos—: cambian de dibujo en cada sistema operativo, meten color ajeno a la paleta y no respetan el tema elegido.
 - **Don't** poner un icono dentro de un `<option>` ni dentro de un atributo de texto (`title`, `alt`, `placeholder`): ahí va texto plano.
